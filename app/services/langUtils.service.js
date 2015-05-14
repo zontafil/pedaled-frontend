@@ -33,7 +33,7 @@
                         $translate.use(lang);
                         amMoment.changeLocale(lang);
                         service.currentLang = lang;
-                        service.langQuery.where.lang['contains'] = lang;
+                        service.langQuery.where.lang = lang;
 
                 }
             };
