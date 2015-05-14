@@ -43,6 +43,13 @@ module.exports = function (grunt) {
           livereload: '<%= connect.options.livereload %>'
         }
       },
+      jade: {
+        files: ['<%= yeoman.app %>/{,*/}*.jade'],
+        tasks: ['jade'],
+        options: {
+          livereload: '<%= connect.options.livereload %>'
+        }
+      },
       jsTest: {
         files: ['test/spec/{,*/}*.js'],
         tasks: ['newer:jshint:test', 'karma']
@@ -174,6 +181,24 @@ module.exports = function (grunt) {
         ignorePath: /(\.\.\/){1,2}bower_components\//
       }
     },
+
+    // JADE
+      jade: {
+        compile: {
+          options: {
+            data: {
+              debug: false
+            }
+          },
+          files: [ {
+              cwd: "app/",
+              src: "**/*.jade",
+              dest: ".tmp/",
+              expand: true,
+              ext: ".html"
+            } ]
+        }
+      },
 
     // Compiles Sass to CSS and generates necessary files if requested
     compass: {
@@ -395,7 +420,14 @@ module.exports = function (grunt) {
           cwd: '.tmp/images',
           dest: '<%= yeoman.dist %>/content/images',
           src: ['generated/*']
-        }, {
+        },
+        {
+          expand: true,
+          cwd: '.tmp/',
+          dest: '<%= yeoman.dist %>',
+          src: '{,*/}*.html'
+        },
+        {
           expand: true,
           cwd: 'bower_components/bootstrap/dist',
           src: 'fonts/*',
@@ -407,13 +439,14 @@ module.exports = function (grunt) {
         cwd: '<%= yeoman.app %>/styles',
         dest: '.tmp/styles/',
         src: '{,*/}*.css'
-      }
+      },
     },
 
     // Run some tasks in parallel to speed up the build process
     concurrent: {
       server: [
-        'compass:server'
+        'compass:server',
+        'jade'
       ],
       test: [
         'compass'
@@ -421,7 +454,8 @@ module.exports = function (grunt) {
       dist: [
         'compass:dist',
         'imagemin',
-        'svgmin'
+        'svgmin',
+        'jade'
       ]
     },
 
