@@ -11,9 +11,7 @@
                 currentLang: 'it',
                 langQuery: {
                     where:{
-                        lang:{
-                            'contains': 'it'
-                        }
+                        lang: "it"
                     }
                 },
 

@@ -9,16 +9,9 @@
             if (!!navigator.language){
                 var lang = navigator.language.slice(0,2).toLowerCase();
                 if (config.lang.langs.indexOf(navigator.language)!=-1) {
-                    langUtils.currentLang = lang;
-                    langUtils.langQuery = {
-                        where:{
-                            lang:{
-                                'contains': lang
-                            }
-                        }
-                    }
+                    langUtils.changeLang(lang);
                 }
-                else langUtils.currentLang = config.lang.defaultLang;
+                else langUtils.changeLang(config.lang.defaultLang);
             }
         }
 })();
