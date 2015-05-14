@@ -1,9 +1,9 @@
 (function(){
     angular
         .module('app')
-        .config(italianLanguage);
+        .config(languages);
 
-        function italianLanguage($translateProvider){
+        function languages($translateProvider){
 
             //set the path for languages
             $translateProvider.useStaticFilesLoader({
@@ -14,9 +14,9 @@
             $translateProvider.translations('it', {
 
                 //CONTATTI
-                    CHI_SIAMO: 'Chi Siamo',
-                    CONTATTACI: 'Contattaci',
-
+                    "contatti":{
+                        "chiSiamo": "Chi Siamo"
+                    }
 
             })            
 
