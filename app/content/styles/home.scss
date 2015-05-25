@@ -4,8 +4,138 @@
 @import 'vars';
 
 #home-page{
+	min-height: 400px;
+	margin-top: -165px;
+	background-size: cover;
     #main-search-page{
         height: 600px;
         background: green;
+    }
+
+    #home-carousel{
+    	position: relative;
+    	img{
+	    	width: 100%;
+	    }
+	    .caption{
+	    	position: absolute;
+	    	background: rgba($bg-yellow,0.8);
+	    	padding: 15px;
+
+	    	h2{
+	    		margin-top: 0px;
+	    		font-family: $font-headers;
+	    		font-size: 40px;
+	    		text-transform: uppercase;
+	    	}
+	    	p{
+	    		font-family: $font-captions;
+	    		font-size: 15px;
+	    	}
+	    }
+	    .carousel-indicators li{
+	    	border-radius: 0px;
+	    	opacity: 0.85;
+	    	width: 14px;
+	    	height: 14px;
+	    	margin: 3px;
+	    	background-color: white;
+	    	border: none;
+	    	&.active{
+	    		background: $main-red;
+	    	}
+	    }
+	    .carousel-control:hover, .carousel-control:focus, .carousel-control{
+	    	background-image: none;
+	    }
+	    .carousel-control .icon-prev, .carousel-control .icon-next, .carousel-control .glyphicon-chevron-left, .carousel-control .glyphicon-chevron-right{
+	    	top: calc((100% - 165px)/2 + 165px);
+	    	font-size: 22px;
+	    	background-color: white;
+	    	color: black;
+	    	width: 57px;
+	    	height: 57px;
+	    	padding-top: 7px;
+	    	text-shadow: none;
+	    	line-height: 40px;
+	    }
+	    .carousel-control .glyphicon-chevron-left{
+	    	-moz-transform: scaleX(-1);
+	    	-o-transform: scaleX(-1);
+	    	-webkit-transform: scaleX(-1);
+	    	transform: scaleX(-1);
+	    	filter: FlipH;
+	    	background-color: black;
+	    	color: white;
+	    }
+	    .carousel-control .glyphicon-chevron-left, .carousel-control .glyphicon-chevron-right{
+	    	&::before{
+		    	font-family: "fontello";
+		    	content: '\e80f';
+		    }
+	    }
+	    .carousel-control{
+	    	opacity: 0.7;
+	    	&:hover{
+	    		opacity: 0.9;
+	    	}
+	    }
+
+    }
+
+    #home-content{
+    	.row{
+    		.box-container{
+    			padding: $box-padding $box-padding/2;
+    			height: 100%;
+    			&:first-child{
+    				padding-left: 0px;
+    			}
+    			&:last-child{
+    				padding-right: 0px;
+    			}
+    			&:first-child .box .box-content.vertical-align,&:last-child .box .box-content.vertical-align{
+    				width: calc(100% - #{$box-padding/2})
+    			}
+    			a:hover{
+    				text-decoration: none;
+    			}
+    			.box{
+    				background-size: cover;
+    				width: 100%;
+    				height: 100%;
+    				display: inline-block;
+    				.box-content{
+    					font-family: $font-captions;
+    					font-size: 17px;
+    					text-align: center;
+    					color: black;
+    					h3{
+    						margin-top: 10px;
+    					}
+    					&.vertical-align{
+    						width: calc(100% - #{$box-padding})
+    					}
+    				}
+    			}
+    			.box.image-box{
+    				.box-content{
+    					color: white;
+    					p{
+    						margin-bottom: 5px;
+    					}
+    					strong{
+    						font-size: 22px;
+    						font-family: $font-headers;
+    						margin-top: 5px;
+    					}
+    				}
+    				.box-content.vertical-align{
+    					left: 50%;
+    					transform: translate(-50%,-50%);
+    				}
+    			}
+    		}
+    	}
     }
 }

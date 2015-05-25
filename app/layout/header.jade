@@ -1,33 +1,98 @@
 nav.navbar.navbar-default(role='navigation')
     .container-fluid
-        // Brand and toggle get grouped for better mobile display
+
+        //- BRAND AND TOGGLE GET GROUPED FOR BETTER MOBILE DISPLAY
         .navbar-header
           button.navbar-toggle.collapsed(ng-click='isCollapsed=!isCollapsed', ng-init='isCollapsed=true', type='button')
             span.sr-only Toggle navigation
-            |         
             span.icon-bar
-            |         
             span.icon-bar
-            |         
             span.icon-bar
-          |       
-          a.navbar-brand(href='#') YOUR SHINY APP
-        |     
+          a.navbar-brand(href="/")
+            img(src="/content/images/logo_01_2x.png")
         .collapse.navbar-collapse.navigation-menu(collapse='isCollapsed', ng-click='isCollapsed=true')
           ul.nav.navbar-nav
-            li(dropdown='', is-open='menuAziendaOpen', ng-mouseover='menuAziendaOpen = true', ng-mouseleave='menuAziendaOpen = false')
-              a.dropdown-toggle(href='') HoverDropdown
-              |           
-              ul.dropdown-menu(role='menu')
-                li
-                  a(href='') Action
-            |         
-            li(dropdown='', is-open='status.isopen')
-              a.dropdown-toggle(dropdown-toggle='', href='') ClickDropdown
-              |           
-              ul.dropdown-menu(role='menu')
-                li
-                  a(href='') Action
-            |         
-            li
-              a(href='') No Dropdown
+
+            //- CUSTOM MENUS
+            li.menu-item.menu-dropdown(ng-repeat="menuItem in menu", ng-class="{'active':(menuItem.name==menuActive.name) && (commonData.header.menuVisible)}", style="background-color:{{menuItem.backgroundColor}}; color:{{menuItem.color}};")
+              a.vertical-align(href="" ng-click="toggleMenu(menuItem)") {{menuItem.name}}
+
+            //- SOCIAL ICONS
+            li.menu-item.social-icons
+              div.vertical-align
+                div.col-xs-3
+                  i.icon-icon_facebook_full
+                div.col-xs-3
+                  i.icon-icon_twitter_full
+                div.col-xs-3
+                  i.icon-icon_instagram_full
+                div.col-xs-3
+                  i.icon-icon_tumbler_full
+                div.col-xs-3
+                  i.icon-icon_pinterest_full
+                div.col-xs-3
+                  i.icon-icon_linkedin_full
+                div.col-xs-3
+                  i.icon-icon_googleplus_full
+                div.col-xs-3
+                  i.icon-icon_youtube_full
+
+          //- LOGIN, REGISTRATION, SEARCH ACTIONS
+          ul.pull-right.nav.navbar-nav
+            li.menu-item.header-actions
+              div.vertical-align
+                .authLinks.row
+                  span.authLink.supportLink.col-xs-4 Support
+                  span.authLink.signinLink.col-xs-4 Sign in
+                  span.authLink.registerLink.col-xs-4 Register
+                  input.col-xs-12(type="text",placeholder="with your email")
+                .header-option-links.row
+                  i.col-xs-4.icon-icon_euro
+                  i.col-xs-4.icon-icon_cart
+                  i.col-xs-4.icon-icon_find
+
+
+//- SUBMENU
+#submenu(ng-class="{'visible':commonData.header.menuVisible}",style="background-color:{{menuActive.backgroundColor}}; color:{{menuActive.color}};")
+  .submenu-block(ng-repeat="block in menuActive.submenu" ng-class="{'col-md-fraction-4':block.type=='description' || block.type=='social', 'col-md-fraction-8': block.type=='categoryList'}")
+    div.block(ng-include="'/layout/templates/title.html'" ng-if="block.type=='description'")
+    div.block(ng-include="'/layout/templates/social.html'" ng-if="block.type=='social'")
+    div.block(ng-include="'/layout/templates/menu.html'" ng-if="block.type=='categoryList'")
+
+
+//- TEMPLATES FOR SUBMENU
+script(type="text/ng-template" id="/layout/templates/title.html")
+  div.block-container.title-block
+    div.vertical-align(ng-bind-html="block.text")
+
+script(type="text/ng-template" id="/layout/templates/social.html")
+  div.block-container.social-block
+    .vertical-align
+      div FOLLOW US ON OUR SOCIAL CHANNELS
+      div.social-icons.row
+        div.col-xs-3
+          i.icon-icon_facebook
+        div.col-xs-3
+          i.icon-icon_twitter
+        div.col-xs-3
+          i.icon-icon_instagram
+        div.col-xs-3
+          i.icon-icon_tumbler
+        div.col-xs-3
+          i.icon-icon_pinterest
+        div.col-xs-3
+          i.icon-icon_linkedin
+        div.col-xs-3
+          i.icon-icon_googleplus
+        div.col-xs-3
+          i.icon-icon_youtube
+
+script(type="text/ng-template" id="/layout/templates/menu.html")
+  div.block-container.menu-block
+    span.category-title(ng-if="!!block.name") {{block.name}}
+    i(class="{{block.icon}}",ng-if="!!block.icon")
+
+    div.category-links
+      a.link(ng-repeat="link in block.links",ng-href="{{link.href}}") {{link.name}}
+
+

@@ -2,3 +2,52 @@
 // endbower
 
 @import 'vars';
+body{
+	background-color: #e0dbcb;
+}
+.vertical-align{
+  position: absolute;
+  top: 50%;
+  transform: translate(0%,-50%);
+  text-align: center;
+  width: 100%;
+  display: block;
+  float: none;
+}
+.horizontal-align{
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%,0%);
+  text-align: center;
+  display: block;
+  float: none;
+}
+.row{
+	margin-left: 0px;
+	margin-right: 0px;
+}
+
+@for $i from 1 to 20{
+	.col-xs-fraction-#{$i}{
+		width: 100%/$i;
+		float: left;
+	}
+	@media (min-width: 1200px){
+		.col-lg-fraction-#{$i}{
+			width: 100%/$i;
+			float: left;
+		}
+	}
+	@media (min-width: 992px){
+		.col-md-fraction-#{$i}{
+			width: 100%/$i;
+			float: left;
+		}
+	}
+	@media (min-width: 768px){
+		.col-sm-fraction-#{$i}{
+			width: 100%/$i;
+			float: left;
+		}
+	}
+}

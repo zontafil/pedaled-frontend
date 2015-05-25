@@ -1,0 +1,42 @@
+// bower:scss
+// endbower
+
+@import 'vars';
+
+#footer{
+	background: #8a8d8d;
+	padding: 35px;
+	margin-top: 150px;
+
+	img{
+		display: block;
+		margin: auto;
+	}
+
+	li{
+		font-family: $font-headers;
+		list-style-type: none;
+		margin: 15px auto;
+		text-align: center;
+		span{
+			display: block;
+			font-size: 12px;
+		}
+		strong{
+		}
+	}
+	li.footer-category{
+		text-transform: uppercase;
+		color: $main-red;
+		font-size: 15px;
+		margin: 20px auto;
+		margin-top: 0px;
+	}
+
+	.brand-info{
+		color: $main-red;
+		li{
+			margin: 20px auto;
+		}
+	}
+}

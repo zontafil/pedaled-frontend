@@ -7,7 +7,9 @@
 
         function commonData(){
             var service = {
-
+            	header:{
+            		menuVisible: false
+            	}
             };
 
             return service;

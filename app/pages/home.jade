@@ -1,1 +1,13 @@
 #home-page
+	carousel#home-carousel(interval='myInterval')
+		slide(ng-repeat='slide in slides', active='slide.active')
+			img(ng-src='{{slide.image}}', style='margin:auto;')
+			.caption(style="top: {{slide.caption.top}}; width: {{slide.caption.width}}", ng-class="{'horizontal-align':slide.caption.horizontalAlign}")
+				h2 {{slide.caption.title}}
+				p {{slide.caption.text}}
+	#home-content
+		.row(ng-repeat="row in homeContent | orderBy:'position'",ng-style="{height:row.height}")
+			.box-container(ng-repeat="box in row.items",class="col-xs-{{box.sizeXS}} col-md-{{box.sizeMD}}")
+				a.box(ng-href="{{box.link}}",style="background-image:url('{{box.background}}')",ng-class="{'image-box':!!box.background}")
+					.box-content(ng-bind-html="box.content",ng-class="{'vertical-align':row.hasImages}")
+

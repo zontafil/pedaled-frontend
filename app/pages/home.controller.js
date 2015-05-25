@@ -4,6 +4,104 @@
         .controller('Home',Home);
 
         function Home($scope){
+
+        	$scope.slides = [
+        		{
+        			image: '/content/images/homeSlides/homebgexample.jpg',
+        			caption:{
+        				title: 'Go Back Marco Polo',
+        				text: 'This travelling opened his eyes to the world and created a fascination in the many cultures of the world. Alessandro had a desire to experience many of the last surviving indigenous ethnic cultures before the modern world and the Internet wipe them.',
+        				top: '190px',
+        				horizontalAlign: true,
+        				width: '990px'
+        			}
+        		},
+        		{
+        			image: '/content/images/homeSlides/homebgexample2.jpg',
+        			caption:{
+        				title: 'Go Back Marco Polo',
+        				text: 'This travelling opened his eyes to the world and created a fascination in the many cultures of the world. Alessandro had a desire to experience many of the last surviving indigenous ethnic cultures before the modern world and the Internet wipe them.',
+        				top: '250px',
+        				horizontalAlign: true,
+        				width: '990px'
+        			}
+        		}
+        	];
+
+        	$scope.homeContent = [
+        		{
+        			position: 0,
+					height: '350px',
+					hasImages: true,
+        			items:[
+        				{
+        					sizeMD: 6,
+        					sizeXS: 12,
+        					background: '/content/images/homeContent/img_01.jpg',
+        					content:'<p>OUR STORY</p><h3><strong>HIDETO SUZUKI</strong></h3>',
+        					link: 'http://www.google.it',
+        				},
+        				{
+        					sizeMD: 6,
+        					sizeXS: 12,
+        					background: '/content/images/homeContent/img_01.jpg',
+        					content:'<p>OUR STORY</p><h3><strong>HIDETO SUZUKI</strong></h3>',
+        					link: 'http://www.google.it',
+        				},
+        			]
+
+        		},
+        		{
+        			position: 1,
+        			items:[
+        				{
+        					sizeMD: 12,
+        					sizeXS: 12,
+        					content:'<p>"We make the garments. You decide how to live and ride with them.</p><p>PEdAL ED design and manifactures the finest quality cycling garments and accessories for demanding cyclist.<br>Our mission is to create timeless products with unique details',
+        				},
+        			]
+
+        		},
+        		{
+        			position: 2,
+					height: '350px',
+					hasImages: true,
+        			items:[
+        				{
+        					sizeMD: 3,
+        					sizeXS: 6,
+        					background: '/content/images/homeContent/img_03.jpg',
+        					content:'<p>FRIENDS</p><h3><strong>AMBASSADOR</strong></h3>',
+        					link: 'http://www.google.it',
+        				},
+        				{
+        					sizeMD: 3,
+        					sizeXS: 6,
+        					background: '/content/images/homeContent/img_04.jpg',
+        					content:'<p>EVENTS</p><h3><strong>LONDON SHOW</strong></h3>',
+        					link: 'http://www.google.it',
+        				},
+        				{
+        					sizeMD: 3,
+        					sizeXS: 6,
+        					background: '/content/images/homeContent/img_05.jpg',
+        					content:'<p>PRODUCT TEST</p><h3><strong>KAIDO JERSEY</strong></h3>',
+        					link: 'http://www.google.it',
+        				},
+        				{
+        					sizeMD: 3,
+        					sizeXS: 6,
+        					background: '/content/images/homeContent/img_06.jpg',
+        					content:'<p>INSTAGRAM</p><h3><strong>CONTEST</strong></h3>',
+        					link: 'http://www.google.it',
+        				},
+        			]
+
+        		}
+        	];
+
+
+
             
         }
 })();
