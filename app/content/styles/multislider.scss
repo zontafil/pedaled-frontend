@@ -1,0 +1,98 @@
+.multi-carousel{
+	position: relative;
+	overflow: hidden;
+	width: 100%;
+	.slide{
+		// float: left;
+		img{
+			width: 100%;
+		}
+	}
+	.carousel-content{
+		position: absolute;
+		width: 10000px;
+	}
+	.control{
+		position: absolute;
+		height: 100%;
+		width: 100px;
+		z-index: 9999;
+		&.left-control{
+			background-color: rgba(255,255,255,0.5);
+			left: 0px;
+			&:hover{
+				background-color: rgba(255,255,255,0.7);
+			}
+
+			i{
+				top: 50%;
+				position: absolute;
+				left: 50%;
+				font-size: 29px;
+				transform: translate(-50%,-50%) rotate(180deg);
+			}
+		}
+		&.right-control{
+			background-color: rgba(0,0,0,0.5);
+			right: 0px;
+			color: white;
+			&:hover{
+				background-color: rgba(0,0,0,0.7);
+			}
+
+			i{
+				top: 50%;
+				position: absolute;
+				left: 50%;
+				font-size: 29px;
+				transform: translate(-50%,-50%);
+			}
+		}
+	}
+
+	.page{
+		position: absolute;
+		.slide{
+			display: inline-block;
+		}
+		&.current.ng-leave{
+			transition: left 0.5s;
+			left: 0px;
+		}
+		&.prev{
+			// left: -1000px;
+			display: none;
+		}
+		&.current{
+			left: 0px;
+		}
+		&.next{
+			display: none;
+			// left: 1000px;
+		}
+	}
+	&.left .page{
+		&.current.ng-leave-active{
+			left: 1500px;
+		}
+		&.current.ng-enter.ng-enter-active{
+			left: 0px;
+		}
+		&.current.ng-enter{
+			left: -1500px;
+			transition: left 0.5s;
+		}
+	}
+	&.right .page{
+		&.current.ng-leave-active{
+			left: -1500px;
+		}
+		&.current.ng-enter.ng-enter-active{
+			left: 0px;
+		}
+		&.current.ng-enter{
+			left: 1500px;
+			transition: left 0.5s;
+		}
+	}
+}

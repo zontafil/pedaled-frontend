@@ -22,6 +22,9 @@
       'ngMockE2E',
       'angular-data.DS',
       'angular-data.DSCacheFactory',
-      'angularMoment'
+      'angularMoment',
+      'ngLodash',
+      'akoenig.deckgrid',
+      'uiGmapgoogle-maps'
     ])
 })();

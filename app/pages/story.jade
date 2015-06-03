@@ -1,0 +1,25 @@
+#story-page
+	.black-bar.center
+		span.title Stories
+	.cover-image
+		img(src="/content/images/story/front.jpg")
+	.story-content
+		.title {{story.title}}
+		.authors(ng-bind-html="story.authors")
+		.description {{story.description}}
+		.text(ng-bind-html="story.text")
+		.row
+			.social-share
+				span Share
+				.social-icons.row
+					div.col-xs-fraction-5
+						i.icon-icon_facebook_full
+					div.col-xs-fraction-5
+						i.icon-icon_twitter_full
+					div.col-xs-fraction-5
+						i.icon-icon_tumbler_full
+					div.col-xs-fraction-5
+						i.icon-icon_pinterest_full
+					div.col-xs-fraction-5
+						i.icon-icon_googleplus_full
+				.separator

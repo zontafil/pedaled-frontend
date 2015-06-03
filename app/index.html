@@ -25,9 +25,19 @@
     <link rel="stylesheet" href="styles/fontello.css" />
     <link rel="stylesheet" href="styles/footer.css" />
     <link rel="stylesheet" href="styles/products.css" />
+    <link rel="stylesheet" href="styles/product.css" />
+    <link rel="stylesheet" href="styles/multislider.css" />
+    <link rel="stylesheet" href="styles/stories.css" />
+    <link rel="stylesheet" href="styles/story.css" />
+    <link rel="stylesheet" href="styles/faq.css" />
+    <link rel="stylesheet" href="styles/work.css" />
+    <link rel="stylesheet" href="styles/account.css" />
+    <link rel="stylesheet" href="styles/contact.css" />
+    <link rel="stylesheet" href="styles/instagram.css" />
+    <link rel="stylesheet" href="styles/storefinder.css" />
     <!-- endbuild -->
   </head>
-  <body ng-app="app">
+  <body ng-app="app" class="{{getBodyClass()}}" ng-controller="Body">
     <!--[if lt IE 7]>
       <p class="browsehappy">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> to improve your experience.</p>
     <![endif]-->
@@ -77,6 +87,10 @@
     <script src="bower_components/angular-translate-loader-static-files/angular-translate-loader-static-files.js"></script>
     <script src="bower_components/moment/moment.js"></script>
     <script src="bower_components/angular-moment/angular-moment.js"></script>
+    <script src="bower_components/ng-lodash/build/ng-lodash.js"></script>
+    <script src="bower_components/angular-deckgrid/angular-deckgrid.js"></script>
+    <script src="bower_components/lodash/dist/lodash.compat.js"></script>
+    <script src="bower_components/angular-google-maps/dist/angular-google-maps.js"></script>
     <!-- endbower -->
     <!-- endbuild -->
 
@@ -86,8 +100,17 @@
     <script src="app.config.js"></script>
     <script src="layout/header.controller.js"></script>
     <script src="layout/footer.controller.js"></script>
+    <script src="layout/body.controller.js"></script>
     <script src="pages/home.controller.js"></script>
     <script src="pages/products.controller.js"></script>
+    <script src="pages/product.controller.js"></script>
+    <script src="pages/stories.controller.js"></script>
+    <script src="pages/story.controller.js"></script>
+    <script src="pages/faq.controller.js"></script>
+    <script src="pages/work.controller.js"></script>
+    <script src="pages/contact.controller.js"></script>
+    <script src="pages/instagram.controller.js"></script>
+    <script src="pages/storefinder.controller.js"></script>
     <script src="languages/languages.config.js"></script>
     <script src="languages/langdetect.run.js"></script>
     <script src="log/log.http-interceptor.js"></script>
@@ -99,6 +122,7 @@
     <script src="security/security.service.js"></script>
     <script src="services/commonData.service.js"></script>
     <script src="services/langUtils.service.js"></script>
+    <script src="components/multislider.directive.js"></script>
 
     <!-- ADDITIONAL SCRIPTS TO BE INJECTED BY grunt-sails-linker -->
     <!--SCRIPTS-->
@@ -106,6 +130,8 @@
     <!--SCRIPTS END-->
     
     <!-- endbuild -->   
+
+    <script src='//maps.googleapis.com/maps/api/js?sensor=false'></script>
 
 </body>
 </html>

@@ -1,0 +1,50 @@
+// bower:scss
+// endbower
+
+@import 'vars';
+
+#story-page{
+	.story-content{
+		max-width: 700px;
+		margin: auto;
+		text-align: center;
+		padding-top: 20px;
+		font-family: $font-captions;
+		font-size: 13px;
+		.authors{
+			margin-top: 20px;
+			margin-bottom: 30px;
+		}
+		.description{
+			margin-bottom: 15px;
+		}
+		img{
+			width: 100%;
+			margin-top: 15px;
+			margin-bottom: 20px;
+		}
+		.title{
+			font-family: $font-headers;
+			font-size: 28px;
+  			text-transform: uppercase;
+		}
+		.social-share{
+			width: 180px;
+			margin: auto;
+			margin-top: 20px;
+			span{
+				font-family: $font-headers;
+				text-transform: uppercase;
+				font-size: 16px;
+				  margin-bottom: 5px;
+				  display: block;
+			}
+			i{
+				font-size: 21px;
+			}
+			.separator{
+				margin-top: 5px;
+			}
+		}
+	}
+}

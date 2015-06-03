@@ -1,0 +1,65 @@
+#product-page
+	.header-bar
+		.types-list.col-md-fraction-3
+			i(ng-repeat="type in product.types" class="type {{type.icon}}")
+		.center
+			.product-name {{product.name}}
+			.price &euro; {{product.price}}
+	.product-content.row
+		.active-images.col-md-fraction-2-3
+			.first-image.col-md-6
+				img(ng-src="{{product.images[0]}}")
+			.second-image.col-md-6
+				img(ng-src="{{product.images[1]}}")
+		.product-detail.col-md-fraction-3
+			#productdescription.product-description {{product.description}}
+			.product-actions
+				ul.product-features
+					li(ng-repeat="feature in product.features") {{feature}}
+				span.material {{product.material}}
+				div.product-buttons
+					.row.carechart
+						div.col-xs-6
+							button.btn product care
+						div.col-xs-6
+							button.btn size chart
+				div.product-buttons.visible
+					.color-palette.row
+						.color.col-md-2(ng-repeat="color in product.colors")
+							div(style="background:{{color.value}};color:{{color.text}};")
+								span{{color.name}}
+					.sizes-list.row
+						.size.col-md-2(ng-repeat="size in product.sizes")
+							div
+								span {{size}}
+					.add-to-cart.row
+						button.btn Add to Cart
+					.quantity-selector
+						.quantity-action -
+						.quantity {{productOptions.quantity}}
+						.quantity-action +
+					.comment(ng-bind-html="product.comment")
+			//- .product-actions-container 
+	.product-carousel(multi-slider,slides="product.slides",items="6",height="230")
+	.other-items
+		.other-items-bar
+			.col-xs-6(ng-class="{'active':productOptions.otherItemsMenu==0}",ng-click="switchOtherItems(0)") Complementary Items
+			.col-xs-6(ng-class="{'active':productOptions.otherItemsMenu==1}",ng-click="switchOtherItems(1)") Related Items
+		.products-list.row
+			//- .product.col-md-3(ng-repeat="product in otherItems | orderBy:random")
+			.product.col-md-3(ng-repeat="product in otherItems")
+				.product-content
+					img(ng-src="{{product.images[0]}}")
+					div.color-palette
+						div.color(ng-repeat="color in colors",style="background: {{color.value}};")
+					div.band(ng-if="!!product.band",style="background:{{product.band.color}}") {{product.band.text}}
+					.hover-info
+						.vertical-align
+							.name {{product.name}}
+							.type {{product.type}}
+							| -
+							.price &euro; {{product.price}}
+							a(href="/#!/products/{{product.id}}")
+								button.btn.btn-primary DISCOVER
+
+

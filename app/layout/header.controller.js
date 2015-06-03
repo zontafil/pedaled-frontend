@@ -27,23 +27,23 @@
                             type: 'categoryList',
                             name: 'ambassador',
                             links:[
-                                { name:'See All', href: '/'},
-                                { name:'Hideto Suzuki', href: '/'},
-                                { name:'Ale Gallo', href: '/'},
-                                { name:'Recep Yesil', href: '/'},
-                                { name:'David Millar', href: '/'},
+                                { name:'See All', href: '/#!/products'},
+                                { name:'Hideto Suzuki', href: '/#!/products'},
+                                { name:'Ale Gallo', href: '/#!/products'},
+                                { name:'Recep Yesil', href: '/#!/products'},
+                                { name:'David Millar', href: '/#!/products'},
                             ]
                         },
                         {
                             type: 'categoryList',
                             name: 'stories',
                             links:[
-                                { name:'See All', href: '/'},
-                                { name:'Why we design', href: '/'},
-                                { name:'Our Caps', href: '/'},
-                                { name:'Our Shoes', href: '/'},
-                                { name:'Our Jackets', href: '/'},
-                                { name:'Our Founder', href: '/'},
+                                { name:'See All', href: '/#!/products'},
+                                { name:'Why we design', href: '/#!/products'},
+                                { name:'Our Caps', href: '/#!/products'},
+                                { name:'Our Shoes', href: '/#!/products'},
+                                { name:'Our Jackets', href: '/#!/products'},
+                                { name:'Our Founder', href: '/#!/products'},
                             ]
                         },
                     ]
@@ -65,14 +65,14 @@
                             icon: 'icon-icon_water_proof',
                             name: '',
                             links:[
-                                { name:'Water Proof', href: '/'},
-                                { name:'Discovery Shell', href: '/'},
-                                { name:'Gufo Windbreaker', href: '/'},
-                                { name:'Saddle Packable', href: '/'},
-                                { name:'Lab Jacket', href: '/'},
-                                { name:'Rainfrog', href: '/'},
-                                { name:'Denim Adventure', href: '/'},
-                                { name:'Linen Adventure', href: '/'},
+                                { name:'Water Proof', href: '/#!/products'},
+                                { name:'Discovery Shell', href: '/#!/products'},
+                                { name:'Gufo Windbreaker', href: '/#!/products'},
+                                { name:'Saddle Packable', href: '/#!/products'},
+                                { name:'Lab Jacket', href: '/#!/products'},
+                                { name:'Rainfrog', href: '/#!/products'},
+                                { name:'Denim Adventure', href: '/#!/products'},
+                                { name:'Linen Adventure', href: '/#!/products'},
                             ]
                         },
                         {
@@ -80,10 +80,10 @@
                             icon: 'icon-icon_windproof',
                             name: '',
                             links:[
-                                { name:'Wind Proof', href: '/'},
-                                { name:'Kaido', href: '/'},
-                                { name:'Okabe', href: '/'},
-                                { name:'Wiki', href: '/'},
+                                { name:'Wind Proof', href: '/#!/products'},
+                                { name:'Kaido', href: '/#!/products'},
+                                { name:'Okabe', href: '/#!/products'},
+                                { name:'Wiki', href: '/#!/products'},
                             ]
                         },
                         {
@@ -91,9 +91,9 @@
                             icon: 'icon-icon_water_resistent',
                             name: '',
                             links:[
-                                { name:'Water Resistant', href: '/'},
-                                { name:'Winter Hat', href: '/'},
-                                { name:'Bandana Cup', href: '/'},
+                                { name:'Water Resistant', href: '/#!/products'},
+                                { name:'Winter Hat', href: '/#!/products'},
+                                { name:'Bandana Cup', href: '/#!/products'},
                             ]
                         },
                         {
@@ -101,10 +101,10 @@
                             icon: 'icon-icon_dry_fast',
                             name: '',
                             links:[
-                                { name:'Dry Fast', href: '/'},
-                                { name:'Winter Boots', href: '/'},
-                                { name:'Armwarmers', href: '/'},
-                                { name:'Elastica Belt', href: '/'},
+                                { name:'Dry Fast', href: '/#!/products'},
+                                { name:'Winter Boots', href: '/#!/products'},
+                                { name:'Armwarmers', href: '/#!/products'},
+                                { name:'Elastica Belt', href: '/#!/products'},
                             ]
                         },
                         {
@@ -112,10 +112,10 @@
                             icon: 'icon-icon_thermo_regolation',
                             name: '',
                             links:[
-                                { name:'Thermo Regulation', href: '/'},
-                                { name:'RHC Crit', href: '/'},
-                                { name:'Paper Collection', href: '/'},
-                                { name:'Born Again', href: '/'},
+                                { name:'Thermo Regulation', href: '/#!/products'},
+                                { name:'RHC Crit', href: '/#!/products'},
+                                { name:'Paper Collection', href: '/#!/products'},
+                                { name:'Born Again', href: '/#!/products'},
                             ]
                         },
                     ]
@@ -130,84 +130,84 @@
                             name: 'bestseller',
                             links:[
                                 { name:'See All', href: '/#!/products'},
-                                { name:'Discovery Shell', href: '/'},
-                                { name:'Gufo Windbreaker', href: '/'},
-                                { name:'Denim Adventure', href: '/'},
-                                { name:'Linen Adventure', href: '/'},
+                                { name:'Discovery Shell', href: '/#!/products'},
+                                { name:'Gufo Windbreaker', href: '/#!/products'},
+                                { name:'Denim Adventure', href: '/#!/products'},
+                                { name:'Linen Adventure', href: '/#!/products'},
                             ]
                         },
                         {
                             type: 'categoryList',
                             name: 'jackets',
                             links:[
-                                { name:'See All', href: '/'},
-                                { name:'Discovery Shell', href: '/'},
-                                { name:'Gufo Windbreaker', href: '/'},
-                                { name:'Saddle Packable', href: '/'},
-                                { name:'Lab Jacket', href: '/'},
-                                { name:'Rainfrog', href: '/'},
-                                { name:'Denim Adventure', href: '/'},
-                                { name:'Linen Adventure', href: '/'},
+                                { name:'See All', href: '/#!/products'},
+                                { name:'Discovery Shell', href: '/#!/products'},
+                                { name:'Gufo Windbreaker', href: '/#!/products'},
+                                { name:'Saddle Packable', href: '/#!/products'},
+                                { name:'Lab Jacket', href: '/#!/products'},
+                                { name:'Rainfrog', href: '/#!/products'},
+                                { name:'Denim Adventure', href: '/#!/products'},
+                                { name:'Linen Adventure', href: '/#!/products'},
                             ]
                         },
                         {
                             type: 'categoryList',
                             name: 'jersey & baselayer',
                             links:[
-                                { name:'See All', href: '/'},
-                                { name:'Kaido', href: '/'},
-                                { name:'Okabe', href: '/'},
-                                { name:'Wiki', href: '/'},
+                                { name:'See All', href: '/#!/products'},
+                                { name:'Kaido', href: '/#!/products'},
+                                { name:'Okabe', href: '/#!/products'},
+                                { name:'Wiki', href: '/#!/products'},
                             ]
                         },
                         {
                             type: 'categoryList',
                             name: 'pants & shorts',
                             links:[
-                                { name:'See All', href: '/'},
-                                { name:'Raku Bibshort', href: '/'},
-                                { name:'Discovery Short', href: '/'},
-                                { name:'Riding Denim', href: '/'},
-                                { name:'Riding Chino', href: '/'},
+                                { name:'See All', href: '/#!/products'},
+                                { name:'Raku Bibshort', href: '/#!/products'},
+                                { name:'Discovery Short', href: '/#!/products'},
+                                { name:'Riding Denim', href: '/#!/products'},
+                                { name:'Riding Chino', href: '/#!/products'},
                             ]
                         },
                         {
                             type: 'categoryList',
                             name: 'shirts & t-shirts',
                             links:[
-                                { name:'See All', href: '/'},
-                                { name:'Garage Shirt', href: '/'},
-                                { name:'Oxford Shirt', href: '/'},
-                                { name:'Logo T-shirt', href: '/'},
+                                { name:'See All', href: '/#!/products'},
+                                { name:'Garage Shirt', href: '/#!/products'},
+                                { name:'Oxford Shirt', href: '/#!/products'},
+                                { name:'Logo T-shirt', href: '/#!/products'},
                             ]
                         },
                         {
                             type: 'categoryList',
                             name: 'Hats & Caps',
                             links:[
-                                { name:'See All', href: '/'},
-                                { name:'Winter Hat', href: '/'},
-                                { name:'Bandana Cap', href: '/'},
+                                { name:'See All', href: '/#!/products'},
+                                { name:'Winter Hat', href: '/#!/products'},
+                                { name:'Bandana Cap', href: '/#!/products'},
                             ]
                         },
                         {
                             type: 'categoryList',
                             name: 'Shoes & Accessories',
                             links:[
-                                { name:'See All', href: '/'},
-                                { name:'Winter Boots', href: '/'},
-                                { name:'Armwarmers', href: '/'},
-                                { name:'Elastica Belt', href: '/'},
+                                { name:'See All', href: '/#!/products'},
+                                { name:'Winter Boots', href: '/#!/products'},
+                                { name:'Armwarmers', href: '/#!/products'},
+                                { name:'Elastica Belt', href: '/#!/products'},
                             ]
                         },
                         {
                             type: 'categoryList',
                             name: 'Limited & Special edition',
                             links:[
-                                { name:'See All', href: '/'},
-                                { name:'RHC Crit', href: '/'},
-                                { name:'Paper Collection', href: '/'},
-                                { name:'Born Again', href: '/'},
+                                { name:'See All', href: '/#!/products'},
+                                { name:'RHC Crit', href: '/#!/products'},
+                                { name:'Paper Collection', href: '/#!/products'},
+                                { name:'Born Again', href: '/#!/products'},
                             ]
                         },
                     ]

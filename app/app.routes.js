@@ -7,9 +7,51 @@
           templateUrl: 'pages/home.html',
           controller: 'Home',
         })
+        .when('/products/:id', {
+          templateUrl: 'pages/product.html',
+          controller: 'Product',
+        })
         .when('/products', {
           templateUrl: 'pages/products.html',
           controller: 'Products',
         })
+        .when('/stories', {
+          templateUrl: 'pages/stories.html',
+          controller: 'Stories',
+        })
+        .when('/stories/:id', {
+          templateUrl: 'pages/story.html',
+          controller: 'Story',
+        })
+        .when('/faq', {
+          templateUrl: 'pages/faq.html',
+          controller: 'Faq',
+        })
+        .when('/work', {
+          templateUrl: 'pages/work.html',
+          controller: 'Work',
+        })
+        .when('/account', {
+          templateUrl: 'pages/account.html',
+          controller: 'Account',
+        })
+        .when('/contact', {
+          templateUrl: 'pages/contact.html',
+          controller: 'Contact',
+        })
+        .when('/instagram', {
+          templateUrl: 'pages/instagram.html',
+          controller: 'Instagram',
+        })
+        .when('/storefinder', {
+          templateUrl: 'pages/storefinder.html',
+          controller: 'Storefinder',
+        })
+        .when('/fontello', {
+          templateUrl: 'pages/fontello.html',
+        })
+        .otherwise({
+          redirectTo: '/'
+        });
     });  
 })();

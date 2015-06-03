@@ -1,0 +1,63 @@
+// bower:scss
+// endbower
+
+@import 'vars';
+
+#faq-page{
+	.content{
+		.box{
+			padding: 150px 50px;
+			text-align: center;
+			font-family: $font-captions;
+			font-size: 18px;
+			position: relative;
+			.title{
+				width: 70%;
+				position: absolute;
+				top: 30px;
+				font-family: $font-headers;
+				text-transform: uppercase;
+				left: 50%;
+				transform: translate(-50%,0);
+				  font-size: 25px;
+			}
+			img{
+				width: 100%;
+			}
+			p{
+				margin-bottom: 20px;
+			}
+		}
+		.box.shipping{
+			background: black;
+			color: white;
+		}
+		.box.returns{
+			background: #999;
+			color: black;
+		}
+		.box.payment2{
+			background: white;
+			color: black;
+		}
+		.box.personal{
+			background: #656725;
+			color: black;
+		}
+	}
+
+	.deckgrid[deckgrid]::before {
+	    /* Specifies that the grid should have a maximum of 4 columns. Each column will have the classes 'column' and 'column-1-4' */
+	    content: '2 .column.column-1-2';
+	    font-size: 0; /* See https://github.com/akoenig/angular-deckgrid/issues/14#issuecomment-35728861 */
+	    visibility: hidden;
+	}
+
+	.deckgrid .column {
+	    float: left;
+	}
+
+	.deckgrid .column-1-2 {
+	    width: 50%;
+	}
+}

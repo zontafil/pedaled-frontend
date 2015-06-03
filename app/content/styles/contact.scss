@@ -1,0 +1,80 @@
+// bower:scss
+// endbower
+
+@import 'vars';
+
+#contact-page{
+	.box{
+		padding: 0px 50px;
+	}
+	.title{
+		position: static;
+		transform: none;
+		margin: auto;
+	}
+	.contact-form{
+		background: black;
+		color: white;
+		.required{
+			font-size: 12px;
+		}
+		form{
+			background: black;
+			color: white;
+			padding-top: 0px;
+			select{
+				border-radius: 0px;
+			}
+		}
+	}
+	.attachments{
+		.col-xs-9{
+			padding-left: 0px;
+			text-align: left;
+		}
+		button{
+			color: white;
+			&:hover{
+				color: white;
+				background: rgb(153, 0, 0);
+			}
+			margin-right: 15px;
+		}
+		span{
+			color: white;
+			font-family: $font-captions;
+			font-size: 15px;
+		}
+	}
+	.subscribe{
+		.title{
+			text-transform: none;
+			font-size: 20px;
+		}
+		span{
+			font-size: 14px;
+			margin-top: 10px;
+		}
+	}
+	.old-school{
+		height: 551px;
+		background: white;
+		.title{
+			position: absolute;
+			  transform: translate(-50%, 0);
+		}
+		.text{
+			position: absolute;
+			top: 50%;
+			transform: translate(-50%,-50%);
+			left: 50%;
+			width: 400px;
+		}
+	}
+	.front-image{
+		padding: 0px;
+		img{
+			width: 100%;
+		}
+	}
+}

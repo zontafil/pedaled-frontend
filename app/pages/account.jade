@@ -1,0 +1,131 @@
+#account-page
+	.black-bar.center
+		span.title My account
+		button.btn Log Out
+	.row.content
+		.orders.col-xs-12.col-md-6.box
+			.title My orders
+			.subtitle Order Archive
+			table.table
+				thead
+					th Date
+					th Order No.
+					th Amount
+					th Status
+					th Promocode
+				tbody
+					tr
+						td 04/09/12
+						td 14-345
+						td &euro; 350.00
+						td PROCESSING
+						td 15-4-fifteen
+					tr
+						td 04/09/12
+						td 14-345
+						td &euro; 350.00
+						td PROCESSING
+						td 15-4-fifteen
+					tr
+						td 04/09/12
+						td 14-345
+						td &euro; 350.00
+						td PROCESSING
+						td 15-4-fifteen
+		.work-form.col-xs-12.col-md-6
+			form
+				.title Account Information
+				span.required *required Fields
+				.form-group
+					label.col-xs-3 e-mail*
+					input.col-xs-9.form-control(type="email") 
+				.form-group
+					label.col-xs-3 Name*
+					input.col-xs-9.form-control(type="text") 
+				.form-group
+					label.col-xs-3 Last Name*
+					input.col-xs-9.form-control(type="text") 
+				.form-group.row
+					label.col-xs-3 Phone*
+					input.col-xs-9.form-control(type="text") 
+				.form-group.row
+					label.col-xs-3 Date of Birth*
+					input.col-xs-3.form-control(type="text") 
+					input.col-xs-3.form-control(type="text") 
+					input.col-xs-3.form-control(type="text") 
+				.form-group.row.gender
+					label.col-xs-3 Gender
+					input(type="checkbox")
+					| Male
+					input(type="checkbox")
+					| Female
+				hr
+				.form-group.row
+					.title.row Change your Password
+					label.col-xs-3 Current*
+					input.col-xs-9.form-control(type="password",placeholder="Must enter your current password")
+					label.col-xs-3 New*
+					input.col-xs-9.form-control(type="password",placeholder="Must be min 8 characters long")
+					label.col-xs-3 Confirm*
+					input.col-xs-9.form-control(type="password",placeholder="Re-type your password")
+				hr
+				.form-group.subscribe.col-xs-9.col-xs-offset-3
+					.title Subscribe to Newsletter
+					input(type="checkbox")
+					span Subscribe to PEdAL ED Newsletter. I accept the Subscription Terms.
+		.helpdesk.col-xs-12.col-md-6.box
+			.title Help desk
+			.subtitle My support Tickets
+			.no-tickets You have submitted no tickets
+			hr
+			.new-ticket Create New Tickets
+			form
+				span.required *required Fields
+				.form-group
+					label.col-xs-3 Subject*
+					input.col-xs-9.form-control(type="text") 
+				.form-group
+					label.col-xs-3 Department*
+					input.col-xs-9.form-control(type="text") 
+				.form-group
+					label.col-xs-3 Assign Order*
+					input.col-xs-9.form-control(type="text") 
+				.form-group
+					label.col-xs-3 Priority*
+					input.col-xs-9.form-control(type="text") 
+				.form-group.row
+					label.col-xs-3 Message*
+					textarea.col-xs-9(rows="4")
+				.form-group.row.file-upload
+					label.col-xs-3 Attachment
+					.col-xs-9
+						button.btn Choose a file to upload
+						span No file chosen yet
+				.submit
+					button.btn Submit new Tickets
+					hr
+		.address-book.box.col-xs-12.col-md-6
+			.title Address Book
+			.subtitle Default billing address
+			li luca mathia
+			li viale venezia 16/n
+			li bassano, 36061
+			li Italy
+			li T: 3490637867
+			button.btn Change billing address
+			.subtitle Default Shipping address
+			li luca mathia
+			li viale venezia 16/n
+			li bassano, 36061
+			li Italy
+			li T: 3490637867
+			button.btn Change Shipping address
+			.additional
+				li Additional address entries
+				li You have no additional address entries in your address book
+			button.btn.btn-success Add new address
+			hr
+
+
+
+			
