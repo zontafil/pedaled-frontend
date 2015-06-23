@@ -13,7 +13,8 @@
 				scope:{
 					slides: '=',
 					items: '@',
-					height: '@'
+					height: '@',
+					activeImages: '='
 				},
 				link: link,
 				restrict: 'EA',
