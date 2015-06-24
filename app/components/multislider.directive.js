@@ -24,7 +24,7 @@
 					'<div class="control left-control" ng-click="slideLeft()" style="width:{{slideLength}}px;"><i class="icon-icon_freccia"/></div>'+
 					'<div class="control right-control" ng-click="slideRight()" style="width:{{slideLength}}px;"><i class="icon-icon_freccia"/></div>'+
 					'<div class="carousel-content">'+
-						'<div class="page" ng-repeat="page in slidesPages", ng-class="{\'prev\':$index==0,\'current\':$index==1,\'next\':$index==2}">'+
+						'<div class="page current" ng-repeat="page in slidesPages">'+
 							'<div style="width:{{slideLength}}px;" class="slide" ng-repeat="slide in page">'+
 								'<img ng-src="{{slide.image}}">'+
 							'</div>'+
@@ -48,11 +48,16 @@
 				scope.slidesPages = [];
 				scope.slideLeft = slideLeft;
 				scope.slideRight = slideRight;
+				scope.getElementDimensions = getElementDimensions;
 
 				initialize();
 
 				function initialize(){
 					changePage(0);
+
+					scope.$watch(scope.getElementDimensions, function (newValue, oldValue) {
+						scope.slideLength = newValue.w/scope.items;
+					}, true);
 				}
 
 				function slideLeft(){
@@ -75,41 +80,12 @@
 							firstSlide-=scope.slides.length;
 						}
 
-						//build slides to be included to the DOM (prev page, current page, next page)
-						var slidesPages = [];
-						
-						//prev page
-							if (page == (scope.currentPage+2)) slidesPages.push(scope.slidesPages[2]);
-							else if (page == (scope.currentPage+1)) slidesPages.push(scope.slidesPages[1]);
-							else {
-								var page = [];
-								for (var i=firstSlide-items;i<firstSlide;i++){
-									page.push({image:getSlideItem(i)});
-								}
-								slidesPages.push(page);
-							}
-						//current page
-							if (page == (scope.currentPage+1)) slidesPages.push(scope.slidesPages[2]);
-							else if (page == (scope.currentPage-1)) slidesPages.push(scope.slidesPages[0]);
-							else {
-								var page = [];
-								for (var i=firstSlide;i<firstSlide+items;i++){
-									page.push({image:getSlideItem(i)});
-								}
-								slidesPages.push(page);
-							}
-						//next page
-							if (page == (scope.currentPage-2)) slidesPages.push(scope.slidesPages[0]);
-							else if (page == (scope.currentPage-1)) slidesPages.push(scope.slidesPages[1]);
-							else {
-								var page = [];
-								for (var i=firstSlide+items;i<firstSlide+2*scope.items;i++){
-									page.push({image:getSlideItem(i)});
-								}
-								slidesPages.push(page);
-							}
-
-						scope.slidesPages = slidesPages;
+						//build slides to be included to the DOM
+						var page = [];
+						for (var i=firstSlide;i<firstSlide+items;i++){
+							page.push({image:getSlideItem(i)});
+						}
+						scope.slidesPages = [page];
 
 					}
 				}
@@ -124,6 +100,11 @@
 						return scope.slides[i];
 					}
 				}
+
+				function getElementDimensions() {
+				    return { 'h': element.height(), 'w': element.width() };
+				};
+
 
 			}
 		}

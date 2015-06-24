@@ -172,10 +172,13 @@ form{
 }
 
 // CAROUSEL
-.carousel{
+.carousel,.single-carousel{
 	overflow: hidden;
-}
 
+	img{
+		width: 100%;
+	}
+}
 
 
 @for $i from 1 to 20{

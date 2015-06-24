@@ -15,6 +15,8 @@
 
     #home-carousel{
     	position: relative;
+    	height: 90%;
+    	overflow: hidden;
     	img{
 	    	width: 100%;
 	    }
@@ -46,21 +48,35 @@
 	    		background: $main-red;
 	    	}
 	    }
-	    .carousel-control:hover, .carousel-control:focus, .carousel-control{
+	    .control:hover, .control:focus, .control{
 	    	background-image: none;
 	    }
-	    .carousel-control .icon-prev, .carousel-control .icon-next, .carousel-control .glyphicon-chevron-left, .carousel-control .glyphicon-chevron-right{
+	    .control.left-control, .control.right-control{
+	    	position: absolute;
 	    	top: calc((100% - 165px)/2 + 165px);
+	    	transform: translate(0,-50%);
 	    	font-size: 22px;
-	    	background-color: white;
+	    	background-color: transparent;
 	    	color: black;
 	    	width: 57px;
 	    	height: 57px;
 	    	padding-top: 7px;
 	    	text-shadow: none;
 	    	line-height: 40px;
+	    	&.left-control{
+	    		left: 50px;
+	    	}
+	    	&.right-control{
+	    		right: 50px
+	    	}
+	    	.glyphicon{
+	    		padding: 15px;
+	    	}
 	    }
-	    .carousel-control .glyphicon-chevron-left{
+	    .control .glyphicon-chevron-right{
+	    	background: white;
+		}
+	    .control .glyphicon-chevron-left{
 	    	-moz-transform: scaleX(-1);
 	    	-o-transform: scaleX(-1);
 	    	-webkit-transform: scaleX(-1);
@@ -69,18 +85,20 @@
 	    	background-color: black;
 	    	color: white;
 	    }
-	    .carousel-control .glyphicon-chevron-left, .carousel-control .glyphicon-chevron-right{
+	    .control .glyphicon-chevron-left, .control .glyphicon-chevron-right{
 	    	&::before{
 		    	font-family: "fontello";
 		    	content: '\e80f';
 		    }
 	    }
-	    .carousel-control{
+	    .control{
 	    	opacity: 0.7;
 	    	&:hover{
 	    		opacity: 0.9;
 	    	}
 	    }
+
+
 
     }
 

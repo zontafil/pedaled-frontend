@@ -1,0 +1,72 @@
+// bower:scss
+// endbower
+
+$main-red: #97191f;
+
+.single-carousel{
+	overflow: hidden;
+	.page{
+		position: absolute;
+		width: 100%;
+		z-index: -1;
+		.slide{
+			display: inline-block;
+		}
+		&.current.ng-leave{
+			transition: left 0.5s;
+			left: 0px;
+		}
+		&.current{
+			left: 0px;
+		}
+	}
+	&.left .page{
+		&.current.ng-leave-active{
+			left: 100%;
+		}
+		&.current.ng-enter.ng-enter-active{
+			left: 0px;
+		}
+		&.current.ng-enter{
+			left: -100%;
+			transition: left 0.5s;
+		}
+	}
+	&.right .page{
+		&.current.ng-leave-active{
+			left: -100%;
+		}
+		&.current.ng-enter.ng-enter-active{
+			left: 0px;
+		}
+		&.current.ng-enter{
+			left: 100%;
+			transition: left 0.5s;
+		}
+	}
+
+	.slide-counter{
+		position: absolute;
+		bottom: 30px;
+		width: 100%;
+		text-align: center;
+		.counter-item{
+			width: 14px;
+			height: 14px;
+			background-color: white;
+			display: inline-block;
+			margin: 4px;
+			&.active{
+				background: $main-red;
+
+			}
+		}
+	}
+
+	img{
+		width: 100%;
+	}
+
+
+
+}
