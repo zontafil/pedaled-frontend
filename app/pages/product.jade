@@ -4,13 +4,13 @@
 			i(ng-repeat="type in product.types" class="type {{type.icon}}")
 		.center
 			.product-name {{product.name}}
-			.price &euro; {{product.price}}
+			.price &euro; {{product.final_price_with_tax}}
 	.product-content.row
 		.active-images.col-md-fraction-2-3
 			.first-image.col-md-6
-				img(ng-src="{{product.images[0]}}")
+				img(ng-src="{{product.image_url}}")
 			.second-image.col-md-6
-				img(ng-src="{{product.images[1]}}")
+				img(ng-src="{{product.image_url}}")
 		.product-detail.col-md-fraction-3
 			#productdescription.product-description {{product.description}}
 			.product-actions
@@ -40,7 +40,7 @@
 						.quantity-action +
 					.comment(ng-bind-html="product.comment")
 			//- .product-actions-container 
-	.product-carousel(multi-slider,slides="product.slides",items="6",height="230")
+	.product-carousel(ng-if="product.slides.length",multi-slider,slides="product.slides",items="6",height="230")
 	.other-items
 		.other-items-bar
 			.col-xs-6(ng-class="{'active':productOptions.otherItemsMenu==0}",ng-click="switchOtherItems(0)") Complementary Items
@@ -49,7 +49,7 @@
 			//- .product.col-md-3(ng-repeat="product in otherItems | orderBy:random")
 			.product.col-md-3(ng-repeat="product in otherItems")
 				.product-content
-					img(ng-src="{{product.images[0]}}")
+					img(ng-src="{{product.image_url}}")
 					div.color-palette
 						div.color(ng-repeat="color in colors",style="background: {{color.value}};")
 					div.band(ng-if="!!product.band",style="background:{{product.band.color}}") {{product.band.text}}
@@ -58,8 +58,8 @@
 							.name {{product.name}}
 							.type {{product.type}}
 							| -
-							.price &euro; {{product.price}}
-							a(href="/#!/products/{{product.id}}")
+							.price &euro; {{product.final_price_with_tax}}
+							a(href="/#!/products/{{product.entity_id}}")
 								button.btn.btn-primary DISCOVER
 
 

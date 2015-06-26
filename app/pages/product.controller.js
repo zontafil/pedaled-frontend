@@ -3,9 +3,9 @@
 		.module('app')
 		.controller('Product',Product);
 
-		Product.$inject = ['$scope','$routeParams', 'commonData', 'lodash'];
+		Product.$inject = ['$scope','$routeParams', 'commonData', 'lodash',"productModel", "config", "$http"];
 
-		function Product($scope,$routeParams, commonData, _){
+		function Product($scope,$routeParams, commonData, _,productModel, config, $http){
 
 			$scope.product = {};
 			$scope.colors = commonData.colors;
@@ -16,37 +16,56 @@
 			function initialize(){
 				var id = $routeParams.id;
 
-				$scope.productOptions = {
-					quantity: 0,
-					otherItemsMenu: 0
-				};
-				$scope.switchOtherItems = switchOtherItems;
-				$scope.random = random;
+				productModel.find(id)
+				.then(function(product){
 
-				commonData.products.forEach(function(product){
-					if (product.id==id) $scope.product = product;
+					$scope.product = _.merge(commonData.products[0], product);
 
-					//build related items
-				});
 
-				if (!!$scope.product){
-					$scope.product.complementaryItems = commonData.products;
-					$scope.product.relatedItems = commonData.products;
-					switchOtherItems(0);
-				}
+					$scope.productOptions = {
+						quantity: 0,
+						otherItemsMenu: 0
+					};
+					$scope.switchOtherItems = switchOtherItems;
+					$scope.random = random;
 
-				var typesObj = _.indexBy(commonData.types,'id');
+					// commonData.products.forEach(function(product){
+					// 	if (product.id==id) $scope.product = product;
 
-				//populate products
-				commonData.products.forEach(function(product){
-					var populatedTypes = [];
-					if (!!product.types) product.types.forEach(function(type){
-						populatedTypes.push(typesObj[type]);
+					// 	//build related items
+					// });
+
+					if (!!$scope.product){
+
+						$http.get(config.API.basePath+"products")
+						.then(function(a,b,c){
+							if (a.status==200){
+								$scope.products = [];
+								Object.keys(a.data).forEach(function(i){
+									$scope.products.push(a.data[i]);
+								})
+								$scope.product.complementaryItems = $scope.products;
+								$scope.product.relatedItems = $scope.products;
+								switchOtherItems(0);								
+							}
+						})
+					}
+
+					var typesObj = _.indexBy(commonData.types,'id');
+
+					//populate products
+					commonData.products.forEach(function(product){
+						var populatedTypes = [];
+						if (!!product.types) product.types.forEach(function(type){
+							populatedTypes.push(typesObj[type]);
+						});
+						product.types = populatedTypes;
 					});
-					product.types = populatedTypes;
-				});
 
-				buildSlides(0);
+					buildSlides(0);
+
+				})
+
 
 			}
 

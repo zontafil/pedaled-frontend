@@ -4,9 +4,11 @@
           http: true
         },
         API:{
-          baseUrl: '/apiv1/',
-          baseUrlAssets: 'http://localhost:1337/',
-          idAttribute: 'id',
+          // baseUrl: '/apiv1/',
+          // baseUrlAssets: 'http://localhost:1337/',
+          basePath: 'http://hideto.pedaled.com/api/rest/',
+          // baseUrlAssets: 'http://localhost:1337/',
+          idAttribute: 'entity_id',
         },
         lang:{
           langs: ['it','en','de','fr'],
@@ -22,5 +24,8 @@
         .constant('config',config)
         .config(['$locationProvider', function($location) {
           $location.hashPrefix('!');
-        }]);
+        }])
+        .config(['$httpProvider', function($httpProvider) {
+          // delete $httpProvider.defaults.headers.common['X-Requested-With'];h
+        }])
 })();

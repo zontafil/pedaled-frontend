@@ -1,11 +1,11 @@
 (function(){
-    angular
-        .module('app')
-        .run(dataConfig)
+	angular
+		.module("app")
+		.config(dataConfig);
 
-        dataConfig.$inject = ['DS','config'];
+		dataConfig.$inject = ["DSProvider","config"];
 
-        function dataConfig(DS,config){
-            angular.extend(DS.defaults,config.API);
-        }
+		function dataConfig(DSProvider,config){
+            angular.extend(DSProvider.defaults,config.API);
+		}
 })();

@@ -25,6 +25,7 @@
       'angularMoment',
       'ngLodash',
       'akoenig.deckgrid',
-      'uiGmapgoogle-maps'
+      'uiGmapgoogle-maps',
+      "js-data"
     ])
 })();
