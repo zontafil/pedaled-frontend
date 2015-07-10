@@ -30,7 +30,17 @@
         				horizontalAlign: true,
         				width: '990px'
         			}
-        		}
+        		},
+                {
+                    image: '/content/images_api/homeSlides/pedaled.jpg',
+                    caption:{
+                        title: 'Go Back Marco Polo',
+                        text: 'This travelling opened his eyes to the world and created a fascination in the many cultures of the world. Alessandro had a desire to experience many of the last surviving indigenous ethnic cultures before the modern world and the Internet wipe them.',
+                        top: '250px',
+                        horizontalAlign: true,
+                        width: '990px'
+                    }
+                }
         	];
 
         	$scope.homeContent = [
