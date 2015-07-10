@@ -3,9 +3,20 @@
 		.module('app')
 		.controller('Storefinder',Storefinder);
 
-		Storefinder.$inject = ['$scope'];
+		Storefinder.$inject = ['$scope',"commonData"];
 
-		function Storefinder($scope){
+		function Storefinder($scope,commonData){
+
+			commonData.breadcrumb = [
+				{
+					text: "Home",
+					link:"/#!/"
+				},
+				{
+					text: "Store finder",
+					link: "/"
+				}
+			];
 			$scope.shops = [
 				{
 					name: 'Bellerose',

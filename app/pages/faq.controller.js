@@ -3,9 +3,10 @@
 		.module('app')
 		.controller('Faq',Faq);
 
-		Faq.$inject = ['$scope'];
+		Faq.$inject = ['$scope',"commonData"];
 
-		function Faq($scope){
+		function Faq($scope,commonData){
+			commonData.breadcrumb = [];
 			$scope.faqs = [
 				{
 					title: "Shipping",

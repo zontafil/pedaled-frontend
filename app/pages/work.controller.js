@@ -3,9 +3,9 @@
 		.module('app')
 		.controller('Work',Work);
 
-		Work.$inject = ['$scope'];
+		Work.$inject = ['$scope',"commonData"];
 
-		function Work($scope){
-			
+		function Work($scope,commonData){
+			commonData.breadcrumb = [];	
 		}
 })();

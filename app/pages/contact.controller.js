@@ -3,9 +3,18 @@
 		.module('app')
 		.controller('Contact',Contact);
 
-		Contact.$inject = ['$scope'];
+		Contact.$inject = ['$scope',"commonData"];
 
-		function Contact($scope){
-			
+		function Contact($scope,commonData){
+			commonData.breadcrumb = [
+				{
+					text: "Home",
+					link:"/#!/"
+				},
+				{
+					text: "contact",
+					link: "/"
+				}
+			];
 		}
 })();

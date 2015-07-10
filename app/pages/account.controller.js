@@ -3,9 +3,9 @@
 		.module('app')
 		.controller('Account',Account);
 
-		Account.$inject = ['$scope'];
+		Account.$inject = ['$scope',"commonData"];
 
-		function Account($scope){
-			
+		function Account($scope,commonData){
+			commonData.breadcrumb = [];	
 		}
 })();

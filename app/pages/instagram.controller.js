@@ -3,9 +3,20 @@
 		.module('app')
 		.controller('Instagram',Instagram);
 
-		Instagram.$inject = ['$scope'];
+		Instagram.$inject = ['$scope',"commonData"];
 
-		function Instagram($scope){
+		function Instagram($scope,commonData){
+
+			commonData.breadcrumb = [
+				{
+					text: "Home",
+					link:"/#!/"
+				},
+				{
+					text: "Instagram",
+					link: "/"
+				}
+			];
 			$scope.photos = [
 				{
 					image: "/content/images/instagram/1.jpg",
