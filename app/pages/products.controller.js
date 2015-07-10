@@ -3,11 +3,18 @@
 		.module('app')
 		.controller('Products',Products);
 
-		Products.$inject = ['$scope','commonData', "productModel","$http","config"];
+		Products.$inject = [
+			'$scope',
+			'commonData',
+			"productModel",
+			"categoryModel",
+		 	"$http",
+			"config",
+			"$location"
+		];
 
-		function Products($scope,commonData, productModel,$http,config){
+		function Products($scope,commonData, productModel,categoryModel,$http,config,$location){
 
-			$scope.colors = ['#656725','#186790','#95481b','#656725','#186790','#95481b'];
 			$scope.colors = [
 				{value: '#656725'},
 				{value: '#186790'},
@@ -16,33 +23,48 @@
 				{value: '#186790'},
 				{value: '#95481b'},
 			];
-			// $scope.products = commonData.products;
-
-
+			$scope.selectCategory = selectCategory;
+			$scope.openProduct = openProduct;
 
 			initialize();
 
 			function initialize(){
 				commonData.header.menuVisible = false;
 
-				$http.get(config.API.basePath+"products")
-				.then(function(a,b,c){
-					if (a.status==200){
-						$scope.products = [];
-						Object.keys(a.data).forEach(function(i){
-							$scope.products.push(a.data[i]);
-						})
-						// debugger
+				commonData.breadcrumb = [
+					{
+						text: "Home",
+						link:"/#!/"
+					},
+					{
+						text: "Shop",
+						link: "/"
 					}
+				];	
+
+				categoryModel.bindAll({},$scope,"categories");
+				productModel.bindAll({},$scope,"products");
+				productModel.findAll()
+				.then(function(products){
+					return categoryModel.findAll();
+				})
+				.then(function(categories){
+					categories.forEach(function(category){
+						category.loadProducts();
+					})
 				})
 
-				// productModel.findAll()
-				// .then(function(products){
-				// 	debugger
-				// })
-				// productModel.bindAll({},$scope,"products");
 			}
-
+			function openProduct(product){
+				if (product){
+					$location.path("/products/"+product.id);
+				}
+			}
+			function selectCategory(category){
+				if (category){
+					$location.path('/products/category/'+category);	
+				}
+			}
 
 		}
 })();

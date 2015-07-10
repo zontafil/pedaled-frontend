@@ -12,6 +12,17 @@
 
 			function initialize(){
 				commonData.header.menuVisible = false;
+
+				commonData.breadcrumb = [
+					{
+						text: "Home",
+						link:"/#!/"
+					},
+					{
+						text: "Stories",
+						link: "/"
+					}
+				];	
 			}
 
 		}

@@ -10,6 +10,7 @@
     initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0">    
 
     <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css">
+    <link href='http://fonts.googleapis.com/css?family=Roboto+Condensed:300italic,400italic,700italic,400,300,700' rel='stylesheet' type='text/css'>
 
     <!-- Place favicon.ico and apple-touch-icon.png in the root directory -->
     <!-- build:css(.) styles/vendor.css -->
@@ -44,7 +45,7 @@
     <![endif]-->
 
     <!-- Add your site or application content here -->
-    <div id="header" ng-include="'layout/header.html'" ng-controller="Header"></div>
+    <div id="header" detect-scrolled top="200" ng-include="'layout/header.html'" ng-controller="Header"></div>
 
     <div id="container" id="view" ng-view></div>
 
@@ -105,8 +106,9 @@
     <script src="layout/footer.controller.js"></script>
     <script src="layout/body.controller.js"></script>
     <script src="pages/home.controller.js"></script>
-    <script src="pages/products.controller.js"></script>
-    <script src="pages/product.controller.js"></script>
+    <script src="pages/products/products.controller.js"></script>
+    <script src="pages/products/product.controller.js"></script>
+    <script src="pages/products/category.controller.js"></script>
     <script src="pages/stories.controller.js"></script>
     <script src="pages/story.controller.js"></script>
     <script src="pages/faq.controller.js"></script>
@@ -120,17 +122,24 @@
     <script src="log/log.service.js"></script>
     <script src="models/angulardata.config.js"></script>
     <script src="models/product.model.js"></script>
+    <script src="models/category.model.js"></script>
     <script src="security/auth.http-interceptor.js"></script>
     <script src="security/auth.routes.js"></script>
     <script src="security/security.service.js"></script>
     <script src="services/commonData.service.js"></script>
     <script src="services/langUtils.service.js"></script>
+    <script src="services/utils.service.js"></script>
     <script src="components/multislider.directive.js"></script>
     <script src="components/slider.directive.js"></script>
+    <script src="components/detectScrolled.directive.js"></script>
+    <script src="components/productItem.directive.js"></script>
+    <script src="components/categoryItem.directive.js"></script>
+
 
     <!-- ADDITIONAL SCRIPTS TO BE INJECTED BY grunt-sails-linker -->
     <!--SCRIPTS-->
-    <script src="mock/mockbackend.empty.js"></script>
+    <script src="mock/mockbackend.js"></script>
+    <script src="mock/testData.js"></script>
     <!--SCRIPTS END-->
     
     <!-- endbuild -->   

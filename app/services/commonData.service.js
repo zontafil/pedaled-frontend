@@ -7,9 +7,13 @@
 
         function commonData(){
             var service = {
+                activeImage: {
+                    url: ""
+                },
             	header:{
             		menuVisible: false
             	},
+                breadcrumb: [],
                 products : [
                     {
                         id: 1,

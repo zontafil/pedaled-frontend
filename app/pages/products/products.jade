@@ -1,0 +1,26 @@
+#products-page
+	//- .cover-image
+		img(src="/content/images/products/front.jpg")
+		.cover-title.vertical-align
+			| SHOP
+			strong ALL PRODUCTS
+	.filter-bar
+		.filter-block.col-md-fraction-5
+			span.filter-title Colour
+			i.glyphicon.glyphicon-chevron-down
+		.filter-block.col-md-fraction-5
+			span.filter-title Size
+			i.glyphicon.glyphicon-chevron-down
+		.filter-block.col-md-fraction-5
+			span.filter-title Weather
+			i.glyphicon.glyphicon-chevron-down
+		.filter-block.col-md-fraction-5
+			span.filter-title Collections
+			i.glyphicon.glyphicon-chevron-down
+		.filter-block.col-md-fraction-5.filter-button-container
+			button.btn.btn.default Clear Filter
+	.products-list.row
+		.row.category(ng-repeat="category in categories")
+			product-item.col-md-3(ng-click="openProduct(product)",ng-show="$index<category.position",colors="colors",ng-repeat="product in category.products",product="product")
+			category-item.col-md-3(ng-click="selectCategory(category)",colors="colors",category="category")
+			product-item.col-md-3(ng-click="openProduct(product)",ng-show="$index>=category.position",colors="colors",ng-repeat="product in category.products",product="product")

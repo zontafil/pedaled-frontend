@@ -5,11 +5,14 @@
 
 
 #products-page{
+	padding-top: 173px;
+	padding-bottom: 80px;
 	.filter-bar{
 		width: 100%;
 		height: 60px;
 		background: black;
 		margin-top: 1px;
+		box-shadow: -1px 0px 2px;
 
 		.filter-block{
 			text-align: center;
@@ -44,7 +47,7 @@
 
 // PRODUCTS LIST
 .products-list{
-	margin-top: 30px;
+	margin-top: 10px;
 	img{
 		width: 100%;
 	}
@@ -110,6 +113,79 @@
 			margin-top: 10px;
 			padding-bottom: 5px;
 			border: none;
+		}
+	}
+}
+
+div.category{
+	margin-bottom: 20px;
+	padding-bottom: 20px;
+	border-bottom: 1px dotted #999;
+}
+
+.product-item{
+	font-family: $font-headers;
+	.product-image{
+		background-size: cover;
+	}
+	.color-palette{
+		margin-top: 5px;
+		margin-bottom: 2px;
+	}
+	.price{
+		font-weight: bold;
+	}
+	.product-text{
+		text-align: center;
+		h4{
+			text-transform: uppercase;
+			font-weight: bold;
+			font-size: 17px;
+			margin-bottom: 3px;
+		}
+		.product-subname{
+			font-family: $font-captions;
+		}
+	}
+	&:hover{
+		cursor: pointer;
+	}
+}
+
+.category-item{
+	font-family: $font-headers;
+	.category-image{
+		position: relative;
+		background-size: cover;
+		.category-name{
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%,-50%);
+			text-transform: uppercase;
+			color: white;
+			font-weight: bold;
+		}
+		img{
+			width: 100%;
+		}
+	}
+	.category-bottom-bar{
+		height: 100px;
+		background-color: #191919;
+		color: white;
+		text-align: center;
+		padding: 10px;
+		.category-action{
+			position: absolute;
+			bottom: 10px;
+			left: 50%;
+			transform: translate(-50%,0);
+			text-transform: uppercase;
+			letter-spacing: 1px;
+			a{
+				color: inherit;
+			}
 		}
 	}
 }

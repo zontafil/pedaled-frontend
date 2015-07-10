@@ -37,14 +37,14 @@ module.exports = function (grunt) {
         tasks: ['wiredep']
       },
       js: {
-        files: ['<%= yeoman.app %>/{,*/}*.js'],
+        files: ['<%= yeoman.app %>/{,*/}*.js','<%= yeoman.app %>/pages/products/{,*/}*.js'],
         tasks: ['newer:jshint:all'],
         options: {
           livereload: '<%= connect.options.livereload %>'
         }
       },
       jade: {
-        files: ['<%= yeoman.app %>/{,*/}*.jade'],
+        files: ['<%= yeoman.app %>/{,*/}*.jade','<%= yeoman.app %>/pages/{,*/}*.jade'],
         tasks: ['jade'],
         options: {
           livereload: '<%= connect.options.livereload %>'
@@ -192,7 +192,7 @@ module.exports = function (grunt) {
           },
           files: [ {
               cwd: "app/",
-              src: "**/*.jade",
+              src: "*/{,*/}*.jade",
               dest: ".tmp/",
               expand: true,
               ext: ".html"
@@ -264,7 +264,7 @@ module.exports = function (grunt) {
 
     // Performs rewrites based on filerev and the useminPrepare configuration
     usemin: {
-      html: ['<%= yeoman.dist %>/{,*/}*.html'],
+      html: ['<%= yeoman.dist %>/**/*.html'],
       css: ['<%= yeoman.dist %>/styles/{,*/}*.css'],
       options: {
         assetsDirs: ['<%= yeoman.dist %>','<%= yeoman.dist %>/content/images']
@@ -425,7 +425,7 @@ module.exports = function (grunt) {
           expand: true,
           cwd: '.tmp/',
           dest: '<%= yeoman.dist %>',
-          src: '{,*/}*.html'
+          src: '**/*.html'
         },
         {
           expand: true,

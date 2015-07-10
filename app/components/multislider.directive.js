@@ -12,20 +12,21 @@
 			return {
 				scope:{
 					slides: '=',
+					activeImage: '=',
 					items: '@',
 					height: '@',
-					activeImages: '='
+					heightFraction: '@'
 				},
 				link: link,
 				restrict: 'EA',
 				replace: true,
 				controller: Controller,
-				template: '<div class="multi-carousel row" style="height: {{height}}px;">'+
+				template: '<div class="multi-carousel row" style="height: {{carouselHeight}}px;">'+
 					'<div class="control left-control" ng-click="slideLeft()" style="width:{{slideLength}}px;"><i class="icon-icon_freccia"/></div>'+
 					'<div class="control right-control" ng-click="slideRight()" style="width:{{slideLength}}px;"><i class="icon-icon_freccia"/></div>'+
 					'<div class="carousel-content">'+
 						'<div class="page current" ng-repeat="page in slidesPages">'+
-							'<div style="width:{{slideLength}}px;" class="slide" ng-repeat="slide in page">'+
+							'<div ng-click="activeImage.url = slide.image" style="width:{{slideLength}}px;" class="slide" ng-repeat="slide in page">'+
 								'<img ng-src="{{slide.image}}">'+
 							'</div>'+
 						'</div>'+
@@ -35,7 +36,6 @@
 
 			function Controller($scope){
 				$scope.slideLeft = slideLeft;
-
 				function slideLeft(){
 
 				}
@@ -50,6 +50,11 @@
 				scope.slideRight = slideRight;
 				scope.getElementDimensions = getElementDimensions;
 
+
+				scope.$watch("product",function(newv,oldv){
+					// debugger
+				})
+
 				initialize();
 
 				function initialize(){
@@ -57,6 +62,7 @@
 
 					scope.$watch(scope.getElementDimensions, function (newValue, oldValue) {
 						scope.slideLength = newValue.w/scope.items;
+						scope.carouselHeight = (scope.heightFraction) ? newValue.w/scope.heightFraction : scope.height;
 					}, true);
 				}
 

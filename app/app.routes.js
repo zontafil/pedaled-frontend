@@ -8,11 +8,15 @@
           controller: 'Home',
         })
         .when('/products/:id', {
-          templateUrl: 'pages/product.html',
+          templateUrl: 'pages/products/product.html',
           controller: 'Product',
         })
+        .when('/category/:catName', {
+          templateUrl: 'pages/products/category.html',
+          controller: 'Category',
+        })
         .when('/products', {
-          templateUrl: 'pages/products.html',
+          templateUrl: 'pages/products/products.html',
           controller: 'Products',
         })
         .when('/stories', {

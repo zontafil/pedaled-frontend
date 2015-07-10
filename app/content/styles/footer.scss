@@ -4,7 +4,7 @@
 @import 'vars';
 
 #footer{
-	background: #8a8d8d;
+	background: #191919;
 	padding: 35px;
 	// margin-top: 150px;
 
@@ -21,20 +21,30 @@
 		span{
 			display: block;
 			font-size: 12px;
+			letter-spacing: 1px;
 		}
 		strong{
+		}
+		span{
+			color: white;
 		}
 	}
 	li.footer-category{
 		text-transform: uppercase;
 		color: $main-red;
+		color: white;
 		font-size: 15px;
 		margin: 20px auto;
 		margin-top: 0px;
+		span{
+			font-size: 14px;
+			font-weight: 700;
+		}
 	}
 
 	.brand-info{
 		color: $main-red;
+		color: white;
 		li{
 			margin: 20px auto;
 		}

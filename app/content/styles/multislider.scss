@@ -1,11 +1,15 @@
 .multi-carousel{
 	position: relative;
 	overflow: hidden;
-	width: 100%;
+	padding: 0px;
+	// width: 100%;
 	.slide{
 		// float: left;
 		img{
 			width: 100%;
+		}
+		img:hover{
+			cursor: pointer;
 		}
 	}
 	.carousel-content{
@@ -59,39 +63,31 @@
 			transition: left 0.5s;
 			left: 0px;
 		}
-		&.prev{
-			// left: -1000px;
-			display: none;
-		}
 		&.current{
 			left: 0px;
-		}
-		&.next{
-			display: none;
-			// left: 1000px;
 		}
 	}
 	&.left .page{
 		&.current.ng-leave-active{
-			left: 1500px;
+			left: 1000px;
 		}
 		&.current.ng-enter.ng-enter-active{
 			left: 0px;
 		}
 		&.current.ng-enter{
-			left: -1500px;
+			left: -1000px;
 			transition: left 0.5s;
 		}
 	}
 	&.right .page{
 		&.current.ng-leave-active{
-			left: -1500px;
+			left: -1000px;
 		}
 		&.current.ng-enter.ng-enter-active{
 			left: 0px;
 		}
 		&.current.ng-enter{
-			left: 1500px;
+			left: 1000px;
 			transition: left 0.5s;
 		}
 	}

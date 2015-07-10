@@ -10,7 +10,15 @@
             return DS.defineResource({
                 name: 'product',
                 endpoint: "products",
-                idAttribute: "entity_id"
+                idAttribute: "entity_id",
+                relations:{
+                    belongsTo:{
+                        category:{
+                            localField: "category",
+                            localKey: "categoryId"
+                        }
+                    }
+                }
             });
         }
 })();

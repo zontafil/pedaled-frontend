@@ -20,8 +20,8 @@
 				replace: true,
 				controller: Controller,
 				template: '<div class="single-carousel row" style="height: {{height}}px;">'+
-					'<div class="control left-control" ng-click="slideLeft()" astyle="width:{{slideLength}}px;"><i class="glyphicon glyphicon-chevron-left"/></div>'+
-					'<div class="control right-control" ng-click="slideRight()" astyle="width:{{slideLength}}px;"><i class="glyphicon glyphicon-chevron-right"/></div>'+
+					'<div class="control left-control" ng-click="slideLeft()"><i class="glyphicon glyphicon-chevron-left"/></div>'+
+					'<div class="control right-control" ng-click="slideRight()"><i class="glyphicon glyphicon-chevron-right"/></div>'+
 					'<div class="carousel-content">'+
 						'<div class="page current" ng-repeat="page in slidesPages">'+
 							'<div style="width: 100%;" class="slide" ng-repeat="slide in page">'+
@@ -29,12 +29,13 @@
 								'<div style="top: {{slide.caption.top}}; width: {{slide.caption.width}}" ng-class="{\'horizontal-align\':slide.caption.horizontalAlign}" class="caption">'+
 								  '<h2>{{slide.caption.title}}</h2>'+
 								  '<p>{{slide.caption.text}}</p>'+
+								  '<a href="/#!/stories" class="read-more">Read More</a>'+
 								'</div>'+
 							'</div>'+
 						'</div>'+
 					'</div>'+
 					'<div class="slide-counter">'+
-						'<div class="counter-item" ng-repeat="counter in slides" ng-class="{\'active\': $index==currentPage}"></div>'+
+						'<div class="counter-item" ng-click="changePageAnimated($index)" ng-repeat="counter in slides" ng-class="{\'active\': $index==currentPage}"></div>'+
 					'</div>'+
 					'</div>'
 			};
@@ -48,12 +49,14 @@
 				scope.slideLeft = slideLeft;
 				scope.slideRight = slideRight;
 				scope.getElementDimensions = getElementDimensions;
+				scope.changePage = changePage;
+				scope.changePageAnimated = changePageAnimated;
 
 				initialize();
 
 				function initialize(){
 					scope.items = 1;
-					scope.height = $window.innerHeight;
+					scope.height = $window.innerHeight-30;
 
 					changePage(0);
 				}
@@ -69,6 +72,19 @@
 					changePage(scope.currentPage+1);
 				}
 
+				function changePageAnimated(page){
+					if (scope.currentPage<page){
+						scope.element.removeClass('left');
+						scope.element.addClass('right');
+						changePage(page);
+					}
+					else if (scope.currentPage>page){
+						scope.element.removeClass('right');
+						scope.element.addClass('left');
+						changePage(page);
+					}
+				}
+
 				function changePage(page){
 					var items = parseInt(scope.items);
 					if (typeof page == 'number'){
@@ -76,7 +92,6 @@
 						while (page<0) page+=scope.slides.length;
 						scope.currentPage = page;
 
-						console.log(scope.currentPage)
 						var firstSlide = page * items;
 
 						//build slides to be included to the DOM

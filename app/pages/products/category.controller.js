@@ -1,0 +1,67 @@
+(function(){
+	angular
+		.module('app')
+		.controller('Category',Category);
+
+		Category.$inject = [
+			'$scope',
+			'commonData',
+			"productModel",
+			"categoryModel",
+		 	"$http",
+			"config",
+			"$location",
+			"$routeParams"
+		];
+
+		function Category($scope,commonData, productModel,categoryModel,$http,config,$location,$routeParams){
+
+			$scope.colors = [
+				{value: '#656725'},
+				{value: '#186790'},
+				{value: '#95481b'},
+				{value: '#656725'},
+				{value: '#186790'},
+				{value: '#95481b'},
+			];
+			$scope.openProduct = openProduct;
+
+			initialize();
+
+			function initialize(){
+				commonData.breadcrumb = [
+					{
+						text: "Home",
+						link:"/#!/"
+					},
+					{
+						text: "Shop",
+						link: "/#!/products/"
+					},
+					{
+						text: $routeParams.catName,
+						link: ""
+					}
+				];	
+
+				categoryModel.findAll()
+				.then(function(category){
+					$scope.category = categoryModel.filter({name:$routeParams.catName});
+					if ($scope.category.length){
+						$scope.category = $scope.category[0];
+						return productModel.findAll({category:$scope.category.id});
+					}
+				})
+				.then(function(products){
+					$scope.category.loadProducts();
+				});
+
+			}
+
+			function openProduct(product){
+				if (product){
+					$location.path("/products/"+product.entity_id);
+				}
+			}
+		}
+})();

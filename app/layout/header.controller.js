@@ -14,6 +14,12 @@
                 {
                     backgroundColor: '#656725',
                     color: 'white',
+                    name: 'about',
+                    link: "/#!/about"
+                },
+                {
+                    backgroundColor: '#656725',
+                    color: 'white',
                     name: '#dressliveride',
                     submenu:[
                         {
@@ -217,7 +223,7 @@
         	initialize();
 
         	function initialize(){
-
+                commonData.breadcrumb = []; 
         	}
             function toggleMenu(menu){
             	// console.log('asd')

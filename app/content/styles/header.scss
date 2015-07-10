@@ -6,16 +6,118 @@
 
 #header{
 	height: $header-height;
+	position: fixed;
+	top: 0px;
+	left: 0px;
+	width: 100%;
+	z-index: 9999;
+
+	.spinoff{
+		transition: transform $animation-time;
+	}
+
+
 	.navbar{
-		height: $header-height;
+		// height: $header-height;
 		border: none;
-		background: rgba($bg-yellow,0.4);
+		// background: rgba($bg-yellow,0.4);
+		background-color: transparent;
 		z-index: 9999;
 
 		.container-fluid{
 			height: 100%;
 			padding-left: 0px;
 			padding-right: 0px;
+		}
+
+		.main-menu{
+			width: 100%;
+			background: rgba($bg-yellow,0.8);
+			height: $header-height;
+			position: absolute;
+			text-align: center;
+			font-weight: bold;
+			transition: height $animation-time;
+
+			.logo{
+				display: inline-block;
+				height: $header-height;
+				overflow: hidden;
+				// transition: width $animation-time, height $animation-time;
+
+				img{
+					height: $header-height;
+					display: block;
+				}
+			}
+		}
+
+		.upper-black-bar{
+			height: 40px;
+			background: #202020;
+			color: #f5f5f5;
+			font-size: 14px;
+			padding-left: 30px;
+			padding-right: 30px;
+
+			a{
+				text-transform: none;
+				color: inherit;
+				&:hover{
+					text-transform: none;
+				}	
+			}
+
+			.small-logo{
+				height: 40px;
+				position: absolute;
+				left: 30px;
+				top: -60px;
+				transition: top $animation-time;
+				img{
+					height: 100%;
+				}
+			}
+
+			h2{
+				font-size: 15px;
+				margin-top: 0px;
+				margin: 0px;
+				float: left;
+				line-height: 42px;
+				font-family: $font-captions;
+			}
+			.pull-right{
+				margin: 0px;
+				padding-top: 3px;
+
+				input{
+					box-shadow: none;
+					border: none;
+					height: 28px;
+					padding: 5px;
+					margin-right: 15px;
+					text-transform: uppercase;
+					text-align: center;
+					font-family: $font-headers;
+					color: black;
+				}
+				.option-icons{
+					i{
+						font-size: 16px;
+						font-size: 25px;	
+						opacity: 0.5;
+					}
+					i:hover{
+						opacity: 1;
+						cursor: pointer;
+					}
+				}
+				> *{
+					display: inline-block;
+					vertical-align: middle;
+				}
+			}
 		}
 
 		.menu-dropdown{
@@ -29,43 +131,44 @@
 			padding: 0px;
 			margin-left: 0px;
 			font-family: $font-headers;
+			display: inline-block;
+			transition: transform $animation-time;
+			text-transform: uppercase;
 		}
-		.navigation-menu{
-			padding-right: 0px;
-			.menu-item:not(.active){
-				background: none !important;
+		padding-right: 0px;
+		.menu-item:not(.active){
+			background: none !important;
 
-				a{
-					color: black;
-				}
+			a{
+				color: black;
 			}
-			.menu-item, .menu-item a{
-				opacity: 0.8;
+		}
+		.menu-item, .menu-item a{
+			opacity: 0.8;
+		}
+		.menu-item.active{
+			opacity: 1;
+			> a{
+				background: transparent;
+				color: inherit;
 			}
-			.menu-item.active{
+
+		}
+		.social-icons{
+			.col-xs-3{
+				margin-bottom: 2px;
+				margin-top: 2px;
+				padding: 0px;
+			}
+			i{
+				font-size: 22px;
+				margin-bottom: 0px;
+				margin-top: 0px;
+				opacity: 0.5;
+				line-height: 0px;
+			}
+			i:hover{
 				opacity: 1;
-				> a{
-					background: transparent;
-					color: inherit;
-				}
-
-			}
-			.social-icons{
-				.col-xs-3{
-					margin-bottom: 2px;
-					margin-top: 2px;
-					padding: 0px;
-				}
-				i{
-					font-size: 22px;
-					margin-bottom: 0px;
-					margin-top: 0px;
-					opacity: 0.5;
-					line-height: 0px;
-				}
-				i:hover{
-					opacity: 1;
-				}
 			}
 		}
 		.navbar-header{
@@ -130,6 +233,30 @@
 				}
 			}
 		}
+
+		.breadcrumb{
+			border-radius: 0px;
+			position: absolute;
+			top: 150px;
+			width: 100%;
+			padding-bottom: 0px;
+			padding-top: 0px;
+			background: #d8d4c9;
+			padding-left: 28px;
+			font-family: $font-headers;
+			background: rgba($bg-yellow,0.6);
+			.breadcrumb-separator{
+				margin-right: 10px;
+			}
+			.breadcrumb-item{
+				display: inline-block;
+				margin-right: 10px;	
+				a{
+					color: black;
+					color: #444;
+				}
+			}
+		}
 	}
 }
 
@@ -140,7 +267,7 @@
 	width: 100%;
 	z-index: 9999;
 	position: absolute;
-	top: $header-height;
+	top: $header-height+40px;
 	overflow: hidden;
 	transition: height 0.2s;
 
@@ -225,5 +352,40 @@
 				opacity: 1;
 			}
 		}
+	}
+}
+
+#header.shrinked{
+	.upper-black-bar{
+
+		.spinoff{
+			transform: translate(0px,-60px);
+			transition: transform $animation-time;
+		}
+		.small-logo{
+			top: 0px;
+		}
+	}
+	.main-menu{
+		height: 0px;
+
+		.logo{
+			width: 0px;
+			height: 0px;
+		}
+		.menu-item{
+			transform: translate(0px,-40px);
+			height: 40px;
+			color: white;
+			a{
+				color: white;
+			}
+		}
+	}
+	#submenu{
+		top: 40px;
+	}
+	.breadcrumb{
+		top: 40px;
 	}
 }

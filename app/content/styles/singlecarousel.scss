@@ -1,14 +1,34 @@
 // bower:scss
 // endbower
 
+@import 'vars';
+
 $main-red: #97191f;
 
 .single-carousel{
 	overflow: hidden;
+	.control{
+		z-index: 1;
+	}
+	.caption{
+		a.read-more{
+			background-color: black;
+			padding: 8px 10px;
+			color: white;
+			text-transform: uppercase;
+			font-size: 15px;
+			margin-top: 10px;
+			display: block;
+			width: auto;
+			display: inline-block;
+			font-family: $font-headers;
+			letter-spacing: 2px;
+		}
+	}
 	.page{
 		position: absolute;
 		width: 100%;
-		z-index: -1;
+		z-index: 0;
 		.slide{
 			display: inline-block;
 		}
@@ -58,7 +78,9 @@ $main-red: #97191f;
 			margin: 4px;
 			&.active{
 				background: $main-red;
-
+			}
+			&:hover{
+				cursor: pointer;
 			}
 		}
 	}
