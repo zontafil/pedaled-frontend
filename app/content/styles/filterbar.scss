@@ -1,0 +1,54 @@
+// bower:scss
+// endbower
+
+@import 'vars';
+
+.filter-bar{
+	width: 100%;
+	height: 40px;
+	background: white;
+	margin-top: 1px;
+	box-shadow: -1px 0px 1px #999;
+	position: fixed;
+	z-index: 100;
+	text-align: center;
+
+	.filter-block{
+		text-align: center;
+		color: black;
+		font-family: $font-captions;
+		text-transform: uppercase;
+		font-size: 15px;
+		display: inline-block;
+		width: 180px;
+		height: 100%;
+		float: none;
+
+		i{
+			// line-height: 58px;
+		}
+
+		span{
+			line-height: 46px;
+			font-size: 13px;
+			margin-right: 10px;
+		}
+		img{
+			width: 16px;
+		}
+	}
+	.filter-button-container{
+		position: absolute;
+		right: 17px;
+		padding: 0px;
+		padding-top: 7px;
+		width: auto;
+		button{
+			color: black;
+			text-transform: uppercase;
+			border-radius: 0px;
+			padding: 4px 11px;
+			font-size: 12px;
+		}
+	}
+}
