@@ -28,6 +28,7 @@
 			$scope.random = random;
 			$scope.commonData = commonData;
 			$scope.openProduct = openProduct;
+			commonData.header.shrinked = true;
 
 			initialize();
 
@@ -51,7 +52,7 @@
 
 					buildSlides(0);
 
-					commonData.breadcrumb = [
+					$scope.breadcrumb = [
 						{
 							text: "Home",
 							link:"/#!/"

@@ -29,7 +29,8 @@
 			initialize();
 
 			function initialize(){
-				commonData.breadcrumb = [
+				commonData.header.shrinked = true;
+				$scope.breadcrumb = [
 					{
 						text: "Home",
 						link:"/#!/"

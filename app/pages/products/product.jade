@@ -1,10 +1,5 @@
 #product-page
-	//- .header-bar
-		.types-list.col-md-fraction-3
-			i(ng-repeat="type in product.types" class="type {{type.icon}}")
-		.center
-			.product-name {{product.name}}
-			.price &euro; {{product.final_price_with_tax}}
+	.breadcrumb(breadcrumb="breadcrumb")
 	.product-content.row
 		.active-images.col-md-fraction-2-3
 			.first-image.col-md-6

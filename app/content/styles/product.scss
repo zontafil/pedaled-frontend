@@ -17,7 +17,14 @@ $description-width: 350px;
 			  font-family: fontello
 			}
 #product-page{
-	padding-top: 170px;
+	padding-top: 40px;
+
+	.breadcrumb{
+		position: fixed;
+		top: 40px;
+		background-color: rgba(255,255,255,0.7);
+	}
+
 	.header-bar{
 		background: $product-black;
 		margin-top: 1px;
@@ -55,6 +62,7 @@ $description-width: 350px;
 	.product-content{
 		margin-bottom: 14px;	
 		position: relative;
+		background: white;
 		.active-images{
 			background: white;
 			// padding-top: 50px;
@@ -89,6 +97,8 @@ $description-width: 350px;
 			overflow: hidden;
 			display: flex;
 			flex-direction: column;
+			width: 350px;
+			right: 40px;
 				.product-header{
 					margin: auto;
 					width: $description-width;

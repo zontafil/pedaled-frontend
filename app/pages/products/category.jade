@@ -1,23 +1,10 @@
 #products-page
+	.filter-bar(filterbar)
+	.breadcrumb(breadcrumb="breadcrumb")
 	.cover-image
 		img(src="/content/images_api/products/front.jpg")
 		.cover-title.vertical-align
 			h1 {{category.name}}
 			h2 {{category.short_description}}
-	.filter-bar
-		.filter-block.col-md-fraction-5
-			span.filter-title Colour
-			i.glyphicon.glyphicon-chevron-down
-		.filter-block.col-md-fraction-5
-			span.filter-title Size
-			i.glyphicon.glyphicon-chevron-down
-		.filter-block.col-md-fraction-5
-			span.filter-title Weather
-			i.glyphicon.glyphicon-chevron-down
-		.filter-block.col-md-fraction-5
-			span.filter-title Collections
-			i.glyphicon.glyphicon-chevron-down
-		.filter-block.col-md-fraction-5.filter-button-container
-			button.btn.btn.default Clear Filter
 	.products-list.row
 		product-item.col-md-3(ng-click="openProduct(product)",colors="colors",ng-repeat="product in category.products",product="product")
