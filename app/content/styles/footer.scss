@@ -28,6 +28,15 @@
 		span{
 			color: white;
 		}
+		a{
+			color: white;
+			text-decoration: none;
+		}
+		a:hover{
+			color: $main-red;
+			text-decoration: none;
+			cursor: pointer;
+		}
 	}
 	li.footer-category{
 		text-transform: uppercase;
