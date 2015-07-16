@@ -3,9 +3,9 @@
 		.module('app')
 		.directive('slider',slider);
 
-		slider.$inject = ['$window'];
+		slider.$inject = ['$window',"$interval","config"];
 
-		function slider($window){
+		function slider($window,$interval,config){
 
 			Controller.$inject = ['$scope'];
 
@@ -49,6 +49,7 @@
 				scope.slideLeft = slideLeft;
 				scope.slideRight = slideRight;
 				scope.getElementDimensions = getElementDimensions;
+				scope.getWindowDimension = getWindowDimension;
 				scope.changePage = changePage;
 				scope.changePageAnimated = changePageAnimated;
 
@@ -57,6 +58,12 @@
 				function initialize(){
 					scope.items = 1;
 					scope.height = $window.innerHeight-30;
+
+					scope.$watch(scope.getWindowDimension, function (newValue, oldValue) {
+						if (newValue!=oldValue) scope.height = newValue.h-30;
+					}, true);
+
+					setInterval();
 
 					changePage(0);
 				}
@@ -73,6 +80,9 @@
 				}
 
 				function changePageAnimated(page){
+					if (scope.interval) $interval.cancel(scope.interval);
+					setInterval();
+
 					if (scope.currentPage<page){
 						scope.element.removeClass('left');
 						scope.element.addClass('right');
@@ -85,7 +95,14 @@
 					}
 				}
 
+				function setInterval(){
+					scope.interval = $interval(function(){
+						slideRight();
+					},config.carousel.interval);	
+				}
+
 				function changePage(page){
+
 					var items = parseInt(scope.items);
 					if (typeof page == 'number'){
 						while (page>=scope.slides.length) page -= scope.slides.length;
@@ -101,6 +118,9 @@
 
 				function getElementDimensions() {
 				    return { 'h': element.height(), 'w': element.width() };
+				};
+				function getWindowDimension() {
+				    return { 'h': $window.innerHeight, 'w': $window.innerWidth };
 				};
 
 
