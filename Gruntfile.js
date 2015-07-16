@@ -44,7 +44,7 @@ module.exports = function (grunt) {
         }
       },
       jade: {
-        files: ['<%= yeoman.app %>/{,*/}*.jade','<%= yeoman.app %>/pages/{,*/}*.jade'],
+        files: ['<%= yeoman.app %>/{,*/}*.jade','<%= yeoman.app %>/pages/{,*/}*.jade','<%= yeoman.app %>/components/{,*/}*.jade'],
         tasks: ['jade'],
         options: {
           livereload: '<%= connect.options.livereload %>'
@@ -190,13 +190,15 @@ module.exports = function (grunt) {
               debug: false
             }
           },
-          files: [ {
-              cwd: "app/",
-              src: "*/{,*/}*.jade",
-              dest: ".tmp/",
-              expand: true,
-              ext: ".html"
-            } ]
+          files: [ 
+            {
+                cwd: "app/",
+                src: "*/{,*/}*.jade",
+                dest: ".tmp/",
+                expand: true,
+                ext: ".html"
+            },
+          ]
         }
       },
 
