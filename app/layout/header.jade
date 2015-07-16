@@ -6,35 +6,37 @@ nav.navbar.navbar-default(role='navigation')
               h2.spinoff 
                 a(href="/#!/") design for cycling
               .small-logo
-                img(src="/content/images/logo_small.png")
+                a(href="/#!/")
+                  img(src="/content/images/logo_small.png")
               .pull-right
-                input(type="text",placeholder="Email sign up")
+                //- input(type="text",placeholder="Email sign up")
                 .option-icons
                   i.icon-icon_euro
                   i.icon-icon_cart
                   i.icon-icon_find
+              //- CUSTOM MENUS
+              .menu-item.menu-dropdown(ng-repeat="menuItem in menu", ng-class="{'active':(menuItem.name==menuActive.name) && (commonData.header.menuVisible)}", style="background-color:{{menuItem.backgroundColor}}; color:{{menuItem.color}};")
+                a.vertical-align.menu-link(ng-if="menuItem.link",ng-href="{{menuItem.link}}") {{menuItem.name}}
+                a.vertical-align(ng-if="!menuItem.link",href="" ng-click="toggleMenu(menuItem)") {{menuItem.name}}
 
             //- MAIN MENU
             .main-menu
 
               //- CUSTOM MENUS
-              .menu-item.menu-dropdown(ng-repeat="menuItem in menu", ng-if="$index<menu.length/2", ng-class="{'active':(menuItem.name==menuActive.name) && (commonData.header.menuVisible)}", style="background-color:{{menuItem.backgroundColor}}; color:{{menuItem.color}};")
-                a.vertical-align.menu-link(ng-if="menuItem.link",ng-href="{{menuItem.link}}") {{menuItem.name}}
-                a.vertical-align(ng-if="!menuItem.link",href="" ng-click="toggleMenu(menuItem)") {{menuItem.name}}
-              .logo 
-                a(href="/#!/")
-                  img(src="/content/images/logo_01_2x.png")
-              .menu-item.menu-dropdown(ng-repeat="menuItem in menu", ng-if="$index>=menu.length/2", ng-class="{'active':(menuItem.name==menuActive.name) && (commonData.header.menuVisible)}", style="background-color:{{menuItem.backgroundColor}}; color:{{menuItem.color}};")
-                a.vertical-align.menu-link(ng-if="menuItem.link",ng-href="{{menuItem.link}}") {{menuItem.name}}
-                a.vertical-align(ng-if="!menuItem.link" href="" ng-click="toggleMenu(menuItem)") {{menuItem.name}}
+              .menu-items
+                .menu-item.menu-dropdown(ng-repeat="menuItem in menu", ng-if="$index<menu.length/2", ng-class="{'active':(menuItem.name==menuActive.name) && (commonData.header.menuVisible)}", style="background-color:{{menuItem.backgroundColor}}; color:{{menuItem.color}};")
+                  a.vertical-align.menu-link(ng-if="menuItem.link",ng-href="{{menuItem.link}}") {{menuItem.name}}
+                  a.vertical-align(ng-if="!menuItem.link",href="" ng-click="toggleMenu(menuItem)") {{menuItem.name}}
+                .logo 
+                  a(href="/#!/")
+                    img(src="/content/images/logo_01_2x.png")
+                .menu-item.menu-dropdown(ng-repeat="menuItem in menu", ng-if="$index>=menu.length/2", ng-class="{'active':(menuItem.name==menuActive.name) && (commonData.header.menuVisible)}", style="background-color:{{menuItem.backgroundColor}}; color:{{menuItem.color}};")
+                  a.vertical-align.menu-link(ng-if="menuItem.link",ng-href="{{menuItem.link}}") {{menuItem.name}}
+                  a.vertical-align(ng-if="!menuItem.link" href="" ng-click="toggleMenu(menuItem)") {{menuItem.name}}
+                
 
             //- BREADCRUMB
-            .breadcrumb(ng-show="commonData.breadcrumb.length")
-              .breadcrumb-item(ng-repeat="item in commonData.breadcrumb")
-                  span(class="breadcrumb-separator",ng-show="$index>0") >
-                  a(ng-href="{{item.link}}") {{item.text}}
-
-
+            //- div(breadcrumb="commonData.breadcrumb")
 
 
 //- SUBMENU

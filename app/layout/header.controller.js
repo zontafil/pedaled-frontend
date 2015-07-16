@@ -14,7 +14,7 @@
                 {
                     backgroundColor: '#656725',
                     color: 'white',
-                    name: 'about',
+                    name: 'ABOUT',
                     link: "/#!/about"
                 },
                 {
