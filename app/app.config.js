@@ -16,6 +16,9 @@
         },
         url:{
           prefix: '/#!'
+        },
+        carousel:{
+          interval: 10000
         }
     }
 
