@@ -7,5 +7,6 @@
 
 		function Work($scope,commonData){
 			commonData.breadcrumb = [];	
+			commonData.header.shrinked = true;
 		}
 })();

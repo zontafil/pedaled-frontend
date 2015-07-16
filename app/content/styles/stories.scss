@@ -5,8 +5,13 @@
 
 
 #stories-page{
-	padding-top: 150px;
+	padding-top: 40px;
+	.breadcrumb{
+		top: 40px;
+		position: fixed;
+	}
 	.cover-image{
+		position: relative;
 		.cover-title{
 			color: black;
 			max-width: 300px;
@@ -19,7 +24,7 @@
 		margin-top: 20px;
 		img{
 			width: 100%;
-			height: 230px;
+			// height: 230px;
 		}
 		a{
 			color: inherit;

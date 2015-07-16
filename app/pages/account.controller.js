@@ -6,6 +6,7 @@
 		Account.$inject = ['$scope',"commonData"];
 
 		function Account($scope,commonData){
+			commonData.header.shrinked = true;
 			commonData.breadcrumb = [];	
 		}
 })();

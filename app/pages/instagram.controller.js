@@ -7,6 +7,7 @@
 
 		function Instagram($scope,commonData){
 
+			commonData.header.shrinked = true;
 			commonData.breadcrumb = [
 				{
 					text: "Home",

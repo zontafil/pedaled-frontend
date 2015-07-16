@@ -6,6 +6,7 @@
 		Contact.$inject = ['$scope',"commonData"];
 
 		function Contact($scope,commonData){
+			commonData.header.shrinked = true;
 			commonData.breadcrumb = [
 				{
 					text: "Home",

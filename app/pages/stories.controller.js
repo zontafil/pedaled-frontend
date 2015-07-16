@@ -7,13 +7,14 @@
 
 		function Stories($scope,commonData){
 			$scope.stories = commonData.stories;
+			commonData.header.shrinked = true;
 
 			initialize();
 
 			function initialize(){
 				commonData.header.menuVisible = false;
 
-				commonData.breadcrumb = [
+				$scope.breadcrumb = [
 					{
 						text: "Home",
 						link:"/#!/"

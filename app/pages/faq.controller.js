@@ -7,6 +7,7 @@
 
 		function Faq($scope,commonData){
 			commonData.breadcrumb = [];
+			commonData.header.shrinked = true;
 			$scope.faqs = [
 				{
 					title: "Shipping",
