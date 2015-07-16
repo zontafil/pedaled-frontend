@@ -11,9 +11,9 @@
                     url: ""
                 },
             	header:{
-            		menuVisible: false
+            		menuVisible: false,
+                    shrinked: false
             	},
-                breadcrumb: [],
                 products : [
                     {
                         id: 1,
