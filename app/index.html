@@ -37,6 +37,8 @@
     <link rel="stylesheet" href="styles/contact.css" />
     <link rel="stylesheet" href="styles/instagram.css" />
     <link rel="stylesheet" href="styles/storefinder.css" />
+    <link rel="stylesheet" href="styles/breadcrumb.css" />
+    <link rel="stylesheet" href="styles/filterbar.css" />
     <!-- endbuild -->
   </head>
   <body ng-app="app" class="{{getBodyClass()}}" ng-controller="Body">
@@ -45,7 +47,7 @@
     <![endif]-->
 
     <!-- Add your site or application content here -->
-    <div id="header" detect-scrolled top="200" ng-include="'layout/header.html'" ng-controller="Header"></div>
+    <div id="header" detect-scrolled shrinked="commonData.header.shrinked" top="200" ng-include="'layout/header.html'" ng-controller="Header"></div>
 
     <div id="container" id="view" ng-view></div>
 
@@ -134,6 +136,8 @@
     <script src="components/detectScrolled.directive.js"></script>
     <script src="components/productItem.directive.js"></script>
     <script src="components/categoryItem.directive.js"></script>
+    <script src="components/breadcrumb.directive.js"></script>
+    <script src="components/filterbar.directive.js"></script>
 
 
     <!-- ADDITIONAL SCRIPTS TO BE INJECTED BY grunt-sails-linker -->
