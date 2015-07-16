@@ -34,6 +34,7 @@
 	    	p{
 	    		font-family: $font-captions;
 	    		font-size: 15px;
+	    		letter-spacing: 1px;
 	    	}
 	    }
 	    .carousel-indicators li{
@@ -116,8 +117,13 @@
     			&:first-child .box .box-content.vertical-align,&:last-child .box .box-content.vertical-align{
     				width: calc(100% - #{$box-padding/2})
     			}
+    			a{
+    				opacity: 0.8;
+    				transition: opacity $animation-time;
+    			}
     			a:hover{
     				text-decoration: none;
+    				opacity: 1;
     			}
     			.box{
     				background-size: cover;
@@ -143,16 +149,17 @@
     					p{
     						margin-bottom: 5px;
     						font-family: "Roboto Condensed";
-    						font-size: 26px;
     						font-weight: bold;
     						letter-spacing: 1px;
+    						line-height: 20px;
+    						font-size: 35px;
     					}
     					strong{
     						// font-size: 22px;
     						font-family: $font-captions;
     						margin-top: 5px;
     						font-weight: normal;
-    						font-size: 20px;
+    						font-size: 18px;
     					}
     				}
     				.box-content.vertical-align{
