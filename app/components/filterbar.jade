@@ -1,13 +1,34 @@
 .filter-bar
-	.filter-block
+	.filter-block(ng-if="true",ng-click="filterMenuActive=!filterMenuActive")
 		span.filter-title Colour
 		img(src="/content/images/arrow_down_black.png")
+		.filter-menu(ng-class="{'active':filterMenuActive}")
+			.filter-menu-content
+				.color(style="background: black")
+				.color(style="background: #656725")
+				.color(style="background: #186790")
+				.color(style="background: #95481b")
+				.color(style="background: #fff")
+				button.btn.btn.default Clear Filter
+
 	.filter-block
 		span.filter-title Size
 		img(src="/content/images/arrow_down_black.png")
-	.filter-block
+	.filter-block(ng-if="true",ng-click="filterMenuActive=!filterMenuActive")
 		span.filter-title Weather
 		img(src="/content/images/arrow_down_black.png")
+		.filter-menu(ng-class="{'active':filterMenuActive}")
+			.filter-menu-content
+				input(type="checkbox") 
+				span.checkbox-text Rain
+				br
+				input(type="checkbox") 
+				span.checkbox-text Sun
+				br
+				input(type="checkbox") 
+				span.checkbox-text Snow
+				br
+				button.btn.btn.default Clear Filter
 	.filter-block
 		span.filter-title Collections
 		img(src="/content/images/arrow_down_black.png")

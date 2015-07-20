@@ -6,7 +6,8 @@
 		Work.$inject = ['$scope',"commonData"];
 
 		function Work($scope,commonData){
-			commonData.breadcrumb = [];	
+			commonData.header.breadcrumb = [];	
+			commonData.header.filterBarVisible = false;
 			commonData.header.shrinked = true;
 		}
 })();

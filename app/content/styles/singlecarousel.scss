@@ -67,7 +67,7 @@ $main-red: #97191f;
 
 	.slide-counter{
 		position: absolute;
-		bottom: 30px;
+		bottom: 60px;
 		width: 100%;
 		text-align: center;
 		.counter-item{
@@ -82,6 +82,16 @@ $main-red: #97191f;
 			&:hover{
 				cursor: pointer;
 			}
+		}
+	}
+	.discover-action{
+		position: absolute;
+		bottom: 15px;
+		width: 31px;
+		left: 50%;
+		transform: translate(-50%,0);
+		&:hover{
+			cursor: pointer;
 		}
 	}
 

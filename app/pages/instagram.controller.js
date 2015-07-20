@@ -8,7 +8,8 @@
 		function Instagram($scope,commonData){
 
 			commonData.header.shrinked = true;
-			commonData.breadcrumb = [
+			commonData.header.filterBarVisible = false;
+			commonData.header.breadcrumb = [
 				{
 					text: "Home",
 					link:"/#!/"

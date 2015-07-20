@@ -32,7 +32,9 @@
 				commonData.header.menuVisible = false;
 				commonData.header.shrinked = true;
 
-				$scope.breadcrumb = [
+				commonData.header.filterBarVisible = true;
+				commonData.header.breadcrumbVisible = true;
+				commonData.header.breadcrumb = [
 					{
 						text: "Home",
 						link:"/#!/"

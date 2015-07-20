@@ -225,6 +225,34 @@ form{
 		}
 	}
 }
+@for $i from 1 to 20{
+	.col-xs-offset-fraction-#{$i}{
+		margin-left: 100%/$i;
+		width: 100%/$i;
+		float: left;
+	}
+	@media (min-width: 1200px){
+		.col-lg-offset-fraction-#{$i}{
+			margin-left: 100%/$i;
+			width: 100%/$i;
+			float: left;
+		}
+	}
+	@media (min-width: 992px){
+		.col-md-offset-fraction-#{$i}{
+			margin-left: 100%/$i;
+			width: 100%/$i;
+			float: left;
+		}
+	}
+	@media (min-width: 768px){
+		.col-sm-offset-fraction-#{$i}{
+			margin-left: 100%/$i;
+			width: 100%/$i;
+			float: left;
+		}
+	}
+}
 @for $i from 1 to 10{
 	@for $j from 1 to 10{
 		.col-xs-fraction-#{$i}-#{$j}{
@@ -252,4 +280,33 @@ form{
 	}
 }
 
+// SCROLLBARS
+/// Mixin to customize scrollbars
+/// Beware, this does not work in all browsers
+/// @author Hugo Giraudel
+/// @param {Length} $size - Horizontal scrollbar's height and vertical scrollbar's width
+/// @param {Color} $foreground-color - Scrollbar's color
+/// @param {Color} $background-color [mix($foreground-color, white, 50%)] - Scrollbar's color
+/// @example scss - Scrollbar styling
+///   @include scrollbars(.5em, slategray);
+@mixin scrollbars($size, $foreground-color, $background-color: mix($foreground-color, white,  50%)) {
+  // For Google Chrome
+  ::-webkit-scrollbar {
+      width:  $size;
+      height: $size;
+  }
 
+  ::-webkit-scrollbar-thumb {
+      background: $foreground-color;
+  }
+
+  ::-webkit-scrollbar-track {
+      background: $background-color;
+  }
+
+  // For Internet Explorer
+  body {
+    scrollbar-face-color: $foreground-color;
+    scrollbar-track-color: $background-color;
+  }
+}

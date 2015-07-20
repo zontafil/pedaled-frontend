@@ -13,8 +13,8 @@
 
 			function initialize(){
 				commonData.header.menuVisible = false;
-
-				$scope.breadcrumb = [
+				commonData.header.filterBarVisible = false;
+				commonData.header.breadcrumb = [
 					{
 						text: "Home",
 						link:"/#!/"

@@ -29,6 +29,7 @@
 			$scope.commonData = commonData;
 			$scope.openProduct = openProduct;
 			commonData.header.shrinked = true;
+			commonData.header.filterBarVisible = false;
 
 			initialize();
 
@@ -52,7 +53,7 @@
 
 					buildSlides(0);
 
-					$scope.breadcrumb = [
+					commonData.header.breadcrumb = [
 						{
 							text: "Home",
 							link:"/#!/"

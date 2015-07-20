@@ -6,8 +6,10 @@
 		Faq.$inject = ['$scope',"commonData"];
 
 		function Faq($scope,commonData){
-			commonData.breadcrumb = [];
+			commonData.header.breadcrumb = [];
 			commonData.header.shrinked = true;
+			commonData.header.filterBarVisible = false;
+
 			$scope.faqs = [
 				{
 					title: "Shipping",

@@ -6,6 +6,7 @@
 		breadcrumb.$inject = [];
 
 		function breadcrumb(){
+
 			var template = '<div ng-show="breadcrumb.length" class="breadcrumb">'+
 			   '<div ng-repeat="item in breadcrumb" class="breadcrumb-item">'+
 			 	  '<span ng-show="$index&gt;0" class="breadcrumb-separator">></span>'+
@@ -19,7 +20,7 @@
 					breadcrumb: "="
 				},
 				template: template,
-				replace: true
+				replace: false
 			};
 		}
 })();

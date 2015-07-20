@@ -1,8 +1,6 @@
 #products-page
-	.filter-bar(filterbar)
 	.products-list.row
 		.row.category(ng-repeat="category in categories")
 			product-item.col-md-3(ng-click="openProduct(product)",ng-show="$index<category.position",colors="colors",ng-repeat="product in category.products",product="product")
 			category-item.col-md-3(ng-click="selectCategory(category)",colors="colors",category="category")
 			product-item.col-md-3(ng-click="openProduct(product)",ng-show="$index>=category.position",colors="colors",ng-repeat="product in category.products",product="product")
-	.breadcrumb(breadcrumb="breadcrumb")			

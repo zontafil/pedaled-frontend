@@ -14,6 +14,7 @@
             		menuVisible: false,
                     shrinked: false
             	},
+                customMessage: "Free standard delivery over 200 &euro;",
                 products : [
                     {
                         id: 1,

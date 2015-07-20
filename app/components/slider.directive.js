@@ -3,16 +3,15 @@
 		.module('app')
 		.directive('slider',slider);
 
-		slider.$inject = ['$window',"$interval","config"];
+		slider.$inject = ['$window',"$interval","config","utilsUI","$window"];
 
-		function slider($window,$interval,config){
+		function slider($window,$interval,config,utilsUI,$window){
 
 			Controller.$inject = ['$scope'];
 
 			return {
 				scope:{
 					slides: "=",
-					items: '@',
 					activeImages: '='
 				},
 				link: link,
@@ -37,6 +36,7 @@
 					'<div class="slide-counter">'+
 						'<div class="counter-item" ng-click="changePageAnimated($index)" ng-repeat="counter in slides" ng-class="{\'active\': $index==currentPage}"></div>'+
 					'</div>'+
+					'<div ng-click="scrollDown()" class="discover-action"><img src="/content/images/arrow_down_red.png"></div>'+
 					'</div>'
 			};
 
@@ -52,6 +52,7 @@
 				scope.getWindowDimension = getWindowDimension;
 				scope.changePage = changePage;
 				scope.changePageAnimated = changePageAnimated;
+				scope.scrollDown = scrollDown;
 
 				initialize();
 
@@ -68,15 +69,23 @@
 					changePage(0);
 				}
 
+				function scrollDown(){
+					utilsUI.scrollWindowTo($window.innerHeight/100*80,200);
+				}
+
 				function slideLeft(){
-					scope.element.removeClass('right');
-					scope.element.addClass('left');
-					changePage(scope.currentPage-1);
+					if (scope.slides.length>1){
+						scope.element.removeClass('right');
+						scope.element.addClass('left');
+						changePage(scope.currentPage-1);
+					}
 				}
 				function slideRight(){
-					scope.element.removeClass('left');
-					scope.element.addClass('right');
-					changePage(scope.currentPage+1);
+					if (scope.slides.length>1){
+						scope.element.removeClass('left');
+						scope.element.addClass('right');
+						changePage(scope.currentPage+1);
+					}
 				}
 
 				function changePageAnimated(page){

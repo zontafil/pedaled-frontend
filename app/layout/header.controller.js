@@ -10,6 +10,73 @@
             $scope.commonData = commonData;
         	$scope.toggleMenu = toggleMenu;
             $scope.menuActive = {};
+            $scope.customMessage = commonData.customMessage;
+            $scope.setActiveCurrency = setActiveCurrency;
+
+            $scope.currencies = [
+                {
+                    id: 1,
+                    countryCode: "it",
+                    country: "Italy",
+                    currency: "Euro",
+                    icon: "flag-icon-it",
+                },
+                {
+                    id: 2,
+                    countryCode: "en",
+                    country: "UK",
+                    currency: "Pound Sterling",
+                    icon: "flag-icon-gb",
+                },
+                {
+                    id: 3,
+                    countryCode: "us",
+                    country: "USA",
+                    currency: "Dollar",
+                    icon: "flag-icon-us",
+                },
+                {
+                    id: 1,
+                    countryCode: "it",
+                    country: "Italy",
+                    currency: "Euro",
+                    icon: "flag-icon-it",
+                },
+                {
+                    id: 2,
+                    countryCode: "en",
+                    country: "UK",
+                    currency: "Pound Sterling",
+                    icon: "flag-icon-gb",
+                },
+                {
+                    id: 3,
+                    countryCode: "us",
+                    country: "USA",
+                    currency: "Dollar",
+                    icon: "flag-icon-us",
+                },
+            ]
+
+            $scope.infoMenu = [
+                {
+                    type: 'void',
+                    class: "col-md-fraction-5"
+                },
+                {
+                    type: "emailsubscribe",
+                    class: "col-md-fraction-5"
+                },
+                {
+                    type: 'description',
+                    text: '<h3>OUR UNIQUE FEATURES</h3>We do not pursue innovation for innovation\'s sake.<br>We have the ambition that our garments can stand the test of time.',
+                    class: "col-md-fraction-2-5"
+                },
+                {
+                    type: "social",
+                    class: "col-md-fraction-5"
+                }
+            ]
             $scope.menu = [
                 {
                     backgroundColor: '#656725',
@@ -22,6 +89,10 @@
                     color: 'white',
                     name: '#dressliveride',
                     submenu:[
+                        {
+                            type: 'description',
+                            text: '<h3>PEdAL ED BEGAN OUT OF A LOVE FOR CYCLING</h3>',
+                        },
                         {
                             type: 'description',
                             text: '<h3>PEdAL ED BEGAN OUT OF A LOVE FOR CYCLING</h3>',
@@ -223,8 +294,16 @@
         	initialize();
 
         	function initialize(){
-                commonData.breadcrumb = []; 
+                commonData.breadcrumb = [];
+
+                $scope.activeCurrency = $scope.currencies[0];
+
         	}
+            function setActiveCurrency(currency){
+                if (currency){
+                    $scope.activeCurrency = currency;
+                }
+            }
             function toggleMenu(menu){
             	// console.log('asd')
             	if (!!menu){

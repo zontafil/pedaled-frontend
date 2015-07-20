@@ -9,15 +9,39 @@ nav.navbar.navbar-default(role='navigation')
                 a(href="/#!/")
                   img(src="/content/images/logo_small.png")
               .pull-right
-                //- input(type="text",placeholder="Email sign up")
+                div.custom-message(ng-click="infoMenuActive=!infoMenuActive")
+                  span(ng-bind-html="customMessage")
+                  img.down-arrow(src="/content/images/arrow_down_white.png")
                 .option-icons
-                  i.icon-icon_euro
+
+                  //- choose currency
+                  .currency(ng-click="currencyMenuActive=!currencyMenuActive")
+                    .currency-icon-container
+                      .currency-icon-inner-container
+                        i.flag-icon(class="{{activeCurrency.icon}}")
+                    .currency-description-container
+                      span {{activeCurrency.country}} {{activeCurrency.currency}}
+                      img.down-arrow(src="/content/images/arrow_down_white.png")
+                    .currency-menu(ng-class="{'active':currencyMenuActive}",ng-mouseleave="currencyMenuActive=false")
+                      li(ng-click="setActiveCurrency(currency)",class="currency",ng-repeat="currency in currencies") 
+                        i.flag-icon(class="{{currency.icon}}")
+                        span {{currency.country}} {{currency.currency}}
+
                   i.icon-icon_cart
                   i.icon-icon_find
-              //- CUSTOM MENUS
+              //- custom menus
               .menu-item.menu-dropdown(ng-repeat="menuItem in menu", ng-class="{'active':(menuItem.name==menuActive.name) && (commonData.header.menuVisible)}", style="background-color:{{menuItem.backgroundColor}}; color:{{menuItem.color}};")
                 a.vertical-align.menu-link(ng-if="menuItem.link",ng-href="{{menuItem.link}}") {{menuItem.name}}
                 a.vertical-align(ng-if="!menuItem.link",href="" ng-click="toggleMenu(menuItem)") {{menuItem.name}}
+
+            //- INFO MENU
+            .info-menu(ng-class="{'active': infoMenuActive}",ng-mouseleave="infoMenuActive=false")
+              .submenu-block(ng-repeat="block in infoMenu" class="{{block.class}}")
+                div.block(ng-include="'/layout/templates/title.html'" ng-if="block.type=='description'")
+                div.block(ng-include="'/layout/templates/social.html'" ng-if="block.type=='social'")
+                div.block(ng-include="'/layout/templates/menu.html'" ng-if="block.type=='categoryList'")
+                div.block(ng-include="'/layout/templates/emailsubscribe.html'" ng-if="block.type=='emailsubscribe'")
+
 
             //- MAIN MENU
             .main-menu
@@ -33,10 +57,11 @@ nav.navbar.navbar-default(role='navigation')
                 .menu-item.menu-dropdown(ng-repeat="menuItem in menu", ng-if="$index>=menu.length/2", ng-class="{'active':(menuItem.name==menuActive.name) && (commonData.header.menuVisible)}", style="background-color:{{menuItem.backgroundColor}}; color:{{menuItem.color}};")
                   a.vertical-align.menu-link(ng-if="menuItem.link",ng-href="{{menuItem.link}}") {{menuItem.name}}
                   a.vertical-align(ng-if="!menuItem.link" href="" ng-click="toggleMenu(menuItem)") {{menuItem.name}}
-                
-
+                 
+            //- FILTER BAR
+            div(ng-show="commonData.header.filterBarVisible",filterbar)      
             //- BREADCRUMB
-            //- div(breadcrumb="commonData.breadcrumb")
+            div(ng-show="commonData.header.breadcrumbVisible",breadcrumb="commonData.header.breadcrumb")
 
 
 //- SUBMENU
@@ -48,6 +73,12 @@ nav.navbar.navbar-default(role='navigation')
 
 
 //- TEMPLATES FOR SUBMENU
+script(type="text/ng-template" id="/layout/templates/emailsubscribe.html")
+  div.block-container.subscribe-block
+    .vertical-align
+      span.description Subscribe to the newsletter
+      input(type="text",placeholder="Insert your email address",ng-model="subscribe.email")
+
 script(type="text/ng-template" id="/layout/templates/title.html")
   div.block-container.title-block
     div.vertical-align(ng-bind-html="block.text")

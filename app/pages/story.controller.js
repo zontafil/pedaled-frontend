@@ -12,13 +12,14 @@
 				$anchorScroll();
 				var id = $routeParams.id;
 				commonData.header.shrinked = true;
+				commonData.header.filterBarVisible = false;
 
 				var stories = commonData.stories;
 				var storiesObj = _.indexBy(stories,'id');
-
 				$scope.story = storiesObj[id];
 
-				$scope.breadcrumb = [
+				commonData.header.breadcrumbVisible = true;	
+				commonData.header.breadcrumb = [
 					{
 						text: "Home",
 						link:"/#!/"
