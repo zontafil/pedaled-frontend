@@ -437,6 +437,12 @@ module.exports = function (grunt) {
         },
         {
           expand: true,
+          cwd: 'bower_components/flag-icon-css/',
+          src: '**/*',
+          dest: '<%= yeoman.dist %>'
+        },
+        {
+          expand: true,
           cwd: '<%= yeoman.app %>/content/',
           src: 'fonts/*',
           dest: '<%= yeoman.dist %>/content'
