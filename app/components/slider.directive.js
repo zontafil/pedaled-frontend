@@ -3,11 +3,9 @@
 		.module('app')
 		.directive('slider',slider);
 
-		slider.$inject = ['$window',"$interval","config","utilsUI","$window"];
+		slider.$inject = ['$window',"$interval","config","utilsUI"];
 
-		function slider($window,$interval,config,utilsUI,$window){
-
-			Controller.$inject = ['$scope'];
+		function slider($window,$interval,config,utilsUI){
 
 			return {
 				scope:{
@@ -17,31 +15,8 @@
 				link: link,
 				restrict: 'EA',
 				replace: true,
-				controller: Controller,
-				template: '<div class="single-carousel row" style="height: {{height}}px;">'+
-					'<div class="control left-control" ng-click="slideLeft()"><i class="glyphicon glyphicon-chevron-left"/></div>'+
-					'<div class="control right-control" ng-click="slideRight()"><i class="glyphicon glyphicon-chevron-right"/></div>'+
-					'<div class="carousel-content">'+
-						'<div class="page current" ng-repeat="page in slidesPages">'+
-							'<div style="width: 100%;" class="slide" ng-repeat="slide in page">'+
-								'<img ng-src="{{slide.image}}">'+
-								'<div style="top: {{slide.caption.top}}; width: {{slide.caption.width}}" ng-class="{\'horizontal-align\':slide.caption.horizontalAlign}" class="caption">'+
-								  '<h2>{{slide.caption.title}}</h2>'+
-								  '<p>{{slide.caption.text}}</p>'+
-								  '<a href="/#!/stories" class="read-more">Read More</a>'+
-								'</div>'+
-							'</div>'+
-						'</div>'+
-					'</div>'+
-					'<div class="slide-counter">'+
-						'<div class="counter-item" ng-click="changePageAnimated($index)" ng-repeat="counter in slides" ng-class="{\'active\': $index==currentPage}"></div>'+
-					'</div>'+
-					'<div ng-click="scrollDown()" class="discover-action"><img src="/content/images/arrow_down_red.png"></div>'+
-					'</div>'
+				templateUrl: "components/slider.html"
 			};
-
-			function Controller($scope){
-			}
 
 			function link(scope,element,attrs){
 				scope.element = element;
