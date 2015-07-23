@@ -5,12 +5,9 @@
     angular
         .module('app')
         .factory('logHttpInterceptor',logHttpInterceptor);
-    angular
-        .module('app')
-        .config(configInterceptor);
 
-    logHttpInterceptor.$inject = ['$log','$q', 'config', 'logService']
-
+    logHttpInterceptor.$inject = ['$log','$q', 'config', 'logService'];
+    
     function logHttpInterceptor($log,$q,config,logService){
         return {
             request: function(req){
@@ -40,6 +37,14 @@
             }
         };
     }
+})();
+
+(function(){
+    angular
+        .module('app')
+        .config(configInterceptor);
+
+    configInterceptor.$inject = ["$httpProvider"];
 
     function configInterceptor($httpProvider){
         $httpProvider.interceptors.push('logHttpInterceptor');

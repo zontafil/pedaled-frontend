@@ -3,6 +3,8 @@
         .module('app')
         .config(languages);
 
+        languages.$inject = ["$translateProvider"];
+
         function languages($translateProvider){
 
             //set the path for languages

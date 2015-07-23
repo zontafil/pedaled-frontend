@@ -8,6 +8,8 @@
             .module('app')
             .config(configInterceptor);
 
+        configInterceptor.$inject = ["$httpProvider"];
+        authHttpInterceptor.$inject = ["$location","$q"];
 
         function authHttpInterceptor($location,$q){
             return {

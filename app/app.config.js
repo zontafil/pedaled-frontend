@@ -28,6 +28,9 @@
         .config(['$locationProvider', function($location) {
           $location.hashPrefix('!');
         }])
+        .config(['$compileProvider', function ($compileProvider) {
+          $compileProvider.debugInfoEnabled(false);
+        }])
         .config(['$httpProvider', function($httpProvider) {
           // delete $httpProvider.defaults.headers.common['X-Requested-With'];h
         }])

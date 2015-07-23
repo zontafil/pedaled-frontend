@@ -3,9 +3,9 @@
         .module('app')
         .factory('langUtils',LangUtils);
 
-        LangUtils.$inject = ['$translate','$location','amMoment', 'DS'];
+        LangUtils.$inject = ['$translate','$location','DS'];
 
-        function LangUtils($translate,$location,amMoment, DS){
+        function LangUtils($translate,$location,DS){
             var service = {
 
                 currentLang: 'it',
@@ -31,7 +31,7 @@
 
                         // SAVE LANGUAGE SETTINGS
                         $translate.use(lang);
-                        amMoment.changeLocale(lang);
+                        // amMoment.changeLocale(lang);
                         service.currentLang = lang;
                         service.langQuery.where.lang = lang;
 
