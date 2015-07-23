@@ -1,0 +1,7 @@
+.category-item.col-md-3(style='height: {{height}}px')
+  .category-image(ng-style='{"height": imageHeight+"px", "background-image": "url("+category.image_url+")"}')
+    h3.category-name {{category.display_name}}
+  .category-bottom-bar
+    p.category-description {{category.description}}
+    .category-action
+      a(href='/#!/category/{{category.name}}') Shop All

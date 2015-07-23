@@ -4,6 +4,13 @@
 @import 'vars';
 @import 'main';
 
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    /* display: none; <- Crashes Chrome on hover */
+    -webkit-appearance: none;
+    margin: 0; /* <-- Apparently some margin are still there even though it's hidden */
+}
+
 $description-width: 350px;
 			#productdescription::-webkit-scrollbar {
 				// border-left:1px dotted #ddd;
@@ -275,6 +282,12 @@ $description-width: 350px;
 						font-family: $font-headers;
 						color: #0a0a0a;
 						border: 1px solid black;
+					}
+					input{
+						width: 30px;
+						height: 30px;
+						border: 1px solid black;
+						text-align: center;
 					}
 					.quantity-action:hover{
 						cursor: pointer;

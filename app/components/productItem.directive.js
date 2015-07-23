@@ -7,20 +7,6 @@
 
 		function productItem(productItemService){
 
-			var template = '<div class="product-item" style="height: {{height}}px;">'+
-			  '<div class="product-image" style="height: {{imageHeight}}px; background-image: url({{product.image_url}});"></div>'+
-			  '<div class="product-text">'+
-			    '<h4 class="product-name">{{product.name}}</h4><span class="product-subname">{{product.subname}}</span>'+
-			    '<div class="color-palette">'+
-			      '<div ng-repeat="color in colors" style="background: {{color.value}};" class="color color"> </div>'+
-			    '</div>'+
-			    '<div class="price">&euro; {{product.final_price_with_tax}}'+
-			    	// '<a href="/#!/products/{{product.entity_id}}">'+
-			        // '<button class="btn btn-primary">DISCOVER</button></a>'+
-			    '</div>'+
-			  '</div>'+
-			'</div>';
-
 			var directive = {
 				restrict: "EA",
 				scope:{
@@ -28,7 +14,7 @@
 					colors: "="
 				},
 				link: link,
-				template: template,
+				templateUrl: "components/productItem.html",
 				replace: true
 			}
 			return directive;
@@ -48,7 +34,7 @@
 				}, true);	
 
 				function getElementDimensions() {
-				    return { 'h': element.height(), 'w': element.width() };
+				    return { 'h': element[0].offsetHeight, 'w': element[0].offsetWidth};
 				};
 			}
 		}

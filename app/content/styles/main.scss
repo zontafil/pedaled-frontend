@@ -201,7 +201,7 @@ form{
 }
 
 
-@for $i from 1 to 20{
+@for $i from 4 to 5{
 	.col-xs-fraction-#{$i}{
 		width: 100%/$i;
 		float: left;
@@ -225,36 +225,109 @@ form{
 		}
 	}
 }
-@for $i from 1 to 20{
-	.col-xs-offset-fraction-#{$i}{
-		margin-left: 100%/$i;
+@for $i from 5 to 6{
+	.col-xs-fraction-#{$i}{
 		width: 100%/$i;
 		float: left;
 	}
 	@media (min-width: 1200px){
-		.col-lg-offset-fraction-#{$i}{
-			margin-left: 100%/$i;
+		.col-lg-fraction-#{$i}{
 			width: 100%/$i;
 			float: left;
 		}
 	}
 	@media (min-width: 992px){
-		.col-md-offset-fraction-#{$i}{
-			margin-left: 100%/$i;
+		.col-md-fraction-#{$i}{
 			width: 100%/$i;
 			float: left;
 		}
 	}
 	@media (min-width: 768px){
-		.col-sm-offset-fraction-#{$i}{
-			margin-left: 100%/$i;
+		.col-sm-fraction-#{$i}{
 			width: 100%/$i;
 			float: left;
 		}
 	}
 }
-@for $i from 1 to 10{
-	@for $j from 1 to 10{
+@for $i from 8 to 9{
+	.col-xs-fraction-#{$i}{
+		width: 100%/$i;
+		float: left;
+	}
+	@media (min-width: 1200px){
+		.col-lg-fraction-#{$i}{
+			width: 100%/$i;
+			float: left;
+		}
+	}
+	@media (min-width: 992px){
+		.col-md-fraction-#{$i}{
+			width: 100%/$i;
+			float: left;
+		}
+	}
+	@media (min-width: 768px){
+		.col-sm-fraction-#{$i}{
+			width: 100%/$i;
+			float: left;
+		}
+	}
+}
+
+
+// @for $i from 1 to 10{
+// 	.col-xs-fraction-#{$i}{
+// 		width: 100%/$i;
+// 		float: left;
+// 	}
+// 	@media (min-width: 1200px){
+// 		.col-lg-fraction-#{$i}{
+// 			width: 100%/$i;
+// 			float: left;
+// 		}
+// 	}
+// 	@media (min-width: 992px){
+// 		.col-md-fraction-#{$i}{
+// 			width: 100%/$i;
+// 			float: left;
+// 		}
+// 	}
+// 	@media (min-width: 768px){
+// 		.col-sm-fraction-#{$i}{
+// 			width: 100%/$i;
+// 			float: left;
+// 		}
+// 	}
+// }
+
+// @for $i from 1 to 10{
+// 	@for $j from 1 to 10{
+// 		.col-xs-fraction-#{$i}-#{$j}{
+// 			width: 100%/$j*$i;
+// 			float: left;
+// 		}
+// 		@media (min-width: 1200px){
+// 			.col-lg-fraction-#{$i}-#{$j}{
+// 				width: 100%/$j*$i;
+// 				float: left;
+// 			}
+// 		}
+// 		@media (min-width: 992px){
+// 			.col-md-fraction-#{$i}-#{$j}{
+// 				width: 100%/$j*$i;
+// 				float: left;
+// 			}
+// 		}
+// 		@media (min-width: 768px){
+// 			.col-sm-fraction-#{$i}-#{$j}{
+// 				width: 100%/$j*$i;
+// 				float: left;
+// 			}
+// 		}
+// 	}
+// }
+@for $i from 2 to 3{
+	@for $j from 3 to 4{
 		.col-xs-fraction-#{$i}-#{$j}{
 			width: 100%/$j*$i;
 			float: left;

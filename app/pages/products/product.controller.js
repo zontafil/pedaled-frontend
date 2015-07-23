@@ -7,7 +7,6 @@
 			'$scope',
 			'$routeParams',
 			'commonData',
-			'lodash',
 			"productModel",
 			"categoryModel",
 			"config",
@@ -16,12 +15,12 @@
 			"$anchorScroll"
 		];
 
-		function Product($scope,$routeParams, commonData, _,productModel,categoryModel, config, $http,$location,$anchorScroll){
+		function Product($scope,$routeParams, commonData,productModel,categoryModel, config, $http,$location,$anchorScroll){
 
 			$scope.product = {};
 			$scope.colors = commonData.colors;
 			$scope.productOptions = {
-				quantity: 0,
+				quantity: 1,
 				otherItemsMenu: 0
 			};
 			$scope.switchOtherItems = switchOtherItems;
@@ -48,11 +47,13 @@
 					if (categories){
 						productModel.loadRelations($scope.product,["category"]);
 					}
-					$scope.product = _.merge(commonData.products[0],$scope.product);
+					// $scope.product = _.merge(commonData.products[0],$scope.product);
+					$scope.product = angular.extend(commonData.products[0],$scope.product);
 					commonData.activeImage.url = $scope.product.image_url;
 
 					buildSlides(0);
 
+					commonData.header.breadcrumbVisible = true;
 					commonData.header.breadcrumb = [
 						{
 							text: "Home",
@@ -115,7 +116,8 @@
 			}
 
 			function buildSlides(sliceNum){
-				$scope.product.slides = _.uniq($scope.product.images);
+				// $scope.product.slides = _.uniq($scope.product.images);
+				$scope.product.slides = $scope.product.images;
 				$scope.product.slides.splice(sliceNum,2);
 			}
 			function switchOtherItems(menu){
@@ -128,7 +130,8 @@
 					otherItems = $scope.relatedItems;
 					$scope.productOptions.otherItemsMenu=1;
 				}
-				$scope.otherItems = _.shuffle(otherItems);
+				// $scope.otherItems = _.shuffle(otherItems);
+				$scope.otherItems = otherItems;
 			}
 			function random(){
 				return 0.5 - Math.random();

@@ -12,20 +12,20 @@
   angular
     .module('app', [
       'ngAnimate',
-      'ngCookies',
-      'ngResource',
+      // 'ngCookies',
+      // 'ngResource',
       'ngRoute',
       'ngSanitize',
-      'ngTouch',
-      'ui.bootstrap',
+      // 'ngTouch',
+      // 'ui.bootstrap',
       'pascalprecht.translate',
       'ngMockE2E',
-      'angular-data.DS',
-      'angular-data.DSCacheFactory',
-      'angularMoment',
-      'ngLodash',
-      'akoenig.deckgrid',
-      'uiGmapgoogle-maps',
+      // 'angular-data.DS',
+      // 'angular-data.DSCacheFactory',
+      // 'angularMoment',
+      // 'ngLodash',
+      // 'akoenig.deckgrid',
+      // 'uiGmapgoogle-maps',
       "js-data"
     ])
 })();

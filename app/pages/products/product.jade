@@ -5,7 +5,7 @@
 				img(ng-src="{{commonData.activeImage.url}}")
 			.second-image.col-md-6
 				img(ng-src="{{commonData.activeImage.url}}")
-		.product-detail.col-md-fraction-3
+		.product-detail.col-md-4
 			.product-header
 				h1 {{product.name}}
 				span {{product.price}} &euro;
@@ -25,9 +25,9 @@
 							div
 								span {{size}}
 					.quantity-selector
-						.quantity-action -
-						.quantity {{productOptions.quantity}}
-						.quantity-action +
+						.quantity-action(ng-click="productOptions.quantity=productOptions.quantity-1") -
+						input(type="number",ng-model="productOptions.quantity") 
+						.quantity-action(ng-click="productOptions.quantity=productOptions.quantity+1") +
 					.add-to-cart.row
 						button.btn Add to Cart
 					.comment(ng-bind-html="product.comment")

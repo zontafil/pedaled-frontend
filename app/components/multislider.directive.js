@@ -42,18 +42,13 @@
 			}
 
 			function link(scope,element,attrs){
-				scope.slideLength = element.width()/scope.items;
+				// scope.slideLength = element.width()/scope.items;
 				scope.element = element;
 				scope.items = parseInt(scope.items);
 				scope.slidesPages = [];
 				scope.slideLeft = slideLeft;
 				scope.slideRight = slideRight;
 				scope.getElementDimensions = getElementDimensions;
-
-
-				scope.$watch("product",function(newv,oldv){
-					// debugger
-				})
 
 				initialize();
 
@@ -108,7 +103,7 @@
 				}
 
 				function getElementDimensions() {
-				    return { 'h': element.height(), 'w': element.width() };
+					return { 'h': element[0].offsetHeight, 'w': element[0].offsetWidth};
 				};
 
 

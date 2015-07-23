@@ -1,0 +1,9 @@
+.product-item(style='height: {{height}}px;')
+  .product-image(ng-style='{"height": imageHeight+"px", "background-image": "url("+product.image_url+")"}')
+  .product-text
+    h4.product-name {{product.name}}
+    span.product-subname {{product.subname}}
+    .color-palette
+      .color.color(ng-repeat='color in colors', style='background: {{color.value}};')  
+    .price
+      | € {{product.final_price_with_tax}}

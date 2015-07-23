@@ -7,23 +7,13 @@
 
 		function categoryItem(){
 
-			var template='<div class="category-item col-md-3" style="height: {{height}}px">'+
-			  '<div class="category-image" style="height: {{imageHeight}}px; background-image: url({{category.image_url}});">'+
-			    '<h3 class="category-name">{{category.display_name}}</h3>'+
-			  '</div>'+
-			  '<div class="category-bottom-bar">'+
-			    '<p class="category-description">{{category.description}}</p>'+
-			    '<div class="category-action"><a href="/#!/category/{{category.name}}">Shop All</a></div>'+
-			  '</div>'+
-			'</div>';
-
 			var directive = {
 				restrict: "EA",
 				scope:{
 					category: "="
 				},
 				link: link,
-				template: template,
+				templateUrl: "components/categoryItem.html",
 				replace: true
 			}
 			return directive;
@@ -40,7 +30,7 @@
 				}, true);	
 
 				function getElementDimensions() {
-				    return { 'h': element.height(), 'w': element.width() };
+					return { 'h': element[0].offsetHeight, 'w': element[0].offsetWidth};
 				};
 			}
 
