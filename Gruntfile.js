@@ -193,6 +193,13 @@ module.exports = function (grunt) {
           files: [ 
             {
                 cwd: "app/",
+                src: "index.jade",
+                dest: ".tmp/",
+                expand: true,
+                ext: ".html"
+            },
+            {
+                cwd: "app/",
                 src: "*/{,*/}*.jade",
                 dest: ".tmp/",
                 expand: true,
@@ -482,7 +489,6 @@ module.exports = function (grunt) {
       }
     }
   });
-
 
   grunt.registerTask('serve', 'Compile then start a connect web server', function (target) {
     if (target === 'dist') {
