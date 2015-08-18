@@ -1,9 +1,9 @@
 #product-page
 	.product-content.row
 		.active-images.col-md-fraction-2-3
-			.first-image.col-md-6
+			.first-image.col-md-12
 				img(ng-src="{{commonData.activeImage.url}}")
-			.second-image.col-md-6
+			//- .second-image.col-md-6
 				img(ng-src="{{commonData.activeImage.url}}")
 		.product-detail.col-md-4
 			.product-header
@@ -11,7 +11,7 @@
 				span {{product.price}} &euro;
 			#productdescription.product-description 
 				.description-title why we design it
-				span{{product.description}}
+				span(ng-bind-html="product.description")
 			.product-actions
 				ul.product-features
 					li(ng-repeat="feature in product.features") - {{feature}}
@@ -25,14 +25,14 @@
 							div
 								span {{size}}
 					.quantity-selector
-						.quantity-action(ng-click="productOptions.quantity=productOptions.quantity-1") -
+						input.quantity-action(type="submit", value="-", ng-click="productOptions.quantity=productOptions.quantity-1")
 						input(type="number",ng-model="productOptions.quantity") 
-						.quantity-action(ng-click="productOptions.quantity=productOptions.quantity+1") +
+						input.quantity-action(type="submit",value="+", ng-click="productOptions.quantity=productOptions.quantity+1")
 					.add-to-cart.row
 						button.btn Add to Cart
 					.comment(ng-bind-html="product.comment")
 			//- .product-actions-container 
-	.product-carousel.col-md-8(ng-if="product.slides.length",multi-slider,active-image="commonData.activeImage",slides="product.slides",items="6",height-fraction="6",height="230")
+	.product-carousel.col-md-8(ng-if="product.slides.length",multi-slider,active-image="commonData.activeImage",ratio="1",slides="product.slides",items="6",height-fraction="6",height="230")
 	.product-additional.col-md-4
 		.row.product-icons
 			i(ng-repeat="type in commonData.types" class="type {{type.icon}}")

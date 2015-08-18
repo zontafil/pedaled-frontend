@@ -5,14 +5,15 @@
         .module('app')
         .run(mockBackend);
 
-    mockBackend.$inject = ['$httpBackend','testData','config'];
+    mockBackend.$inject = ['$httpBackend','testData','config',"utils"];
 
-    function mockBackend($httpBackend,testData,config){
+    function mockBackend($httpBackend,testData,config,utils){
         // PRODUCTS AND CATEGORIES
             var productRegexp = new RegExp(/rest\/products\/([0-9]+)/);
            $httpBackend.whenGET(productRegexp).respond(function(method,url,data){
                 var id = url.match(productRegexp)[1];
-               return [200,testData.products[id],{}];
+                var products = testData.products;
+               return [200,utils.indexBy(products,"id")[id],{}];
            })
            $httpBackend.whenGET(/rest\/products/).respond(function(method,url,data){
                return [200,testData.products,{}];

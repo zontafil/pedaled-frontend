@@ -15,7 +15,7 @@
 			function indexBy(arr,key){
 				var ret = {};
 				arr.forEach(function(item){
-					if (item[key]) ret[key] = item;
+					if (item[key]) ret[item[key]] = item;
 				})
 				return ret;
 			}

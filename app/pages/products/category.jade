@@ -3,6 +3,6 @@
 		img(src="/content/images_api/products/front.jpg")
 		.cover-title.vertical-align
 			h1 {{category.name}}
-			h2 {{category.short_description}}
+			h2 {{category.meta_description}}
 	.products-list.row
 		product-item.col-md-3(ng-click="openProduct(product)",colors="colors",ng-repeat="product in category.products",product="product")

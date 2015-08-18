@@ -103,10 +103,10 @@ $description-width: 350px;
 			right: 0px;
 			top: 0px;
 			bottom: 0px;
-			overflow: hidden;
+			// overflow: hidden;
 			display: flex;
 			flex-direction: column;
-			width: 350px;
+			max-width: 400px;
 			right: 40px;
 				.product-header{
 					margin: auto;
@@ -117,13 +117,14 @@ $description-width: 350px;
 					font-family: $font-headers;
 					font-size: 16px;
 					font-weight: bold;
-					width: 300px;
+					width: 100%;
 					h1{
 						font-size: 16px;
 						text-transform: uppercase;
 						display: inline-block;
 						font-weight: bold;
 						letter-spacing: 1px;
+						margin-top: 22px;
 					}
 					span{
 						position: absolute;
@@ -269,6 +270,7 @@ $description-width: 350px;
 					}
 				}
 				.quantity-selector{
+					margin-top: 10px;
 					> div{
 						width: 30px;
 						height: 30px;
@@ -288,6 +290,8 @@ $description-width: 350px;
 						height: 30px;
 						border: 1px solid black;
 						text-align: center;
+						background: transparent;
+						margin: 3px;
 					}
 					.quantity-action:hover{
 						cursor: pointer;

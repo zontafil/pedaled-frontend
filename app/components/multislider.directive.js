@@ -15,23 +15,14 @@
 					activeImage: '=',
 					items: '@',
 					height: '@',
-					heightFraction: '@'
+					heightFraction: '@',
+					ratio: "@"
 				},
 				link: link,
 				restrict: 'EA',
 				replace: true,
 				controller: Controller,
-				template: '<div class="multi-carousel row" style="height: {{carouselHeight}}px;">'+
-					'<div class="control left-control" ng-click="slideLeft()" style="width:{{slideLength}}px;"><i class="icon-icon_freccia"/></div>'+
-					'<div class="control right-control" ng-click="slideRight()" style="width:{{slideLength}}px;"><i class="icon-icon_freccia"/></div>'+
-					'<div class="carousel-content">'+
-						'<div class="page current" ng-repeat="page in slidesPages">'+
-							'<div ng-click="activeImage.url = slide.image" style="width:{{slideLength}}px;" class="slide" ng-repeat="slide in page">'+
-								'<img ng-src="{{slide.image}}">'+
-							'</div>'+
-						'</div>'+
-					'</div>'+
-					'</div>'
+				templateUrl: "components/multislider.html"
 			};
 
 			function Controller($scope){
@@ -42,7 +33,6 @@
 			}
 
 			function link(scope,element,attrs){
-				// scope.slideLength = element.width()/scope.items;
 				scope.element = element;
 				scope.items = parseInt(scope.items);
 				scope.slidesPages = [];
@@ -57,6 +47,7 @@
 
 					scope.$watch(scope.getElementDimensions, function (newValue, oldValue) {
 						scope.slideLength = newValue.w/scope.items;
+						scope.slideHeight = newValue.w/scope.items/parseInt(scope.ratio);
 						scope.carouselHeight = (scope.heightFraction) ? newValue.w/scope.heightFraction : scope.height;
 					}, true);
 				}

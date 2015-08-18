@@ -3,9 +3,9 @@
 		.module('app')
 		.controller('Story',Story);
 
-		Story.$inject = ['$scope','commonData','$routeParams','lodash',"$anchorScroll"];
+		Story.$inject = ['$scope','commonData','$routeParams','utils',"$anchorScroll"];
 
-		function Story($scope,commonData,$routeParams,_,$anchorScroll){
+		function Story($scope,commonData,$routeParams,utils,$anchorScroll){
 			initialize();
 
 			function initialize(){
@@ -15,7 +15,7 @@
 				commonData.header.filterBarVisible = false;
 
 				var stories = commonData.stories;
-				var storiesObj = _.indexBy(stories,'id');
+				var storiesObj = utils.indexBy(stories,'id');
 				$scope.story = storiesObj[id];
 
 				commonData.header.breadcrumbVisible = true;	

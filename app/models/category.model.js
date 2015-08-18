@@ -10,11 +10,13 @@
             return DS.defineResource({
                 name: 'category',
                 endpoint: "categories",
-                idAttribute: "entity_id",
+                idAttribute: "id",
                 relations:{
-                    product:{
-                        localField: "products",
-                        foreignKey: "categoryId"
+                    hasMany:{
+                        product:{
+                            localField: "products",
+                            foreignKey: "categoryId"
+                        }
                     }
                 },
                 methods:{
@@ -23,7 +25,9 @@
                         var categoryProducts = [];
                         var products = DS.getAll("product");
                         products.forEach(function(product){
-                            if (product.categoryId==parseInt(category.entity_id)) categoryProducts.push(product);
+                            if (product.categories) product.categories.forEach(function(cat){
+                                if (cat==category.id) categoryProducts.push(product);
+                            })
                         })
                         this.products = categoryProducts;
                     }

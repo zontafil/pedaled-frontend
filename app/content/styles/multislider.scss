@@ -4,11 +4,8 @@
 	padding: 0px;
 	// width: 100%;
 	.slide{
-		// float: left;
-		img{
-			width: 100%;
-		}
-		img:hover{
+		background-size: cover;
+		&:hover{
 			cursor: pointer;
 		}
 	}

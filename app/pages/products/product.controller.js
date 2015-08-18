@@ -44,34 +44,16 @@
 					}
 				})
 				.then(function(categories){
-					if (categories){
-						productModel.loadRelations($scope.product,["category"]);
-					}
+					$scope.product.loadCategories();
 					// $scope.product = _.merge(commonData.products[0],$scope.product);
 					$scope.product = angular.extend(commonData.products[0],$scope.product);
-					commonData.activeImage.url = $scope.product.image_url;
+					commonData.activeImage.url = $scope.product.gallery[0];
 
 					buildSlides(0);
-
-					commonData.header.breadcrumbVisible = true;
-					commonData.header.breadcrumb = [
-						{
-							text: "Home",
-							link:"/#!/"
-						},
-						{
-							text: "Shop",
-							link: "/#!/products/"
-						},
-						{
-							text: $scope.product.category.name,
-							link: "/#!/category/"+$scope.product.category.name
-						},
-						{
-							text: $scope.product.name,
-							link: ""
-						}
-					];	
+					buildBreadcrumb();
+				})
+				.catch(function(err){
+					throw new Error(err);
 				})
 
 				productModel.findAll()
@@ -82,43 +64,39 @@
 					switchOtherItems(0);
 				})
 
-					// if (!!$scope.product){
+			}
 
-					// 	$http.get(config.API.basePath+"products")
-					// 	.then(function(a,b,c){
-					// 		if (a.status==200){
-					// 			$scope.products = [];
-					// 			Object.keys(a.data).forEach(function(i){
-					// 				$scope.products.push(a.data[i]);
-					// 			})
-					// 			$scope.product.complementaryItems = $scope.products;
-					// 			$scope.product.relatedItems = $scope.products;
-					// 			switchOtherItems(0);								
-					// 		}
-					// 	})
-					// }
-
-					// var typesObj = _.indexBy(commonData.types,'id');
-
-					// //populate products
-					// commonData.products.forEach(function(product){
-					// 	var populatedTypes = [];
-					// 	if (!!product.types) product.types.forEach(function(type){
-					// 		populatedTypes.push(typesObj[type]);
-					// 	});
-					// 	product.types = populatedTypes;
-					// });
-
-
-				// })
-
+			function buildBreadcrumb(){
+				commonData.header.breadcrumbVisible = true;
+				commonData.header.breadcrumb = [
+					{
+						text: "Home",
+						link:"/#!/"
+					},
+					{
+						text: "Shop",
+						link: "/#!/products/"
+					}
+				];
+				if ($scope.product.categories.length) commonData.header.breadcrumb.push(
+					{
+						text: $scope.product.categories[0].name,
+						link: "/#!/category/"+$scope.product.categories[0].name
+					}
+				);
+				commonData.header.breadcrumb.push(
+					{
+						text: $scope.product.name,
+						link: ""
+					}
+				);
 
 			}
 
 			function buildSlides(sliceNum){
 				// $scope.product.slides = _.uniq($scope.product.images);
-				$scope.product.slides = $scope.product.images;
-				$scope.product.slides.splice(sliceNum,2);
+				$scope.product.slides = $scope.product.gallery;
+				// $scope.product.slides.splice(sliceNum,1);
 			}
 			function switchOtherItems(menu){
 				var otherItems = [];
@@ -139,7 +117,7 @@
 
 			function openProduct(product){
 				if (product){
-					$location.path("/products/"+product.entity_id);
+					$location.path("/products/"+product[productModel.idAttribute]);
 				}
 			}
 
