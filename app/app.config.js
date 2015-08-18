@@ -19,6 +19,9 @@
         },
         carousel:{
           interval: 10000
+        },
+        popover:{
+          popoverTimes: 2
         }
     }
 

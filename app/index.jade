@@ -36,10 +36,11 @@ html.no-js
     link(rel='stylesheet', href='styles/storefinder.css')
     link(rel='stylesheet', href='styles/breadcrumb.css')
     link(rel='stylesheet', href='styles/filterbar.css')
+    link(rel='stylesheet', href='styles/popover.css')
     //- endbuild
 
 
-  body(ng-app='app', class='{{getBodyClass()}}', ng-controller='Body', ng-strict-di='')
+  body(ng-app='app', class='{{getBodyClass()}}', ng-controller='Body', ng-strict-di)
     //-if lt IE 7
       p.browsehappy
         | You are using an 
@@ -52,6 +53,7 @@ html.no-js
     //- ******
     //- SITE CONTENT
     //- ******
+    #popover(popover,_ng-if="siteLoadCounter<=popoverTimes",closed="popoverClosed",ng-class="{'active':!popoverClosed}")
     #header(detect-scrolled='', shrinked='commonData.header.shrinked', top='200', ng-include="'layout/header.html'", ng-controller='Header')
     #container(ng-view='')
     #footer(ng-include="'layout/footer.html'", ng-controller='Footer')
@@ -129,6 +131,7 @@ html.no-js
     script(src='components/categoryItem.directive.js')
     script(src='components/breadcrumb.directive.js')
     script(src='components/filterbar.directive.js')
+    script(src='components/popover.directive.js')
     //- ADDITIONAL SCRIPTS TO BE INJECTED BY grunt-sails-linker
     //- SCRIPTS
     script(src='mock/mockbackend.js')

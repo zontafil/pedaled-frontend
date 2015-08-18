@@ -7,7 +7,7 @@
 
 
 #header{
-@include scrollbars(.5em, #333);
+	@include scrollbars(.5em, #333);
 	position: fixed;
 	top: 0px;
 	left: 0px;
@@ -519,20 +519,6 @@
 	.main-menu{
 		height: 0px;
 		overflow: hidden;
-
-		.logo{
-			// width: 0px;
-			// height: 0px;
-		}
-		// .menu-item{
-		// 	// transform: translate(0px,-100px);
-		// 	// transform: translate(0px,-40px);
-		// 	height: 40px;
-		// 	color: white;
-		// 	a{
-		// 		color: white;
-		// 	}
-		// }
 	}
 	#submenu{
 		top: 40px;
