@@ -80,28 +80,8 @@
 				letter-spacing: 1px;
 			}
 		}
-		.currency-icon-container{
-			border-radius: 100%;
-			border: 1px solid black;
-			overflow: hidden;
-			width: 25px;
-			height: 25px;
-			border-color: #878787;
-			.currency-icon-inner-container{
-				width: 17px;
-				height: 17px;
-				overflow: hidden;
-				border-radius: 100%;
-				position: relative;
-				top: 3px;
-				left: 3px;
-				i{
-					font-size: 19px;
-					position: relative;
-					left: -4px;
-					font-size: 19px;
-				}
-			}
+		.currency-icon-container .currency-icon-inner-container i{
+			font-size: 19px;
 		}
 	}
 
@@ -522,5 +502,175 @@
 	}
 	#submenu{
 		top: 40px;
+	}
+}
+#mobile-navbar{
+	display: none;
+}
+
+// MOBILE VERSION
+@media (max-width: 767px){
+	#header .navbar{
+		display: none;
+	}
+	#mobile-navbar{
+		display: block;
+
+		.upper-black-bar{
+			height: 50px;
+			background-color: $upper-black-bar;
+			padding-left: 20px;
+			padding-right: 10px;
+
+			.menu-content-container{
+				height: 0px;
+				overflow: hidden;
+				width: 100%;
+			    position: absolute;
+			    left: 0px;
+			    transition: height $animation-time;
+				&.active{
+					height: 500px;
+				}
+			}
+
+			.menu-content{
+				width: 100%;
+				left: 0px;
+				background-color: $upper-black-bar;
+				text-align: center;
+				padding: 20px;
+				padding-left: 0px;
+				padding-right: 0px;
+
+
+				.option-icons{
+					> *{
+						display: inline-block;
+						margin: auto 1px;
+						color: white;
+						vertical-align: middle;
+					}
+					i{
+						font-size: 36px;
+					}
+					.currency-icon-container{
+					    border: 2px solid white;
+						margin-right: 7px;
+						width: 36px;
+						height: 36px;
+						.currency-icon-inner-container{
+							width: 24px;
+							height: 24px;
+							top: 4px;
+							left: 4px;
+							i{
+								left: -10px;
+							    font-size: 33px;
+							}
+						}
+					}
+
+				}
+
+				.menu-item{
+					display: block;
+					width: 100%;
+					height: 80px;
+					background-color: transparent;
+					text-align: center;
+					color: white;
+					text-align: center;
+					width: 200%;
+					position: relative;
+					border: 1px solid #333;
+					border-left: none;
+					border-right: none;
+					border-top: none;
+					.menu-item-name{
+						position: absolute;
+						height: 20px;
+						color: white;
+						top: 50%;
+						// z-index: 9999;
+						display: block;
+						left: 25%;
+						transform: translate(-50%,-50%);
+					}
+					select{
+						z-index: 9999;
+						position: relative;
+						width: 100%;
+					    height: 100%;
+					    color: $upper-black-bar;
+					    color: transparent;
+					    opacity: 0;
+					    background-color: transparent;
+					}
+					a{
+						width: 100%;
+						height: 100%;
+						display: block;
+						z-index: 99999;
+						position: relative;
+					}
+				}
+				.social-icons{
+					color: white;
+					width: 160px;
+					margin: auto;
+					padding-top: 20px;
+					> *{
+						padding-left: 5px;
+						padding-right: 5px;
+					}
+					i{
+						font-size: 28px;
+						opacity: 0.7;
+					}
+				}
+			}
+
+			> *{
+				float: left;
+			}
+
+			.small-logo{
+				height: 100%;
+				img{
+					height: 100%;
+				}
+			}
+			.icon-menu{
+				color: white;
+				font-size: 33px;
+				line-height: 50px;
+			}
+		}
+	}
+}
+
+
+#header .currency-icon-container, #mobile-navbar .currency-icon-container{
+	border-radius: 100%;
+	border: 1px solid black;
+	overflow: hidden;
+	width: 25px;
+	height: 25px;
+	border-color: #878787;
+	.currency-icon-inner-container{
+		width: 17px;
+		height: 17px;
+		overflow: hidden;
+		border-radius: 100%;
+		position: relative;
+		top: 3px;
+		left: 3px;
+		i{
+			font-size: 19px;
+			position: relative;
+			left: -4px;
+			font-size: 19px;
+		}
 	}
 }

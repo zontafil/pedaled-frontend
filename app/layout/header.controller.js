@@ -3,15 +3,17 @@
         .module('app')
         .controller('Header',Header);
 
-        Header.$inject = ['$scope','commonData'];
+        Header.$inject = ['$scope','commonData',"$location","utils"];
 
-        function Header($scope,commonData){
+        function Header($scope,commonData,$location,utils){
 
             $scope.commonData = commonData;
         	$scope.toggleMenu = toggleMenu;
             $scope.menuActive = {};
             $scope.customMessage = commonData.customMessage;
             $scope.setActiveCurrency = setActiveCurrency;
+            $scope.mobileMenuActive = commonData.mobileMenuActive;
+            $scope.selectChange = selectChange;
 
             $scope.currencies = [
                 {
@@ -140,7 +142,7 @@
                         {
                             type: 'categoryList',
                             icon: 'icon-icon_water_proof',
-                            name: '',
+                            name: 'Water Proof',
                             links:[
                                 { name:'Water Proof', href: '/#!/products'},
                                 { name:'Discovery Shell', href: '/#!/products'},
@@ -155,7 +157,7 @@
                         {
                             type: 'categoryList',
                             icon: 'icon-icon_windproof',
-                            name: '',
+                            name: 'Wind Proof',
                             links:[
                                 { name:'Wind Proof', href: '/#!/products'},
                                 { name:'Kaido', href: '/#!/products'},
@@ -166,7 +168,7 @@
                         {
                             type: 'categoryList',
                             icon: 'icon-icon_water_resistent',
-                            name: '',
+                            name: 'Water Resistant',
                             links:[
                                 { name:'Water Resistant', href: '/#!/products'},
                                 { name:'Winter Hat', href: '/#!/products'},
@@ -176,7 +178,7 @@
                         {
                             type: 'categoryList',
                             icon: 'icon-icon_dry_fast',
-                            name: '',
+                            name: 'Dry Fast',
                             links:[
                                 { name:'Dry Fast', href: '/#!/products'},
                                 { name:'Winter Boots', href: '/#!/products'},
@@ -187,7 +189,7 @@
                         {
                             type: 'categoryList',
                             icon: 'icon-icon_thermo_regolation',
-                            name: '',
+                            name: 'Thermo Regulation',
                             links:[
                                 { name:'Thermo Regulation', href: '/#!/products'},
                                 { name:'RHC Crit', href: '/#!/products'},
@@ -295,18 +297,19 @@
 
         	function initialize(){
                 commonData.breadcrumb = [];
-
                 $scope.activeCurrency = $scope.currencies[0];
-
         	}
+
+            function selectChange(link){
+                window.location.href = link;
+            }
             function setActiveCurrency(currency){
                 if (currency){
                     $scope.activeCurrency = currency;
                 }
             }
             function toggleMenu(menu){
-            	// console.log('asd')
-            	if (!!menu){
+            	if (menu){
                    var visible = (($scope.menuActive.name!=menu.name) || (!commonData.header.menuVisible));
                    $scope.menuActive = menu;
                    commonData.header.menuVisible = visible;

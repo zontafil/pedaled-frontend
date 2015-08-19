@@ -7,6 +7,7 @@
 
         function commonData(){
             var service = {
+                mobileMenuActive: false,
                 activeImage: {
                     url: ""
                 },
