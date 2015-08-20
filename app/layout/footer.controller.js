@@ -9,6 +9,11 @@
 
         	$scope.footerColumnClasses = "col-md-fraction-8 col-xs-12";
         	$scope.footerColumns = getFooterColumns();
+        	$scope.selectChange = selectChange;
+
+        	function selectChange(link){
+        		if (link) window.location.href = link;
+        	}
 
         	function getFooterColumns(){
         		return [
@@ -17,7 +22,7 @@
 						items:[
 							{	
 								name: "New Arrivals",
-								link:"",
+								link:"/#!/products",
 							},
 							{		
 								name: "Hats & Caps",
@@ -85,9 +90,40 @@
 						]
 					},	
 					{	
-						title: "Store Finder",
+						title: "Pages",
 						items:[
-
+							{
+								name: "Products",
+								link: "/#!/products"
+							},
+							{
+								name: "Stories",
+								link: "/#!/stories"
+							},
+							{
+								name: "FAQ",
+								link: "/#!/faq"
+							},
+							{
+								name: "Work",
+								link: "/#!/work"
+							},
+							{
+								name: "Account",
+								link: "/#!/account"
+							},
+							{
+								name: "Contact",
+								link: "/#!/contact"
+							},
+							{
+								name: "Instagram",
+								link: "/#!/instagram"
+							},
+							{
+								name: "Store Finder",
+								link: "/#!/storefinder"
+							}
 						]
 					},	
 					{	
