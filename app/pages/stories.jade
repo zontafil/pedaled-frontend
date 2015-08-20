@@ -1,12 +1,12 @@
 #stories-page
 	//- .black-bar.center
 		span.title Stories
-	.cover-image
+	.cover-image(ng-style="{'background-image':'url(\"/content/images_api/stories/front.jpg\")'}")
 		img(src="/content/images_api/stories/front.jpg")
 		.cover-title.vertical-align
 			| "We make the garments.<br> You decide how to Live and Ride with them."
 	.stories-list.row
-		.col-md-4.story(ng-repeat="story in stories")
+		.col-md-4.story.col-xs-12(ng-repeat="story in stories")
 			img(ng-src="{{story.image}}")
 			.story-text
 				.title {{story.title}}

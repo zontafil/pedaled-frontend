@@ -1,6 +1,6 @@
 #story-page
-	.cover-image
-		img(src="/content/images/story/front.jpg")
+	.cover-image(ng-style="{'background-image':'url(\"/content/images_api/story/front.jpg\")'}")
+		img(src="/content/images_api/story/front.jpg")
 	.story-content
 		.title {{story.title}}
 		.authors(ng-bind-html="story.authors")

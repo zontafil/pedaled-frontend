@@ -6,6 +6,7 @@
 
 #stories-page{
 	padding-top: 40px;
+	overflow: hidden;
 	.breadcrumb{
 		top: 40px;
 		position: fixed;
@@ -71,4 +72,32 @@
 
 body.stories{
 	background: white;
+}
+
+@media (min-width: 768px){
+	#stories-page{
+		.cover-image{
+			background: none !important;
+		}
+	}
+}
+
+
+@media (max-width: 767px){
+	#stories-page{
+		padding-top: 0px;
+		.stories-list{
+			.story{
+				width: 100%;
+				margin-bottom: 40px;
+			}
+		}
+		.cover-image{
+			height: 200px;
+			background-size: cover;
+			img{
+				display: none;
+			}
+		}
+	}
 }
