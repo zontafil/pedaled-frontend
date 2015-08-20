@@ -14,9 +14,8 @@
 					slides: '=',
 					activeImage: '=',
 					items: '@',
-					height: '@',
-					heightFraction: '@',
-					ratio: "@"
+					ratio: "@",
+					height: "@"
 				},
 				link: link,
 				restrict: 'EA',
@@ -35,6 +34,7 @@
 			function link(scope,element,attrs){
 				scope.element = element;
 				scope.items = parseInt(scope.items);
+				scope.ratio = parseInt(scope.ratio);
 				scope.slidesPages = [];
 				scope.slideLeft = slideLeft;
 				scope.slideRight = slideRight;
@@ -47,8 +47,8 @@
 
 					scope.$watch(scope.getElementDimensions, function (newValue, oldValue) {
 						scope.slideLength = newValue.w/scope.items;
-						scope.slideHeight = newValue.w/scope.items/parseInt(scope.ratio);
-						scope.carouselHeight = (scope.heightFraction) ? newValue.w/scope.heightFraction : scope.height;
+						scope.slideHeight = newValue.w/scope.items/scope.ratio;
+						scope.carouselHeight = (scope.ratio) ? newValue.w/scope.items/scope.ratio : scope.height;
 					}, true);
 				}
 

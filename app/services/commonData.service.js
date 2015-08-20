@@ -7,6 +7,7 @@
 
         function commonData(){
             var service = {
+                viewPort: "MD",
                 mobileMenuActive: false,
                 activeImage: {
                     url: ""

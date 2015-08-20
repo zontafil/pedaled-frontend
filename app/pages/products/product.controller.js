@@ -27,6 +27,7 @@
 			$scope.random = random;
 			$scope.commonData = commonData;
 			$scope.openProduct = openProduct;
+			$scope.carouselItemsNumber = 6;
 			commonData.header.shrinked = true;
 			commonData.header.filterBarVisible = false;
 

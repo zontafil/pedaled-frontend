@@ -17,7 +17,7 @@
 		position: absolute;
 		height: 100%;
 		width: 100px;
-		z-index: 9999;
+		z-index: 99;
 		&.left-control{
 			background-color: rgba(255,255,255,0.5);
 			left: 0px;
@@ -86,6 +86,50 @@
 		&.current.ng-enter{
 			left: 1000px;
 			transition: left 0.5s;
+		}
+	}
+}
+
+
+@media (max-width: 767px){
+	$animation-offset: 768px;
+	.multi-carousel{
+		&.left .page{
+			&.current.ng-leave-active{
+				left: $animation-offset;
+			}
+			&.current.ng-enter{
+				left: -$animation-offset;
+			}
+		}
+		&.right .page{
+			&.current.ng-leave-active{
+				left: -$animation-offset;
+			}
+			&.current.ng-enter{
+				left: $animation-offset;
+			}
+		}
+	}
+}
+@media (max-width: 400px){
+	$animation-offset: 401px;
+	.multi-carousel{
+		&.left .page{
+			&.current.ng-leave-active{
+				left: $animation-offset;
+			}
+			&.current.ng-enter{
+				left: -$animation-offset;
+			}
+		}
+		&.right .page{
+			&.current.ng-leave-active{
+				left: -$animation-offset;
+			}
+			&.current.ng-enter{
+				left: $animation-offset;
+			}
 		}
 	}
 }

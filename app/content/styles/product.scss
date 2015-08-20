@@ -27,6 +27,7 @@ $description-width: 350px;
 #product-page{
 	@include scrollbars(.5em, #bbb);
 	padding-top: 40px;
+	overflow: hidden;
 
 	.breadcrumb{
 		position: fixed;
@@ -365,6 +366,75 @@ $description-width: 350px;
 					cursor: pointer;
 				}
 			}			
+		}
+	}
+}
+
+@media (max-width: 767px){
+	#product-page{
+		padding-top: 0px;
+
+		.product-content{
+			margin-bottom: 0px;
+			.product-detail{
+				position: static;
+				.product-header{
+					h1{
+						margin-top: 10px;
+						margin-bottom: 5px;
+					}
+					span{
+						position: static;
+						display: block;
+						font-size: 15px;
+						opacity: 0.8;
+						margin-bottom: 5px;
+					}
+				}
+				.product-description{
+					width: 100%;
+				}
+				.product-actions{
+					.product-features{
+						width: 100%;
+					}
+				}
+			}
+			.active-images > div{
+				img{
+					width: 400px;
+					margin-left: calc(50% - 200px);
+				}
+			}
+		}
+
+		.product-additional{
+			background-color: white;
+			border-top: 1px solid #ddd;
+			padding-bottom: 50px;
+			border-bottom: 1px solid black;
+		}
+
+		.other-items{
+			.other-items-bar{
+				margin-top: 0px;
+			}
+			.other-items-bar > div{
+				font-size: 12px;
+				padding: 0px;
+			}
+			.product-item{
+				width: 70% !important;
+				height: auto !important;
+				margin: auto;
+			}
+			.products-list{
+				padding-bottom: 50px;
+			}
+		}
+
+		.products-list{
+			margin-top: 0px;
 		}
 	}
 }

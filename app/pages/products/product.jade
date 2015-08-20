@@ -5,6 +5,7 @@
 				img(ng-src="{{commonData.activeImage.url}}")
 			//- .second-image.col-md-6
 				img(ng-src="{{commonData.activeImage.url}}")
+		.product-carousel.col-md-12(ng-if="product.slides.length && commonData.viewPort=='XS'",multi-slider,active-image="commonData.activeImage",ratio="1",slides="product.slides",items="4")
 		.product-detail.col-md-4
 			.product-header
 				h1 {{product.name}}
@@ -17,11 +18,11 @@
 					li(ng-repeat="feature in product.features") - {{feature}}
 				div.product-buttons.visible
 					.color-palette.row
-						.color.col-md-2(ng-repeat="color in product.colors")
+						.color.col-xs-2(ng-repeat="color in product.colors")
 							div(style="background:{{color.value}};color:{{color.text}};")
 								//- span{{color.name}}
 					.sizes-list.row
-						.size.col-md-2(ng-repeat="size in product.sizes")
+						.size.col-xs-2(ng-repeat="size in product.sizes")
 							div
 								span {{size}}
 					.quantity-selector
@@ -32,7 +33,7 @@
 						button.btn Add to Cart
 					.comment(ng-bind-html="product.comment")
 			//- .product-actions-container 
-	.product-carousel.col-md-8(ng-if="product.slides.length",multi-slider,active-image="commonData.activeImage",ratio="1",slides="product.slides",items="6",height-fraction="6",height="230")
+	.product-carousel.col-md-8(ng-if="product.slides.length && commonData.viewPort=='MD'",multi-slider,active-image="commonData.activeImage",ratio="1",slides="product.slides",items="6")
 	.product-additional.col-md-4
 		.row.product-icons
 			i(ng-repeat="type in commonData.types" class="type {{type.icon}}")
@@ -47,4 +48,5 @@
 			.col-xs-6(ng-class="{'active':productOptions.otherItemsMenu==0}",ng-click="switchOtherItems(0)") Complete the look with...
 			.col-xs-6(ng-class="{'active':productOptions.otherItemsMenu==1}",ng-click="switchOtherItems(1)") Or wear with...
 		.products-list.row
-			product-item.col-md-3(ng-click="openProduct(product)",ng-repeat="product in otherItems",product="product",colors="colors")
+			product-item.col-md-3(ng-hide="$index>3 && commonData.viewPort=='XS'", ng-click="openProduct(product)",ng-repeat="product in otherItems",product="product",colors="colors")
+		.row
