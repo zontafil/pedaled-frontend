@@ -63,7 +63,7 @@
 
 			function openProduct(product){
 				if (product){
-					$location.path("/products/"+product.entity_id);
+					$location.path("/products/"+product[productModel.idAttribute]);
 				}
 			}
 		}
