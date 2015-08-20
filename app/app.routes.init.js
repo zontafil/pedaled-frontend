@@ -3,11 +3,14 @@
 	.module("app")
 	.run(routesInit);
 
-	routesInit.$inject = ["$rootScope","commonData"];
+	routesInit.$inject = ["$rootScope","commonData","$anchorScroll"];
 
-	function routesInit($rootScope,commonData){
+	function routesInit($rootScope,commonData,$anchorScroll){
 		$rootScope.$on('$routeChangeStart', function (event, next) {
-			if (next) commonData.mobileMenuActive = false;
+			if (next) {
+				commonData.mobileMenuActive = false;
+				$anchorScroll();
+			}
 		});
 	}
 })();
