@@ -99,6 +99,10 @@ div.category{
 	margin-bottom: 20px;
 	padding-bottom: 20px;
 	border-bottom: 1px dotted #999;
+
+	.before-cat-hidden,.after-cat-hidden{
+		display: none;
+	}
 }
 
 .product-item{
@@ -163,6 +167,27 @@ div.category{
 			letter-spacing: 1px;
 			a{
 				color: inherit;
+			}
+		}
+	}
+}
+
+
+// MOBILE VERSION
+@media (max-width: 767px){
+	#products-page{
+		padding-top: 0px;
+		margin-top: -10px;
+		.category{
+			border-bottom: none;
+			.category-item{
+				padding: 0px;
+			}
+			.after-cat-hidden{
+				display: block;
+			}
+			.before-cat{
+				display: none;
 			}
 		}
 	}
