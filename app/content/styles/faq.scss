@@ -6,21 +6,26 @@
 #faq-page{
 	padding-top: 40px;
 	.content{
+		flex-flow: row wrap;
+		display: flex;
+		.box:first-child{
+			margin-left: -1px;
+		}
 		.box{
-			padding: 150px 50px;
+			// padding: 150px 50px;
 			text-align: center;
 			font-family: $font-captions;
 			font-size: 18px;
 			position: relative;
 			.title{
 				width: 70%;
-				position: absolute;
-				top: 30px;
-				font-family: $font-headers;
+				font-family: "Roboto Condensed";
 				text-transform: uppercase;
-				left: 50%;
-				transform: translate(-50%,0);
-				  font-size: 25px;
+				font-size: 25px;
+				position: static;
+				margin: auto;
+				transform: none;
+				margin-bottom: 30px;
 			}
 			img{
 				width: 100%;
@@ -60,5 +65,11 @@
 
 	.deckgrid .column-1-2 {
 	    width: 50%;
+	}
+}
+
+@media (max-width: 767px){
+	#faq-page{
+		padding-top: 0px;
 	}
 }

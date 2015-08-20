@@ -1,8 +1,7 @@
 #faq-page
 	.black-bar.center
 		span.title FAQ | Shipping | Returns & Exchange | Terms & Conditions
-	.row.content.deckgrid(deckgrid source="faqs" cardTemplateString="<div class='a-card box {{card.class}}'><div class='title'><span>{{card.title}}</span><img ng-if='card.image' src='{{card.image}}'></div><p ng-repeat='text in card.texts' ng-bind-html='text'></p></div>")
-	//- .row.content
+	.row.content
 		.shipping.col-xs-12.col-md-6.box
 			.title Shipping
 			.text
@@ -34,5 +33,5 @@
 			.text 
 				p By submitting the above information, you agree to let BROOKS ENGLAND srl store your data and to use the information for statistical analysis and occasional promotional mailings in respect of privacy laws applicable in Italy and in the UK, where the website is hosted.
 				p Your details will not be shared with any party, other than BROOKS ENGLAND srl, and its parent companies Brooks England LTS and Selle Royal S.p.A. Your credit card information will only be used to process the order and will not be stored.
-		.sale.col-xs-12.col-md-6.box
+		//- .sale.col-xs-12.col-md-6.box
 			.title Sale Items
