@@ -10,6 +10,7 @@
             commonData.header.breadcrumb = [];
             commonData.header.filterBarVisible = false;
             commonData.header.shrinked = false;
+            $scope.viewPort = commonData.viewPort;
 
         	$scope.slides = [
                 {
@@ -48,40 +49,46 @@
         	$scope.homeContent = [
         		{
         			position: 0,
-					height: '350px',
-					hasImages: true,
-        			items:[
-        				{
-        					sizeMD: 6,
-        					sizeXS: 12,
-        					background: '/content/images_api/homeContent/img_01.jpg',
-        					content:'<p>OUR STORY</p><h3><strong>Hideto Suzuki</strong></h3>',
-        					link: 'http://www.google.it',
-        				},
-        				{
-        					sizeMD: 6,
-        					sizeXS: 12,
-        					background: '/content/images_api/homeContent/img_01.jpg',
-        					content:'<p>OUR STORY</p><h3><strong>Hideto Suzuki</strong></h3>',
-        					link: 'http://www.google.it',
-        				},
-        			]
+                    hasImages: true,
+                    height:{
+                        MD: "350px",
+                        XS: "350px"
+                    },
+                    items:[
+                        {
+                            sizeMD: 6,
+                            sizeXS: 12,
+                            background: '/content/images_api/homeContent/img_01.jpg',
+                            content:'<p>OUR STORY</p><h3><strong>Hideto Suzuki</strong></h3>',
+                            link: 'http://www.google.it',
+                        },
+                        {
+                            sizeMD: 6,
+                            sizeXS: 12,
+                            background: '/content/images_api/homeContent/img_01.jpg',
+                            content:'<p>OUR STORY</p><h3><strong>Hideto Suzuki</strong></h3>',
+                            link: 'http://www.google.it',
+                        },
+                    ]
 
-        		},
-        		{
-        			position: 1,
-        			items:[
-        				{
-        					sizeMD: 12,
-        					sizeXS: 12,
-        					content:'<p>"We make the garments. You decide how to live and ride with them.</p><p>PEdAL ED design and manifactures the finest quality cycling garments and accessories for demanding cyclist.<br>Our mission is to create timeless products with unique details',
-        				},
-        			]
+                },
+                {
+                    position: 1,
+                    items:[
+                        {
+                            sizeMD: 12,
+                            sizeXS: 12,
+                            content:'<p>"We make the garments. You decide how to live and ride with them.</p><p>PEdAL ED design and manifactures the finest quality cycling garments and accessories for demanding cyclist.<br>Our mission is to create timeless products with unique details',
+                        },
+                    ]
 
-        		},
-        		{
-        			position: 2,
-					height: '350px',
+                },
+                {
+                    position: 2,
+                    height:{
+                        MD: "350px",
+                        XS: "200px"
+                    },
 					hasImages: true,
         			items:[
         				{

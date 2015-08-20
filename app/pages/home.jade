@@ -1,7 +1,8 @@
 #home-page
 	#home-carousel(slider,slides="slides",items="2",height="500")
 	#home-content
-		.row(ng-repeat="row in homeContent | orderBy:'position'",ng-style="{height:row.height}")
+		.row(ng-class="{'multiple-box': row.items.length>1}", ng-repeat="row in homeContent | orderBy:'position'",ng-style="{height:row.height[viewPort]}")
 			.box-container(ng-repeat="box in row.items",class="col-xs-{{box.sizeXS}} col-md-{{box.sizeMD}}")
 				a.box(ng-href="{{box.link}}",style="background-image:url('{{box.background}}')",ng-class="{'image-box':!!box.background}")
 					.box-content(ng-bind-html="box.content",ng-class="{'vertical-align':row.hasImages}")
+		.row

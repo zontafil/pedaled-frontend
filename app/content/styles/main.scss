@@ -201,6 +201,14 @@ form{
 }
 
 
+//MOBILE VERSION
+@media (max-width: 767px){
+	#container{
+		padding-top: 50px;
+	}
+}
+
+
 @for $i from 4 to 5{
 	.col-xs-fraction-#{$i}{
 		width: 100%/$i;

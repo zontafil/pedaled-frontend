@@ -1,6 +1,6 @@
 .row
 	div(class="footer-column brand-info {{footerColumnClasses}}")
-		img(src="/content/images/logo_02_2x.png",style="width: 100px;")
+		img(src="/content/images/logo_02_2x.png")
 		li
 			span
 				strong Head Quarters
@@ -15,88 +15,24 @@
 			span ITALY
 		li
 			&copy; PEdAL ED 2015
-	div(class="footer-column {{footerColumnClasses}}")
-		li.footer-category
-			span by category
-		li
-			a New Arrivals
-		li
-			a Hats & Caps
-		li
-			a Gloves
-		li
-			a Shirts & T-shirts
-		li
-			a Shirts & Trousers
-		li
-			a Jersey & Layers
 
-	div(class="footer-column {{footerColumnClasses}}")
+	//- DESKTOP VERSION
+	div(ng-repeat="column in footerColumns", class="footer-category-container footer-column {{footerColumnClasses}}")
 		li.footer-category
-			span by collection
-		li
-			a Hideto's Wardrobe
-		li
-			a World & City Exploring
-		li
-			a Sportive Riding
-	div(class="footer-column {{footerColumnClasses}}")
-		li.footer-category
-			span by weather
-		li
-			a Sunshine
-		li
-			a Raining
-		li
-			a Cold
-		li
-			a Humid
-		li
-			a Windy
-	div(class="footer-column {{footerColumnClasses}}")
-		li.footer-category
-			span Store Finder
-	div(class="footer-column {{footerColumnClasses}}")
-		li.footer-category
-			span Social Channels
-		li
-			a Facebook
-		li
-			a Twitter
-		li
-			a Linkedin
-		li
-			a Pinterest
-		li
-			a Google+
-		li
-			a Tumblr
-		li
-			a Instagram
-		li
-			a Flickr
-	div(class="footer-column {{footerColumnClasses}}")
-		li.footer-category
-			span customer service
-		li
-			a Ordering & Payment
-		li
-			a Shippinh & Returns
-		li
-			a Sizing Guide
-		li
-			a Retail Partners
-		li
-			a FAQ
-		li
-			a Industry Purchase
-		li
-			a Order Tracking
-		li
-			a About Us
-		li
-			a Work at PEdAL ED
-	div(class="footer-column {{footerColumnClasses}}")
+			span {{column.title}}
+		li(ng-repeat="item in column.items")
+			a(ng-href="{{item.link}}") {{item.name}} 
+
+	//- MOBILE VERSION
+	.footer-categories-mobile
+		div(ng-repeat="column in footerColumns", class="footer-category-mobile-container footer-column {{footerColumnClasses}}")
+			li.footer-category
+				span {{column.title}}
+				select(onchange="selectChange")
+					option(selected) {{column.title}}
+					option(value="{{item.link}}", ng-repeat="item in column.items") {{item.name}}
+			
+	div(class="footer-column contact-us row {{footerColumnClasses}}")
 		li.footer-category
 			span contact us
 		li

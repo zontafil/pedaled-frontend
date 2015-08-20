@@ -7,7 +7,7 @@
     .page.current(ng-repeat='page in slidesPages')
       .slide(style='width: 100%;', ng-repeat='slide in page')
         img(ng-src='{{slide.image}}')
-        .caption(style='top: {{slide.caption.top}}; width: {{slide.caption.width}}', ng-class="{\'horizontal-align\':slide.caption.horizontalAlign}")
+        .caption(style='background-image:url("{{slide.image}}"); top: {{slide.caption.top}}; width: {{slide.caption.width}}', ng-class="{\'horizontal-align\':slide.caption.horizontalAlign}")
           h2 {{slide.caption.title}}
           p {{slide.caption.text}}
           a.read-more(href='/#!/stories') Read More

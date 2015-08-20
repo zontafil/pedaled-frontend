@@ -22,6 +22,9 @@
         },
         popover:{
           popoverTimes: 2
+        },
+        screenSize:{
+          xs: 767
         }
     }
 

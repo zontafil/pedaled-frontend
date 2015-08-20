@@ -28,7 +28,9 @@
 	    	h2{
 	    		margin-top: 0px;
 	    		font-family: $font-headers;
-	    		font-size: 40px;
+	    		font-size: 40px;    position: static;
+    left: 0px;
+    transform: none;
 	    		text-transform: uppercase;
 	    	}
 	    	p{
@@ -108,6 +110,7 @@
     		.box-container{
     			padding: $box-padding $box-padding/2;
     			height: 100%;
+    			overflow: hidden;
     			&:first-child{
     				padding-left: 0px;
     			}
@@ -170,4 +173,28 @@
     		}
     	}
     }
+}
+
+@media (max-width: 767px){
+	#home-page{
+		#home-carousel{
+			.caption{
+				position: static;
+				left: 0px;
+				transform: none;
+			}
+		}
+		#home-content{
+			margin-top: 15px;
+			.row .box-container{
+				padding-left: 0px;
+				padding-right: 0px;
+				padding-bottom: 0px;
+
+				.box.image-box .box-content p{
+					font-size: 25px;
+				}
+			}
+		}
+	}
 }

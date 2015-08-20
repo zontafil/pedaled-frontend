@@ -98,7 +98,54 @@ $main-red: #97191f;
 	img{
 		width: 100%;
 	}
+}
 
+//NON MOBILE MODE
+@media (min-width: 768px){
+	.single-carousel{
+		.slide{
+			.caption{
+				background-image: none !important;
+			}
+		}
+	}
+}
+//MOBILE MODE
+@media (max-width: 767px){
+	.single-carousel{
+		height: auto !important;
+		.slide-counter{
+			bottom: 40px;
+			.counter-item{
+				width: 18px;
+				height: 18px;
+				margin: 12px 4px;
+			}
+		}
+		.control{
+			display: none;
+		}
+		.page{
+			position: static;
+			&.current.ng-leave{
+				transition: none;
+			}
+		}
+		.slide{
+			img{
+				display: none;
+			}
+			.caption{
+				top: 0px !important;
+				width: 100% !important;
+				padding: 100px 10px !important;
+				padding-top: 40px !important;
+				background-size: cover !important;
 
-
+				a.read-more{
+					margin-top: 0px;
+				}
+			}
+		}
+	}
 }
