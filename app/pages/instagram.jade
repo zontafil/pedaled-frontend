@@ -2,7 +2,7 @@
 	.black-bar.center
 		span.title #dressliveride
 	.photos-list.row
-		.photo.col-xs-6.col-md-3(ng-repeat="photo in photos")
+		.photo.col-xs-6.col-md-3(ng-repeat="photo in photos",ng-click="activePhoto.id=photo.id")
 			img(ng-src="{{photo.image}}")
-			.description
+			.description(ng-class="{'active':activePhoto.id==photo.id}")
 				div(ng-bind-html="photo.description")
