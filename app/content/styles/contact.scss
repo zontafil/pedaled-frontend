@@ -5,6 +5,7 @@
 
 #contact-page{
 	padding-top: 40px;
+	overflow: hidden;
 	.box{
 		padding: 30px 50px;
 	}
@@ -76,6 +77,64 @@
 		padding: 0px;
 		img{
 			width: 100%;
+		}
+	}
+}
+
+@media (max-width: 767px){
+	#contact-page{
+		padding-top: 0px;
+
+		form{
+			label{
+				font-size: 14px;
+				padding: 0px;
+				padding-right: 5px;
+			}
+			.subscribe{
+				input{
+					float: left;
+				}
+				span{
+					width: 135px;
+				}
+			}
+			.no-file{
+				display: block;
+				margin-top: 5px;
+				font-size: 13px;
+			}
+			.subscribe{
+				input{
+					float: left;
+					margin-top: 15px;
+				}
+				span{
+					width: 135px;
+				}
+			}
+
+		}
+
+		.old-school{
+			padding-left: 10px;
+			padding-right: 10px;
+			height: auto;
+			.title{
+				position: static;
+				transform: none;
+			}
+			.text,.footer{
+				position: static;
+				transform: none;
+				width: 100%;
+				margin-top: 40px;
+			}
+		}
+
+		.contact-form{
+			padding-left: 0px;
+			padding-right: 15px;
 		}
 	}
 }
