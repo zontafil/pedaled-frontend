@@ -1,0 +1,36 @@
+#cart-page
+	.cart-table.col-md-9
+		.products-list
+			.product(ng-repeat="item in basket")
+				.photo.cell(ng-style="{'background-image':'url(\"{{item.product.largeImage}}\")'}")
+				.name.cell
+					.cell-content {{item.product.name}}
+				.availability.available.cell
+					.cell-content Available
+				.price.cell
+					.cell-content {{item.product.price}} &euro;
+				.pull-right
+					.subtotal.cell
+						.cell-content
+							.quantity-picker
+								input.quantity-action(type="submit", value="-", ng-click="decQuantity(item)")
+								input.number(type="number",ng-model="item.options.quantity", ng-change="quantityChanged(item)") 
+								input.quantity-action(type="submit",value="+", ng-click="incQuantity(item)")
+							.subtotal-value {{item.options.quantity*item.product.price}} &euro;
+					.remove.cell
+						.cell-content
+							i.icon-trash
+		.cells-description
+			.cell
+			.cell Name
+			.cell Availability
+			.cell Price
+			.pull-right
+				.cell Subtotal
+				.cell Remove
+	.total-table.col-md-3
+		.total-table-content
+			.total-price
+				span.label Total:
+				span.value {{total.price}} &euro;
+			button(type="submit") Proceed to Checkout

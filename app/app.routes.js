@@ -11,6 +11,10 @@
           templateUrl: 'pages/home.html',
           controller: 'Home',
         })
+        .when('/checkout', {
+          templateUrl: 'pages/checkout/checkout.html',
+          controller: 'Checkout',
+        })
         .when('/products/:id', {
           templateUrl: 'pages/products/product.html',
           controller: 'Product',

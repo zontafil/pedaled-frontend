@@ -5,7 +5,6 @@
 @import 'main';
 
 
-
 #header{
 	@include scrollbars(.5em, #333);
 	position: fixed;
@@ -241,11 +240,24 @@
 					i{
 						font-size: 16px;
 						font-size: 25px;	
+						opacity: 1;
+						color: rgba(245, 245, 245,0.5);
+						position: relative;
+					}
+					i.flag-icon{
 						opacity: 0.5;
+						color: white;
 					}
 					i:hover{
 						opacity: 1;
 						cursor: pointer;
+					}
+					.basket-length{
+						position: absolute;
+					    left: 13px;
+					    color: white;
+					    top: 5px;
+					    font-size: 16px;
 					}
 				}
 				> *{

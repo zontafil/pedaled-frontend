@@ -739,6 +739,12 @@
       "css": "menu",
       "code": 59444,
       "src": "fontawesome"
+    },
+    {
+      "uid": "3ab2abf6f936d3e53ee8c184cedaed82",
+      "css": "trash",
+      "code": 59445,
+      "src": "elusive"
     }
   ]
 }

@@ -27,7 +27,9 @@ nav.navbar.navbar-default(role='navigation')
                         i.flag-icon(class="{{currency.icon}}")
                         span {{currency.country}} {{currency.currency}}
 
-                  i.icon-icon_cart
+                  a(href="/#!/checkout")
+                    i.icon-icon_cart
+                      span.basket-length(ng-show="commonData.basket.length") {{commonData.basket.length}}
                   i.icon-icon_find
               //- custom menus
               .menu-item.menu-dropdown(ng-repeat="menuItem in menu", ng-class="{'active':(menuItem.name==menuActive.name) && (commonData.header.menuVisible)}", style="background-color:{{menuItem.backgroundColor}}; color:{{menuItem.color}};")

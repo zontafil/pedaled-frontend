@@ -7,6 +7,7 @@
 
         function commonData(){
             var service = {
+                basket: [],
                 viewPort: "MD",
                 mobileMenuActive: false,
                 activeImage: {

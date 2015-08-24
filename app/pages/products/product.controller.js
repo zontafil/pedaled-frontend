@@ -28,6 +28,7 @@
 			$scope.commonData = commonData;
 			$scope.openProduct = openProduct;
 			$scope.carouselItemsNumber = 6;
+			$scope.addToCart = addToCart;
 			commonData.header.shrinked = true;
 			commonData.header.filterBarVisible = false;
 
@@ -65,6 +66,13 @@
 					switchOtherItems(0);
 				})
 
+			}
+
+			function addToCart(){
+				commonData.basket.push({
+					product: $scope.product,
+					options: $scope.productOptions
+				})
 			}
 
 			function buildBreadcrumb(){
