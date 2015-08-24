@@ -686,3 +686,12 @@
 		}
 	}
 }
+
+
+// TABLET VERSION
+@media (max-width: 1200px) and (min-width: 768px){
+	#header .navbar .menu-items{
+		position: static;
+		transform: none;
+	}
+}
