@@ -37,7 +37,7 @@ module.exports = function (grunt) {
         tasks: ['wiredep']
       },
       js: {
-        files: ['<%= yeoman.app %>/{,*/}*.js','<%= yeoman.app %>/pages/products/{,*/}*.js'],
+        files: ['<%= yeoman.app %>/{,*/}*.js','<%= yeoman.app %>/pages/products/{,*/}*.js','<%= yeoman.app %>/pages/checkout/{,*/}*.js'],
         tasks: ['newer:jshint:all'],
         options: {
           livereload: '<%= connect.options.livereload %>'
@@ -78,7 +78,8 @@ module.exports = function (grunt) {
       options: {
         port: 9000,
         // Change this to '0.0.0.0' to access the server from outside.
-        hostname: 'localhost',
+        // hostname: 'localhost',
+        hostname: '0.0.0.0',
         livereload: 35729
       },
       livereload: {
@@ -186,6 +187,7 @@ module.exports = function (grunt) {
       jade: {
         compile: {
           options: {
+            pretty:true,
             data: {
               debug: false
             }
@@ -195,6 +197,13 @@ module.exports = function (grunt) {
                 cwd: "app/",
                 src: "index.jade",
                 dest: ".tmp/",
+                expand: true,
+                ext: ".html"
+            },
+            {
+                cwd: "app/",
+                src: "index.jade",
+                dest: "<%= yeoman.app %>/",
                 expand: true,
                 ext: ".html"
             },
@@ -422,6 +431,7 @@ module.exports = function (grunt) {
             '**/*.html',
             'content/images/{,*/}*.{webp}',
             'content/images_api/{,*/}*.{webp}',
+            'content/images_api/**/*',
             'fonts/*'
           ]
         }, {
