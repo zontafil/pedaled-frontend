@@ -166,6 +166,8 @@
 				display: inline-block;
 				height: $header-height;
 				overflow: hidden;
+				margin-left: -3px;
+				margin-right: -3px;
 
 				img{
 					height: $header-height;

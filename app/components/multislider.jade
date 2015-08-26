@@ -1,8 +1,8 @@
-.multi-carousel.row(style='height: {{carouselHeight}}px;')
-  .control.left-control(ng-click='slideLeft()', style='width:{{slideLength}}px;')
+.multi-carousel.row(ng-attr-style='height: {{carouselHeight}}px;')
+  .control.left-control(ng-click='slideLeft()', ng-attr-style='width:{{slideLength}}px;')
     i.icon-icon_freccia
-  .control.right-control(ng-click='slideRight()', style='width:{{slideLength}}px;')
+  .control.right-control(ng-click='slideRight()', ng-attr-style='width:{{slideLength}}px;')
     i.icon-icon_freccia
   .carousel-content
     .page.current(ng-repeat='page in slidesPages')
-      .slide(ng-click='activeImage.url = slide.image', style='background-image:url("{{slide.image}}"); width:{{slideLength}}px; height:{{slideHeight}}px;', ng-repeat='slide in page')
+      .slide(ng-click='activeImage.url = slide.image', ng-attr-style='background-image:url("{{slide.image}}"); width:{{slideLength}}px; height:{{slideHeight}}px;', ng-repeat='slide in page')

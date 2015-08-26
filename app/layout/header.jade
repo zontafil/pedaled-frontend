@@ -32,7 +32,7 @@ nav.navbar.navbar-default(role='navigation')
                       span.basket-length(ng-show="commonData.basket.length") {{commonData.basket.length}}
                   i.icon-icon_find
               //- custom menus
-              .menu-item.menu-dropdown(ng-repeat="menuItem in menu", ng-class="{'active':(menuItem.name==menuActive.name) && (commonData.header.menuVisible)}", style="background-color:{{menuItem.backgroundColor}}; color:{{menuItem.color}};")
+              .menu-item.menu-dropdown(ng-repeat="menuItem in menu", ng-class="{'active':(menuItem.name==menuActive.name) && (commonData.header.menuVisible)}", ng-attr-style="background-color:{{menuItem.backgroundColor}}; color:{{menuItem.color}};")
                 a.vertical-align.menu-link(ng-if="menuItem.link",ng-href="{{menuItem.link}}") {{menuItem.name}}
                 a.vertical-align(ng-if="!menuItem.link",href="" ng-click="toggleMenu(menuItem)") {{menuItem.name}}
 
@@ -50,13 +50,13 @@ nav.navbar.navbar-default(role='navigation')
 
               //- CUSTOM MENUS
               .menu-items
-                .menu-item.menu-dropdown(ng-repeat="menuItem in menu", ng-if="$index<menu.length/2", ng-class="{'active':(menuItem.name==menuActive.name) && (commonData.header.menuVisible)}", style="background-color:{{menuItem.backgroundColor}}; color:{{menuItem.color}};")
+                .menu-item.menu-dropdown(ng-repeat="menuItem in menu", ng-if="$index<menu.length/2", ng-class="{'active':(menuItem.name==menuActive.name) && (commonData.header.menuVisible)}", ng-attr-style="background-color:{{menuItem.backgroundColor}}; color:{{menuItem.color}};")
                   a.vertical-align.menu-link(ng-if="menuItem.link",ng-href="{{menuItem.link}}") {{menuItem.name}}
                   a.vertical-align(ng-if="!menuItem.link",href="" ng-click="toggleMenu(menuItem)") {{menuItem.name}}
                 .logo 
                   a(href="/#!/")
                     img(src="/content/images/logo_01_2x.png")
-                .menu-item.menu-dropdown(ng-repeat="menuItem in menu", ng-if="$index>=menu.length/2", ng-class="{'active':(menuItem.name==menuActive.name) && (commonData.header.menuVisible)}", style="background-color:{{menuItem.backgroundColor}}; color:{{menuItem.color}};")
+                .menu-item.menu-dropdown(ng-repeat="menuItem in menu", ng-if="$index>=menu.length/2", ng-class="{'active':(menuItem.name==menuActive.name) && (commonData.header.menuVisible)}", ng-attr-style="background-color:{{menuItem.backgroundColor}}; color:{{menuItem.color}};")
                   a.vertical-align.menu-link(ng-if="menuItem.link",ng-href="{{menuItem.link}}") {{menuItem.name}}
                   a.vertical-align(ng-if="!menuItem.link" href="" ng-click="toggleMenu(menuItem)") {{menuItem.name}}
                  
@@ -110,7 +110,7 @@ nav.navbar.navbar-default(role='navigation')
 
 
 //- SUBMENU
-#submenu(ng-class="{'visible':commonData.header.menuVisible}",style="background-color:{{menuActive.backgroundColor}}; color:{{menuActive.color}};")
+#submenu(ng-class="{'visible':commonData.header.menuVisible}",ng-attr-style="background-color:{{menuActive.backgroundColor}}; color:{{menuActive.color}};")
   .submenu-block(ng-if="!menuActive.link",ng-repeat="block in menuActive.submenu" ng-class="{'col-md-fraction-4':block.type=='description' || block.type=='social', 'col-md-fraction-8': block.type=='categoryList'}")
     div.block(ng-include="'/layout/templates/title.html'" ng-if="block.type=='description'")
     div.block(ng-include="'/layout/templates/social.html'" ng-if="block.type=='social'")
