@@ -405,9 +405,10 @@
 
 		    products.forEach(function(product){
 		    	product.gallery = product.gallery.concat([
-		            "/content/images_api/products/wide/pedaled_wide3.jpeg",
-		            "/content/images_api/products/wide/pedaled_wide.jpeg",
-		            "/content/images_api/products/wide/pedaled_wide2.jpeg",
+		            "/content/images_api/products/Base-Foto-Crispy.jpg",
+		            // "/content/images_api/products/wide/pedaled_wide3.jpeg",
+		            // "/content/images_api/products/wide/pedaled_wide.jpeg",
+		            // "/content/images_api/products/wide/pedaled_wide2.jpeg",
 			    ]);
 
 			    product.description = "Our Gufo Jacket is a packable, lightweight cycling windbreaker with a regular or snug fit, flexible for sport or casual use. Featuring a longer cut back, with a larger rear pocketa";
