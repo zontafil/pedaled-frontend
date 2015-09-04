@@ -405,8 +405,11 @@
 
 		    products.forEach(function(product){
 		    	product.gallery = product.gallery.concat([
-		            "/content/images_api/products/Base-Foto-Crispy.jpg",
-		            "/content/images_api/products/Base-Foto-Crispy (1).jpg",
+		            "/content/images_api/products/new/1.jpg",
+		            "/content/images_api/products/new/2.jpg",
+		            "/content/images_api/products/new/3.jpg",
+		            // "/content/images_api/products/Base-Foto-Crispy.jpg",
+		            // "/content/images_api/products/Base-Foto-Crispy (1).jpg",
 		            // "/content/images_api/products/wide/pedaled_wide3.jpeg",
 		            // "/content/images_api/products/wide/pedaled_wide.jpeg",
 		            // "/content/images_api/products/wide/pedaled_wide2.jpeg",
