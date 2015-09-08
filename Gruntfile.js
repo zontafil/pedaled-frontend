@@ -23,6 +23,7 @@ module.exports = function (grunt) {
 
 
   appConfig.useminConfig = (process.env.UGLIFY=='false') ? ['concat'] : ['concat','uglifyjs'];
+  appConfig.sailsLinkerFiles = (process.env.BACKENDLESS=="true") ? ['app/mock/mockbackend.js','app/mock/testData.js'] : ['app/mock/mockbackend.empty.js'];
 
   // Define the configuration for all the tasks
   grunt.initConfig({
@@ -45,7 +46,7 @@ module.exports = function (grunt) {
       },
       jade: {
         files: ['<%= yeoman.app %>/{,*/}*.jade','<%= yeoman.app %>/pages/{,*/}*.jade','<%= yeoman.app %>/components/{,*/}*.jade'],
-        tasks: ['jade'],
+        tasks: ['jade',"sails-linker"],
         options: {
           livereload: '<%= connect.options.livereload %>'
         }
@@ -363,36 +364,18 @@ module.exports = function (grunt) {
     },
 
     'sails-linker':{
-        mock:{
+        dist:{
           options: {
-            startTag: '<!--SCRIPTS-->',
-            endTag: '<!--SCRIPTS END-->',
+            startTag: 'SCRIPTS-->',
+            endTag: '<!-- SCRIPTS',
             fileTmpl: '<script src="%s"></script>',
             appRoot: 'app/'
           },
           files: {
-            'app/index.html': [
-              'app/mock/mockbackend.js',
-              'app/mock/testData.js',
-            ],
+            '.tmp/index.html': appConfig.sailsLinkerFiles
           }
-        },
-        noMock:{
-          options: {
-            startTag: '<!--SCRIPTS-->',
-            endTag: '<!--SCRIPTS END-->',
-            fileTmpl: '<script src="%s"></script>',
-            appRoot: 'app/'
-          },
-          files: {
-            'app/index.html': [
-              'app/mock/mockbackend.empty.js'
-            ],
-          }
-        },
+         }
     },
-
-
 
     // ng-annotate tries to make the code safe for minification automatically
     // by using the Angular long form for dependency injection.
@@ -505,17 +488,12 @@ module.exports = function (grunt) {
       return grunt.task.run(['build', 'connect:dist:keepalive']);
     }
     
-    if (target === 'mock') {
-      grunt.task.run(['sails-linker:mock']);
-    }
-    else grunt.task.run(['sails-linker:noMock']); 
-
-
     grunt.task.run([
       'clean:server',
       // 'wiredep',
       'concurrent:server',
       'autoprefixer',
+      "sails-linker",
       'connect:livereload',
       'watch' 
     ]);
@@ -536,13 +514,18 @@ module.exports = function (grunt) {
 
   grunt.registerTask('build', function(target){
 
-    var tasks = (target==='mock') ? ['sails-linker:mock'] : ['sails-linker:noMock'];
 
-    tasks = tasks.concat([
+    tasks = [
       'clean:dist',
       // 'wiredep',
       'useminPrepare',
-      'concurrent:dist',
+      'concurrent:dist'
+    ];
+
+    var mock = (target==='mock') ? 'sails-linker:mock' : 'sails-linker:noMock';
+    tasks.push(mock);
+
+    tasks = tasks.concat([
       'autoprefixer',
       'concat',
       'ngAnnotate',
