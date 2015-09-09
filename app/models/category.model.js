@@ -3,9 +3,9 @@
         .module('app')
         .factory('categoryModel',categoryModel);
 
-        categoryModel.$inject = ['DS'];
+        categoryModel.$inject = ['DS',"productModel"];
 
-        function categoryModel(DS){
+        function categoryModel(DS,productModel){
 
             return DS.defineResource({
                 name: 'category',
@@ -30,13 +30,17 @@
                     loadProducts: function(){
                         var category = this;
                         var categoryProducts = [];
-                        var products = DS.getAll("product");
-                        products.forEach(function(product){
-                            if (product.categories) product.categories.forEach(function(cat){
-                                if (cat==category.id) categoryProducts.push(product);
+                        DS.findAll("product")
+                        .then(function(products){
+                            products.forEach(function(product){
+                                if (product.categories) product.categories.forEach(function(cat){
+                                    if ((typeof cat == "object") && (cat.id==category.id)) categoryProducts.push(product);
+                                    else if (cat==category.id) categoryProducts.push(product);
+                                })
                             })
+                            category.products = categoryProducts;
+                            console.log(category.name + " - "+category.products.length + " - "+products.length)
                         })
-                        this.products = categoryProducts;
                     }
                 }
             });

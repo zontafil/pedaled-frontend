@@ -14,10 +14,11 @@
 			"config",
 			"$http",
 			"$location",
-			"$anchorScroll"
+			"$anchorScroll",
+			"$q"
 		];
 
-		function Product($scope,$routeParams, commonData,productModel,colorModel,sizeModel,categoryModel, config, $http,$location,$anchorScroll){
+		function Product($scope,$routeParams, commonData,productModel,colorModel,sizeModel,categoryModel, config, $http,$location,$anchorScroll,$q){
 
 			$scope.product = {};
 			$scope.colors = commonData.colors;
@@ -47,32 +48,30 @@
 				sizeModel.findAll();
 				sizeModel.bindAll({},$scope,"sizes");
 
-				productModel.find(id)
+				productModel.find(id,{bypassCache:true})
 				.then(function(product){
 					if (product) {
 						if (!product.models.length) return $q.reject("No models in this product");
-						else{
-							product.loadAttributes()
-							.then(function(){
-								product.indexAttributes();
-								product.computeAttributesCombinations();
-								setCurrentModel(product.models[0]);
-							})
-							$scope.product = product;
-							return categoryModel.findAll();
-						}
+						else return product.loadAttributes();
 					}
+					else return $q.reject("No valid product");
+				})
+				.then(function(product){
+					product.computeAttributesCombinations();
+					setCurrentModel(product.models[0]);
+					product.indexAttributes();
+					$scope.product = product;
+					return categoryModel.findAll();
 				})
 				.then(function(categories){
 					$scope.product.loadCategories();
 					$scope.product = angular.extend(commonData.products[0],$scope.product);
-					if (($scope.currentModel) && ($scope.currentModel.gallery.length)) commonData.activeImage.url = $scope.currentModel.gallery[0];
 
 					buildSlides(0);
 					buildBreadcrumb();
 				})
 				.catch(function(err){
-					throw new Error(err);
+					console.error(err);
 				})
 				productModel.findAll()
 				.then(function(products){
@@ -188,6 +187,7 @@
 			function setCurrentModel(model){
 				if (model){
 					$scope.currentModel = model;
+					commonData.activeImage.url = (model.gallery.length) ? model.gallery[0] : "";
 				}
 			}
 
