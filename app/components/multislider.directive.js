@@ -3,9 +3,9 @@
 		.module('app')
 		.directive('multiSlider',multiSlider);
 
-		multiSlider.$inject = [];
+		multiSlider.$inject = ["$timeout"];
 
-		function multiSlider(){
+		function multiSlider($timeout){
 
 			Controller.$inject = ['$scope'];
 
@@ -50,6 +50,14 @@
 						scope.slideHeight = newValue.w/scope.items/scope.ratio;
 						scope.carouselHeight = (scope.ratio) ? newValue.w/scope.items/scope.ratio : scope.height;
 					}, true);
+
+					scope.$watch("slides",function(newValue,oldValue){
+						element.addClass("no-animation");
+						$timeout(function(){
+							element.removeClass("no-animation");
+						},100);
+						changePage(0);		
+					})
 				}
 
 				function slideLeft(){
@@ -64,6 +72,11 @@
 				}
 
 				function changePage(page){
+
+					if (!scope.slides.length) {
+						scope.slidesPages = [[]];
+						return;
+					}
 					var items = parseInt(scope.items);
 					if (typeof page == 'number'){
 						scope.currentPage = page;
@@ -87,8 +100,6 @@
 					if (typeof i == 'number'){
 						while (i<0) i+=scope.slides.length;
 						while (i>=scope.slides.length) i-=scope.slides.length;
-						var sll = scope.slides[i];
-						// debugger
 						return scope.slides[i];
 					}
 				}

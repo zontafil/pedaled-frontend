@@ -88,6 +88,10 @@
 			transition: left 0.5s;
 		}
 	}
+
+	&.no-animation .ng-leave-active, &.no-animation .ng-enter{
+		transition: none !important;
+	}
 }
 
 
