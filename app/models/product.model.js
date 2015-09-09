@@ -3,24 +3,14 @@
         .module('app')
         .factory('productModel',productModel);
 
-        productModel.$inject = ['DS'];
+        productModel.$inject = ['DS',"$q","colorModel","sizeModel","utils"];
 
-        function productModel(DS){
+        function productModel(DS,$q,colorModel,sizeModel,utils){
 
             return DS.defineResource({
                 name: 'product',
                 endpoint: "products",
                 idAttribute: "id",
-                relations:{
-                    // belongsTo:{
-                    // hasMany:{
-                    //     category:{
-                    //         localField: "categories",
-                    //         // foreignKey: "products"
-                    //         // localKey: "categoryId"
-                    //     }
-                    // }
-                },
                 methods:{
                     loadCategories: function(){
                         var product = this;
@@ -32,6 +22,61 @@
                             })
                         })
                         this.categories = productCategories;
+                    },
+                    loadAttributes: function(){
+                       var product = this;
+                        return $q.all([
+                            DS.findAll("color"),
+                            DS.findAll("size")
+                        ])
+                        .then(function(data){
+                            var colorsIndex = utils.indexBy(data[0],"id");
+                            var sizesIndex = utils.indexBy(data[1],"id");
+
+                            product.models.forEach(function(model){
+                                model.color = colorsIndex[model.color];
+                                model.size = sizesIndex[model.size];
+                            })
+
+                            return product;
+                        })
+
+                    },
+                    computeAttributesCombinations: function(){
+                        var product = this;
+
+                        if ((this.models) && (this.models.length)) this.models.forEach(function(model){
+                            var size = model.size;
+                            var color = model.color;
+                            model.colorsAvailable = [];
+                            model.sizesAvailable = [];
+
+                            product.models.forEach(function(model2){
+                                //search for models which have the same size/color
+                                if (model2.size.id==model.size.id) model.colorsAvailable.push(model2.color);
+                                if (model2.color.id==model.color.id) model.sizesAvailable.push(model2.size);
+                            })
+
+                            model.colorsAvailableIndex = utils.indexBy(model.colorsAvailable,"id");
+                            model.sizesAvailableIndex = utils.indexBy(model.sizesAvailable,"id");
+
+                        })
+                        // debugger
+                    },
+                    indexAttributes: function(){
+                        var product = this;
+
+                        var colors = [];
+                        var sizes = [];
+                        if (this.models.length) this.models.forEach(function(model){
+                            if (colors.indexOf(model.color)==-1) colors.push(model.color);
+                            if (sizes.indexOf(model.size)==-1) sizes.push(model.size);
+                        })
+                        this.colors = colors;
+                        this.sizes = sizes;
+                        this.colorsIndex = utils.indexBy(colors,"id");
+                        this.sizesIndex = utils.indexBy(sizes,"id");
+
                     }
                 }
             });

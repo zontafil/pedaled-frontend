@@ -223,6 +223,21 @@ $description-width: 350px;
 						text-transform: uppercase;
 						font-family: $font-headers;
 
+						&:hover{
+							cursor: pointer;
+						}
+
+						opacity: 0.2;
+						&.active, &:hover{
+							opacity: 1;
+						}
+
+						&.selected > div{
+							box-sizing: border-box;
+						    border: 3px solid $main-red;
+						    padding-bottom: calc(100% - 4px);
+						}
+
 						> div{
 							border: 1px solid black;
 							padding-bottom: calc(100% - 2px);
@@ -246,10 +261,6 @@ $description-width: 350px;
 					margin-top: 10px;
 					.size{
 						font-size: 11px;
-					}
-					.size div{
-						background: white;
-						color: black;
 					}
 				}
 

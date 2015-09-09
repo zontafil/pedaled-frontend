@@ -8,6 +8,8 @@
 			'$routeParams',
 			'commonData',
 			"productModel",
+			"colorModel",
+			"sizeModel",
 			"categoryModel",
 			"config",
 			"$http",
@@ -15,7 +17,7 @@
 			"$anchorScroll"
 		];
 
-		function Product($scope,$routeParams, commonData,productModel,categoryModel, config, $http,$location,$anchorScroll){
+		function Product($scope,$routeParams, commonData,productModel,colorModel,sizeModel,categoryModel, config, $http,$location,$anchorScroll){
 
 			$scope.product = {};
 			$scope.colors = commonData.colors;
@@ -29,6 +31,8 @@
 			$scope.openProduct = openProduct;
 			$scope.carouselItemsNumber = 6;
 			$scope.addToCart = addToCart;
+			$scope.changeSize = changeSize;
+			$scope.changeColor = changeColor;
 			commonData.header.shrinked = true;
 			commonData.header.filterBarVisible = false;
 
@@ -38,18 +42,31 @@
 				$anchorScroll();
 				var id = $routeParams.id;
 
+				colorModel.findAll();
+				colorModel.bindAll({},$scope,"colors");
+				sizeModel.findAll();
+				sizeModel.bindAll({},$scope,"sizes");
+
 				productModel.find(id)
 				.then(function(product){
 					if (product) {
-						$scope.product = product;
-						return categoryModel.findAll();
+						if (!product.models.length) return $q.reject("No models in this product");
+						else{
+							product.loadAttributes()
+							.then(function(){
+								product.indexAttributes();
+								product.computeAttributesCombinations();
+								setCurrentModel(product.models[0]);
+							})
+							$scope.product = product;
+							return categoryModel.findAll();
+						}
 					}
 				})
 				.then(function(categories){
 					$scope.product.loadCategories();
-					// $scope.product = _.merge(commonData.products[0],$scope.product);
 					$scope.product = angular.extend(commonData.products[0],$scope.product);
-					commonData.activeImage.url = $scope.product.gallery[0];
+					if (($scope.currentModel) && ($scope.currentModel.gallery.length)) commonData.activeImage.url = $scope.currentModel.gallery[0];
 
 					buildSlides(0);
 					buildBreadcrumb();
@@ -57,7 +74,6 @@
 				.catch(function(err){
 					throw new Error(err);
 				})
-
 				productModel.findAll()
 				.then(function(products){
 					$scope.products = products;
@@ -130,6 +146,50 @@
 				}
 			}
 
+			function changeColor(color){
+				if (color){
+					var success = false;
+					$scope.product.models.forEach(function(model){
+						if (success) return;
+						if ((model.color.id==color.id) && (model.size.id==$scope.currentModel.size.id)){
+							success = true;
+							$scope.currentModel = model;
+						}
+					})
+					if (!success) $scope.product.models.forEach(function(model){
+						if (success) return;
+						if (model.color.id==color.id){
+							$scope.currentModel = model;
+							success = true;
+						}
+					})
+				}
+			}
+			function changeSize(size){
+				if (size){
+					var success = false;
+					$scope.product.models.forEach(function(model){
+						if (success) return;
+						if ((model.size.id==size.id) && (model.color.id==$scope.currentModel.color.id)){
+							success = true;
+							$scope.currentModel = model;
+						}
+					})
+					if (!success) $scope.product.models.forEach(function(model){
+						if (success) return;
+						if (model.size.id==size.id){
+							$scope.currentModel = model;
+							success = true;
+						}
+					})
+				}
+			}
+
+			function setCurrentModel(model){
+				if (model){
+					$scope.currentModel = model;
+				}
+			}
 
 		}
 })();
