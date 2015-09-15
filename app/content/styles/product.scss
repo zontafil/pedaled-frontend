@@ -309,6 +309,12 @@ $description-width: 350px;
 					.quantity-action:hover{
 						cursor: pointer;
 					}
+					input:disabled{
+						// background-color: #ccc;
+						&:hover{
+							cursor: default;
+						}
+					}
 				}
 				.comment{
 					font-family: $font-headers;

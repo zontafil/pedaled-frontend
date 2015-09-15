@@ -27,10 +27,10 @@ nav.navbar.navbar-default(role='navigation')
                         i.flag-icon(class="{{currency.icon}}")
                         span {{currency.country}} {{currency.currency}}
 
-                  a(href="/#!/checkout")
+                  a(href="/#!/checkout/cart")
                     i.icon-icon_cart
-                      span.basket-length(ng-show="commonData.basket.length") {{commonData.basket.length}}
-                  i.icon-icon_find
+                      span.basket-length(ng-show="cartService.items.length") {{cartService.items.length}}
+                  i.icon-icon_find(ng-click="login()")
               //- custom menus
               .menu-item.menu-dropdown(ng-repeat="menuItem in menu", ng-class="{'active':(menuItem.name==menuActive.name) && (commonData.header.menuVisible)}", ng-attr-style="background-color:{{menuItem.backgroundColor}}; color:{{menuItem.color}};")
                 a.vertical-align.menu-link(ng-if="menuItem.link",ng-href="{{menuItem.link}}") {{menuItem.name}}

@@ -24,9 +24,9 @@
 							div
 								span {{size.admin_label}}
 					.quantity-selector
-						input.quantity-action(type="submit", value="-", ng-click="productOptions.quantity=productOptions.quantity-1")
-						input(type="number",ng-model="productOptions.quantity") 
-						input.quantity-action(type="submit",value="+", ng-click="productOptions.quantity=productOptions.quantity+1")
+						input.quantity-action(ng-disabled="productOptions.quantity<=0", type="submit", value="-", ng-click="productOptions.quantity=productOptions.quantity-1")
+						input(type="number",ng-model="productOptions.quantity", min="0", max="product.quantity") 
+						input.quantity-action(ng-disabled="productOptions.quantity>=currentModel.quantity", type="submit",value="+", ng-click="productOptions.quantity=productOptions.quantity+1")
 					.add-to-cart.row
 						button.btn(ng-click="addToCart()") Add to Cart
 					.comment(ng-bind-html="product.comment")

@@ -15,10 +15,12 @@
 			"$http",
 			"$location",
 			"$anchorScroll",
-			"$q"
+			"$q",
+			"$http",
+			"cartService"
 		];
 
-		function Product($scope,$routeParams, commonData,productModel,colorModel,sizeModel,categoryModel, config, $http,$location,$anchorScroll,$q){
+		function Product($scope,$routeParams, commonData,productModel,colorModel,sizeModel,categoryModel, config, $http,$location,$anchorScroll,$q,$http,cartService){
 
 			$scope.product = {};
 			$scope.colors = commonData.colors;
@@ -84,10 +86,7 @@
 			}
 
 			function addToCart(){
-				commonData.basket.push({
-					product: $scope.product,
-					options: $scope.productOptions
-				})
+				cartService.addToCart($scope.currentModel.id,$scope.productOptions.quantity);
 			}
 
 			function buildBreadcrumb(){
@@ -152,13 +151,13 @@
 						if (success) return;
 						if ((model.color.id==color.id) && (model.size.id==$scope.currentModel.size.id)){
 							success = true;
-							$scope.currentModel = model;
+							setCurrentModel(model);
 						}
 					})
 					if (!success) $scope.product.models.forEach(function(model){
 						if (success) return;
 						if (model.color.id==color.id){
-							$scope.currentModel = model;
+							setCurrentModel(model);
 							success = true;
 						}
 					})
@@ -171,13 +170,13 @@
 						if (success) return;
 						if ((model.size.id==size.id) && (model.color.id==$scope.currentModel.color.id)){
 							success = true;
-							$scope.currentModel = model;
+							setCurrentModel(model);
 						}
 					})
 					if (!success) $scope.product.models.forEach(function(model){
 						if (success) return;
 						if (model.size.id==size.id){
-							$scope.currentModel = model;
+							setCurrentModel(model);
 							success = true;
 						}
 					})
@@ -187,6 +186,7 @@
 			function setCurrentModel(model){
 				if (model){
 					$scope.currentModel = model;
+					$scope.productOptions.quantity = (model.quantity) ? 1 : 0;
 					commonData.activeImage.url = (model.gallery.length) ? model.gallery[0] : "";
 				}
 			}

@@ -3,17 +3,19 @@
         .module('app')
         .controller('Header',Header);
 
-        Header.$inject = ['$scope','commonData',"$location","utils"];
+        Header.$inject = ['$scope','commonData',"$location","utils","cartService"];
 
-        function Header($scope,commonData,$location,utils){
+        function Header($scope,commonData,$location,utils,cartService){
 
             $scope.commonData = commonData;
+            $scope.cartService = cartService;
         	$scope.toggleMenu = toggleMenu;
             $scope.menuActive = {};
             $scope.customMessage = commonData.customMessage;
             $scope.setActiveCurrency = setActiveCurrency;
             $scope.mobileMenuActive = commonData.mobileMenuActive;
             $scope.selectChange = selectChange;
+            $scope.login = login;
 
             $scope.currencies = [
                 {
@@ -298,7 +300,14 @@
         	function initialize(){
                 commonData.breadcrumb = [];
                 $scope.activeCurrency = $scope.currencies[0];
+
+                cartService.fetchBasket()
+                .catch(console.error);
         	}
+
+            function login(){
+                cartService.login();
+            }
 
             function selectChange(link){
                 window.location.href = link;
