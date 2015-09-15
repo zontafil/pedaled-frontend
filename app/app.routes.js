@@ -11,9 +11,13 @@
           templateUrl: 'pages/home.html',
           controller: 'Home',
         })
-        .when('/checkout', {
-          templateUrl: 'pages/checkout/checkout.html',
-          controller: 'Checkout',
+        .when('/checkout/cart', {
+          templateUrl: 'pages/checkout/cart.html',
+          controller: 'Cart',
+        })
+        .when('/checkout/signin', {
+          templateUrl: 'pages/checkout/signin.html',
+          controller: 'Signin',
         })
         .when('/products/:id', {
           templateUrl: 'pages/products/product.html',

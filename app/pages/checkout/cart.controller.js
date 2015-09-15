@@ -5,31 +5,23 @@
 
 		Cart.$inject = [
 			"$scope",
-			"commonData"
+			"commonData",
+			"cartService"
 		];
 
-		function Cart($scope,commonData){
+		function Cart($scope,commonData,cartService){
 
-			$scope.basket = commonData.basket;
+			$scope.cartService = cartService;
 			$scope.total = {price:0};
 			$scope.quantityChanged = quantityChanged;
 			$scope.decQuantity = decQuantity;
 			$scope.incQuantity = incQuantity;
-
-			// window.setTimeout(function(){
-			// 	debugger
-			// },2000)
+			$scope.openNextPage = openNextPage;
 
 			initialize();
 
 			function initialize(){
-				console.log("initialized")
-				$scope.total.price = 0;
-				$scope.basket.forEach(function(item){
-					var quantity = item.options.quantity || 0;
-					var price = item.product.price || 0;
-					$scope.total.price += quantity*price;
-				})
+				commonData.header.shrinked = true;
 			}
 
 			function decQuantity(item){
@@ -43,6 +35,10 @@
 
 			function quantityChanged(item){
 				if (item) initialize();
+			}
+
+			function openNextPage(){
+				window.location.href = "signin";
 			}
 		}
 })();

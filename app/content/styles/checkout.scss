@@ -5,7 +5,6 @@
 @import 'main';
 
 #checkout-page{
-	min-height: 500px;
 	font-family: $font-headers;
 	.cell{
 		display: inline-block;
@@ -60,6 +59,26 @@
 }
 
 #cart-page{
+	min-height: 500px;
+	.cell{
+		display: inline-block;
+		border-right: 1px solid #eee;
+		vertical-align: middle;
+		position: relative;
+		background-size: cover;
+		width: 150px;
+		height: 149px;
+		padding: 10px;
+		text-align: center;
+	}
+	.cell-content{
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		transform: translate(-50%,-50%);
+		width: 100%;
+		padding: 15px;
+	}
 	padding-bottom: 50px;
 	.products-list{
 		background-color: white;

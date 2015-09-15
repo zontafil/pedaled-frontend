@@ -1,22 +1,23 @@
+#checkout-menu(ng-include="'pages/checkout/menu.html'")
 #cart-page
 	.cart-table.col-md-9
 		.products-list
-			.product(ng-repeat="item in basket")
-				.photo.cell(ng-style="{'background-image':'url(\"{{item.product.largeImage}}\")'}")
+			.product(ng-repeat="item in cartService.items")
+				.photo.cell(ng-attr-style="background-image:url('{{item.parentObj.largeImage}}');")
 				.name.cell
-					.cell-content {{item.product.name}}
+					.cell-content {{item.parentObj.name}}
 				.availability.available.cell
 					.cell-content Available
 				.price.cell
-					.cell-content {{item.product.price}} &euro;
+					.cell-content {{item.productObj.price}} &euro;
 				.pull-right
 					.subtotal.cell
 						.cell-content
 							.quantity-picker
 								input.quantity-action(type="submit", value="-", ng-click="decQuantity(item)")
-								input.number(type="number",ng-model="item.options.quantity", ng-change="quantityChanged(item)") 
+								input.number(type="number",ng-model="item.quantity", ng-change="quantityChanged(item)") 
 								input.quantity-action(type="submit",value="+", ng-click="incQuantity(item)")
-							.subtotal-value {{item.options.quantity*item.product.price}} &euro;
+							.subtotal-value {{item.quantity*item.price}} &euro;
 					.remove.cell
 						.cell-content
 							i.icon-trash
@@ -32,5 +33,5 @@
 		.total-table-content
 			.total-price
 				span.label Total:
-				span.value {{total.price}} &euro;
-			button(type="submit") Proceed to Checkout
+				span.value {{cartService.subTotal}} &euro;
+			button(ng-click="openNextPage()", type="submit") Proceed to Checkout
