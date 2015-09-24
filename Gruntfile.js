@@ -515,15 +515,16 @@ module.exports = function (grunt) {
   grunt.registerTask('build', function(target){
 
 
-    tasks = [
+    var tasks = [
       'clean:dist',
       // 'wiredep',
       'useminPrepare',
-      'concurrent:dist'
+      'concurrent:dist',
+      'sails-linker'
     ];
 
-    var mock = (target==='mock') ? 'sails-linker:mock' : 'sails-linker:noMock';
-    tasks.push(mock);
+    // var mock = (target==='mock') ? 'sails-linker:mock' : 'sails-linker:noMock';
+    // tasks.push(mock);
 
     tasks = tasks.concat([
       'autoprefixer',
