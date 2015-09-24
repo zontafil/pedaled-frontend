@@ -1,8 +1,10 @@
 #checkout-page
 	#checkout-menu
 		#checkout-menu-content
-			li.active Shopping Cart
-			li Sign in
-			li Shipping
-			li Payment
-			li Review
+			li(ng-class="{'active': isPageActive('/checkout/cart')}") Shopping Cart
+			li(ng-class="{'active': isPageActive('/checkout/signin')}") Sign in
+			li(ng-class="{'active': isPageActive('/checkout/billing')}") Billing
+			li(ng-class="{'active': isPageActive('/checkout/shipping')}") Shipping
+			li(ng-class="{'active': isPageActive('/checkout/payment')}") Payment
+			li(ng-class="{'active': isPageActive('/checkout/review')}") Review
+			li(ng-click="security.logout()", ng-class="{'active': isPageActive('/checkout/review')}") Logout

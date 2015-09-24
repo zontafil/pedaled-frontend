@@ -1,0 +1,37 @@
+(function(){
+	angular
+		.module("app")
+		.controller("Review",Review);
+
+		Review.$inject = [
+			"$scope",
+			"cartService",
+			"commonData"
+		];
+
+		function Review($scope,cartService,commonData){
+
+			$scope.cartService = cartService;
+			$scope.sendOrder = sendOrder;
+			$scope.creditCardTypes = cartService.creditCardTypes;
+			$scope.validationError = "";
+
+			initialize();
+
+			function initialize(){
+				commonData.header.shrinked = true;
+				cartService.fetchState();
+			}
+
+			function sendOrder(){
+				cartService.sendOrder()
+				.then(function(){
+					window.location.href = "#!/checkout/complete";
+				})
+				.catch(function(err){
+					$scope.validationError = err;
+				})
+			}
+
+		}
+})();

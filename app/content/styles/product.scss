@@ -70,7 +70,7 @@ $description-width: 350px;
 	}
 
 	.product-content{
-		margin-bottom: 14px;	
+		margin-bottom: 0px;	
 		position: relative;
 		background: white;
 		.active-images{
@@ -126,12 +126,12 @@ $description-width: 350px;
 						display: inline-block;
 						font-weight: bold;
 						letter-spacing: 1px;
-						margin-top: 22px;
+						margin-top: 42px;
 					}
 					span{
 						position: absolute;
 						right: 0px;
-						top: 20px;
+						top: 40px;
 
 						font-size: 16px;
 					}

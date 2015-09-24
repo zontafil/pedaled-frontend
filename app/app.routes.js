@@ -19,6 +19,29 @@
           templateUrl: 'pages/checkout/signin.html',
           controller: 'Signin',
         })
+        .when('/checkout/billing/:param', {
+          templateUrl: 'pages/checkout/billing.html',
+          controller: 'Billing',
+        })
+        .when('/checkout/billing', {
+          templateUrl: 'pages/checkout/billing.html',
+          controller: 'Billing',
+        })
+        .when('/checkout/shipping', {
+          templateUrl: 'pages/checkout/shipping.html',
+          controller: 'Shipping',
+        })
+        .when('/checkout/payment', {
+          templateUrl: 'pages/checkout/payment.html',
+          controller: 'Payment',
+        })
+        .when('/checkout/review', {
+          templateUrl: 'pages/checkout/review.html',
+          controller: 'Review',
+        })
+        .when('/checkout/complete', {
+          templateUrl: 'pages/checkout/complete.html'
+        })
         .when('/products/:id', {
           templateUrl: 'pages/products/product.html',
           controller: 'Product',

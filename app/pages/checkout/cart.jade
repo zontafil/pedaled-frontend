@@ -1,9 +1,9 @@
-#checkout-menu(ng-include="'pages/checkout/menu.html'")
+#checkout-menu(ng-include="'pages/checkout/menu.html'", ng-controller="CheckoutMenu")
 #cart-page
 	.cart-table.col-md-9
 		.products-list
 			.product(ng-repeat="item in cartService.items")
-				.photo.cell(ng-attr-style="background-image:url('{{item.parentObj.largeImage}}');")
+				.photo.cell(ng-attr-style="background-image:url('{{item.parentObj.gallery[0]}}');")
 				.name.cell
 					.cell-content {{item.parentObj.name}}
 				.availability.available.cell

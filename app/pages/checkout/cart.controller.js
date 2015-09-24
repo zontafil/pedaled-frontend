@@ -22,6 +22,7 @@
 
 			function initialize(){
 				commonData.header.shrinked = true;
+				commonData.header.filterBarVisible = false;
 			}
 
 			function decQuantity(item){
@@ -38,7 +39,7 @@
 			}
 
 			function openNextPage(){
-				window.location.href = "signin";
+				window.location.href = "#!/checkout/signin";
 			}
 		}
 })();

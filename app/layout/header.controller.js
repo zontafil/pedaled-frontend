@@ -3,9 +3,9 @@
         .module('app')
         .controller('Header',Header);
 
-        Header.$inject = ['$scope','commonData',"$location","utils","cartService"];
+        Header.$inject = ['$scope','commonData',"$location","utils","cartService","security"];
 
-        function Header($scope,commonData,$location,utils,cartService){
+        function Header($scope,commonData,$location,utils,cartService,security){
 
             $scope.commonData = commonData;
             $scope.cartService = cartService;
@@ -82,125 +82,6 @@
                 }
             ]
             $scope.menu = [
-                {
-                    backgroundColor: '#656725',
-                    color: 'white',
-                    name: 'ABOUT',
-                    link: "/#!/about"
-                },
-                {
-                    backgroundColor: '#656725',
-                    color: 'white',
-                    name: '#dressliveride',
-                    submenu:[
-                        {
-                            type: 'description',
-                            text: '<h3>PEdAL ED BEGAN OUT OF A LOVE FOR CYCLING</h3>',
-                        },
-                        {
-                            type: 'description',
-                            text: '<h3>PEdAL ED BEGAN OUT OF A LOVE FOR CYCLING</h3>',
-                        },
-                        {
-                            type: 'social'
-                        },
-                        {
-                            type: 'categoryList',
-                            name: 'ambassador',
-                            links:[
-                                { name:'See All', href: '/#!/products'},
-                                { name:'Hideto Suzuki', href: '/#!/products'},
-                                { name:'Ale Gallo', href: '/#!/products'},
-                                { name:'Recep Yesil', href: '/#!/products'},
-                                { name:'David Millar', href: '/#!/products'},
-                            ]
-                        },
-                        {
-                            type: 'categoryList',
-                            name: 'stories',
-                            links:[
-                                { name:'See All', href: '/#!/products'},
-                                { name:'Why we design', href: '/#!/products'},
-                                { name:'Our Caps', href: '/#!/products'},
-                                { name:'Our Shoes', href: '/#!/products'},
-                                { name:'Our Jackets', href: '/#!/products'},
-                                { name:'Our Founder', href: '/#!/products'},
-                            ]
-                        },
-                    ]
-                },
-                {
-                    backgroundColor: '#990000',
-                    color: 'white',
-                    name: 'FEATURES',
-                    submenu:[
-                        {
-                            type: 'description',
-                            text: '<h3>OUR UNIQUE FEATURES</h3>We do not pursue innovation for innovation\'s sake.<br>We have the ambition that our garments can stand the test of time.',
-                        },
-                        {
-                            type: 'categoryList'
-                        },
-                        {
-                            type: 'categoryList',
-                            icon: 'icon-icon_water_proof',
-                            name: 'Water Proof',
-                            links:[
-                                { name:'Water Proof', href: '/#!/products'},
-                                { name:'Discovery Shell', href: '/#!/products'},
-                                { name:'Gufo Windbreaker', href: '/#!/products'},
-                                { name:'Saddle Packable', href: '/#!/products'},
-                                { name:'Lab Jacket', href: '/#!/products'},
-                                { name:'Rainfrog', href: '/#!/products'},
-                                { name:'Denim Adventure', href: '/#!/products'},
-                                { name:'Linen Adventure', href: '/#!/products'},
-                            ]
-                        },
-                        {
-                            type: 'categoryList',
-                            icon: 'icon-icon_windproof',
-                            name: 'Wind Proof',
-                            links:[
-                                { name:'Wind Proof', href: '/#!/products'},
-                                { name:'Kaido', href: '/#!/products'},
-                                { name:'Okabe', href: '/#!/products'},
-                                { name:'Wiki', href: '/#!/products'},
-                            ]
-                        },
-                        {
-                            type: 'categoryList',
-                            icon: 'icon-icon_water_resistent',
-                            name: 'Water Resistant',
-                            links:[
-                                { name:'Water Resistant', href: '/#!/products'},
-                                { name:'Winter Hat', href: '/#!/products'},
-                                { name:'Bandana Cup', href: '/#!/products'},
-                            ]
-                        },
-                        {
-                            type: 'categoryList',
-                            icon: 'icon-icon_dry_fast',
-                            name: 'Dry Fast',
-                            links:[
-                                { name:'Dry Fast', href: '/#!/products'},
-                                { name:'Winter Boots', href: '/#!/products'},
-                                { name:'Armwarmers', href: '/#!/products'},
-                                { name:'Elastica Belt', href: '/#!/products'},
-                            ]
-                        },
-                        {
-                            type: 'categoryList',
-                            icon: 'icon-icon_thermo_regolation',
-                            name: 'Thermo Regulation',
-                            links:[
-                                { name:'Thermo Regulation', href: '/#!/products'},
-                                { name:'RHC Crit', href: '/#!/products'},
-                                { name:'Paper Collection', href: '/#!/products'},
-                                { name:'Born Again', href: '/#!/products'},
-                            ]
-                        },
-                    ]
-                },
                 {
                     backgroundColor: 'black',
                     color: 'white',
@@ -292,7 +173,127 @@
                             ]
                         },
                     ]
-                }
+                },
+                {
+                    backgroundColor: '#656725',
+                    color: 'white',
+                    name: 'ABOUT',
+                    link: "/#!/about"
+                },
+                {
+                    backgroundColor: '#990000',
+                    color: 'white',
+                    name: 'FEATURES',
+                    submenu:[
+                        {
+                            type: 'description',
+                            text: '<h3>OUR UNIQUE FEATURES</h3>We do not pursue innovation for innovation\'s sake.<br>We have the ambition that our garments can stand the test of time.',
+                        },
+                        {
+                            type: 'categoryList'
+                        },
+                        {
+                            type: 'categoryList',
+                            icon: 'icon-icon_water_proof',
+                            name: 'Water Proof',
+                            links:[
+                                { name:'Water Proof', href: '/#!/products'},
+                                { name:'Discovery Shell', href: '/#!/products'},
+                                { name:'Gufo Windbreaker', href: '/#!/products'},
+                                { name:'Saddle Packable', href: '/#!/products'},
+                                { name:'Lab Jacket', href: '/#!/products'},
+                                { name:'Rainfrog', href: '/#!/products'},
+                                { name:'Denim Adventure', href: '/#!/products'},
+                                { name:'Linen Adventure', href: '/#!/products'},
+                            ]
+                        },
+                        {
+                            type: 'categoryList',
+                            icon: 'icon-icon_windproof',
+                            name: 'Wind Proof',
+                            links:[
+                                { name:'Wind Proof', href: '/#!/products'},
+                                { name:'Kaido', href: '/#!/products'},
+                                { name:'Okabe', href: '/#!/products'},
+                                { name:'Wiki', href: '/#!/products'},
+                            ]
+                        },
+                        {
+                            type: 'categoryList',
+                            icon: 'icon-icon_water_resistent',
+                            name: 'Water Resistant',
+                            links:[
+                                { name:'Water Resistant', href: '/#!/products'},
+                                { name:'Winter Hat', href: '/#!/products'},
+                                { name:'Bandana Cup', href: '/#!/products'},
+                            ]
+                        },
+                        {
+                            type: 'categoryList',
+                            icon: 'icon-icon_dry_fast',
+                            name: 'Dry Fast',
+                            links:[
+                                { name:'Dry Fast', href: '/#!/products'},
+                                { name:'Winter Boots', href: '/#!/products'},
+                                { name:'Armwarmers', href: '/#!/products'},
+                                { name:'Elastica Belt', href: '/#!/products'},
+                            ]
+                        },
+                        {
+                            type: 'categoryList',
+                            icon: 'icon-icon_thermo_regolation',
+                            name: 'Thermo Regulation',
+                            links:[
+                                { name:'Thermo Regulation', href: '/#!/products'},
+                                { name:'RHC Crit', href: '/#!/products'},
+                                { name:'Paper Collection', href: '/#!/products'},
+                                { name:'Born Again', href: '/#!/products'},
+                            ]
+                        },
+                    ]
+                },
+                {
+                    backgroundColor: '#656725',
+                    color: 'white',
+                    name: '#dressliveride',
+                    submenu:[
+                        {
+                            type: 'description',
+                            text: '<h3>PEdAL ED BEGAN OUT OF A LOVE FOR CYCLING</h3>',
+                        },
+                        {
+                            type: 'description',
+                            text: '<h3>PEdAL ED BEGAN OUT OF A LOVE FOR CYCLING</h3>',
+                        },
+                        {
+                            type: 'social'
+                        },
+                        {
+                            type: 'categoryList',
+                            name: 'ambassador',
+                            links:[
+                                { name:'See All', href: '/#!/products'},
+                                { name:'Hideto Suzuki', href: '/#!/products'},
+                                { name:'Ale Gallo', href: '/#!/products'},
+                                { name:'Recep Yesil', href: '/#!/products'},
+                                { name:'David Millar', href: '/#!/products'},
+                            ]
+                        },
+                        {
+                            type: 'categoryList',
+                            name: 'stories',
+                            links:[
+                                { name:'See All', href: '/#!/products'},
+                                { name:'Why we design', href: '/#!/products'},
+                                { name:'Our Caps', href: '/#!/products'},
+                                { name:'Our Shoes', href: '/#!/products'},
+                                { name:'Our Jackets', href: '/#!/products'},
+                                { name:'Our Founder', href: '/#!/products'},
+                            ]
+                        },
+                    ]
+                },
+
             ];
             
         	initialize();
@@ -303,6 +304,11 @@
 
                 cartService.fetchBasket()
                 .catch(console.error);
+
+                security.fetchAccount()
+                .then(function(user){
+                    if (user) $scope.user = user;
+                })
         	}
 
             function login(){

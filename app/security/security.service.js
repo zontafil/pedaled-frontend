@@ -1,100 +1,71 @@
 (function(){
   angular
     .module('app')
-    .factory('security',phzSecurity);
+    .factory('security',Security);
 
-    phzSecurity.$inject = ['$http','$timeout','$location','config'];
+    Security.$inject = ['$http','$timeout','$location','config',"$q"];
 
-    function phzSecurity($http,$timeout,$location,config){
+    function Security($http,$timeout,$location,config,$q){
 
       var service = {
-
         logout: logout,
         login: login,
         isAuthenticated: false,
-        isAuthorized: isAuthorized,
-        getRole: getRole,
-
+        fetchAccount: fetchAccount,
+        user: null
       };
 
-      if (localStorage.getItem("token")) fetchLocalStorage();
+      return service;
 
-      function logout(next){
-        return $http.post(config.API.baseUrl+'logout')
-        .success(function(response){
-            localStorage.clear();
-            service.user = {};
-            service.isAuthenticated = false;
-            service.logged = false;
-            $http.defaults.headers.common['Authorization']='';
-            if (!!next) next();
-        })
-        .error(function(response){
-            if (!!next) next();
+      function logout(){
+        return $http.get(config.API.basePath+'account/logout',{withCredentials:true})
+        .then(function(response){
+            if ((response.status!=200) || (!response.data.success)) return $q.reject("Can't logout");
+            else{
+              service.user = null;
+              service.isAuthenticated = false;
+              service.logged = false;
+            }
         })
       }
 
-      function login(user,pass,next){
+      function login(email,pass){
         service.logged = false;
         service.isAuthenticated = false;
-        clearLocalStorage();
-        $http.defaults.headers.common['Authorization']='';
 
-        return $http.post(config.API.baseUrl+'login?username='+user+'&password='+pass)
-        .success(function(response){
-
-            if (!!response.token){
-
-              localStorage.setItem("token",response.token);
-              localStorage.setItem("uid",response.id);
-              localStorage.setItem("user_role",response.role);
-              localStorage.setItem("username",response.username);
-              localStorage.setItem("email",response.email);
-              fetchLocalStorage();
-              $http.defaults.headers.common['Authorization']='bearer '+localStorage.getItem("token");
-            
+        return $http.post(config.API.basePath+'account/login?email='+email+'&password='+pass,{},{withCredentials:true})
+        .then(function(response){
+            var data = response.data;
+            if (response.status==401) return $q.reject("Wrong email or password");
+            else if (response.status!=200) return $q.reject();
+            else if (!data.success) return $q.reject("Wrong email or password");
+            else if (data.model){
+              service.user = data.model;
+              return service.user;
             }
-            if (!!next) next();
+            else return $q.reject("Invalid response from server");
         })
-        .error(function(response){
-          if (!!next) next();
+        .catch(function(err){
+          err = err || "Could not login. Server Error";
+          console.warn(err);
+          return $q.reject(err);
         })
       }
-        
-      function clearLocalStorage(){
-        localStorage.removeItem('token');
-        localStorage.removeItem('uid');
-        localStorage.removeItem('user_role');
-        localStorage.removeItem('username');
-        localStorage.removeItem('email');
-      }
 
-      function fetchLocalStorage(){
-        //fill the factory from localstorage.
-        service.user = {
-          username: localStorage.getItem('username'),
-          role: localStorage.getItem('user_role'),
-          uid: localStorage.getItem('uid'),
-          email: localStorage.getItem('email'),
-        }
-        service.token = localStorage.getItem('token');
-        service.isAuthenticated = true;
-        $http.defaults.headers.common['Authorization']='bearer '+localStorage.getItem("token");
+      function fetchAccount(options){
+        options = options || {};
+        if ((!options.bypassCache) && (service.user)) return $q(function(resolve){resolve(service.user)});
+        else return $http.get(config.API.basePath+"account",{withCredentials:true})
+          .then(function(data){
+            if ((data) && (data.data) && (data.data.model)) service.user = data.data.model;
+            else service.user = null;
+            return service.user;
+          })
+          .catch(function(err){
+            console.warning(err);
+            return $q.reject(err);
+          })
       }
-
-      function isAuthorized(roles){
-        //check if the user is authorized for the roles provided
-        if (!service.user) return false;
-        else if (roles.indexOf(service.user.role)!=-1) return true;
-        else return false;
-      }
-      function getRole(){
-        if (!service.isAuthenticated) return "client";
-        else if ((!service.user) || (!service.user.role)) return "client";
-        else return service.user.role;
-      }
-
-      return service;
       
     }
 

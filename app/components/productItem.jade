@@ -1,5 +1,5 @@
 .product-item(ng-attr-style='height: {{height}}px;')
-  .product-image(ng-attr-style='height: {{imageHeight}}px; background-image: url("{{product.largeImage}}")')
+  .product-image(ng-attr-style='height: {{imageHeight}}px; background-image: url("{{product.gallery[0]}}")')
   .product-text
     h4.product-name {{product.name}}
     span.product-subname(ng-bind-html="product.short_description")

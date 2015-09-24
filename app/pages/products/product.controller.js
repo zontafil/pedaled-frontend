@@ -16,11 +16,10 @@
 			"$location",
 			"$anchorScroll",
 			"$q",
-			"$http",
 			"cartService"
 		];
 
-		function Product($scope,$routeParams, commonData,productModel,colorModel,sizeModel,categoryModel, config, $http,$location,$anchorScroll,$q,$http,cartService){
+		function Product($scope,$routeParams, commonData,productModel,colorModel,sizeModel,categoryModel, config, $http,$location,$anchorScroll,$q,cartService){
 
 			$scope.product = {};
 			$scope.colors = commonData.colors;

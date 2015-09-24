@@ -364,3 +364,18 @@ form{
     scrollbar-track-color: $background-color;
   }
 }
+
+
+
+
+#billing-page{
+	max-width: 1000px;
+	margin: auto;
+
+	.form-group{
+		label{
+			width: 125px;
+			text-align: left;
+		}
+	}
+}

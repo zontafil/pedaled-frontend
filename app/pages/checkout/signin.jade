@@ -1,0 +1,20 @@
+#checkout-menu(ng-include="'pages/checkout/menu.html'", ng-controller="CheckoutMenu")
+#signin-page
+	#guest-register.col-md-6
+		h3 Checkout as a guest or register
+		input(type="radio", name="signinmethod", value="guest", ng-model="signinMethod")
+		label Checkout as Guest
+		input(type="radio", name="signinmethod", value="register", ng-model="signinMethod")
+		label Register and Checkout
+
+		button.btn(ng-click="guestRegisterCheckout()") Proceed
+
+	
+	#login-box.col-md-6
+		h3 Returning customer
+		form(ng-submit="login(loginParams.email,loginParams.password)")
+			input.email(ng-model="loginParams.email", type="text",placeholder="email")
+			input.password(ng-model="loginParams.password", type="password",placeholder="password")
+			button(type="submit") Login
+			label.login-error {{loginError}}
+	.row

@@ -3,12 +3,15 @@
 		.module("app")
 		.factory("utils",utils);
 
-		utils.$inject = [];
+		utils.$inject = [
+			"$location"
+		];
 
-		function utils(){
+		function utils($location){
 			var service = {
 				indexBy: indexBy,
-				normalizeUrl: normalizeUrl
+				normalizeUrl: normalizeUrl,
+				isPageActive: isPageActive
 			}
 
 			return service;
@@ -27,5 +30,11 @@
 					if (url.indexOf("/#/")!=-1) return url.split("/#")[1];
 				}
 			}
+			function isPageActive(path,fixed) {
+			  if (fixed==true) return path === $location.path();
+			  else if ($location.path().substr(0, path.length) == path) return true;
+			  else return false;
+			};
+
 		}
 })();

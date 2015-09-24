@@ -7,15 +7,17 @@
 
 			function logService($log,config){
 				function logError(text){
-					$log.error(text);
-					service.lastMessage.type = 'danger';
-					if (!!text.summary){
-						service.lastMessage.text = text.summary;
-						service.lastMessage.errorCode = text.errorCode;
-					}
-					else{
-						service.lastMessage.text = text;
-						delete service.lastMessage.errorCode;
+					if (text){
+						$log.error(text);
+						service.lastMessage.type = 'danger';
+						if (!!text.summary){
+							service.lastMessage.text = text.summary;
+							service.lastMessage.errorCode = text.errorCode;
+						}
+						else{
+							service.lastMessage.text = text;
+							delete service.lastMessage.errorCode;
+						}
 					}
 				}
 
