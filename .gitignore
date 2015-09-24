@@ -8,3 +8,4 @@ dist*.tgz
 *.sublime*
 *.tgz
 /app/index.html
+prod/
