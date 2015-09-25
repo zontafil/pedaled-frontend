@@ -6,7 +6,7 @@
         API:{
           // baseUrl: '/apiv1/',
           // baseUrlAssets: 'http://localhost:1337/',
-          basePath: 'http://hideto.pedaled.com/api/rest/',
+          basePath: 'http://hideto.pedaled.com:15000/',
           // baseUrlAssets: 'http://localhost:1337/',
           idAttribute: 'entity_id',
         },

@@ -1,45 +1,48 @@
 #checkout-menu(ng-include="'pages/checkout/menu.html'", ng-controller="CheckoutMenu")
 
 #billing-page
-	form.col-md-6.billingForm(ng-submit="formSubmit()", no-validate)
-		.form-group
-			label First Name
-			input(type="text", ng-model="cartService.billing_address.firstname")
-		.form-group
-			label Last Name
-			input(type="text", ng-model="cartService.billing_address.lastname")
-		.form-group
-			label Company
-			input(type="text", ng-model="cartService.billing_address.company")
-		.form-group
-			label Email Address
-			input(type="text", ng-model="cartService.billing_address.email")
-		.form-group
-			label Address
-			input(type="text", ng-model="cartService.billing_address.street")
-		.form-group
-			label City
-			input(type="text", ng-model="cartService.billing_address.city")
-		.form-group
-			label Country
-			select(ng-options="country.country_id as country.name for country in countryCodes", ng-model="cartService.billing_address.country_id")
-		.form-group
-			label ZIP/Postal Code
-			input(type="text", ng-model="cartService.billing_address.postcode")
-		.form-group
-			label Telephone
-			input(type="text", ng-model="cartService.billing_address.telephone")
-		.form-group(ng-show="register")
-			label Password
-			input(type="text", ng-model="registerParams.password")
-		.form-group(ng-show="register")
-			label Confirm Password
-			input(type="text", ng-model="registerParams.confirmPassword")
-		button.btn(type="submit") Proceed
-	.col-md-6.default-billing
+	.billingForm.col-md-6
+		h3 Insert your billing information
+		form(ng-submit="formSubmit()", no-validate)
+			fieldset
+				label First Name
+				input(type="text", ng-model="cartService.billing_address.firstname")
+			fieldset
+				label Last Name
+				input(type="text", ng-model="cartService.billing_address.lastname")
+			fieldset
+				label Company
+				input(type="text", ng-model="cartService.billing_address.company")
+			fieldset
+				label Email Address
+				input(type="text", ng-model="cartService.billing_address.email")
+			fieldset
+				label Address
+				input(type="text", ng-model="cartService.billing_address.street")
+			fieldset
+				label City
+				input(type="text", ng-model="cartService.billing_address.city")
+			fieldset
+				label Country
+				select(ng-options="country.country_id as country.name for country in countryCodes", ng-model="cartService.billing_address.country_id")
+			fieldset
+				label ZIP/Postal Code
+				input(type="text", ng-model="cartService.billing_address.postcode")
+			fieldset
+				label Telephone
+				input(type="text", ng-model="cartService.billing_address.telephone")
+			fieldset(ng-show="register")
+				label Password
+				input(type="text", ng-model="registerParams.password")
+			fieldset(ng-show="register")
+				label Confirm Password
+				input(type="text", ng-model="registerParams.confirmPassword")
+			button.btn(type="submit") Proceed
+	.default-billing.col-md-6
+		h3 if you already shop here
 		input(type="radio",value="true", ng-model="defaultBilling")
 		label Use default billing address
-		.default-billing-content
+		.default-billing-content(ng-show="defaultBilling")
 			li {{cartService.default_billing_address.firstname}} {{cartService.default_billing_address.lastname}}
 			li {{cartService.default_billing_address.company}}
 			li {{cartService.default_billing_address.street}}
