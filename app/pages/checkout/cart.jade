@@ -1,38 +1,50 @@
 #checkout-menu(ng-include="'pages/checkout/menu.html'", ng-controller="CheckoutMenu")
 #cart-page
-	.total-table.col-md-12
-		.total-table-content
-			.total-price
-				span.label Total:
-				span.value {{cartService.subTotal}} &euro;
+	.table-title.col-md-12 YOUR BASKET
 	.cart-table.col-md-12
 		.cells-description
-			.cell
-			.cell Name
-			.cell Availability
-			.cell Price
-			.cell Color
-			.cell Subtotal
-			.cell Remove
+			.title-list
+				.cell
+				.cell Item
+				.cell Size
+				.cell Color
+				.cell Item Price
+				.cell Quantity
+				.cell Item Total
 		.products-list
 			.product(ng-repeat="item in cartService.items")
 				.photo.cell(ng-attr-style="background-image:url('{{item.parentObj.gallery[0]}}');")
 				.name.cell
 					.cell-content {{item.parentObj.name}}
-				.availability.available.cell
-					.cell-content Available
-				.price.cell
-					.cell-content {{item.productObj.price}} &euro;
+				.size.available.cell
+					.cell-content {{item.parentObj.size}}
 				.color.cell
 					.cell-content {{item.productObj.color}}
-				.subtotal.cell
+				.price.cell
+					.cell-content {{item.productObj.price}} &euro;
+				.quantity.cell
 					.cell-content
 						.quantity-picker
 							input.quantity-action(type="submit", value="-", ng-click="decQuantity(item)")
 							input.number(type="number",ng-model="item.quantity", ng-change="quantityChanged(item)") 
 							input.quantity-action(type="submit",value="+", ng-click="incQuantity(item)")
-						.subtotal-value {{item.quantity*item.price}} &euro;
-				.remove.cell
-					.cell-content
 						i.icon-trash
-	button(ng-click="openNextPage()", type="submit") Proceed to Checkout
+				.subtotal.cell
+					.cell-content
+						.subtotal-value {{item.quantity*item.price}} &euro;
+		.coupon
+			.text Redeem a gift voucher or enter a discount code
+			input.number(type="number",ng-model="item.quantity", ng-change="quantityChanged(item)", placeholder="YOUR CODE HERE...")
+			button(ng-click="", type="") APPLY
+		.total-recap
+			.text For all questions about orders or general enquiries please contact:+39 0444 461225
+			span {{cartService.subTotal}} &euro;
+			span {{cartService.discount}} &euro;
+		.total-table
+			.total-table-content
+				.total-price
+					span.label Total:
+					span.value {{cartService.subTotal}} &euro;
+		.actions
+			button(ng-click="", type="") Continue shopping
+			button(ng-click="openNextPage()", type="submit") Proceed to Checkout

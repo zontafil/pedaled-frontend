@@ -1,27 +1,31 @@
 #checkout-menu(ng-include="'pages/checkout/menu.html'", ng-controller="CheckoutMenu")
 
 #payment-page
-	form(ng-submit="savePayment()")
-		.form-group
-			button.submit(type="submit") Continue
-			label Select your payment method
-			form.cc-info(ng-if="cartService.payment_method=='ccsave'")
-				.form-group
-					select(ng-options="method.id as method.title for method in cartService.payment_methods", ng-model="cartService.payment.method")
-				.credit-card(ng-show="cartService.payment.method=='ccsave'")
-					.form-group
-						label Name on card
-						input(type="text", ng-model="cartService.payment.cc_owner")
-					.form-group
-						label Credit card type
-						select(ng-options="type.id as type.name for type in cartService.creditCardTypes", ng-model="cartService.payment.cc_type")
-					.form-group
-						label Credit card number
-						input(type="text", ng-model="cartService.payment.cc_number")
-					.form-group
-						label Expiration Date
-						input(type="text", ng-model="cartService.payment.cc_exp_month")
-						input(type="text", ng-model="cartService.payment.cc_exp_year")
-					.form-group
-						label Card Verification Number
-						input(type="text", ng-model="cartService.payment.cc_cid")
+	//- form(ng-submit="savePayment()")
+	//- 	.form-group
+	//- 		button.submit(type="submit") Continue
+	//- 		label Select your payment method
+	.billingForm.col-md-6.col-md-offset-3
+		h3 Insert your payment information
+		form.cc-info(ng-if="cartService.payment_method=='ccsave'")
+			fieldset
+				select.full_width(ng-options="method.id as method.title for method in cartService.payment_methods", ng-model="cartService.payment.method")
+			.credit-card(ng-show="cartService.payment.method=='ccsave'")
+				fieldset
+					label Name on card
+					input(type="text", ng-model="cartService.payment.cc_owner")
+				fieldset
+					label Credit card type
+					select(ng-options="type.id as type.name for type in cartService.creditCardTypes", ng-model="cartService.payment.cc_type")
+				fieldset
+					label Credit card number
+					input(type="text", ng-model="cartService.payment.cc_number")
+				fieldset
+					label Expiration Date
+					input.half(type="text", ng-model="cartService.payment.cc_exp_month")
+					input.half(type="text", ng-model="cartService.payment.cc_exp_year")
+				fieldset
+					label Card Verification Number
+					input(type="text", ng-model="cartService.payment.cc_cid")
+				button.submit(type="submit") Continue
+	.row
