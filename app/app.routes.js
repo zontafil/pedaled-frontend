@@ -70,6 +70,10 @@
           templateUrl: 'pages/work.html',
           controller: 'Work',
         })
+        .when('/about', {
+          templateUrl: 'pages/about.html',
+          controller: 'About',
+        })
         .when('/account', {
           templateUrl: 'pages/account.html',
           controller: 'Account',

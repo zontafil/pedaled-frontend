@@ -1,0 +1,75 @@
+// bower:scss
+// endbower
+
+@import 'vars';
+
+#about-page{
+	.page{
+		overflow:hidden;
+		.page-content{
+			height: 100%;
+			background-size: cover;
+			position: relative;
+
+			.text,.title{
+				height: 100%;
+			}
+
+			.title{
+				span{
+					position: absolute;
+					top: 50%;
+					color: white;
+					left: 50%;
+					transform: translate(-50%,-50%);
+					font-size: 26px;
+					max-width: 350px;
+					text-align: center;
+					color: black;
+					font-family: $font-captions;
+				}
+			}
+
+			.column{
+				height: 100%;
+				padding: 30px;
+				position: relative;
+				span{
+					position: absolute;
+					top: 100px;
+					text-align: left;
+					font-size: 17px;
+					font-family: $font-captions;
+					max-width: 270px;
+				}
+			}
+			.text{
+				position: relative;
+				height: 100%;
+				span{
+					text-align: center;
+					top: 50%;
+					position: absolute;
+					left: 50%;
+					transform: translate(-50%,-50%);
+					font-family: $font-captions;
+					font-size: 17px;
+					color: white;
+				}
+			}
+
+			.arrow-down{
+				position: absolute;
+				left: 50%;
+				bottom: 20px;
+				width: 60px;
+				transform: translate(-50%,0);
+			}
+		}
+		.first-page{
+			.text{
+
+			}
+		}
+	}
+}
