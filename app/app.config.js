@@ -4,9 +4,13 @@
           http: true
         },
         API:{
-          // baseUrl: '/apiv1/',
+          // basePath: '/api/',
           // baseUrlAssets: 'http://localhost:1337/',
+          // basePath: 'http://hideto.pedaled.com/api/rest/',
+          // basePath: 'http://pedaled.local:91/',
           basePath: 'http://hideto.pedaled.com:15000/',
+          // basePath: 'http://192.168.0.20:91/',
+          // basePath: 'http://192.168.0.164/',
           // baseUrlAssets: 'http://localhost:1337/',
           idAttribute: 'entity_id',
         },
