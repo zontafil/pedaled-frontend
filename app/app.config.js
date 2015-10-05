@@ -22,7 +22,7 @@
           prefix: '/#!'
         },
         carousel:{
-          interval: 10000
+          interval: 7000
         },
         popover:{
           popoverTimes: 2
