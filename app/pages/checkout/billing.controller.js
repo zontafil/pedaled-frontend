@@ -8,35 +8,51 @@
 			"commonData",
 			"config",
 			"cartService",
-			"$routeParams"
+			"$routeParams",
+			"security"
 		];
 
-		function Billing($scope,commonData,config,cartService,$routeParams){
+		function Billing($scope,commonData,config,cartService,$routeParams, security){
 
 			$scope.cartService = cartService;
 			$scope.formSubmit = formSubmit;
 			$scope.countryCodes = commonData.countryCodes;
 			$scope.register = false;
+			$scope.useBillingForShipping = false;
+
+			//methods
+			$scope.isAuthenticated = security.isAuthenticated;
 
 			initialize();
 
 			function initialize(){
 				commonData.header.shrinked = true;
-				cartService.fetchState();
+				cartService.fetchState()
+				.then(function(state){
+					if (state.shipping_address=="use_billing") $scope.useBillingForShipping = true;
+				})
 
 				if ($routeParams.param=="register") $scope.register = true;
 			}
 
 			function formSubmit(){
 
-				// fix me. Let choose between use billing address and custom.
-				// if (typeof cartService.shipping_address == "string") cartService.shipping_address = {};
+				if ($scope.useBillingForShipping) {
+					cartService.shipping_address = "use_billing";
+					cartService.shipping_method = (cartService.shipping_methods.length) ? cartService.shipping_methods[0].id : null;
+				}
+				else cartService.shipping_address = {};
 
-				// cartService.saveShippingAddress()
-				cartService.saveBillingAddress($scope.register)
-				// .then(cartService.saveBillingAddress)
+				cartService.saveShippingAddress()
+				.then(cartService.saveShippingMethod)
 				.then(function(){
-					window.location.href = "#!/checkout/shipping";
+					// debugger
+					return cartService.saveBillingAddress($scope.register);
+				})
+				.then(function(){
+					// debugger
+					if ($scope.useBillingForShipping) window.location.href = "#!/checkout/payment";
+					else window.location.href = "#!/checkout/shipping";
 				})
 			}
 

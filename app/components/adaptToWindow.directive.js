@@ -13,7 +13,7 @@
 			}
 
 			function link(scope,element,attrs){
-				element.css("height",($window.innerHeight-30)+"px");
+				element.css("height",($window.innerHeight*0.8)+"px");
 				scope.getWindowDimension = getWindowDimension;
 
 				scope.$watch(scope.getWindowDimension, function (newValue, oldValue) {

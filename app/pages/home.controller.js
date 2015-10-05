@@ -14,32 +14,32 @@
 
         	$scope.slides = [
                 {
-                    image: '/content/images_api/homeSlides/pedaled.jpg',
+                    // image: '/content/images_api/homeSlides/still.jpg',
+                    video: '/content/images_api/homeSlides/video.mp4',
                     caption:{
-                        title: 'Go Back Marco Polo',
-                        text: 'This travelling opened his eyes to the world and created a fascination in the many cultures of the world. Alessandro had a desire to experience many of the last surviving indigenous ethnic cultures before the modern world and the Internet wipe them.',
-                        top: '250px',
-                        horizontalAlign: true,
-                        width: '990px'
-                    }
-                },
-                {
-                    image: '/content/images_api/homeSlides/homebgexample.jpg',
-                    caption:{
-                        title: 'Go Back Marco Polo'
-                        ,
-                        text: 'This travelling opened his eyes to the world and created a fascination in the many cultures of the world. Alessandro had a desire to experience many of the last surviving indigenous ethnic cultures before the modern world and the Internet wipe them.',
+                        title: 'THE GREAT OCEAN ROAD',
+                        text: 'Discover how we rode through Australia natural wonders, exploring mountains and coast lines...',
                         top: '190px',
                         horizontalAlign: true,
                         width: '990px'
                     }
                 },
                 {
-                    image: '/content/images_api/homeSlides/homebgexample2.jpg',
+                    image: '/content/images_api/homeSlides/tcr.jpg',
                     caption:{
-                        title: 'Go Back Marco Polo',
-                        text: 'This travelling opened his eyes to the world and created a fascination in the many cultures of the world. Alessandro had a desire to experience many of the last surviving indigenous ethnic cultures before the modern world and the Internet wipe them.',
-                        top: '250px',
+                        title: '15 DAYS - 13 HOURS - 14 MINUTES',
+                        text: 'The Transcontinental race 2015 is now finished. A special thanks to our brave guys for testing our gear to the extreme and giving us the joy to follow them along...',
+                        top: '190px',
+                        horizontalAlign: true,
+                        width: '990px'
+                    }
+                },
+                {
+                    image: '/content/images_api/homeSlides/newcollection.jpg',
+                    caption:{
+                        title: 'NEW ARRIVALS',
+                        text: 'Our latest designs, colors and fabrics are now ready to get you on the road',
+                        top: '190px',
                         horizontalAlign: true,
                         width: '990px'
                     }
@@ -58,15 +58,15 @@
                         {
                             sizeMD: 6,
                             sizeXS: 12,
-                            background: '/content/images_api/homeContent/img_01.jpg',
-                            content:'<p>OUR STORY</p><h3><strong>Hideto Suzuki</strong></h3>',
+                            background: '/content/images_api/homeContent/new/dresstoliveride.jpg',
+                            content:'<p>DRESS TO LIVE AND RIDE</p><h3><strong>#dressliveride</strong></h3>',
                             link: 'http://www.google.it',
                         },
                         {
                             sizeMD: 6,
                             sizeXS: 12,
-                            background: '/content/images_api/homeContent/img_01.jpg',
-                            content:'<p>OUR STORY</p><h3><strong>Hideto Suzuki</strong></h3>',
+                            background: '/content/images_api/homeContent/new/bestseller.jpg',
+                            content:'<p>BEST SELLER</p><h3><strong>unique cycling collection</strong></h3>',
                             link: 'http://www.google.it',
                         },
                     ]
@@ -78,7 +78,8 @@
                         {
                             sizeMD: 12,
                             sizeXS: 12,
-                            content:'<p>"We make the garments. You decide how to live and ride with them.</p><p>PEdAL ED design and manifactures the finest quality cycling garments and accessories for demanding cyclist.<br>Our mission is to create timeless products with unique details',
+                            type: "text",
+                            content:'<p><strong>design for cycling</strong></p><p>through innovative design, pioneering materials and sartorial experience we create unique cycling products for your everyday life.',
                         },
                     ]
 
@@ -94,29 +95,29 @@
         				{
         					sizeMD: 3,
         					sizeXS: 6,
-        					background: '/content/images_api/homeContent/img_03.jpg',
-        					content:'<p>FRIENDS</p><h3><strong>Ambassador</strong></h3>',
+        					background: '/content/images_api/homeContent/new/lookbook.jpg',
+        					content:'<p>LOOKBOOK</p><h3><strong>dress to live and ride</strong></h3>',
         					link: 'http://www.google.it',
         				},
         				{
         					sizeMD: 3,
         					sizeXS: 6,
-        					background: '/content/images_api/homeContent/img_04.jpg',
-        					content:'<p>EVENTS</p><h3><strong>London show</strong></h3>',
+        					background: '/content/images_api/homeContent/new/ambassador.jpg',
+        					content:'<p>AMBASSADORS</p><h3><strong>friends of the world</strong></h3>',
         					link: 'http://www.google.it',
         				},
         				{
         					sizeMD: 3,
         					sizeXS: 6,
-        					background: '/content/images_api/homeContent/img_05.jpg',
-        					content:'<p>PRODUCT TEST</p><h3><strong>Kaido Jersey</strong></h3>',
-        					link: 'http://www.google.it',
+        					background: '/content/images_api/homeContent/new/stories.jpg',
+        					content:'<p>STORIES</p><h3><strong>and adventures</strong></h3>',
+        					link: '/#!/stories',
         				},
         				{
         					sizeMD: 3,
         					sizeXS: 6,
-        					background: '/content/images_api/homeContent/img_06.jpg',
-        					content:'<p>INSTAGRAM</p><h3><strong>Contest</strong></h3>',
+        					background: '/content/images_api/homeContent/new/madeinitaly.jpg',
+        					content:'<p>MADE IN ITALY</p><h3><strong>designed in japan</strong></h3>',
         					link: 'http://www.google.it',
         				},
         			]

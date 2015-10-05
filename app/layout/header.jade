@@ -8,12 +8,15 @@ nav.navbar.navbar-default(role='navigation')
               .small-logo
                 a(href="/#!/")
                   img(src="/content/images/logo_small.png")
-              .pull-right
-                div.custom-message(ng-click="infoMenuActive=!infoMenuActive")
-                  span(ng-bind-html="customMessage")
-                  img.down-arrow(src="/content/images/arrow_down_white.png")
-                .option-icons
 
+              .pull-right
+
+                //- custom message and info menu trigger
+                div.custom-message(ng-click="toggleInfoMenu()")
+                  span(ng-bind-html="customMessage")
+                  i.icon-icon_user
+
+                .option-icons
                   //- choose currency
                   .currency(ng-click="currencyMenuActive=!currencyMenuActive")
                     .currency-icon-container
@@ -27,38 +30,41 @@ nav.navbar.navbar-default(role='navigation')
                         i.flag-icon(class="{{currency.icon}}")
                         span {{currency.country}} {{currency.currency}}
 
+                  //- cart icon
                   a(href="/#!/checkout/cart")
                     i.icon-icon_cart
                       span.basket-length(ng-show="cartService.items.length") {{cartService.items.length}}
-                  i.icon-icon_find(ng-click="login()")
-              //- custom menus
-              .menu-item.menu-dropdown(ng-repeat="menuItem in menu", ng-class="{'active':(menuItem.name==menuActive.name) && (commonData.header.menuVisible)}", ng-attr-style="background-color:{{menuItem.backgroundColor}}; color:{{menuItem.color}};")
-                a.vertical-align.menu-link(ng-if="menuItem.link",ng-href="{{menuItem.link}}") {{menuItem.name}}
-                a.vertical-align(ng-if="!menuItem.link",href="" ng-click="toggleMenu(menuItem)") {{menuItem.name}}
+                  i.icon-icon_search(ng-click="login()")
 
-            //- INFO MENU
-            .info-menu(ng-class="{'active': infoMenuActive}",ng-mouseleave="infoMenuActive=false")
+              //- CUSTOM MENUS (header collapsed mode)
+              .menu-item.menu-dropdown(ng-repeat="menuItem in menu", ng-class="{'active':(menuItem.name==HeaderService.menuActive.name) && (HeaderService.menuVisible)}", ng-attr-style="background-color:{{menuItem.backgroundColor}}; color:{{menuItem.color}};")
+                a.vertical-align.menu-link(ng-if="menuItem.link",ng-href="{{menuItem.link}}") {{menuItem.name}}
+                a.vertical-align(ng-if="!menuItem.link",href="", ng-mouseover="toggleMenu(menuItem)", ng-click="toggleMenu(menuItem)") {{menuItem.name}}
+
+            //- INFO MENU (with login/registration/newsletter)
+            .info-menu(ng-class="{'inactive': !HeaderService.infoMenuVisible, 'active': HeaderService.infoMenuVisible, 'extended': HeaderService.activeBlock=='registration'}",ng-mouseleave="HeaderService.infoMenuVisible=false")
               .submenu-block(ng-repeat="block in infoMenu" class="{{block.class}}")
                 div.block(ng-include="'/layout/templates/title.html'" ng-if="block.type=='description'")
                 div.block(ng-include="'/layout/templates/social.html'" ng-if="block.type=='social'")
                 div.block(ng-include="'/layout/templates/menu.html'" ng-if="block.type=='categoryList'")
                 div.block(ng-include="'/layout/templates/emailsubscribe.html'" ng-if="block.type=='emailsubscribe'")
-
+                div.block(ng-click="HeaderService.activeBlock='registration'", ng-include="'/layout/templates/registration.html'" ng-if="block.type=='login'")
+                div.block(ng-click="HeaderService.activeBlock='login'", ng-include="'/layout/templates/login.html'" ng-if="block.type=='registration'")
 
             //- MAIN MENU
             .main-menu
 
-              //- CUSTOM MENUS
+              //- CUSTOM MENUS (header expanded mode)
               .menu-items
-                .menu-item.menu-dropdown(ng-repeat="menuItem in menu", ng-if="$index<menu.length/2", ng-class="{'active':(menuItem.name==menuActive.name) && (commonData.header.menuVisible)}", ng-attr-style="background-color:{{menuItem.backgroundColor}}; color:{{menuItem.color}};")
+                .menu-item.menu-dropdown(ng-repeat="menuItem in menu", ng-if="$index<menu.length/2", ng-class="{'active':(menuItem.name==HeaderService.menuActive.name) && (HeaderService.menuVisible)}", ng-attr-style="background-color:{{menuItem.backgroundColor}}; color:{{menuItem.color}};")
                   a.vertical-align.menu-link(ng-if="menuItem.link",ng-href="{{menuItem.link}}") {{menuItem.name}}
-                  a.vertical-align(ng-if="!menuItem.link",href="" ng-click="toggleMenu(menuItem)") {{menuItem.name}}
+                  a.vertical-align(ng-mouseover="toggleMenu(menuItem,true)", ng-if="!menuItem.link",href="", ng-click="toggleMenu(menuItem)") {{menuItem.name}}
                 .logo 
                   a(href="/#!/")
                     img(src="/content/images/logo_01_2x.png")
-                .menu-item.menu-dropdown(ng-repeat="menuItem in menu", ng-if="$index>=menu.length/2", ng-class="{'active':(menuItem.name==menuActive.name) && (commonData.header.menuVisible)}", ng-attr-style="background-color:{{menuItem.backgroundColor}}; color:{{menuItem.color}};")
+                .menu-item.menu-dropdown(ng-repeat="menuItem in menu", ng-if="$index>=menu.length/2", ng-class="{'active':(menuItem.name==HeaderService.menuActive.name) && (HeaderService.menuVisible)}", ng-attr-style="background-color:{{menuItem.backgroundColor}}; color:{{menuItem.color}};")
                   a.vertical-align.menu-link(ng-if="menuItem.link",ng-href="{{menuItem.link}}") {{menuItem.name}}
-                  a.vertical-align(ng-if="!menuItem.link" href="" ng-click="toggleMenu(menuItem)") {{menuItem.name}}
+                  a.vertical-align(ng-mouseover="toggleMenu(menuItem,true)", ng-if="!menuItem.link" href="" ng-click="toggleMenu(menuItem)") {{menuItem.name}}
                  
             //- FILTER BAR
             div(ng-show="commonData.header.filterBarVisible",filterbar)      
@@ -107,14 +113,14 @@ nav.navbar.navbar-default(role='navigation')
 
 
 
-
-
 //- SUBMENU
-#submenu(ng-class="{'visible':commonData.header.menuVisible}",ng-attr-style="background-color:{{menuActive.backgroundColor}}; color:{{menuActive.color}};")
-  .submenu-block(ng-if="!menuActive.link",ng-repeat="block in menuActive.submenu" ng-class="{'col-md-fraction-4':block.type=='description' || block.type=='social', 'col-md-fraction-8': block.type=='categoryList'}")
+#submenu(ng-mouseleave="toggleMenu()", ng-class="{'visible':HeaderService.menuVisible}",ng-attr-style="background-color:{{HeaderService.menuActive.backgroundColor}}; color:{{HeaderService.menuActive.color}};")
+  .submenu-block(ng-if="!HeaderService.menuActive.link",ng-repeat="block in HeaderService.menuActive.submenu" ng-class="{'col-md-fraction-4':block.type=='description' || block.type=='social', 'col-md-fraction-8': block.type=='categoryList'}")
     div.block(ng-include="'/layout/templates/title.html'" ng-if="block.type=='description'")
     div.block(ng-include="'/layout/templates/social.html'" ng-if="block.type=='social'")
     div.block(ng-include="'/layout/templates/menu.html'" ng-if="block.type=='categoryList'")
+    div.block(ng-include="'/layout/templates/registration.html'" ng-if="block.type=='login'")
+    div.block(ng-include="'/layout/templates/login.html'" ng-if="block.type=='registration'")
 
 
 //- TEMPLATES FOR SUBMENU
@@ -124,9 +130,32 @@ script(type="text/ng-template" id="/layout/templates/emailsubscribe.html")
       span.description Subscribe to the newsletter
       input(type="text",placeholder="Insert your email address",ng-model="subscribe.email")
 
+
+script(type="text/ng-template" id="/layout/templates/registration.html")
+  div.block-container.subscribe-block
+    .vertical-align
+      span.pointer.description New Customer? Register here
+      form.registration-form(ng-class="{'active': HeaderService.activeBlock=='registration'}", class="toggle-content")
+        input(type="text",placeholder="Email Address",ng-model="subscribe.email")
+        input(type="password",placeholder="Password",ng-model="subscribe.password")
+        input(type="password",placeholder="Confirm Password",ng-model="subscribe.password")
+        input(type="text",placeholder="First Name",ng-model="subscribe.first_name")
+        input(type="text",placeholder="Last Name",ng-model="subscribe.last_name")
+        button.btn(type="submit") Register
+
+script(type="text/ng-template" id="/layout/templates/login.html")
+  div.block-container.subscribe-block.toggle-menu
+    .vertical-align
+      span.pointer.description Returning Customer
+      form.registration-form(ng-class="{'active': HeaderService.activeBlock=='login'}", class="toggle-content")
+        input(type="text",placeholder="Email Address",ng-model="login.email")
+        input(type="password",placeholder="Password",ng-model="login.password")
+        button.btn(type="submit") Sign in
+
 script(type="text/ng-template" id="/layout/templates/title.html")
   div.block-container.title-block
-    div.vertical-align(ng-bind-html="block.text")
+    a.vertical-align(ng-href="{{block.link}}", ng-bind-html="block.text")
+    //- div.vertical-align(ng-bind-html="block.text")
 
 script(type="text/ng-template" id="/layout/templates/social.html")
   div.block-container.social-block
@@ -134,21 +163,29 @@ script(type="text/ng-template" id="/layout/templates/social.html")
       div.follow-us-text FOLLOW US ON OUR SOCIAL CHANNELS
       div.social-icons.row
         div.col-xs-3
-          i.icon-icon_facebook
+          a(href="https://www.facebook.com/PEDALED", target="_blank")
+            i.icon-icon_facebook
         div.col-xs-3
-          i.icon-icon_twitter
+          a(href="https://twitter.com/PEdALEDjapan", target="_blank")
+            i.icon-icon_twitter
         div.col-xs-3
-          i.icon-icon_instagram
+          a(href="https://instagram.com/pedaledjapan/", target="_blank")
+            i.icon-icon_instagram
         div.col-xs-3
-          i.icon-icon_tumbler
+          a(href="http://pedaled-japan.tumblr.com/", target="_blank")
+            i.icon-icon_tumbler
         div.col-xs-3
-          i.icon-icon_pinterest
+          a(href="https://it.pinterest.com/pedaled/", target="_blank")
+            i.icon-icon_pinterest
         div.col-xs-3
-          i.icon-icon_linkedin
+          a(href="https://www.linkedin.com/company/pedaled", target="_blank")
+            i.icon-icon_linkedin
         div.col-xs-3
-          i.icon-icon_googleplus
+          a(href="https://plus.google.com/u/0/+Pedaledlife", target="_blank")
+            i.icon-icon_googleplus
         div.col-xs-3
-          i.icon-icon_youtube
+          a(href="https://www.youtube.com/user/PEdALEDvideos", target="_blank")
+            i.icon-icon_youtube
 
 script(type="text/ng-template" id="/layout/templates/menu.html")
   div.block-container.menu-block

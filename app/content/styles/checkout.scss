@@ -419,3 +419,17 @@
         }
     }
 }
+
+#checkout-complete-page{
+	height: 178px;
+	margin-top: 50px;
+	padding: 50px;
+	text-align: center;
+	span{
+		display: block;
+		font-size: 16px;
+		&.strong{
+			font-size: 26px;
+		}
+	}
+}

@@ -23,6 +23,11 @@
 			function initialize(){
 				commonData.header.shrinked = true;
 				commonData.header.filterBarVisible = false;
+
+				cartService.fetchState({byPassCache:true})
+				.then(function(data){
+					// debugger
+				})
 			}
 
 			function decQuantity(item){

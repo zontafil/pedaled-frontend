@@ -40,7 +40,8 @@
           controller: 'Review',
         })
         .when('/checkout/complete', {
-          templateUrl: 'pages/checkout/complete.html'
+          templateUrl: 'pages/checkout/complete.html',
+          controller: 'Complete',
         })
         .when('/products/:id', {
           templateUrl: 'pages/products/product.html',

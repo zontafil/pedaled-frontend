@@ -21,7 +21,7 @@
 		li.footer-category
 			span {{column.title}}
 		li(ng-repeat="item in column.items")
-			a(ng-href="{{item.link}}") {{item.name}} 
+			a(ng-href="{{item.href}}", ng-attr-target="{{item.target}}") {{item.name}} 
 
 	//- MOBILE VERSION
 	.footer-categories-mobile
@@ -38,10 +38,10 @@
 		li
 			span For all questions about orders or general enqueries please contact:
 		li
-			span
-				| Email
-				a(href="mailto:info@pedaled.com")
+			span Email
+			a(href="mailto:info@pedaled.com") info@pedaled.com
 		li
 			span Telephone
+			a(href="tel:+3900444461225") +3900444461225
 		li
-			span Office Hours: Mon-Fri 9:30am-6.00pm
+			span Office Hours GMT +1: Mon-Fri 9:30am-6.00pm

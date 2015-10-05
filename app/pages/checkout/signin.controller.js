@@ -14,15 +14,12 @@
 
 			$scope.loginParams = {username:"",password:""};
 			$scope.loginError = null;
-			$scope.user = null;
+			$scope.guestError = null;
 			$scope.signinMethod = "guest";
-			$scope.registerParams = {};
 			$scope.countryCodes = commonData.countryCodes;
 
 			//methods
-			$scope.login = login;
-			$scope.openNextPage = openNextPage;
-			$scope.guestRegisterCheckout = guestRegisterCheckout;
+			$scope.proceed = proceed;
 
 			initialize();
 
@@ -55,6 +52,28 @@
 
 			function openNextPage(){
 				window.location.href = "#!/checkout/billing";
+			}
+
+			function proceed(method){
+				$scope.signinMethod = method || $scope.signinMethod;
+
+				if (method=="login"){
+					security.login($scope.loginParams.email,$scope.loginParams.password)
+					.then(function(){
+						window.location.href = "#!/checkout/billing";
+					})
+					.catch(function(err){
+						$scope.loginError = err;
+					})
+				}
+				else security.logout()
+					.then(function(){
+						if ($scope.signinMethod=="register") window.location.href = "#!/checkout/billing/register";
+						else if ($scope.signinMethod=="guest") window.location.href = "#!/checkout/billing";
+					})
+					.catch(function(err){
+						$scope.guestError = err;
+					})
 			}
 
 		}

@@ -10,8 +10,8 @@
       var service = {
         logout: logout,
         login: login,
-        isAuthenticated: false,
         fetchAccount: fetchAccount,
+        isAuthenticated: isAuthenticated,
         user: null
       };
 
@@ -23,16 +23,16 @@
             if ((response.status!=200) || (!response.data.success)) return $q.reject("Can't logout");
             else{
               service.user = null;
-              service.isAuthenticated = false;
-              service.logged = false;
+              return true;
             }
+        })
+        .catch(function(err){
+          console.warn("can't logout: "+err);
+          return $q.reject(err);
         })
       }
 
       function login(email,pass){
-        service.logged = false;
-        service.isAuthenticated = false;
-
         return $http.post(config.API.basePath+'account/login?email='+email+'&password='+pass,{},{withCredentials:true})
         .then(function(response){
             var data = response.data;
@@ -57,7 +57,7 @@
         if ((!options.bypassCache) && (service.user)) return $q(function(resolve){resolve(service.user)});
         else return $http.get(config.API.basePath+"account",{withCredentials:true})
           .then(function(data){
-            if ((data) && (data.data) && (data.data.model)) service.user = data.data.model;
+            if ((data) && (data.data) && (data.data.model) && (data.data.model.length)) service.user = data.data.model;
             else service.user = null;
             return service.user;
           })
@@ -65,6 +65,10 @@
             console.warning(err);
             return $q.reject(err);
           })
+      }
+
+      function isAuthenticated(){
+        return (service.user) ? true : false;
       }
       
     }

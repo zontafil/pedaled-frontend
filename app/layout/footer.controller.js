@@ -7,7 +7,7 @@
 
         function Footer($scope){
 
-        	$scope.footerColumnClasses = "col-md-fraction-8 col-xs-12";
+        	$scope.footerColumnClasses = "col-md-2 col-xs-12";
         	$scope.footerColumns = getFooterColumns();
         	$scope.selectChange = selectChange;
 
@@ -22,107 +22,70 @@
 						items:[
 							{	
 								name: "New Arrivals",
-								link:"/#!/products",
+								href:"/#!/products",
 							},
 							{		
-								name: "Hats & Caps",
-								link:"",
+								name: "Jerseys",
+								href:"",
 							},
 							{		
-								name: "Gloves",
-								link:"",
+								name: "Jackets",
+								href:"",
 							},
 							{		
-								name: "Shirts & T-shirts",
-								link:"",
+								name: "Bottoms",
+								href:"",
 							},
 							{		
-								name: "Shirts & Trousers",
-								link:"",
+								name: "Shoes & Accessories",
+								href:"",
 							},
 							{		
-								name: "Jersey & Layers",
-								link:"",
+								name: "Bundles",
+								href:"",
 							},
 						]
 
 					},	
 					{	
-						title: "by collection",
+						title: "customer service",
 						items:[
 							{	
-								name: "Hideto's Wardrobe",
-								link:"",
+								name: "Ordering & Payment",
+								href:"/#!/faq#payment",
 							},
 							{		
-								name: "World & City Exploring",
-								link:"",
+								name: "Shipping",
+								href:"/#!/faq#shipping",
 							},
 							{		
-								name: "Sportive Riding",
-								link:"",
-							},
-						]
-					},	
-					{	
-						title: "by weather",
-						items:[
-							{	
-								name: "Sunshine",
-								link:"",
+								name: "Returns",
+								href:"/#!/faq#returns",
 							},
 							{		
-								name: "Raining",
-								link:"",
+								name: "Refund & Exchange",
+								href:"/#!/faq",
 							},
 							{		
-								name: "Cold",
-								link:"",
-							},
-							{		
-								name: "Humid",
-								link:"",
-							},
-							{		
-								name: "Windy",
-								link:"",
-							},
-						]
-					},	
-					{	
-						title: "Pages",
-						items:[
-							{
-								name: "Products",
-								link: "/#!/products"
-							},
-							{
-								name: "Stories",
-								link: "/#!/stories"
-							},
-							{
 								name: "FAQ",
-								link: "/#!/faq"
+								href:"/#!/faq",
+							}
+						]
+					},
+					{	
+						title: "PEdALED",
+						items:[
+							{
+								name: "About us",
+								href: "/#!/about"
 							},
 							{
-								name: "Work",
-								link: "/#!/work"
+								name: "#dressliveride",
+								href: "/#!/instagram"
 							},
 							{
-								name: "Account",
-								link: "/#!/account"
-							},
-							{
-								name: "Contact",
-								link: "/#!/contact"
-							},
-							{
-								name: "Instagram",
-								link: "/#!/instagram"
-							},
-							{
-								name: "Store Finder",
-								link: "/#!/storefinder"
+								name: "Stockist",
+								href: "/#!/faq"
 							}
 						]
 					},	
@@ -131,79 +94,31 @@
 						items:[
 							{	
 								name: "Facebook",
-								link:"",
-							},
-							{		
-								name: "Twitter",
-								link:"",
-							},
-							{		
-								name: "Linkedin",
-								link:"",
-							},
-							{		
-								name: "Pinterest",
-								link:"",
-							},
-							{		
-								name: "Google+",
-								link:"",
-							},
-							{		
-								name: "Tumblr",
-								link:"",
+								href:"https://www.facebook.com/PEDALED",
+								target: "_blank"
 							},
 							{
 								name: "Instagram",
-								link: ""
+								href: "https://instagram.com/pedaledjapan/",
+								target: "_blank"
 							},
-							{
-								name: "Flickr",
-								link: ""
+							{		
+								name: "Twitter",
+								href:"https://twitter.com/PEdALEDjapan",
+								target: "_blank"
 							},
+							{		
+								name: "Pinterest",
+								href:"https://it.pinterest.com/pedaled/",
+								target: "_blank"
+							},
+							{		
+								name: "Tumblr",
+								href:"http://pedaled-japan.tumblr.com/",
+								target: "_blank"
+							}
 						]
 					},	
-					{	
-						title: "customer service",
-						items:[
-							{	
-								name: "Ordering & Payment",
-								link:"",
-							},
-							{		
-								name: "Shippinh & Returns",
-								link:"",
-							},
-							{		
-								name: "Sizing Guide",
-								link:"",
-							},
-							{		
-								name: "Retail Partners",
-								link:"",
-							},
-							{		
-								name: "FAQ",
-								link:"",
-							},
-							{		
-								name: "Industry Purchase",
-								link:"",
-							},
-							{		
-								name: "Order Tracking",
-								link:"",
-							},
-							{		
-								name: "About Us",
-								link:"",
-							},
-							{		
-								name: "Work at PEdAL ED",
-								link:"",
-							},
-						]
-					}
         		]
         	}  //footer columns end
 

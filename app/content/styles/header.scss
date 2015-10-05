@@ -80,12 +80,20 @@
     }
     .custom-message {
         text-transform: uppercase;
-        margin-right: 20px;
+        margin-right: 6px;
         opacity: 0.8;
         font-family: $font-headers;
         font-size: 13px;
         letter-spacing: 1px;
         padding-top: 2px;
+        span{
+	        vertical-align: 4px;
+	        margin-right: 12px;
+        }
+        i.icon-icon_user{
+        	font-size: 25px;
+        	color: rgba(245,245,245,0.5);
+        }
         &:hover {
             cursor: pointer;
         }
@@ -133,9 +141,33 @@
                 width: 100%;
                 padding: 5px 9px;
                 border: none;
+                height: 40px;
+                color: black;
+            }
+            button{
+                width: 100%;
+                margin-top: 10px;
+                border-radius: 0px;
+                height: 40px;
+                background-color: $main-red;
+                &:hover{
+                    color: white;
+                }
             }
             &.active {
                 height: 300px;
+            }
+            &.extended{
+                height: 400px;
+            }
+            &.inactive{
+                height: 0px;
+            }
+            .block-container{
+            	height: 0px;
+            }
+            .block-container.active{
+            	height: 100px;
             }
         }
         // *** MAIN MENU	
@@ -174,6 +206,9 @@
                     color: white;
                     opacity: 0.8;
                     font-weight: bold;
+                }
+                a{
+                    line-height: 44px;
                 }
             }
             a {
@@ -277,9 +312,10 @@
                 text-decoration: none;
             }
         }
-        .menu-item,
         .menu-item a {
             // opacity: 0.8;
+            height: 100%;
+            line-height: 110px;
         }
         .menu-item.active {
             opacity: 1;
@@ -409,6 +445,9 @@
                 margin-bottom: 5px;
                 padding: 0px;
             }
+            a{
+                color: inherit;
+            }
         }
         .vertical-align {
             padding: 50px;
@@ -457,8 +496,30 @@
 .block-container {
     height: 100%;
     padding: 0px;
+    a{
+        color: inherit;
+        &:hover,&:focus{
+            text-decoration: none;
+        }
+    }
     .vertical-align {
-        padding: 10px;
+        top: 0px;
+        transform: none;
+        padding: 50px 20px;
+    }
+
+    .toggle-content{
+        opacity: 0;
+        transition: opacity $animation-time;
+        &.active{
+            opacity: 1;
+        }
+    }
+
+    &.subscribe-block{
+        form{
+            padding-top: 0px;
+        }
     }
 }
 

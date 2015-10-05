@@ -49,6 +49,26 @@
 				margin-top: 5px;
 			}
 		}
+		.gallery{
+			.gallery-item{
+				display: inline-block;
+				width: 33.333%;
+				height: 100px;
+				height: 233px;
+				padding-right: 10px;
+				padding-bottom: 10px;
+				&:last-child{
+					padding-right: 0px;
+				}
+				> div{
+					height: 100%;
+					background-size: cover;
+				}
+				&:hover{
+					cursor: pointer;
+				}
+			}
+		}
 	}
 }
 

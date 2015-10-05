@@ -3,12 +3,20 @@
 		.module('app')
 		.controller('Faq',Faq);
 
-		Faq.$inject = ['$scope',"commonData"];
+		Faq.$inject = ['$scope',"commonData","$anchorScroll"];
 
-		function Faq($scope,commonData){
-			commonData.header.breadcrumb = [];
-			commonData.header.shrinked = true;
-			commonData.header.filterBarVisible = false;
+		function Faq($scope,commonData,$anchorScroll){
+
+			initialize();
+
+			function initialize(){
+				commonData.header.breadcrumb = [];
+				commonData.header.shrinked = true;
+				commonData.header.filterBarVisible = false;
+
+				$anchorScroll.yOffset = 50;
+				$anchorScroll();
+			}
 
 			$scope.faqs = [
 				{

@@ -11,7 +11,8 @@
 			var service = {
 				indexBy: indexBy,
 				normalizeUrl: normalizeUrl,
-				isPageActive: isPageActive
+				isPageActive: isPageActive,
+				has: has
 			}
 
 			return service;
@@ -19,7 +20,8 @@
 			function indexBy(arr,key){
 				var ret = {};
 				arr.forEach(function(item){
-					if (item[key]) ret[item[key]] = item;
+					// if (item[key]) ret[item[key]] = item;
+					if (has(item,key)) ret[item[key]] = item;
 				})
 				return ret;
 			}
@@ -35,6 +37,10 @@
 			  else if ($location.path().substr(0, path.length) == path) return true;
 			  else return false;
 			};
+
+			function has(object, key) {
+				return object ? hasOwnProperty.call(object, key) : false;
+			}
 
 		}
 })();

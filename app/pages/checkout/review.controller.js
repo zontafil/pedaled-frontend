@@ -15,12 +15,17 @@
 			$scope.sendOrder = sendOrder;
 			$scope.creditCardTypes = cartService.creditCardTypes;
 			$scope.validationError = "";
+			$scope.shipping_address = null;
 
 			initialize();
 
 			function initialize(){
 				commonData.header.shrinked = true;
-				cartService.fetchState();
+				cartService.fetchState()
+				.then(function(){
+					if (cartService.shipping_address=="use_billing") $scope.shipping_address = cartService.billing_address;
+					else $scope.shipping_address = cartService.shipping_address;
+				})
 			}
 
 			function sendOrder(){

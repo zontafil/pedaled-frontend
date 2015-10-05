@@ -28,7 +28,7 @@
 							input.quantity-action(type="submit", value="-", ng-click="decQuantity(item)")
 							input.number(type="number",ng-model="item.quantity", ng-change="quantityChanged(item)") 
 							input.quantity-action(type="submit",value="+", ng-click="incQuantity(item)")
-						i.icon-trash
+						i.icon-trash(ng-click="cartService.removeItem(item.itemId)")
 				.subtotal.cell
 					.cell-content
 						.subtotal-value {{item.quantity*item.price}} &euro;

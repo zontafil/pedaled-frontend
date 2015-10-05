@@ -1,11 +1,10 @@
 #story-page
 	.cover-image(ng-style="{'background-image':'url(\"/content/images_api/story/front.jpg\")'}")
-		img(src="/content/images_api/story/front.jpg")
+		img(ng-src="{{story.topImage}}")
 	.story-content
 		.title {{story.title}}
 		.authors(ng-bind-html="story.authors")
-		.description {{story.description}}
-		.text(ng-bind-html="story.text")
+		.text(compile-html="story.textSafe")
 		.row
 			.social-share
 				span Share

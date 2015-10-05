@@ -5,12 +5,14 @@
     i.glyphicon.glyphicon-chevron-right
   .carousel-content
     .page.current(ng-repeat='page in slidesPages')
-      .slide(style='width: 100%;', ng-repeat='slide in page')
-        img(ng-src='{{slide.image}}')
-        .caption(ng-attr-style='background-image:url("{{slide.image}}"); top: {{slide.caption.top}}; width: {{slide.caption.width}}', ng-class="{\'horizontal-align\':slide.caption.horizontalAlign}")
-          h2 {{slide.caption.title}}
-          p {{slide.caption.text}}
-          a.read-more(href='/#!/stories') Read More
+      .slide-container
+        .slide(ng-show="!slide.video", style='width: 100%;', ng-repeat='slide in page', ng-attr-style='background-image:url("{{slide.image}}");')
+        .caption(ng-attr-style='top: {{page[0].caption.top}}; width: {{page[0].caption.width}}', ng-class="{\'horizontal-align\':page[0].caption.horizontalAlign}")
+          h2 {{page[0].caption.title}}
+          p {{page[0].caption.text}}
+          a.read-more(href='/#!/stories') read more >>
+        video.video(ng-show="page[0].video", autoplay, loop, muted)
+          source(ng-src="{{page[0].video}}")
   .slide-counter
     .counter-item(ng-click='changePageAnimated($index)', ng-repeat='counter in slides', ng-class="{\'active\': $index==currentPage}")
   .discover-action(ng-click='scrollDown()')

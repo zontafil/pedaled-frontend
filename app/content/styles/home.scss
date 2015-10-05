@@ -22,16 +22,20 @@
 	    }
 	    .caption{
 	    	position: absolute;
-	    	background: rgba($bg-yellow,0.8);
+	    	background: rgba($bg-yellow,0.6);
 	    	padding: 15px;
+	    	padding-left: 50px;
+	    	padding-right: 50px;
 
 	    	h2{
 	    		margin-top: 0px;
 	    		font-family: $font-headers;
 	    		font-size: 40px;    position: static;
-    left: 0px;
-    transform: none;
+			    left: 0px;
+			    transform: none;
 	    		text-transform: uppercase;
+	    		font-weight: bold;
+	    		font-size: 34px;
 	    	}
 	    	p{
 	    		font-family: $font-captions;
@@ -107,6 +111,15 @@
 
     #home-content{
     	.row{
+    		text-align: center;
+    		.box-container.text{
+    			max-width: 800px;
+    			display: inline-block;
+			    float: none;
+			    a{
+			    	opacity: 1;
+			    }
+    		}
     		.box-container{
     			padding: $box-padding $box-padding/2;
     			height: 100%;
@@ -121,7 +134,7 @@
     				width: calc(100% - #{$box-padding/2})
     			}
     			a{
-    				opacity: 0.8;
+    				opacity: 0.7;
     				transition: opacity $animation-time;
     			}
     			a:hover{

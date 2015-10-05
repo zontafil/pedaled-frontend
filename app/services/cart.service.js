@@ -15,6 +15,7 @@
 			var service = {
 				addToCart: addToCart,
 				fetchBasket: fetchBasket,
+				removeItem: removeItem,
 				saveBillingAddress: saveBillingAddress,
 				saveShippingAddress: saveShippingAddress,
 				saveShippingMethod: saveShippingMethod,
@@ -232,6 +233,20 @@
 						name: "American Express"
 					}
 				];
+			}
+
+			function removeItem(id){
+				if (id) return $http.get(config.API.basePath+"basket/remove/"+id,{withCredentials:true})
+					.then(function(data){
+						if ((data.data) && (data.data.models)){
+							service.grandTotal = data.data.models.grandTotal;
+							service.items = data.data.models.items;
+						}
+					})
+					.catch(function(err){
+						console.warn("can't remove cart item: "+err);
+						return $q.reject(err);
+					})
 			}
 
 			function initialize(){

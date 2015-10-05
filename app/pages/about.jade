@@ -12,9 +12,11 @@
 		.page-content(ng-attr-style="background-image: url('{{pages[2].image}}')")
 			.text.col-md-6
 				span(ng-bind-html="pages[2].text")
-			.title {{pages[2].title}}
-	.third-page.page(adapt-to-window)
+			.title.col-md-6
+				span(ng-bind-html="pages[2].title")
+	.fourth-page.page(adapt-to-window)
 		.page-content(ng-attr-style="background-image: url('{{pages[3].image}}')")
-		.page-content
-			.title {{pages[3].title}}
-			.text {{pages[3].text}}
+			.title.col-md-6
+				span(ng-bind-html="pages[3].title")
+			.text.col-md-6
+				span(ng-bind-html="pages[2].text")

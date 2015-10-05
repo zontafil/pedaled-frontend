@@ -1,16 +1,17 @@
 #stories-page
 	//- .black-bar.center
 		span.title Stories
-	.cover-image(ng-style="{'background-image':'url(\"/content/images_api/stories/front.jpg\")'}")
-		img(src="/content/images_api/stories/front.jpg")
+	.cover-image(ng-style="{'background-image':'url(\"/content/images_api/stories/Header.jpg\")'}")
+		img(src="/content/images_api/stories/header-stories.jpg")
 		.cover-title.vertical-align
-			| "We make the garments.<br> You decide how to Live and Ride with them."
+			| "Our Stories to dress, live and ride"
 	.stories-list.row
 		.col-md-4.story.col-xs-12(ng-repeat="story in stories")
-			img(ng-src="{{story.image}}")
+			a(ng-href="/#!/stories/{{story.id}}")
+				.story-image(ng-attr-style="background-image: url('{{story.image}}')")
 			.story-text
 				.title {{story.title}}
 				.separator
 				.description {{story.description}}
-				a.read-more(href="/#!/stories/1") Read More
+				a.read-more(href="/#!/stories/{{story.id}}") Read More
 

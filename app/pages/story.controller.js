@@ -3,9 +3,9 @@
 		.module('app')
 		.controller('Story',Story);
 
-		Story.$inject = ['$scope','commonData','$routeParams','utils',"$anchorScroll"];
+		Story.$inject = ['$scope','commonData','$routeParams','utils',"$anchorScroll","$sce"];
 
-		function Story($scope,commonData,$routeParams,utils,$anchorScroll){
+		function Story($scope,commonData,$routeParams,utils,$anchorScroll, $sce){
 			initialize();
 
 			function initialize(){
@@ -16,7 +16,12 @@
 
 				var stories = commonData.stories;
 				var storiesObj = utils.indexBy(stories,'id');
-				$scope.story = storiesObj[id];
+				var story = storiesObj[id];
+
+				story.text = "<gallery items='story.gallery'>"+story.text+"</gallery>";
+
+				$scope.story = story;
+				$scope.story.textSafe = $sce.trustAsHtml($scope.story.text);
 
 				commonData.header.breadcrumbVisible = true;	
 				commonData.header.breadcrumb = [

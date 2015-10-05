@@ -12,7 +12,7 @@
 		function Payment($scope,cartService,commonData){
 
 			$scope.cartService = cartService;
-			$scope.savePayment = savePayment;
+			$scope.proceed = proceed;
 			$scope.creditCardTypes = cartService.creditCardTypes;
 			$scope.validationError = "";
 
@@ -20,10 +20,13 @@
 
 			function initialize(){
 				commonData.header.shrinked = true;
-				cartService.fetchState();
+				cartService.fetchState()
+				.then(function(state){
+					cartService.payment.method = "ccsave";
+				})
 			}
 
-			function savePayment(){
+			function proceed(){
 				cartService.savePaymentMethod()
 				.then(function(){
 					window.location.href = "#!/checkout/review";

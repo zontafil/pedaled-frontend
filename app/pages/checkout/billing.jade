@@ -33,12 +33,15 @@
 				input(type="text", ng-model="cartService.billing_address.telephone")
 			fieldset(ng-show="register")
 				label Password
-				input(type="text", ng-model="registerParams.password")
+				input(type="password", ng-model="registerParams.password")
 			fieldset(ng-show="register")
 				label Confirm Password
-				input(type="text", ng-model="registerParams.confirmPassword")
+				input(type="password", ng-model="registerParams.confirmPassword")
+			fieldset
+				input(type="checkbox", ng-model="useBillingForShipping")
+				label Ship to this address
 			button.btn(type="submit") Proceed
-	.default-billing.col-md-6
+	.default-billing.col-md-6(ng-show="isAuthenticated()")
 		h3 if you already shop here
 		input(type="radio",value="true", ng-model="defaultBilling")
 		label Use default billing address
