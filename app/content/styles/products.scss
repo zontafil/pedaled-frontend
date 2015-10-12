@@ -99,7 +99,7 @@
 div.category{
 	margin-bottom: 20px;
 	padding-bottom: 33px;
-	border-bottom: 1px dotted #999;
+	// border-bottom: 1px dotted #999;
 
 	.before-cat-hidden,.after-cat-hidden{
 		display: none;
@@ -108,6 +108,7 @@ div.category{
 
 .product-item{
 	font-family: $font-headers;
+	margin-bottom: 20px;
 	.product-image{
 		background-size: cover;
 	}
@@ -137,6 +138,7 @@ div.category{
 
 .category-item{
 	font-family: $font-headers;
+	margin-bottom: 20px;
 	.category-image{
 		position: relative;
 		background-size: cover;

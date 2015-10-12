@@ -8,7 +8,6 @@
         function compileHtml($compile){
 
             return function(scope, element, attrs) {
-                console.log("asd")
                 scope.$watch(
                     function(scope) {
                         // watch the 'compile' expression for changes

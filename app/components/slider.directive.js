@@ -7,6 +7,8 @@
 
 		function slider($window,$interval,config,utilsUI){
 
+			Controller.$inject = ["$scope"];
+
 			return {
 				scope:{
 					slides: "=",
@@ -15,8 +17,19 @@
 				link: link,
 				restrict: 'EA',
 				replace: true,
-				templateUrl: "components/slider.html"
+				templateUrl: "components/slider.html",
+				controller: Controller
 			};
+
+			function Controller($scope){
+
+				$scope.openLink = openLink;
+
+				function openLink(link){
+				    window.location.href = link;
+				}
+
+			}
 
 			function link(scope,element,attrs){
 				scope.element = element;
@@ -38,8 +51,6 @@
 					scope.$watch(scope.getWindowDimension, function (newValue, oldValue) {
 						if (newValue!=oldValue) scope.height = newValue.h-30;
 					}, true);
-
-					setInterval();
 
 					changePage(0);
 				}
@@ -64,8 +75,6 @@
 				}
 
 				function changePageAnimated(page){
-					if (scope.interval) $interval.cancel(scope.interval);
-					setInterval();
 
 					if (scope.currentPage<page){
 						scope.element.removeClass('left');
@@ -97,6 +106,10 @@
 
 						//build slides to be included to the DOM
 						scope.slidesPages = [[scope.slides[page]]];
+
+						// stop the interval if the slide is a video, otherwise start it
+						if (scope.slides[scope.currentPage].video) $interval.cancel(scope.interval);
+						else if (!scope.interval) setInterval();
 					}
 				}
 
@@ -106,6 +119,11 @@
 				function getWindowDimension() {
 				    return { 'h': $window.innerHeight, 'w': $window.innerWidth };
 				};
+
+				function openLink(link){
+				    window.location.href = link;
+				}
+
 
 
 			}

@@ -3,22 +3,57 @@
 		.module("app")
 		.directive("productItem",productItem);
 
-		productItem.$inject = ["productItemService"];
+		productItem.$inject = [
+			"productItemService",
+			"config"
+		];
 
-		function productItem(productItemService){
+		function productItem(productItemService,config){
+
+			Controller.$inject = ["$scope"];
 
 			var directive = {
 				restrict: "EA",
 				scope:{
-					product: "=",
-					colors: "="
+					product: "="
 				},
 				link: link,
 				templateUrl: "components/productItem.html",
-				replace: true
+				replace: true,
+				controller: Controller
 			}
 			return directive;
 
+			function Controller($scope){
+
+				$scope.activeImageIndex = 0;
+				$scope.changeColor = changeColor;
+
+				initialize();
+
+				function initialize(){
+					$scope.$watch("product",function(newValue,oldValue){
+						if ((newValue.color) && (newValue.color.length)) $scope.activeImageIndex = searchGalleryForColor(newValue.color[0]);
+					})
+				}
+
+				function changeColor(color){
+					if (color) $scope.activeImageIndex = searchGalleryForColor(color);
+				}
+
+				function searchGalleryForColor(color){
+					var colorIndex = 0;
+					if (color){
+						$scope.product.gallery.forEach(function(galleryItem,i){
+							var filename = galleryItem.replace(/^.*\/|\.[^.]*$/g, '');
+							var galleryColorId = parseInt(filename.slice(9,11));
+							var galleryColor = config.colors[galleryColorId];
+							if ((galleryColor) && (galleryColor.string==color.admin_label)) colorIndex = i;
+						})
+					}
+					return colorIndex;
+				}
+			}
 
 			function link(scope,element,attrs){
 

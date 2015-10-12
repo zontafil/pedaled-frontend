@@ -3,9 +3,19 @@
         .module('app')
         .controller('Header',Header);
 
-        Header.$inject = ['$scope','commonData',"$location","utils","cartService","security", "HeaderService"];
+        Header.$inject = [
+            '$scope',
+            'commonData',
+            "$location",
+            "utils",
+            "cartService",
+            "security",
+            "HeaderService",
+            "colorModel",
+            "sizeModel"
+        ];
 
-        function Header($scope,commonData,$location,utils,cartService,security, HeaderService){
+        function Header($scope,commonData,$location,utils,cartService,security, HeaderService,colorModel,sizeModel){
 
             $scope.commonData = commonData;
             $scope.cartService = cartService;
@@ -14,6 +24,7 @@
             $scope.mobileMenuActive = commonData.mobileMenuActive;
             $scope.infoMenuActive = false;
             $scope.menuActive = commonData.menuActive;
+            $scope.openLink = openLink;
             $scope.activeBlock = "login";
 
             //methods
@@ -100,6 +111,7 @@
                     backgroundColor: 'rgba(0,0,0,0.95)',
                     color: 'white',
                     name: 'SHOP',
+                    mainLink: "/#!/products",
                     submenu:[
                         {
                             type: 'categoryList',
@@ -277,6 +289,7 @@
                     backgroundColor: 'rgba(0,0,0,0.95)',
                     color: 'white',
                     name: 'STORIES',
+                    mainLink: "/#!/stories",
                     submenu:[
                         {
                             type: 'description',
@@ -327,9 +340,18 @@
                 .then(function(user){
                     if (user) $scope.user = user;
                 })
+
+                colorModel.findAll();
+                colorModel.bindAll({},$scope,"colors");
+                sizeModel.findAll();
+                sizeModel.bindAll({},$scope,"sizes");
         	}
 
             function selectChange(link){
+                window.location.href = link;
+            }
+            function openLink(link){
+                console.log("aefouhiu")
                 window.location.href = link;
             }
             function setActiveCurrency(currency){

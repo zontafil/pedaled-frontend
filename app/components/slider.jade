@@ -5,12 +5,12 @@
     i.glyphicon.glyphicon-chevron-right
   .carousel-content
     .page.current(ng-repeat='page in slidesPages')
-      .slide-container
+      .slide-container(ng-click="openLink(page[0].link)")
         .slide(ng-show="!slide.video", style='width: 100%;', ng-repeat='slide in page', ng-attr-style='background-image:url("{{slide.image}}");')
-        .caption(ng-attr-style='top: {{page[0].caption.top}}; width: {{page[0].caption.width}}', ng-class="{\'horizontal-align\':page[0].caption.horizontalAlign}")
+        .caption(ng-attr-style='color: {{page[0].caption.color}}; background-color: transparent; top: {{page[0].caption.top}}; width: {{page[0].caption.width}}', ng-class="{\'horizontal-align\':page[0].caption.horizontalAlign}")
           h2 {{page[0].caption.title}}
           p {{page[0].caption.text}}
-          a.read-more(href='/#!/stories') read more >>
+          //- a.read-more(href='/#!/stories') read more >>
         video.video(ng-show="page[0].video", autoplay, loop, muted)
           source(ng-src="{{page[0].video}}")
   .slide-counter

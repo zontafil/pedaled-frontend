@@ -38,13 +38,20 @@
 			button(ng-click="", type="") APPLY
 		.total-recap
 			.text For all questions about orders or general enquiries please contact:+39 0444 461225
-			span {{cartService.subTotal}} &euro;
-			span {{cartService.discount}} &euro;
+			.subtotals
+				.subtotal
+					span.name Sub-total 
+					span.value {{cartService.totals.subtotal.value}} &euro;
+				.discount
+					span.name Discount applied
+					span.value 0,00 &euro;
 		.total-table
 			.total-table-content
 				.total-price
 					span.label Total:
 					span.value {{cartService.subTotal}} &euro;
 		.actions
-			button(ng-click="", type="") Continue shopping
-			button(ng-click="openNextPage()", type="submit") Proceed to Checkout
+			.button
+				button(ng-click="", type="") Continue shopping
+			.button
+				button(ng-click="openNextPage()", type="submit") Proceed to Checkout

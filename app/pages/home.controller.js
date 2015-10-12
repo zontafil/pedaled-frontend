@@ -15,8 +15,13 @@
         	$scope.slides = [
                 {
                     // image: '/content/images_api/homeSlides/still.jpg',
-                    video: '/content/images_api/homeSlides/video.mp4',
+                    // video: '/content/images_api/homeSlides/out.mp4',
+                    video: '/content/images_api/homeSlides/out2.mp4',
+                    // video: '/content/images_api/homeSlides/video.mp4',
+                    link: '/#!/stories/',
                     caption:{
+                        backgrund: "transparent",
+                        color: "white",
                         title: 'THE GREAT OCEAN ROAD',
                         text: 'Discover how we rode through Australia natural wonders, exploring mountains and coast lines...',
                         top: '190px',
@@ -27,9 +32,11 @@
                 {
                     image: '/content/images_api/homeSlides/tcr.jpg',
                     caption:{
+                        backgrund: "transparent",
+                        color: "white",
                         title: '15 DAYS - 13 HOURS - 14 MINUTES',
                         text: 'The Transcontinental race 2015 is now finished. A special thanks to our brave guys for testing our gear to the extreme and giving us the joy to follow them along...',
-                        top: '190px',
+                        top: '340px',
                         horizontalAlign: true,
                         width: '990px'
                     }
@@ -37,6 +44,8 @@
                 {
                     image: '/content/images_api/homeSlides/newcollection.jpg',
                     caption:{
+                        backgrund: "transparent",
+                        color: "white",
                         title: 'NEW ARRIVALS',
                         text: 'Our latest designs, colors and fabrics are now ready to get you on the road',
                         top: '190px',

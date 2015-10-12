@@ -16,22 +16,15 @@
 
 		function Products($scope,commonData, productModel,categoryModel,$http,config,$timeout,$location){
 
-			$scope.colors = [
-				{value: '#656725'},
-				{value: '#186790'},
-				{value: '#95481b'},
-				{value: '#656725'},
-				{value: '#186790'},
-				{value: '#95481b'},
-			];
 			$scope.openProduct = openProduct;
+			$scope.filters = commonData.productsFilters = {};
+			$scope.commonData = commonData;
 
 			initialize();
 
 			function initialize(){
 				commonData.header.menuVisible = false;
 				commonData.header.shrinked = true;
-
 				commonData.header.filterBarVisible = true;
 				commonData.header.breadcrumbVisible = true;
 				commonData.header.breadcrumb = [
@@ -49,6 +42,11 @@
 				productModel.bindAll({},$scope,"products");
 				productModel.findAll()
 				.then(function(products){
+
+					products.forEach(function(product){
+						product.loadAttributes();
+					})
+
 					return categoryModel.findAll();
 				})
 				.then(function(categories){

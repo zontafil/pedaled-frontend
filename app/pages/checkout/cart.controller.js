@@ -23,6 +23,7 @@
 			function initialize(){
 				commonData.header.shrinked = true;
 				commonData.header.filterBarVisible = false;
+				commonData.header.breadcrumbVisible = false;
 
 				cartService.fetchState({byPassCache:true})
 				.then(function(data){

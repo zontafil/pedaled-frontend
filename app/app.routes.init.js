@@ -11,6 +11,8 @@
 				commonData.mobileMenuActive = false;
 				HeaderService.toggleMenu();
 				$anchorScroll();
+
+				document.onkeydown = undefined;
 			}
 		});
 	}

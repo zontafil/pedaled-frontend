@@ -45,5 +45,5 @@
 			.col-xs-6(ng-class="{'active':productOptions.otherItemsMenu==0}",ng-click="switchOtherItems(0)") Complete the look with...
 			.col-xs-6(ng-class="{'active':productOptions.otherItemsMenu==1}",ng-click="switchOtherItems(1)") Or wear with...
 		.products-list.row
-			product-item.col-md-3(ng-hide="$index>3 && commonData.viewPort=='XS'", ng-click="openProduct(product)",ng-repeat="product in otherItems",product="product",colors="colors")
+			product-item.col-md-3(ng-hide="($index>3 && commonData.viewPort=='XS') || ($index>11 && commonData.viewPort!='XS')", ng-click="openProduct(product)",ng-repeat="product in otherItems",product="product",colors="colors")
 		.row

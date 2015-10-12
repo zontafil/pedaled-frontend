@@ -38,6 +38,26 @@
                                 model.size = sizesIndex[model.size];
                             })
 
+                            if (typeof product.color == "object"){
+                                var colors = [];
+                                if (product.color.length) product.color.forEach(function(colorItem){
+                                    if (typeof colorItem == "number") colors.push(colorsIndex[colorItem]);
+                                })
+                                if (colors.length) product.color = colors;                            
+
+                            }
+                            else if (typeof product.color == "number") product.color = colorsIndex[product.color];
+
+                            if (typeof product.size == "object"){
+                                var sizes = [];
+                                if (product.size.length) product.size.forEach(function(sizeItem){
+                                    if (typeof sizeItem=="number") sizes.push(sizesIndex[sizeItem]);
+                                })
+                                if (sizes.length) product.size = sizes;                            
+
+                            }
+                            else if (typeof product.size == "number") product.size = sizesIndex[product.size];
+
                             return product;
                         })
 

@@ -32,14 +32,14 @@ nav.navbar.navbar-default(role='navigation')
 
                   //- cart icon
                   a(href="/#!/checkout/cart")
-                    i.icon-icon_cart
-                      span.basket-length(ng-show="cartService.items.length") {{cartService.items.length}}
+                    i.icon-icon_cart(ng-class="{'active': cartService.items.length}")
+                      //- span.basket-length(ng-show="cartService.items.length") {{cartService.items.length}}
                   i.icon-icon_search(ng-click="login()")
 
               //- CUSTOM MENUS (header collapsed mode)
               .menu-item.menu-dropdown(ng-repeat="menuItem in menu", ng-class="{'active':(menuItem.name==HeaderService.menuActive.name) && (HeaderService.menuVisible)}", ng-attr-style="background-color:{{menuItem.backgroundColor}}; color:{{menuItem.color}};")
                 a.vertical-align.menu-link(ng-if="menuItem.link",ng-href="{{menuItem.link}}") {{menuItem.name}}
-                a.vertical-align(ng-if="!menuItem.link",href="", ng-mouseover="toggleMenu(menuItem)", ng-click="toggleMenu(menuItem)") {{menuItem.name}}
+                a.vertical-align(ng-if="!menuItem.link",ang-href="{{menuItem.mainLink}}", ng-mouseover="toggleMenu(menuItem)",  ng-click="openLink(menuItem.mainLink)") {{menuItem.name}}
 
             //- INFO MENU (with login/registration/newsletter)
             .info-menu(ng-class="{'inactive': !HeaderService.infoMenuVisible, 'active': HeaderService.infoMenuVisible, 'extended': HeaderService.activeBlock=='registration'}",ng-mouseleave="HeaderService.infoMenuVisible=false")
@@ -58,16 +58,16 @@ nav.navbar.navbar-default(role='navigation')
               .menu-items
                 .menu-item.menu-dropdown(ng-repeat="menuItem in menu", ng-if="$index<menu.length/2", ng-class="{'active':(menuItem.name==HeaderService.menuActive.name) && (HeaderService.menuVisible)}", ng-attr-style="background-color:{{menuItem.backgroundColor}}; color:{{menuItem.color}};")
                   a.vertical-align.menu-link(ng-if="menuItem.link",ng-href="{{menuItem.link}}") {{menuItem.name}}
-                  a.vertical-align(ng-mouseover="toggleMenu(menuItem,true)", ng-if="!menuItem.link",href="", ng-click="toggleMenu(menuItem)") {{menuItem.name}}
+                  a.vertical-align(ng-mouseover="toggleMenu(menuItem,true)", ng-if="!menuItem.link",href="", ng-click="openLink(menuItem.mainLink)") {{menuItem.name}} 
                 .logo 
                   a(href="/#!/")
                     img(src="/content/images/logo_01_2x.png")
                 .menu-item.menu-dropdown(ng-repeat="menuItem in menu", ng-if="$index>=menu.length/2", ng-class="{'active':(menuItem.name==HeaderService.menuActive.name) && (HeaderService.menuVisible)}", ng-attr-style="background-color:{{menuItem.backgroundColor}}; color:{{menuItem.color}};")
                   a.vertical-align.menu-link(ng-if="menuItem.link",ng-href="{{menuItem.link}}") {{menuItem.name}}
-                  a.vertical-align(ng-mouseover="toggleMenu(menuItem,true)", ng-if="!menuItem.link" href="" ng-click="toggleMenu(menuItem)") {{menuItem.name}}
+                  a.vertical-align(ng-mouseover="toggleMenu(menuItem,true)", ng-if="!menuItem.link" href="" ng-click="openLink(menuItem.mainLink)") {{menuItem.name}}
                  
             //- FILTER BAR
-            div(ng-show="commonData.header.filterBarVisible",filterbar)      
+            div(ng-show="commonData.header.filterBarVisible",filterbar, colors="colors", sizes="sizes", filters="commonData.productsFilters")
             //- BREADCRUMB
             div(ng-show="commonData.header.breadcrumbVisible",breadcrumb="commonData.header.breadcrumb")
 

@@ -33,6 +33,7 @@
 				    		$scope.active = false;
 				    	})
 				    }
+
 				};
 
 				function slideLeft(){
@@ -59,12 +60,14 @@
 				var galleryItems = angular.element(element[0].querySelectorAll(".gallery-item"));
 
 				angular.forEach(galleryItems,function(galleryItem){
+					angular.element(galleryItem).unbind("click");
 					angular.element(galleryItem).bind("click",function(){
 						activateGallery(angular.element(galleryItem));
 					})
 				})
 
 				function activateGallery(item){
+
 					var activeIndex = 0;
 					var activeItem = {};
 					if (item){
@@ -82,7 +85,6 @@
 						})
 					}
 					scope.$apply(function(){
-						console.log(activeItem)
 						scope.active = true;
 						scope.activeIndex = activeIndex;
 						scope.activeItem = activeItem;

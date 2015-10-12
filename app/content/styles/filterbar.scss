@@ -39,18 +39,23 @@
 			width: 16px;
 		}
 		.filter-menu{
-			height: 0px;
+			// height: 0px;
 			background-color: white;
 			position: absolute;
-			top: 41px;
+			top: 40px;
 			width: 200px;
 			left: 0px;
 			overflow: hidden;
+			left: 50%;
+			transform: translate(-50%,0);
+			opacity: 0;
+			transition: opacity $animation-time;
 			// transition: height $animation-time;
 			.filter-menu-content{
 				padding: 20px;
 				border-top: 1px solid #eee;
 				text-align: left;
+				padding-bottom: 60px;
 				button{
 					position: absolute;
 					bottom: 0px;
@@ -60,11 +65,16 @@
 				}
 			}
 			&.active{
-				height: 200px;
+				// height: 200px;
+				opacity: 1;
 			}
 			.checkbox-text{
 				line-height: 30px;
 				margin-left: 10px;
+			}
+			.color.active,.size.active{
+				box-sizing: border-box;
+				border: 3px solid #97191f;
 			}
 			.color{
 				background: black;
@@ -72,7 +82,25 @@
 				height: 30px;
 				border: 1px solid #555;
 				display: inline-block;
-				margin-right: 10px;
+				margin-right: 5px;
+				margin-left: 5px;
+			}
+			.size{
+				background: white;
+				width: 30px;
+				height: 30px;
+				border: 1px solid black;
+				display: inline-block;
+				margin-right: 5px;
+				margin-left: 5px;
+				text-align: center;
+				margin-bottom: 10px;
+				span{
+					font-size: 11px;
+					text-align: center;
+					margin: auto;
+					line-height: 27px;
+				}
 			}
 			button{
 				color: black;

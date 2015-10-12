@@ -1,23 +1,23 @@
 .filter-bar
-	.filter-block(ng-if="true",ng-click="filterMenuActive=!filterMenuActive")
-		span.filter-title Colour
+	.filter-block(ng-mouseleave="toggleFilterMenu()", ng-click="toggleFilterMenu('color')")
+		span.filter-title Color
 		img(src="/content/images/arrow_down_black.png")
-		.filter-menu(ng-class="{'active':filterMenuActive}")
+		.filter-menu(ng-class="{'active':activeMenu=='color'}")
 			.filter-menu-content
-				.color(style="background: black")
-				.color(style="background: #656725")
-				.color(style="background: #186790")
-				.color(style="background: #95481b")
-				.color(style="background: #fff")
-				button.btn.btn.default Clear Filter
-
-	.filter-block
+				.color(ng-click="filters.color=color", ng-class="{'active':color.id==filters.color.id}", ng-repeat="color in colors", ng-attr-style="background: {{color.label}}")
+				button.btn.btn.default(ng-click="resetFilter('color')") Clear Filter
+	.filter-block(ng-mouseleave="toggleFilterMenu()", ng-click="toggleFilterMenu('size')")
 		span.filter-title Size
 		img(src="/content/images/arrow_down_black.png")
+		.filter-menu(ng-class="{'active':activeMenu=='size'}")
+			.filter-menu-content
+				.size(ng-click="filters.size=size", ng-class="{'active':size.id==filters.size.id}", ng-repeat="size in sizes", ng-attr-style="background: {{size.label}}")
+					span {{size.label}}
+				button.btn.btn.default(ng-click="resetFilter('size')") Clear Filter
 	.filter-block(ng-if="true",ng-click="filterMenuActive=!filterMenuActive")
 		span.filter-title Weather
 		img(src="/content/images/arrow_down_black.png")
-		.filter-menu(ng-class="{'active':filterMenuActive}")
+		//- .filter-menu(ng-class="{'active':filterMenuActive}")
 			.filter-menu-content
 				input(type="checkbox") 
 				span.checkbox-text Rain
@@ -33,4 +33,4 @@
 		span.filter-title Collections
 		img(src="/content/images/arrow_down_black.png")
 	.filter-block.filter-button-container
-		button.btn.btn.default Clear Filter
+		button.btn.btn.default(ng-click="resetFilter()") Clear Filters

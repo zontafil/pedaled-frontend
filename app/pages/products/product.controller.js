@@ -76,6 +76,9 @@
 				})
 				productModel.findAll()
 				.then(function(products){
+					products.forEach(function(product){
+						product.loadAttributes();
+					})
 					$scope.products = products;
 					$scope.complementaryItems = $scope.products;
 					$scope.relatedItems = $scope.products;

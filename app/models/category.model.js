@@ -23,11 +23,13 @@
                     //TODO: 
                     //INJECT ADDITIONAL PROPERTIES. TO REMOVE WHEN REAL BACKEND IS COMPLETE
                     attrs.forEach(function(category){
-                        if (!category.position) category.position = Math.trunc(Math.random()*3);
+                        // if (!category.position) category.position = Math.trunc(Math.random()*3);
+                        if (!category.position) category.position = 0;
                     })
                 },
                 methods:{
                     loadProducts: function(){
+                        //populate products
                         var category = this;
                         var categoryProducts = [];
                         DS.findAll("product")

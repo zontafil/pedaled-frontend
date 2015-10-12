@@ -29,6 +29,24 @@
         },
         screenSize:{
           xs: 767
+        },
+        colors: {
+          '0': { code: 0, string: 'Black' },
+          '1': { code: 1, string: 'White' },
+          '2': { code: 2, string: 'LightGrey' },
+          '3': { code: 3, string: 'MilitaryGreen' },
+          '4': { code: 4, string: 'Beige' },
+          '5': { code: 5, string: 'Slate' },
+          '6': { code: 6, string: 'Red' },
+          '7': { code: 7, string: 'Blue' },
+          '9': { code: 9, string: 'Indigo' },
+          '11': { code: 11, string: 'Green' },
+          '13': { code: 13, string: 'Bordeaux' },
+          '14': { code: 14, string: 'Khaki' },
+          '16': { code: 16, string: 'LightGreyMelange' },
+          '27': { code: 27, string: 'Petrol' },
+          '47': { code: 47, string: 'Blue' },
+          '48': { code: 48, string: 'Black' }
         }
     }
 

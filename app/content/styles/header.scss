@@ -210,6 +210,9 @@
                 a{
                     line-height: 44px;
                 }
+                a:hover{
+                    cursor: pointer;
+                }
             }
             a {
                 text-transform: none;
@@ -265,6 +268,9 @@
                     i:hover {
                         opacity: 1;
                         cursor: pointer;
+                    }
+                    i.icon-icon_cart.active{
+                        color: #be1621;
                     }
                     .basket-length {
                         position: absolute;
