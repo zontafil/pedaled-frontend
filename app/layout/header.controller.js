@@ -20,12 +20,14 @@
             $scope.commonData = commonData;
             $scope.cartService = cartService;
             $scope.HeaderService = HeaderService;
+            $scope.security = security;
             $scope.customMessage = commonData.customMessage;
             $scope.mobileMenuActive = commonData.mobileMenuActive;
             $scope.infoMenuActive = false;
             $scope.menuActive = commonData.menuActive;
-            $scope.openLink = openLink;
             $scope.activeBlock = "login";
+            $scope.registerError = null;
+            $scope.login = {};
 
             //methods
             $scope.toggleMenu = HeaderService.toggleMenu;
@@ -33,6 +35,9 @@
             $scope.selectChange = selectChange;
             $scope.setActiveCurrency = setActiveCurrency;
             $scope.toggleInfoMenu = HeaderService.toggleInfoMenu;
+            $scope.register = register;
+            $scope.openLink = openLink;
+            $scope.login = login;
 
             $scope.currencies = [
                 {
@@ -339,6 +344,9 @@
                 security.fetchAccount()
                 .then(function(user){
                     if (user) $scope.user = user;
+
+                    console.log(security.isAuthenticated());
+                    console.log("adoiajsdoij")
                 })
 
                 colorModel.findAll();
@@ -347,17 +355,35 @@
                 sizeModel.bindAll({},$scope,"sizes");
         	}
 
+            function register(){
+
+                if (!utils.validateEmail(cartService.billing_address.email)) $scope.registerError = "Please enter a valid email address";
+                else if (cartService.billing_address.password!=cartService.billing_address.confirmPassword) $scope.registerError = "Passwords don't match";
+                else if (!cartService.billing_address.password) $scope.registerError = "Please insert a password";
+                else cartService.saveBillingAddress(true)
+                    .catch(function(err){
+                        $scope.registerError = err;
+                    })
+
+            }
+
             function selectChange(link){
                 window.location.href = link;
             }
             function openLink(link){
-                console.log("aefouhiu")
                 window.location.href = link;
             }
             function setActiveCurrency(currency){
                 if (currency){
                     $scope.activeCurrency = currency;
                 }
+            }
+
+            function login(){
+                security.login($scope.login.email,$scope.login.password)
+                .catch(function(err){
+                    $scope.login.error = err;
+                })
             }
         }
 })();

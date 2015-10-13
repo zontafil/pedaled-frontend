@@ -57,8 +57,9 @@
         if ((!options.bypassCache) && (service.user)) return $q(function(resolve){resolve(service.user)});
         else return $http.get(config.API.basePath+"account",{withCredentials:true})
           .then(function(data){
-            if ((data) && (data.data) && (data.data.model) && (data.data.model.length)) service.user = data.data.model;
+            if ((data) && (data.data) && (data.data.model) && (data.data.model.email)) service.user = data.data.model;
             else service.user = null;
+
             return service.user;
           })
           .catch(function(err){

@@ -135,6 +135,11 @@
                 opacity: 0.7;
                 font-family: $font-headers;
                 letter-spacing: 1px;
+                display: block;
+                &.strong{
+                    color: white;
+                    opacity: 1;
+                }
             }
             input {
                 margin-top: 10px;

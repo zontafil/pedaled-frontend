@@ -12,7 +12,8 @@
 				indexBy: indexBy,
 				normalizeUrl: normalizeUrl,
 				isPageActive: isPageActive,
-				has: has
+				has: has,
+				validateEmail: validateEmail
 			}
 
 			return service;
@@ -40,7 +41,12 @@
 
 			function has(object, key) {
 				return object ? hasOwnProperty.call(object, key) : false;
-			}
+			};
+
+			function validateEmail(email) {
+			    var re = /^([\w-]+(?:\.[\w-]+)*)@((?:[\w-]+\.)*\w[\w-]{0,66})\.([a-z]{2,6}(?:\.[a-z]{2})?)$/i;
+			    return re.test(email);
+			};
 
 		}
 })();

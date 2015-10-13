@@ -8,10 +8,11 @@
 			"$http",
 			"config",
 			"$q",
-			"productModel"
+			"productModel",
+			"security"
 		];
 
-		function cartService(commonData,$http,config,$q,productModel){
+		function cartService(commonData,$http,config,$q,productModel,security){
 			var service = {
 				addToCart: addToCart,
 				fetchBasket: fetchBasket,
@@ -84,14 +85,22 @@
 			}
 
 			function saveBillingAddress(register){
+
 				//register: boolean
 				if (register) return $http.post(config.API.basePath+"/account/register",{customer: service.billing_address},{withCredentials:true}).then(cb);
 				else return $http.post(config.API.basePath+"/checkout/setBillingAddress",{address: service.billing_address},{withCredentials:true}).then(cb);
 
 				function cb(data){
-					if ((data) && (data.data)) service.billing_address = data.data.billing_address;
-					else service.billing_address = {};
-					return service.billing_address;
+					if (register){
+						security.user = data.data.model;
+					}
+					else{
+						if ((data) && (data.data)) service.billing_address = data.data.billing_address;
+						else service.billing_address = {};
+					}
+
+					if (!data.data.success) return $q.reject(data.data.error);
+					else return (register) ? security.user : service.billing_address;
 				}
 			}
 			function saveShippingAddress(){

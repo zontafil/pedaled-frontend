@@ -48,7 +48,7 @@ nav.navbar.navbar-default(role='navigation')
                 div.block(ng-include="'/layout/templates/social.html'" ng-if="block.type=='social'")
                 div.block(ng-include="'/layout/templates/menu.html'" ng-if="block.type=='categoryList'")
                 div.block(ng-include="'/layout/templates/emailsubscribe.html'" ng-if="block.type=='emailsubscribe'")
-                div.block(ng-click="HeaderService.activeBlock='registration'", ng-include="'/layout/templates/registration.html'" ng-if="block.type=='login'")
+                div.block(ng-click="HeaderService.activeBlock='registration'", ng-include="'/layout/templates/registration.html'" ng-if="block.type=='login' && !security.isAuthenticated()")
                 div.block(ng-click="HeaderService.activeBlock='login'", ng-include="'/layout/templates/login.html'" ng-if="block.type=='registration'")
 
             //- MAIN MENU
@@ -135,22 +135,30 @@ script(type="text/ng-template" id="/layout/templates/registration.html")
   div.block-container.subscribe-block
     .vertical-align
       span.pointer.description New Customer? Register here
-      form.registration-form(ng-class="{'active': HeaderService.activeBlock=='registration'}", class="toggle-content")
-        input(type="text",placeholder="Email Address",ng-model="subscribe.email")
-        input(type="password",placeholder="Password",ng-model="subscribe.password")
-        input(type="password",placeholder="Confirm Password",ng-model="subscribe.password")
-        input(type="text",placeholder="First Name",ng-model="subscribe.first_name")
-        input(type="text",placeholder="Last Name",ng-model="subscribe.last_name")
+      form.registration-form(ng-submit="register()", ng-class="{'active': HeaderService.activeBlock=='registration'}", class="toggle-content")
+        input(type="text",placeholder="Email Address",ng-model="cartService.billing_address.email")
+        input(type="password",placeholder="Password",ng-model="cartService.billing_address.password")
+        input(type="password",placeholder="Confirm Password",ng-model="cartService.billing_address.confirmPassword")
+        input(type="text",placeholder="First Name",ng-model="cartService.billing_address.first_name")
+        input(type="text",placeholder="Last Name",ng-model="cartService.billing_address.last_name")
         button.btn(type="submit") Register
+        label.validation-error {{registerError}}
 
 script(type="text/ng-template" id="/layout/templates/login.html")
-  div.block-container.subscribe-block.toggle-menu
+  div.block-container.subscribe-block.toggle-menu(ng-show="!security.isAuthenticated()")
     .vertical-align
       span.pointer.description Returning Customer
-      form.registration-form(ng-class="{'active': HeaderService.activeBlock=='login'}", class="toggle-content")
+      form.registration-form(ng-submit="login()", ng-class="{'active': HeaderService.activeBlock=='login'}", class="toggle-content")
         input(type="text",placeholder="Email Address",ng-model="login.email")
         input(type="password",placeholder="Password",ng-model="login.password")
         button.btn(type="submit") Sign in
+        label.validation-error {{login.error}}
+  div.block-container.subscribe-block.toggle-menu(ng-submit="security.logout()", ng-show="security.isAuthenticated()")
+    .vertical-align
+      span.pointer.description Logged As
+      span.pointer.description.strong {{security.user.email}}
+      form.registration-form(ng-class="{'active': HeaderService.activeBlock=='login'}", class="toggle-content")
+        button.btn(type="submit") Logout
 
 script(type="text/ng-template" id="/layout/templates/title.html")
   div.block-container.title-block
