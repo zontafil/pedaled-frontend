@@ -16,10 +16,11 @@
 			"$location",
 			"$anchorScroll",
 			"$q",
-			"cartService"
+			"cartService",
+			"alertService"
 		];
 
-		function Product($scope,$routeParams, commonData,productModel,colorModel,sizeModel,categoryModel, config, $http,$location,$anchorScroll,$q,cartService){
+		function Product($scope,$routeParams, commonData,productModel,colorModel,sizeModel,categoryModel, config, $http,$location,$anchorScroll,$q,cartService, alertService){
 
 			$scope.product = {};
 			$scope.colors = commonData.colors;
@@ -88,7 +89,15 @@
 			}
 
 			function addToCart(){
-				cartService.addToCart($scope.currentModel.id,$scope.productOptions.quantity);
+				cartService.addToCart($scope.currentModel.id,$scope.productOptions.quantity)
+				.then(function(items){
+					items.forEach(function(item){
+						if (item.parentId==$routeParams.id) alertService.lastMessage = {
+							type: "success",
+							text: $scope.product.name + " was added to your shopping cart"
+						};
+					})
+				})
 			}
 
 			function buildBreadcrumb(){

@@ -1,26 +1,30 @@
 #checkout-menu(ng-include="'pages/checkout/menu.html'", ng-controller="CheckoutMenu")
-#signin-page
-	#guest-register.col-md-6
-		h3 Checkout as a guest or register
-		fieldset.col-md-12
-			input(type="radio", name="signinmethod", value="guest", ng-model="signinMethod")
-			label Checkout as Guest
-		fieldset.col-md-12
-			input(type="radio", name="signinmethod", value="register", ng-model="signinMethod")
-			label Register and Checkout
-		button.btn(ng-click="proceed()") Proceed
-		label.guest-error {{guestError}}
+#signin-page-container
+	#signin-page
+		#guest-register.col-md-6
+			h3 Checkout as a guest or register
+			fieldset.col-md-12
+				input(type="radio", name="signinmethod", value="guest", ng-model="signinMethod")
+				label Checkout as Guest
+			fieldset.col-md-12
+				input(type="radio", name="signinmethod", value="register", ng-model="signinMethod")
+				label Register and Checkout
+			button.btn(ng-click="proceed()") Proceed
+			label.guest-error {{guestError}}
 
-	
-	#login-box.col-md-6
-		h3 Returning customer
-		form(ng-submit="proceed('login')")
-			fieldset.col-md-12
-				label email
-				input.email(ng-model="loginParams.email", type="text",placeholder="email")
-			fieldset.col-md-12
-				label password
-				input.password(ng-model="loginParams.password", type="password",placeholder="password")
-			button.btn(type="submit") Login
-			label.login-error {{loginError}}
-	.row
+		
+		#login-box.col-md-6
+			h3 Returning customer
+			form(ng-show="!security.isAuthenticated()" ng-submit="proceed('login')")
+				fieldset.col-md-12
+					label email
+					input.email(ng-model="loginParams.email", type="text",placeholder="email")
+				fieldset.col-md-12
+					label password
+					input.password(ng-model="loginParams.password", type="password",placeholder="password")
+				button.btn(type="submit") Login
+				label.login-error {{loginError}}
+			.logged-in(ng-show="security.isAuthenticated()")
+				span Logged in is as {{security.user.email}}
+				button.btn(ng-click="proceed('logged')") Proceed
+		.row

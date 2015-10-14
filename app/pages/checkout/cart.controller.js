@@ -14,9 +14,12 @@
 			$scope.cartService = cartService;
 			$scope.total = {price:0};
 			$scope.quantityChanged = quantityChanged;
+
+			//methods
 			$scope.decQuantity = decQuantity;
 			$scope.incQuantity = incQuantity;
 			$scope.openNextPage = openNextPage;
+			$scope.changePage = changePage;
 
 			initialize();
 
@@ -46,6 +49,9 @@
 
 			function openNextPage(){
 				window.location.href = "#!/checkout/signin";
+			}
+			function changePage(page){
+				if (page) window.location.href = page;
 			}
 		}
 })();

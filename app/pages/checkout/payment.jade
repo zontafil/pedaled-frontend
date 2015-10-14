@@ -1,10 +1,6 @@
 #checkout-menu(ng-include="'pages/checkout/menu.html'", ng-controller="CheckoutMenu")
 
 #payment-page
-	//- form(ng-submit="savePayment()")
-	//- 	.form-group
-	//- 		button.submit(type="submit") Continue
-	//- 		label Select your payment method
 	.billingForm.col-md-6.col-md-offset-3
 		h3 Insert your payment information
 		form.cc-info(ng-submit="proceed()")
@@ -24,6 +20,6 @@
 					input.half(type="text", ng-model="cartService.payment.cc_exp_year")
 				fieldset
 					label Card Verification Number
-					input(type="text", ng-model="cartService.payment.cc_cid")
+					input(ng-keyup="porcodio()", type="number", ng-model="cartService.payment.cc_cid")
 				button.submit(type="submit") Continue
 	.row

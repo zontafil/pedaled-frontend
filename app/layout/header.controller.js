@@ -12,10 +12,11 @@
             "security",
             "HeaderService",
             "colorModel",
-            "sizeModel"
+            "sizeModel",
+            "$timeout"
         ];
 
-        function Header($scope,commonData,$location,utils,cartService,security, HeaderService,colorModel,sizeModel){
+        function Header($scope,commonData,$location,utils,cartService,security, HeaderService,colorModel,sizeModel, $timeout){
 
             $scope.commonData = commonData;
             $scope.cartService = cartService;
@@ -217,78 +218,6 @@
                     name: 'ABOUT',
                     link: "/#!/about"
                 },
-                // {
-                //     backgroundColor: '#990000',
-                //     color: 'white',
-                //     name: 'FEATURES',
-                //     submenu:[
-                //         {
-                //             type: 'description',
-                //             text: '<h3>OUR UNIQUE FEATURES</h3>We do not pursue innovation for innovation\'s sake.<br>We have the ambition that our garments can stand the test of time.',
-                //         },
-                //         {
-                //             type: 'categoryList'
-                //         },
-                //         {
-                //             type: 'categoryList',
-                //             icon: 'icon-icon_water_proof',
-                //             name: 'Water Proof',
-                //             links:[
-                //                 { name:'Water Proof', href: '/#!/products'},
-                //                 { name:'Discovery Shell', href: '/#!/products'},
-                //                 { name:'Gufo Windbreaker', href: '/#!/products'},
-                //                 { name:'Saddle Packable', href: '/#!/products'},
-                //                 { name:'Lab Jacket', href: '/#!/products'},
-                //                 { name:'Rainfrog', href: '/#!/products'},
-                //                 { name:'Denim Adventure', href: '/#!/products'},
-                //                 { name:'Linen Adventure', href: '/#!/products'},
-                //             ]
-                //         },
-                //         {
-                //             type: 'categoryList',
-                //             icon: 'icon-icon_windproof',
-                //             name: 'Wind Proof',
-                //             links:[
-                //                 { name:'Wind Proof', href: '/#!/products'},
-                //                 { name:'Kaido', href: '/#!/products'},
-                //                 { name:'Okabe', href: '/#!/products'},
-                //                 { name:'Wiki', href: '/#!/products'},
-                //             ]
-                //         },
-                //         {
-                //             type: 'categoryList',
-                //             icon: 'icon-icon_water_resistent',
-                //             name: 'Water Resistant',
-                //             links:[
-                //                 { name:'Water Resistant', href: '/#!/products'},
-                //                 { name:'Winter Hat', href: '/#!/products'},
-                //                 { name:'Bandana Cup', href: '/#!/products'},
-                //             ]
-                //         },
-                //         {
-                //             type: 'categoryList',
-                //             icon: 'icon-icon_dry_fast',
-                //             name: 'Dry Fast',
-                //             links:[
-                //                 { name:'Dry Fast', href: '/#!/products'},
-                //                 { name:'Winter Boots', href: '/#!/products'},
-                //                 { name:'Armwarmers', href: '/#!/products'},
-                //                 { name:'Elastica Belt', href: '/#!/products'},
-                //             ]
-                //         },
-                //         {
-                //             type: 'categoryList',
-                //             icon: 'icon-icon_thermo_regolation',
-                //             name: 'Thermo Regulation',
-                //             links:[
-                //                 { name:'Thermo Regulation', href: '/#!/products'},
-                //                 { name:'RHC Crit', href: '/#!/products'},
-                //                 { name:'Paper Collection', href: '/#!/products'},
-                //                 { name:'Born Again', href: '/#!/products'},
-                //             ]
-                //         },
-                //     ]
-                // },
                 {
                     // backgroundColor: '#656725',
                     backgroundColor: 'rgba(0,0,0,0.95)',
@@ -344,9 +273,6 @@
                 security.fetchAccount()
                 .then(function(user){
                     if (user) $scope.user = user;
-
-                    console.log(security.isAuthenticated());
-                    console.log("adoiajsdoij")
                 })
 
                 colorModel.findAll();
@@ -357,12 +283,12 @@
 
             function register(){
 
-                if (!utils.validateEmail(cartService.billing_address.email)) $scope.registerError = "Please enter a valid email address";
-                else if (cartService.billing_address.password!=cartService.billing_address.confirmPassword) $scope.registerError = "Passwords don't match";
-                else if (!cartService.billing_address.password) $scope.registerError = "Please insert a password";
+                if (!utils.validateEmail(cartService.billing_address.email)) setValidationError("Please enter a valid email address","registerError");
+                else if (cartService.billing_address.password!=cartService.billing_address.confirmPassword) setValidationError("Passwords don't match","registerError");
+                else if (!cartService.billing_address.password) setValidationError("Please insert a password","registerError");
                 else cartService.saveBillingAddress(true)
                     .catch(function(err){
-                        $scope.registerError = err;
+                        setValidationError(err,"registerError");
                     })
 
             }
@@ -384,6 +310,15 @@
                 .catch(function(err){
                     $scope.login.error = err;
                 })
+            }
+
+            function setValidationError(err,scopeObj){
+                if ((err) && (scopeObj)){
+                    $scope[scopeObj] = err;
+                    $timeout(function(){
+                        $scope[scopeObj] = null;
+                    },5000);
+                }
             }
         }
 })();

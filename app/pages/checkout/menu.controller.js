@@ -13,6 +13,11 @@
 
 			$scope.isPageActive = utils.isPageActive;
 			$scope.security = security;
+			$scope.changePage = changePage;
+
+			function changePage(page){
+				if (page) window.location.href = page;
+			}
 
 		}
 

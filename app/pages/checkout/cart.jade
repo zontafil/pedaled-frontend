@@ -1,7 +1,13 @@
 #checkout-menu(ng-include="'pages/checkout/menu.html'", ng-controller="CheckoutMenu")
 #cart-page
 	.table-title.col-md-12 YOUR BASKET
-	.cart-table.col-md-12
+	.empty-cart(ng-show="!cartService.items.length")
+		.empty-cart-container
+			span Your cart is empty
+		.actions.empty-cart(ng-show="!cartService.items.length")
+			.button
+				button(ng-click="changePage('/#!/products')", type="") Continue shopping
+	.cart-table.col-md-12(ng-show="cartService.items.length")
 		.cells-description
 			.title-list
 				.cell
@@ -17,17 +23,18 @@
 				.name.cell
 					.cell-content {{item.parentObj.name}}
 				.size.available.cell
-					.cell-content {{item.parentObj.size}}
+					.cell-content {{item.productObj.size.label}}
 				.color.cell
-					.cell-content {{item.productObj.color}}
+					.cell-content.color(ng-attr-style="background-color: {{item.productObj.color.label}}")
 				.price.cell
 					.cell-content {{item.productObj.price}} &euro;
 				.quantity.cell
 					.cell-content
 						.quantity-picker
-							input.quantity-action(type="submit", value="-", ng-click="decQuantity(item)")
-							input.number(type="number",ng-model="item.quantity", ng-change="quantityChanged(item)") 
-							input.quantity-action(type="submit",value="+", ng-click="incQuantity(item)")
+							//- input.quantity-action(type="submit", value="-", ng-click="decQuantity(item)")
+							//- input.number(type="number",ng-model="item.quantity", ng-change="quantityChanged(item)") 
+							//- input.quantity-action(type="submit",value="+", ng-click="incQuantity(item)")
+							span.number-static {{item.quantity}}
 						i.icon-trash(ng-click="cartService.removeItem(item.itemId)")
 				.subtotal.cell
 					.cell-content
@@ -50,8 +57,11 @@
 				.total-price
 					span.label Total:
 					span.value {{cartService.subTotal}} &euro;
-		.actions
+		.actions(ng-show="cartService.items.length")   
 			.button
 				button(ng-click="", type="") Continue shopping
 			.button
-				button(ng-click="openNextPage()", type="submit") Proceed to Checkout
+				button(ng-click="openNextPage()", type="submit") Proceed to Checkout		
+		.actions.empty-cart(ng-show="!cartService.items.length")
+			.button
+				button(ng-click="changePage('/#!/products')", type="") Continue shopping

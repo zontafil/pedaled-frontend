@@ -12,6 +12,7 @@
 
 		function Signin($scope,commonData,security,cartService){
 
+			$scope.security = security;
 			$scope.loginParams = {username:"",password:""};
 			$scope.loginError = null;
 			$scope.guestError = null;
@@ -29,6 +30,11 @@
 				security.fetchAccount()
 				.then(function(user){
 					if (user) $scope.user = user;
+				})
+
+				cartService.fetchState()
+				.then(function(){
+					if (!cartService.items.length) window.location.href = "/#!/checkout/cart";
 				})
 			}
 
@@ -65,6 +71,9 @@
 					.catch(function(err){
 						$scope.loginError = err;
 					})
+				}
+				else if (method=="logged"){
+					window.location.href = "#!/checkout/billing";
 				}
 				else security.logout()
 					.then(function(){

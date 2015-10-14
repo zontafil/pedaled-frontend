@@ -14,7 +14,7 @@
 			$scope.cartService = cartService;
 			$scope.sendOrder = sendOrder;
 			$scope.creditCardTypes = cartService.creditCardTypes;
-			$scope.validationError = "";
+			$scope.sendError = "";
 			$scope.shipping_address = null;
 
 			initialize();
@@ -23,18 +23,20 @@
 				commonData.header.shrinked = true;
 				cartService.fetchState()
 				.then(function(){
+					if (!cartService.items.length) window.location.href = "/#!/checkout/cart";
 					if (cartService.shipping_address=="use_billing") $scope.shipping_address = cartService.billing_address;
 					else $scope.shipping_address = cartService.shipping_address;
 				})
 			}
 
 			function sendOrder(){
-				cartService.sendOrder()
+				cartService.savePaymentMethod()	
+				.then(cartService.sendOrder)
 				.then(function(){
 					window.location.href = "#!/checkout/complete";
 				})
 				.catch(function(err){
-					$scope.validationError = err;
+					$scope.sendError = err;
 				})
 			}
 

@@ -34,6 +34,32 @@ body{
 	margin-right: 0px;
 }
 
+.alert{
+	position: fixed;
+	bottom: 0px;
+	right: 0px;
+	margin-bottom: 0px;
+	left: 0px;
+	text-align: center;
+	background-color: red;
+	z-index: 999;
+	border-radius: 0px;
+	height: 0px;
+	padding-top: 9px;
+	background-color: #ebf5e8;
+	color: #666;
+	font-size: 15px;
+	transition: height $animation-time;
+	padding: 0px;
+	border: none;
+	span{
+		line-height: 43px;
+	}
+	&.active{
+		height: 40px;
+	}
+}
+
 .cover-image{
 	img{
 		margin-top: -3px;

@@ -1,56 +1,68 @@
 #checkout-menu(ng-include="'pages/checkout/menu.html'", ng-controller="CheckoutMenu")
 
-#review-page
+#cart-page.review
+	.table-title.col-md-12 REVIEW
+	.cart-table.col-md-12
+		.info-review.row
+			.info-container
+				.col-md-6.billing-info
+					.title
+						h4 Billing Address
+						a(href="/#!/checkout/billing") Change
+					li {{cartService.billing_address.firstname}} {{cartService.billing_address.lastname}}
+					li {{cartService.billing_address.company}}
+					li {{cartService.billing_address.street}}
+					li {{cartService.billing_address.city}} {{cartService.billing_address.postcode}}
+					li {{cartService.billing_address.country_id}}
+					li T: {{cartService.billing_address.telephone}}
+			.info-container
+				.col-md-6.billing-info
+					.title
+						h4 Shipping Address
+						a(href="/#!/checkout/shipping") Change
+					li {{shipping_address.firstname}} {{shipping_address.lastname}}
+					li {{shipping_address.company}}
+					li {{shipping_address.street}}
+					li {{shipping_address.city}} {{shipping_address.postcode}}
+					li {{shipping_address.country_id}}
+					li T: {{shipping_address.telephone}}
+		.total-table
+			.total-table-content
+				.total-subtotal
+					span.label Subtotal:
+					span.value {{cartService.totals.subtotal.value}} &euro;
+				.total-shipping
+					span.label Shipping:
+					span.value {{cartService.totals.shipping.value}} &euro;
+				.total-grandtotal
+					span.label Grand Total:
+					span.value {{cartService.totals.grand_total.value}} &euro;
+		.billingForm-container
+			.billingForm.col-md-offset-3
+				h3 Payment Information
+				form.cc-info(ng-submit="proceed()")
+					.credit-card(ng-show="cartService.payment.method=='authnetcim'")
+						fieldset.name
+							label Name on card
+							input(type="text", ng-model="cartService.payment.cc_owner")
+						fieldset.type
+							label Credit card type
+							select(ng-options="type.id as type.name for type in cartService.creditCardTypes", ng-model="cartService.payment.cc_type")
+						fieldset.number
+							label Credit card number
+							input(type="text", ng-model="cartService.payment.cc_number")
+						fieldset.expiration
+							label Expiration Date
+							input.half(type="text", ng-model="cartService.payment.cc_exp_month")
+							input.half(type="text", ng-model="cartService.payment.cc_exp_year")
+						fieldset.code
+							label Card Verification Number
+							input(type="number", ng-model="cartService.payment.cc_cid")
+		.row
+
+		.actions
+			.button
+				button(ng-click="sendOrder()", type="") Place Order
+				span.validation-error {{sendError}}
 
 
-	.col-md-4.billing-info
-		.title
-			h4 Billing Address
-			a(href="/#!/checkout/billing") Change
-		li {{cartService.billing_address.firstname}} {{cartService.billing_address.lastname}}
-		li {{cartService.billing_address.company}}
-		li {{cartService.billing_address.street}}
-		li {{cartService.billing_address.city}} {{cartService.billing_address.postcode}}
-		li {{cartService.billing_address.country_id}}
-		li T: {{cartService.billing_address.telephone}}
-	.col-md-4.billing-info
-		.title
-			h4 Shipping Address
-			a(href="/#!/checkout/shipping") Change
-		li {{shipping_address.firstname}} {{shipping_address.lastname}}
-		li {{shipping_address.company}}
-		li {{shipping_address.street}}
-		li {{shipping_address.city}} {{shipping_address.postcode}}
-		li {{shipping_address.country_id}}
-		li T: {{shipping_address.telephone}}
-	.col-md-4.billing-info
-		.title
-			h4 Payment Method
-			a(href="/#!/checkout/payment") Change
-		li Credit Card
-		li Credit Card Type: {{cartService.payment.cc_type}}
-		li Credit Card Number: {{cartService.payment.cc_number}}
-		li Name on the card: {{cartService.payment.cc_owner}}
-
-	.cart-review
-		.cells-description
-			.cell Name
-			.cell Price
-			.cell Quantity
-			.cell Subtotal
-		.products-list
-			.product(ng-repeat="item in cartService.items")
-				.name.cell
-					.cell-content {{item.parentObj.name}}
-				.price.cell
-					.cell-content {{item.productObj.price}} &euro;
-				.quantity.cell
-					.cell-content {{item.quantity}} 
-				.subtotal.cell
-					.cell-content {{item.quantity*item.price}} &euro;
-		.total
-			li Subtotal {{cartService.totals.subtotal.value}}
-			li Shipping {{cartService.totals.shipping.value}}
-			li Grand Total {{cartService.totals.grand_total.value}}
-		button.btn(ng-click="sendOrder()") Place Order
-	.row

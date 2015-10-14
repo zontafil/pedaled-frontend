@@ -14,6 +14,21 @@
 
 		function cartService(commonData,$http,config,$q,productModel,security){
 			var service = {
+				items: [],
+				subTotal: 0,
+				fetchState: fetchState,
+				totals: {},
+				billing_address: {},
+				default_billing_address: {},
+				default_shipping_address: {},
+				shipping_address: {},
+				shipping_address_validation: null,
+				shipping_methods: [],
+				payment_methods: [],
+				payment_method: null,
+				payment: {},
+				creditCardTypes: getCreditCardTypes(),
+
 				addToCart: addToCart,
 				fetchBasket: fetchBasket,
 				removeItem: removeItem,
@@ -22,18 +37,6 @@
 				saveShippingMethod: saveShippingMethod,
 				savePaymentMethod: savePaymentMethod,
 				sendOrder: sendOrder,
-				items: [],
-				subTotal: 0,
-				fetchState: fetchState,
-				totals: {},
-				billing_address: {},
-				default_billing_address: {},
-				shipping_address: {},
-				shipping_methods: [],
-				payment_methods: [],
-				payment_method: null,
-				payment: {},
-				creditCardTypes: getCreditCardTypes()
 			};
 
 
@@ -45,7 +48,7 @@
 				cc_number: "5571695457178866",
 				cc_owner: "Filippo Zonta",
 				cc_type: "MC",
-				method: "ccsave"
+				method: "authnetcim"
 			}
 
 			return service;
@@ -93,14 +96,14 @@
 				function cb(data){
 					if (register){
 						security.user = data.data.model;
+						return security.user;
 					}
 					else{
 						if ((data) && (data.data)) service.billing_address = data.data.billing_address;
 						else service.billing_address = {};
+						if (!data.data.billing_address) return $q.reject(data.data.error);
+						else return service.billing_address;
 					}
-
-					if (!data.data.success) return $q.reject(data.data.error);
-					else return (register) ? security.user : service.billing_address;
 				}
 			}
 			function saveShippingAddress(){
@@ -108,9 +111,16 @@
 						address: service.shipping_address
 					},{withCredentials:true})
 					.then(function(data){
-						if ((data) && (data.data)) service.shipping_address = data.data.shipping_address;
-						else service.shipping_address = {};
-						return service.shipping_address;
+						if ((data) && (data.data)) return saveStateFromData(data.data);
+						else return $q.reject("unknown error");
+					})
+					.then(function(){
+						if (typeof service.shipping_address_validation=="string") return $q.reject(service.shipping_address_validation);
+						else return buildState();
+					})
+					.catch(function(err){
+						console.warn("Error saving shipping address: "+err);
+						return $q.reject(err);
 					})
 			}
 
@@ -119,6 +129,12 @@
 					var promises = [productModel.find(product.id)];
 					if (product.parentId) promises.push(productModel.find(product.parentId));
 					return $q.all(promises)
+					.then(function(productsObj){
+						return $q.all([
+							productsObj[0].loadAttributes(),
+							productsObj[1].loadAttributes()
+						])
+					})
 					.then(function(productsObj){
 						product.productObj = productsObj[0] || {};
 						product.parentObj = productsObj[1] || {};
@@ -133,10 +149,7 @@
 				else return $http.get(config.API.basePath+"checkout/state",{withCredentials:true})
 					.then(function(state){
 						initialize();
-						if ((state) && (state.data)){
-							service.stateLoaded = true;
-							return saveStateFromData(state.data);
-						}
+						if ((state) && (state.data)) return saveStateFromData(state.data);
 					})
 					.then(function(){
 						return buildState();
@@ -149,14 +162,17 @@
 			}
 
 			function saveShippingMethod(){
+				if ((!service.shipping_method) && (service.shipping_methods.length)) service.shipping_method = service.shipping_methods[0].id;
+
 				if (!service.shipping_method) {
 					console.warn("invalid id");
-					return $q.reject("invalid id");
+					return $q.reject("Can't set shipping method: invalid id");
 				}
 				else{
 					return $http.post(config.API.basePath+"checkout/setShippingMethod",{code:service.shipping_method},{withCredentials:true})
 						.then(function(data){
-							return data.data;
+							if (data.data) return saveStateFromData(data.data);
+							else return $q.reject("unknown error");
 						})
 						.catch(function(err){
 							console.warn("Can't set shipping method: "+err);
@@ -182,7 +198,7 @@
 			function sendOrder(){
 				return $http.post(config.API.basePath+"checkout/send",{payment:service.payment},{withCredentials:true})
 					.then(function(status){
-						if (!status.data.success) return $q.reject(message);
+						if (!status.data.success) return $q.reject(status.data.message);
 						else service.fetchState();
 					})
 					.catch(function(err){
@@ -192,20 +208,24 @@
 			}
 
 			function saveStateFromData(data){
+				service.stateLoaded = true;
 				return $q(function(resolve,reject){
 					if (data){
 						service.billing_address = data.billing_address;
 						service.default_billing_address = data.default_billing_address;
+						service.default_shipping_address = data.default_shipping_address;
 						service.shipping_address = data.shipping_address;
 						service.payment_methods = data.payment_methods;
 						service.payment_method = data.payment_method;
 						service.shipping_methods = data.shipping_methods;
+						service.shipping_method = data.shipping_method;
 						service.subTotal = data.cart.grandTotal;
 						service.totals = data.totals;
+						service.shipping_address_validation = data.shipping_address_validation;
 						populateProducts(data.cart.items)
 						.then(function(items){
 							service.items = items;
-							resolve();
+							resolve(buildState());
 						})
 					}
 					else reject("data missing");					
@@ -215,6 +235,7 @@
 			function buildState(){
 				return {
 					default_billing_address: service.default_billing_address,
+					default_shipping_address: service.default_shipping_address,
 					billing_address: service.billing_address,
 					shipping_address: service.shipping_address,
 					payment_methods: service.payment_methods,
@@ -249,13 +270,24 @@
 					.then(function(data){
 						if ((data.data) && (data.data.models)){
 							service.grandTotal = data.data.models.grandTotal;
-							service.items = data.data.models.items;
+							updateItemsQuantities(data.data.models.items);
+							service.subTotal = data.data.models.subTotal;
 						}
 					})
 					.catch(function(err){
 						console.warn("can't remove cart item: "+err);
 						return $q.reject(err);
 					})
+			}
+
+			function updateItemsQuantities(itemsNew){
+				service.items.forEach(function(item,i){
+					var toDelete = true;
+					itemsNew.forEach(function(itemNew){
+						if (item.id==itemNew.id) item.quantity = itemNew.quantity;
+					})
+					if (toDelete) service.items.splice(i,1);
+				})
 			}
 
 			function initialize(){

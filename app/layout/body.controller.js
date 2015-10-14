@@ -3,12 +3,13 @@
 		.module('app')
 		.controller('Body',Body);
 
-		Body.$inject = ['$scope','$location',"config"];
+		Body.$inject = ['$scope','$location',"config", "alertService"];
 
-		function Body($scope,$location,config){
+		function Body($scope,$location,config, alertService){
 			$scope.getBodyClass = getBodyClass;
 			$scope.popoverClosed = false;
 			$scope.popoverTimes = config.popover.popoverTimes;
+			$scope.alertService = alertService;
 
 			initialize();
 

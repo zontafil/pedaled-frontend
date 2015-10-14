@@ -16,7 +16,9 @@
                 {
                     // image: '/content/images_api/homeSlides/still.jpg',
                     // video: '/content/images_api/homeSlides/out.mp4',
-                    video: '/content/images_api/homeSlides/out2.mp4',
+                    // video: '/content/images_api/homeSlides/out2.mp4',
+                    // video: '/content/images_api/homeSlides/PEdAL ED Great Ocean Road-HD.mp4',
+                    video: '/content/images_api/homeSlides/PEdAL ED Great Ocean Road-HD_1.mp4',
                     // video: '/content/images_api/homeSlides/video.mp4',
                     link: '/#!/stories/',
                     caption:{

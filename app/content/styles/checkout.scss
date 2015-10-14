@@ -3,6 +3,7 @@
 @import 'vars';
 #checkout-page {
     font-family: $font-headers;
+
     .cell {
         display: inline-block;
         // border-right: 1px solid #eee;
@@ -47,9 +48,13 @@
                 font-family: $font-headers;
                 font-weight: 700;
                 border-right: 1px solid #D0CDC3;
+                margin-left: -4px;
                 &.active {
                     background-color: #202020;
                     color: white;
+                }
+                &:hover{
+                    cursor: pointer;
                 }
             }
         }
@@ -60,6 +65,18 @@
     min-height: 500px;
     padding-bottom: 50px;
     font-family: "Roboto Condensed";
+    background: white;
+
+    .empty-cart{
+        .empty-cart-container{
+            max-width: 1000px;
+            margin: auto;
+            text-align: center;
+            padding-top: 100px;
+            display: block;
+        }
+    }
+
     .table-title {
         color: white;
         padding: 20px;
@@ -69,8 +86,11 @@
     }
     .icon-trash {
         width: 100%;
-        margin-top: 10px;
+        // margin-top: 10px;
         display: block;
+        &:hover{
+            cursor: pointer;
+        }
     }
     .cell {
         float: left;
@@ -89,6 +109,10 @@
             transform: translate(-50%, -50%);
             width: 100%;
             padding: 15px;
+        }
+        .cell-content.color{
+            width: 20px;
+            height: 20px;
         }
     }
     .products-list {
@@ -226,6 +250,12 @@
         max-width: 1000px;
         margin: auto;
         padding-bottom: 170px;
+        &.empty-cart{
+            .button{
+                // width: 100%;
+                margin-left: 25%;
+            }
+        }
         .button {
             float: left;
             width: 10%;
@@ -264,6 +294,7 @@
             background-color: #202020;
             padding: 20px;
             background-color: white;
+            background-color: #eee;
             color: black;
             max-width: 1000px;
             margin: auto;
@@ -293,11 +324,30 @@
     }
 }
 
+
+#signin-page-container{
+    background-color: white;
+}
 #signin-page {
     margin: auto;
     max-width: 1000px;
     background-color: white;
     font-family: "Roboto Condensed";
+    min-height: 600px;
+    border: 1px solid #ddd;
+    border-top: none;
+    .logged-in{
+        span{
+            font-size: 15px;
+            display: block;
+            margin-bottom: 20px;
+            margin-top: 20px;
+        }
+        button{
+            background-color: $main-red;
+            color: white;
+        }
+    }
     #guest-register {
         padding: 20px 50px;
         h3 {
@@ -513,4 +563,113 @@
 			font-size: 26px;
 		}
 	}
+}
+
+#cart-page.review{
+    .info-review{
+        max-width: 1000px;
+        margin: auto;
+        padding-top: 50px;
+        padding-bottom: 50px;
+        border: 1px solid #ddd;
+    }
+    .billing-info{
+        padding-left: 150px;
+        text-align: left;
+        li{
+            list-style-type: none;
+            font-size: 16px;
+        }
+    }
+    .total-table{
+        .value{
+            width: 70px;
+            display: inline-block;
+        }
+        .label{
+            color: black;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+        .total-grandtotal{
+            margin-top: 10px;
+            .label,.value{
+                font-size: 25px;
+                font-weight: bold;
+                &.label{
+                    font-weight: normal;
+                }
+            }
+
+        }
+    }
+
+    .billingForm{
+        margin-top: 20px;
+        max-width: 1000px;
+        margin: auto;
+        text-align: left;
+        max-width: 1000px;
+        margin: auto;
+        text-align: left;
+        padding-left: 60px;
+        padding-top: 40px;
+
+        .cc-info{
+            padding-top: 10px;
+            width: 400px;
+            margin: auto;
+            text-align: left;
+            margin-left: 0px;
+        }
+        label{
+            display: inline-block;
+            width: 180px;
+            text-align: left;
+        }
+        .expiration{
+            input{
+                width: 70px;
+            }
+        }
+        .code{
+            input{
+                width: 143px;
+            }
+        }
+        .type{
+            select{
+                width: 143px;
+                height: 25px;
+                border: 1px solid #D4D4D4;
+                background-color: white;
+            }
+        }
+        .name{
+            input{
+                border: 1px solid #D4D4D4;
+            }
+        }
+    }
+    .actions{
+        padding-top: 0px;
+        .button{
+            text-align: left;
+            padding-left: 32px;
+            padding-right: 32px;
+            width: 393px;
+            button{
+                text-align: center;
+                padding-left: 32px;
+                background: $main-red;
+            }
+        }
+        .validation-error{
+            font-size: 14px;
+            text-transform: none;
+            margin-top: 10px;
+            display: block;
+            color: $main-red;
+        }
+    }
 }

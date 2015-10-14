@@ -6,37 +6,37 @@
 		form(ng-submit="formSubmit()", no-validate)
 			fieldset
 				label First Name
-				input(type="text", ng-model="cartService.billing_address.firstname")
+				input(type="text", ng-model="billing_address.firstname")
 			fieldset
 				label Last Name
-				input(type="text", ng-model="cartService.billing_address.lastname")
+				input(type="text", ng-model="billing_address.lastname")
 			fieldset
 				label Company
-				input(type="text", ng-model="cartService.billing_address.company")
+				input(type="text", ng-model="billing_address.company")
 			fieldset
 				label Email Address
-				input(type="text", ng-model="cartService.billing_address.email")
+				input(type="text", ng-model="billing_address.email")
 			fieldset
 				label Address
-				input(type="text", ng-model="cartService.billing_address.street")
+				input(type="text", ng-model="billing_address.street")
 			fieldset
 				label City
-				input(type="text", ng-model="cartService.billing_address.city")
+				input(type="text", ng-model="billing_address.city")
 			fieldset
 				label Country
-				select(ng-options="country.country_id as country.name for country in countryCodes", ng-model="cartService.billing_address.country_id")
+				select(ng-options="country.country_id as country.name for country in countryCodes", ng-model="billing_address.country_id")
 			fieldset
 				label ZIP/Postal Code
-				input(type="text", ng-model="cartService.billing_address.postcode")
+				input(type="text", ng-model="billing_address.postcode")
 			fieldset
 				label Telephone
-				input(type="text", ng-model="cartService.billing_address.telephone")
+				input(type="text", ng-model="billing_address.telephone")
 			fieldset(ng-show="register")
 				label Password
-				input(type="password", ng-model="registerParams.password")
+				input(type="password", ng-model="billing_address.password")
 			fieldset(ng-show="register")
 				label Confirm Password
-				input(type="password", ng-model="registerParams.confirmPassword")
+				input(type="password", ng-model="billing_address.confirmPassword")
 			fieldset
 				input(type="checkbox", ng-model="useBillingForShipping")
 				label Ship to this address
@@ -45,7 +45,7 @@
 		h3 if you already shop here
 		input(type="radio",value="true", ng-model="defaultBilling")
 		label Use default billing address
-		.default-billing-content(ng-show="defaultBilling")
+		.default-billing-content(ng-show="cartService.default_billing_address")
 			li {{cartService.default_billing_address.firstname}} {{cartService.default_billing_address.lastname}}
 			li {{cartService.default_billing_address.company}}
 			li {{cartService.default_billing_address.street}}

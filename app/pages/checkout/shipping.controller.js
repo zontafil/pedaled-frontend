@@ -16,6 +16,7 @@
 			$scope.cartService = cartService;
 			$scope.formSubmit = formSubmit;
 			$scope.countryCodes = commonData.countryCodes;
+			$scope.defaultShipping = false;
 
 			//methods
 			$scope.isAuthenticated = security.isAuthenticated;
@@ -26,18 +27,23 @@
 				commonData.header.shrinked = true;
 				cartService.fetchState({bypassCache:true})
 				.then(function(){
+					if (!cartService.items.length) window.location.href = "/#!/checkout/cart";
 					if (cartService.shipping_address=="use_billing") cartService.shipping_address = {};
 				})
 			}
 
 			function formSubmit(){
 
+				if ($scope.defaultShipping) cartService.shipping_address = cartService.default_shipping_address;
+
+				// debugger
+
 				if (cartService.shipping_methods.length) cartService.shipping_method = cartService.shipping_methods[0].id;
-				
+
 				cartService.saveShippingAddress()
 				.then(cartService.saveShippingMethod)
 				.then(function(){
-					window.location.href = "#!/checkout/payment";
+					window.location.href = "#!/checkout/review";
 				})
 			}
 

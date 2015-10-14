@@ -60,7 +60,7 @@ html.no-js
     #header(detect-scrolled='', shrinked='commonData.header.shrinked', top='200', ng-include="'layout/header.html'", ng-controller='Header')
     #container(ng-view='')
     #footer(ng-include="'layout/footer.html'", ng-controller='Footer')
-
+    alert-message(message='alertService.lastMessage')
 
     //- Google Analytics: change UA-XXXXX-X to be your site's ID
     //- script.
@@ -138,6 +138,7 @@ html.no-js
     script(src='services/utilsUI.service.js')
     script(src='services/cart.service.js')
     script(src='services/header.service.js')
+    script(src='services/alert.service.js')
     script(src='components/multislider.directive.js')
     script(src='components/slider.directive.js')
     script(src='components/detectScrolled.directive.js')
@@ -150,6 +151,7 @@ html.no-js
     script(src='components/adaptToWindow.directive.js')
     script(src='components/gallery.directive.js')
     script(src='components/compilehtml.directive.js')
+    script(src='components/alert.directive.js')
     //- ADDITIONAL SCRIPTS TO BE INJECTED BY grunt-sails-linker
     // SCRIPTS
     // SCRIPTS END 

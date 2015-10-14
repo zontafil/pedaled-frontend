@@ -36,5 +36,9 @@
 				})
 			}
 
+			$scope.porcodio = function(value){
+				debugger
+			}
+
 		}
 })();
