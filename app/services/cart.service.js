@@ -41,15 +41,16 @@
 
 
 			//REMOVE ME
-			service.payment = {
-				cc_cid: "311",
-				cc_exp_month: "11",
-				cc_exp_year: "2018",
-				cc_number: "5571695457178866",
-				cc_owner: "Filippo Zonta",
-				cc_type: "MC",
-				method: "authnetcim"
-			}
+			service.payment = {method:"authnetcim"};
+			// service.payment = {
+			// 	cc_cid: "311",
+			// 	cc_exp_month: "11",
+			// 	cc_exp_year: "2018",
+			// 	cc_number: "5571695457178866",
+			// 	cc_owner: "Filippo Zonta",
+			// 	cc_type: "MC",
+			// 	method: "authnetcim"
+			// }
 
 			return service;
 

@@ -19,10 +19,11 @@
 						.color.col-xs-2(ng-click="changeColor(color)", ng-repeat="color in product.colors", ng-class="{'active':currentModel.colorsAvailableIndex[color.id],'selected':currentModel.color.id==color.id}")
 							div(style="background:{{color.label}};color:{{color.text}};")
 								//- span{{color.label}}
-					.sizes-list.row
-						.size.col-xs-2(ng-click="changeSize(size)", ng-repeat="size in product.sizes", ng-class="{'active':currentModel.sizesAvailableIndex[size.id], 'selected':currentModel.size.id==size.id}")
-							div
-								span {{size.admin_label}}
+					.sizes-list-container
+						.sizes-list.row
+							.size.col-xs-2(ng-click="changeSize(size)", ng-repeat="size in product.sizes", ng-class="{'active':currentModel.sizesAvailableIndex[size.id], 'selected':currentModel.size.id==size.id}")
+								div
+									span {{size.admin_label}}
 					.quantity-selector
 						input.quantity-action(ng-disabled="productOptions.quantity<=0", type="submit", value="-", ng-click="productOptions.quantity=productOptions.quantity-1")
 						input(type="number",ng-model="productOptions.quantity", min="0", max="product.quantity") 
@@ -38,7 +39,7 @@
 			li 40% Polyamide ultralight
 			li 60% Recycled Cotton
 		.row
-			button product care
+			//- button product care
 			button size chart
 	.other-items
 		.other-items-bar

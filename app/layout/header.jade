@@ -11,7 +11,7 @@ nav.navbar.navbar-default(role='navigation')
 
               .pull-right
 
-                //- custom message and info menu trigger
+                //- custom message and user login trigger
                 div.custom-message(ng-click="toggleInfoMenu()")
                   span(ng-bind-html="customMessage")
                   i.icon-icon_user
@@ -41,7 +41,7 @@ nav.navbar.navbar-default(role='navigation')
                 a.vertical-align.menu-link(ng-if="menuItem.link",ng-href="{{menuItem.link}}") {{menuItem.name}}
                 a.vertical-align(ng-if="!menuItem.link",ang-href="{{menuItem.mainLink}}", ng-mouseover="toggleMenu(menuItem)",  ng-click="openLink(menuItem.mainLink)") {{menuItem.name}}
 
-            //- INFO MENU (with login/registration/newsletter)
+            //- USER/INFO MENU (with login/registration/newsletter)
             .info-menu(ng-class="{'inactive': !HeaderService.infoMenuVisible, 'active': HeaderService.infoMenuVisible, 'extended': HeaderService.activeBlock=='registration'}",ng-mouseleave="HeaderService.infoMenuVisible=false")
               .submenu-block(ng-repeat="block in infoMenu" class="{{block.class}}")
                 div.block(ng-include="'/layout/templates/title.html'" ng-if="block.type=='description'")

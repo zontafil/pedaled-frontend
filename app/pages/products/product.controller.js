@@ -58,6 +58,7 @@
 					}
 					else return $q.reject("No valid product");
 				})
+				.then(fillModelsGalleries)
 				.then(function(product){
 					product.computeAttributesCombinations();
 					setCurrentModel(product.models[0]);
@@ -69,12 +70,13 @@
 					$scope.product.loadCategories();
 					$scope.product = angular.extend(commonData.products[0],$scope.product);
 
-					buildSlides(0);
 					buildBreadcrumb();
 				})
 				.catch(function(err){
 					console.error(err);
 				})
+
+				//build complementary items
 				productModel.findAll()
 				.then(function(products){
 					products.forEach(function(product){
@@ -86,6 +88,20 @@
 					switchOtherItems(0);
 				})
 
+			}
+
+			function fillModelsGalleries(product){
+				//fill galleries of products if there are too few images
+				product.models.forEach(function(model,i){
+					if (!model.gallery) model.gallery = [];
+
+					if (model.gallery.length<6) product.models.forEach(function(modelFill,j){
+						if ((model.gallery.length>=6) || (i==j)) return;
+						else if (model.gallery.indexOf(modelFill.gallery[0])==-1) model.gallery.push(modelFill.gallery[0]);
+					})
+				})
+
+				return product;
 			}
 
 			function addToCart(){
@@ -127,11 +143,6 @@
 
 			}
 
-			function buildSlides(sliceNum){
-				// $scope.product.slides = _.uniq($scope.product.images);
-				$scope.product.slides = $scope.product.gallery;
-				// $scope.product.slides.splice(sliceNum,1);
-			}
 			function switchOtherItems(menu){
 				var otherItems = [];
 				if (menu==0){
