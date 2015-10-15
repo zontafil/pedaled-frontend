@@ -10,7 +10,7 @@
         .caption(ng-click="openLink(page[0].link)", ng-attr-style='color: {{page[0].caption.color}}; background-color: transparent; top: {{page[0].caption.top}}; width: {{page[0].caption.width}}', ng-class="{\'horizontal-align\':page[0].caption.horizontalAlign}")
           h2 {{page[0].caption.title}}
           p {{page[0].caption.text}}
-          //- a.read-more(href='/#!/stories') read more >>
+          a.read-more(ng-show="page[0].caption.readMore", ng-href='{{page[0].link}}') read more >>
         video.video(ng-show="page[0].video", autoplay, loop, muted)
           source(ng-src="{{page[0].video}}")
 

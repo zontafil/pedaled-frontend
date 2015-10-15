@@ -33,6 +33,7 @@
                 },
                 {
                     image: '/content/images_api/homeSlides/tcr.jpg',
+                    link: 'http://pedaled.local:9000/#!/stories/11',
                     caption:{
                         backgrund: "transparent",
                         color: "white",
@@ -40,7 +41,8 @@
                         text: 'The Transcontinental race 2015 is now finished. A special thanks to our brave guys for testing our gear to the extreme and giving us the joy to follow them along...',
                         top: '340px',
                         horizontalAlign: true,
-                        width: '990px'
+                        width: '990px',
+                        readMore: true
                     }
                 },
                 {
