@@ -31,7 +31,7 @@
 					.add-to-cart.row
 						button.btn(ng-click="addToCart()") Add to Cart
 					.comment(ng-bind-html="product.comment")
-	.product-carousel.col-md-8(ng-if="currentModel && commonData.viewPort=='MD'",multi-slider,active-image="commonData.activeImage",ratio="1",slides="currentModel.gallery",items="6")
+	.product-carousel.col-md-8(ng-if="currentModel && commonData.viewPort=='MD'",multi-slider,active-image="commonData.activeImage",ratio="1",slides="currentModel.gallery",items="6", items-to-slide="1")
 	.product-additional.col-md-4
 		.row.product-icons
 			i(ng-repeat="type in commonData.types" class="type {{type.icon}}")

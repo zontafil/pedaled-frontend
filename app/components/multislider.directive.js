@@ -15,7 +15,8 @@
 					activeImage: '=',
 					items: '@',
 					ratio: "@",
-					height: "@"
+					height: "@",
+					itemsToSlide: "@"
 				},
 				link: link,
 				restrict: 'EA',
@@ -34,16 +35,23 @@
 			function link(scope,element,attrs){
 				scope.element = element;
 				scope.items = parseInt(scope.items);
+				scope.itemsToSlide = parseInt(scope.itemsToSlide);
 				scope.ratio = parseInt(scope.ratio);
-				scope.slidesPages = [];
+
+				scope.rightSlides = [];
+				scope.leftSlides = [];
+				scope.carouselPosition = 0;
+				scope.activeIndex = 0;
+
+				scope.getElementDimensions = getElementDimensions;
 				scope.slideLeft = slideLeft;
 				scope.slideRight = slideRight;
-				scope.getElementDimensions = getElementDimensions;
 
 				initialize();
 
 				function initialize(){
-					changePage(0);
+					console.log(scope.itemsToSlide);
+					initSlides();
 
 					scope.$watch(scope.getElementDimensions, function (newValue, oldValue) {
 						scope.slideLength = newValue.w/scope.items;
@@ -52,57 +60,66 @@
 					}, true);
 
 					scope.$watch("slides",function(newValue,oldValue){
-						element.addClass("no-animation");
-						$timeout(function(){
-							element.removeClass("no-animation");
-						},100);
-						changePage(0);		
 					})
 				}
 
-				function slideLeft(){
-					scope.element.removeClass('right');
-					scope.element.addClass('left');
-					changePage(scope.currentPage-1);
+				function initSlides(){
+					for (index=0;index<(scope.items);index++) addSlide(index,false);	
+					for (index=0;index<scope.itemsToSlide;index++) {
+						addSlide(index,false);	
+						addSlide(index,true);	
+					}
 				}
+
+				function addSlide(index,left){
+					if (!index) index = 0;
+					while (index>=scope.slides.length) index-=scope.slides.length;
+					while (index<0) index+=scope.slides.length;
+
+					if (left){
+						//slides images array
+						for (var i=(scope.leftSlides.length-1);i>=0;i--){
+							scope.leftSlides[i+1] = scope.leftSlides[i];
+						}							
+						scope.leftSlides[0] = {
+							image: scope.slides[index],
+							index: index
+						}
+					}
+					else scope.rightSlides.push({
+						image: scope.slides[index],
+						index: index
+					});
+				}
+
+				function addNextSlide(left){
+					var index = (left) ? scope.leftSlides[0].index : scope.rightSlides[scope.rightSlides.length-1].index;
+					if (!index) index = 0;
+					index = (left) ? (index-1) : (index+1);
+
+					addSlide(index,left);
+				}
+
 				function slideRight(){
-					scope.element.removeClass('left');
-					scope.element.addClass('right');
-					changePage(scope.currentPage+1);
+					scope.activeIndex += parseInt(scope.itemsToSlide);
+					for (var i=0;i<scope.itemsToSlide;i++) addNextSlide(false);
+					scope.carouselPosition -= (scope.slideLength*scope.itemsToSlide);
+					scope.activeImage.url = activeImageFromIndex(scope.activeIndex).image;
+				}
+				function slideLeft(){
+					scope.activeIndex -= parseInt(scope.itemsToSlide);
+					for (var i=0;i<scope.itemsToSlide;i++) addNextSlide(true);
+					scope.carouselPosition += (scope.slideLength*scope.itemsToSlide);
+					scope.activeImage.url = activeImageFromIndex(scope.activeIndex).image;
 				}
 
-				function changePage(page){
+				function activeImageFromIndex(index){
+					if (!index) index = 0;
 
-					if (!scope.slides.length) {
-						scope.slidesPages = [[]];
-						return;
-					}
-					var items = parseInt(scope.items);
-					if (typeof page == 'number'){
-						scope.currentPage = page;
-						var firstSlide = page * items;
-						while (firstSlide>=scope.slides.length){
-							firstSlide-=scope.slides.length;
-						}
-
-						//build slides to be included to the DOM
-						var page = [];
-						for (var i=firstSlide;i<firstSlide+items;i++){
-							page.push({image:getSlideItem(i)});
-						}
-						scope.slidesPages = [page];
-
-					}
+					var imageIndex = index + parseInt(scope.items) -2;
+					return (imageIndex>=0) ? (scope.rightSlides[imageIndex]) : (scope.leftSlides[scope.leftSlides.length+imageIndex]);
 				}
 
-				function getSlideItem(i){
-					var items = parseInt(scope.items);
-					if (typeof i == 'number'){
-						while (i<0) i+=scope.slides.length;
-						while (i>=scope.slides.length) i-=scope.slides.length;
-						return scope.slides[i];
-					}
-				}
 
 				function getElementDimensions() {
 					return { 'h': element[0].offsetHeight, 'w': element[0].offsetWidth};
