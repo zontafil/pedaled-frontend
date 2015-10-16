@@ -59,9 +59,6 @@
 					span.value {{cartService.subTotal}} &euro;
 		.actions(ng-show="cartService.items.length")   
 			.button
-				button(ng-click="", type="") Continue shopping
+				button(ng-click="changePage('/#!/products')", type="") Continue shopping
 			.button
 				button(ng-click="openNextPage()", type="submit") Proceed to Checkout		
-		.actions.empty-cart(ng-show="!cartService.items.length")
-			.button
-				button(ng-click="changePage('/#!/products')", type="") Continue shopping
