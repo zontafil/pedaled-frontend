@@ -109,8 +109,10 @@
 				.then(function(items){
 					items.forEach(function(item){
 						if (item.parentId==$routeParams.id) alertService.lastMessage = {
-							type: "success",
-							text: $scope.product.name + " was added to your shopping cart"
+							name: $scope.product.name,
+							image: ($scope.product.gallery) ? $scope.product.gallery[0] : null,
+							price: item.price*item.quantity,
+							subTotal: cartService.subTotal
 						};
 					})
 				})

@@ -1,0 +1,11 @@
+.alert.alert-message(ng-class='{"active":message.name}')
+	.product-description
+		.image(ng-attr-style="background-image: url('{{message.image}}')")		
+		span {{message.name}}
+		span.desc was added to your cart
+		span.price &euro; {{message.price}}
+	.cart-action
+		.subtotal
+			span.label Subtotal:
+			span.value &euro; {{message.subTotal}}
+		a(href="/#!/checkout/cart/") Go to Cart
