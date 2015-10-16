@@ -64,6 +64,7 @@
 				}
 
 				function initSlides(){
+					var index;
 					for (index=0;index<(scope.items);index++) addSlide(index,false);	
 					for (index=0;index<scope.itemsToSlide;index++) {
 						addSlide(index,false);	
