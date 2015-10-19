@@ -96,8 +96,11 @@
 
 				function cb(data){
 					if (register){
-						security.user = data.data.model;
-						return security.user;
+						if (!data.data.success) return $q.reject(data.data.error);
+						else{
+							security.user = data.data.model;
+							return security.user;
+						}
 					}
 					else{
 						if ((data) && (data.data)) service.billing_address = data.data.billing_address;
