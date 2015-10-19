@@ -6,10 +6,11 @@
 		Cart.$inject = [
 			"$scope",
 			"commonData",
-			"cartService"
+			"cartService",
+			"security"
 		];
 
-		function Cart($scope,commonData,cartService){
+		function Cart($scope,commonData,cartService,security){
 
 			$scope.cartService = cartService;
 			$scope.total = {price:0};
@@ -48,7 +49,7 @@
 			}
 
 			function openNextPage(){
-				window.location.href = "#!/checkout/signin";
+				window.location.href = (security.isAuthenticated()) ? "#!/checkout/billing" : "#!/checkout/signin";
 			}
 			function changePage(page){
 				if (page) window.location.href = page;
