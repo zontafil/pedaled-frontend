@@ -73,7 +73,7 @@
                             sizeXS: 12,
                             background: '/content/images_api/homeContent/new/dresstoliveride.jpg',
                             content:'<p>DRESS TO LIVE AND RIDE</p><h3><strong>#dressliveride</strong></h3>',
-                            link: 'http://www.google.it',
+                            link: '#!/dressliveride'
                         },
                         {
                             sizeMD: 6,
@@ -110,14 +110,14 @@
         					sizeXS: 6,
         					background: '/content/images_api/homeContent/new/lookbook.jpg',
         					content:'<p>LOOKBOOK</p><h3><strong>dress to live and ride</strong></h3>',
-        					link: 'http://www.google.it',
+        					link: '#!/dressliveride',
         				},
         				{
         					sizeMD: 3,
         					sizeXS: 6,
         					background: '/content/images_api/homeContent/new/ambassador.jpg',
         					content:'<p>AMBASSADORS</p><h3><strong>friends of the world</strong></h3>',
-        					link: 'http://www.google.it',
+        					link: '#!/stories'
         				},
         				{
         					sizeMD: 3,
@@ -131,7 +131,7 @@
         					sizeXS: 6,
         					background: '/content/images_api/homeContent/new/madeinitaly.jpg',
         					content:'<p>MADE IN ITALY</p><h3><strong>designed in japan</strong></h3>',
-        					link: 'http://www.google.it',
+        					link: '#!/stories/1'
         				},
         			]
 
