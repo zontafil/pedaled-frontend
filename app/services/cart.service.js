@@ -28,7 +28,11 @@
 				payment_method: null,
 				payment: {},
 				creditCardTypes: getCreditCardTypes(),
+				activeStore: {},
+				activeStoreId: null,
+				defaultCurrency: {},
 
+				setActiveStore: setActiveStore,
 				addToCart: addToCart,
 				fetchBasket: fetchBasket,
 				removeItem: removeItem,
@@ -37,25 +41,16 @@
 				saveShippingMethod: saveShippingMethod,
 				savePaymentMethod: savePaymentMethod,
 				sendOrder: sendOrder,
+				fetchStores: fetchStores,
+				fetchCurrencies: fetchCurrencies
 			};
 
-
-			//REMOVE ME
-			service.payment = {method:"authnetcim"};
-			// service.payment = {
-			// 	cc_cid: "311",
-			// 	cc_exp_month: "11",
-			// 	cc_exp_year: "2018",
-			// 	cc_number: "5571695457178866",
-			// 	cc_owner: "Filippo Zonta",
-			// 	cc_type: "MC",
-			// 	method: "authnetcim"
-			// }
+			initialize();
 
 			return service;
 
 			function fetchBasket(){
-				return $http.get(config.API.basePath+"/basket",{withCredentials:true})
+				return $http.get(config.API.basePath+"/basket?storeId="+service.activeStoreId,{withCredentials:true})
 					.then(function(data){
 						if ((!data) || (!data.data)){
 							service.items = [];
@@ -74,7 +69,7 @@
 			function addToCart(productId,quantity){
 				if ((!productId) || (!quantity)) return $q.reject("missing productId or quantity");
 
-				return $http.get(config.API.basePath+"/basket/add/"+productId+"/"+quantity,{withCredentials:true})
+				return $http.get(config.API.basePath+"/basket/add/"+productId+"/"+quantity+"?storeId="+service.activeStoreId,{withCredentials:true})
 					.then(fetchBasket);
 			}
 
@@ -130,18 +125,29 @@
 
 			function populateProduct(product){
 				if (product){
-					var promises = [productModel.find(product.id)];
-					if (product.parentId) promises.push(productModel.find(product.parentId));
+					var promises = [$http.get(config.API.basePath+"/products/"+product.id+"?storeId="+service.activeStoreId,{withCredentials:true})];
+					// var promises = [productModel.find(product.id)];
+					// if (product.parentId) promises.push(productModel.find(product.parentId));
+					if (product.parentId) promises.push($http.get(config.API.basePath+"/products/"+product.parentId+"?storeId="+service.activeStoreId,{withCredentials:true}));
 					return $q.all(promises)
 					.then(function(productsObj){
+						var productObj, parentObj;
+						if (productsObj[0]){
+							productModel.inject(productsObj[0].data);
+							productObj = productModel.get(productsObj[0].data.id);
+						}
+						if (productsObj[1]){
+							productModel.inject(productsObj[1].data);
+							parentObj = productModel.get(productsObj[1].data.id);
+						}
 						return $q.all([
-							productsObj[0].loadAttributes(),
-							productsObj[1].loadAttributes()
-						])
+							productObj.loadAttributes(),
+							parentObj.loadAttributes()
+						]);
 					})
-					.then(function(productsObj){
-						product.productObj = productsObj[0] || {};
-						product.parentObj = productsObj[1] || {};
+					.then(function(products){
+						product.productObj = products[0] || {};
+						product.parentObj = products[1] || {};
 						return product;
 					});
 				}
@@ -150,7 +156,7 @@
 			function fetchState(options){
 				options = options || {};
 				if ((!options.bypassCache) && (service.stateLoaded)) return $q(function(resolve){resolve(buildState())});
-				else return $http.get(config.API.basePath+"checkout/state",{withCredentials:true})
+				else return $http.get(config.API.basePath+"checkout/state?storeId="+service.activeStoreId,{withCredentials:true})
 					.then(function(state){
 						initialize();
 						if ((state) && (state.data)) return saveStateFromData(state.data);
@@ -188,7 +194,10 @@
 			function savePaymentMethod(){
 				return $http.post(config.API.basePath+"checkout/setPaymentMethod",{payment:service.payment},{withCredentials:true})
 					.then(function(data){
-						if ((data) && (data.data)) return saveStateFromData(data.data);
+						if ((data) && (data.data)) {
+							if (!data.data.success) return $q.reject(data.data.message);
+							return saveStateFromData(data.data);
+						}
 					})
 					.then(function(){
 						return buildState();
@@ -270,7 +279,7 @@
 			}
 
 			function removeItem(id){
-				if (id) return $http.get(config.API.basePath+"basket/remove/"+id,{withCredentials:true})
+				if (id) return $http.get(config.API.basePath+"basket/remove/"+id+"?storeId="+service.activeStoreId,{withCredentials:true})
 					.then(function(data){
 						if ((data.data) && (data.data.models)){
 							service.grandTotal = data.data.models.grandTotal;
@@ -294,6 +303,50 @@
 				})
 			}
 
+			function fetchStores(){
+				return $http.get(config.API.basePath+"/stores",{withCredentials:true})
+					.then(function(data){
+						if ((data.data) && (data.data.length)) {
+							service.stores = data.data;
+							if ((!service.activeStore) || (!service.activeStore.id)) data.data.forEach(function(store){
+								if ((!service.activeStoreId) && (store.default)) service.setActiveStore(store); //we don't have a preferred store, set the magento default as our default
+								else if (service.activeStoreId==store.id) service.setActiveStore(store);	
+							})
+							return service.stores;
+						}
+						else return $q.reject("Can't fetch stores");
+					})
+					.catch(function(err){
+						console.warn(err);
+						return $q.reject(err);
+					})							
+			}
+
+			function setActiveStore(store){
+				if (store){
+					service.activeStore = store;
+					service.activeStoreId = store.id;
+					localStorage.setItem("store",store.id);
+
+					//set default currency of the store
+					service.fetchCurrencies();
+				}
+			}
+
+			function fetchCurrencies(){
+				return $http.get(config.API.basePath+"/currencies?storeId="+service.activeStoreId)
+					.then(function(data){
+						if ((data) && (data.data)){
+							service.currencies = data.data;
+							data.data.forEach(function(currency){
+								if (currency.default) service.defaultCurrency = currency;
+							})
+							return service.currencies;
+						}
+						else return $q.reject("Can't fetch currencies");
+					})
+			}
+
 			function initialize(){
 				service.items = [];
 				service.subTotal = 0;
@@ -301,6 +354,12 @@
 				service.billing_address = {};
 				service.shipping_address = {};
 				service.totals = {};
+
+				service.payment = {method:"authnetcim"};
+
+				service.activeStoreId = localStorage.getItem('store');
+
+				service.fetchStores();
 			}
 
 		}
