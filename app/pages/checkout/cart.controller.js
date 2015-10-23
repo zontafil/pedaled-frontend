@@ -29,10 +29,7 @@
 				commonData.header.filterBarVisible = false;
 				commonData.header.breadcrumbVisible = false;
 
-				cartService.fetchState({byPassCache:true})
-				.then(function(data){
-					// debugger
-				})
+				cartService.fetchState({byPassCache:true});
 			}
 
 			function decQuantity(item){

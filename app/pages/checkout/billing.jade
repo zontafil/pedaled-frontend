@@ -41,7 +41,7 @@
 				input(type="checkbox", ng-model="useBillingForShipping")
 				label Ship to this address
 			button.btn(type="submit") Proceed
-	.default-billing.col-md-6(ng-show="isAuthenticated()")
+	.default-billing.col-md-6(ng-show="isAuthenticated() && cartService.default_billing_address")
 		h3 if you already shop here
 		input(type="radio",value="true", ng-model="defaultBilling")
 		label Use default billing address

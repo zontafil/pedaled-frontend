@@ -32,7 +32,7 @@
 				label Telephone
 				input(type="text", ng-model="cartService.shipping_address.telephone")
 			button.btn(type="submit") Save
-	.default-billing.col-md-6(ng-show="isAuthenticated()")
+	.default-billing.col-md-6(ng-show="isAuthenticated() && cartService.default_shipping_address")
 		h3 if you already shop here
 		input(type="radio",value="true", ng-model="defaultShipping")
 		label Use default shipping address
@@ -44,46 +44,3 @@
 			li {{cartService.default_shipping_address.country_id}}
 			li T: {{cartService.default_shipping_address.telephone}}
 	.row
-
-			//- city: null
-			//- company: null
-			//- country_id: null
-			//- email: null
-			//- firstname: null
-			//- id: "209"
-			//- lastname: null
-			//- middlename: null
-			//- postcode: null
-			//- prefix: null
-			//- region: null
-			//- region_id: null
-			//- street: null
-			//- suffix: null
-			//- telephone: null	
-
-//- SHIPPING MODEL
-//- parent_id           | int(10) unsigned 
-//- customer_address_id | int(11)          
-//- quote_address_id    | int(11)          
-//- region_id           | int(11)          
-//- customer_id         | int(11)          
-//- fax                 | varchar(255)     
-//- region              | varchar(255)     
-//- postcode            | varchar(255)     
-//- lastname            | varchar(255)     
-//- street              | varchar(255)     
-//- city                | varchar(255)     
-//- email               | varchar(255)     
-//- telephone           | varchar(255)     
-//- country_id          | varchar(2)       
-//- firstname           | varchar(255)     
-//- address_type        | varchar(255)     
-//- prefix              | varchar(255)     
-//- middlename          | varchar(255)     
-//- suffix              | varchar(255)     
-//- company             | varchar(255)     
-//- vat_id              | text             
-//- vat_is_valid        | smallint(6)      
-//- vat_request_id      | text             
-//- vat_request_date    | text             
-//- vat_request_success | smallint(6)      
