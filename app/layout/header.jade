@@ -24,7 +24,7 @@ nav.navbar.navbar-default(role='navigation')
                       span {{cartService.activeStore.name}}
                       img.down-arrow(src="/content/images/arrow_down_white.png")
                     .currency-menu(ng-class="{'active':currencyMenuActive}",ng-mouseleave="currencyMenuActive=false")
-                      li(ng-click="cartService.setActiveStore(store)",class="currency",ng-repeat="store in stores") 
+                      li(ng-click="cartService.setActiveStore(store,true)",class="currency",ng-repeat="store in stores") 
                         i.flag-icon(class="flag-icon-{{store.code}}")
                         span {{store.name}}
                   //- cart icon

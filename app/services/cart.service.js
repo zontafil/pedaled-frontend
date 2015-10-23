@@ -322,11 +322,13 @@
 					})							
 			}
 
-			function setActiveStore(store){
+			function setActiveStore(store,reload){
 				if (store){
 					service.activeStore = store;
 					service.activeStoreId = store.id;
 					localStorage.setItem("store",store.id);
+
+					if (reload) location.reload();
 
 					//set default currency of the store
 					service.fetchCurrencies();
