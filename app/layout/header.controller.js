@@ -29,12 +29,13 @@
             $scope.activeBlock = "login";
             $scope.registerError = null;
             $scope.login = {};
+            $scope.stores = [];
+            $scope.activeStore = {};
 
             //methods
             $scope.toggleMenu = HeaderService.toggleMenu;
             $scope.login = cartService.login;
             $scope.selectChange = selectChange;
-            $scope.setActiveCurrency = setActiveCurrency;
             $scope.toggleInfoMenu = HeaderService.toggleInfoMenu;
             $scope.register = register;
             $scope.openLink = openLink;
@@ -95,11 +96,11 @@
                     class: "col-md-3"
                 },
                 {
-                    type: "login",
+                    type: "registration",
                     class: "col-md-3"
                 },
                 {
-                    type: "registration",
+                    type: "login",
                     class: "col-md-3"
                 },
                 // {
@@ -250,7 +251,7 @@
                             links:[
                                 { name:'See All', href: '/#!/stories'},
                                 { name:'Why we design', href: '/#!/products'},
-                                { name:'Our Caps', href: '/#!/products'},
+                                { name:'Our Caps', href: '/#!/products'}, 
                                 { name:'Our Shoes', href: '/#!/products'},
                                 { name:'Our Jackets', href: '/#!/products'},
                                 { name:'Our Founder', href: '/#!/products'},
@@ -279,6 +280,11 @@
                 colorModel.bindAll({},$scope,"colors");
                 sizeModel.findAll();
                 sizeModel.bindAll({},$scope,"sizes");
+
+                cartService.fetchStores()
+                .then(function(stores){
+                    $scope.stores = stores;
+                })
         	}
 
             function register(){
@@ -298,11 +304,6 @@
             }
             function openLink(link){
                 window.location.href = link;
-            }
-            function setActiveCurrency(currency){
-                if (currency){
-                    $scope.activeCurrency = currency;
-                }
             }
 
             function login(){

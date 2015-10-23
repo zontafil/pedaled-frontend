@@ -8,9 +8,7 @@ nav.navbar.navbar-default(role='navigation')
               .small-logo
                 a(href="/#!/")
                   img(src="/content/images/logo_small.png")
-
               .pull-right
-
                 //- custom message and user login trigger
                 div.custom-message(ng-click="toggleInfoMenu()")
                   span(ng-bind-html="customMessage")
@@ -21,15 +19,14 @@ nav.navbar.navbar-default(role='navigation')
                   .currency(ng-click="currencyMenuActive=!currencyMenuActive")
                     .currency-icon-container
                       .currency-icon-inner-container
-                        i.flag-icon(class="{{activeCurrency.icon}}")
+                        i.flag-icon(class="flag-icon-{{cartService.activeStore.code}}")
                     .currency-description-container
-                      span {{activeCurrency.country}} {{activeCurrency.currency}}
+                      span {{cartService.activeStore.name}}
                       img.down-arrow(src="/content/images/arrow_down_white.png")
                     .currency-menu(ng-class="{'active':currencyMenuActive}",ng-mouseleave="currencyMenuActive=false")
-                      li(ng-click="setActiveCurrency(currency)",class="currency",ng-repeat="currency in currencies") 
-                        i.flag-icon(class="{{currency.icon}}")
-                        span {{currency.country}} {{currency.currency}}
-
+                      li(ng-click="cartService.setActiveStore(store)",class="currency",ng-repeat="store in stores") 
+                        i.flag-icon(class="flag-icon-{{store.code}}")
+                        span {{store.name}}
                   //- cart icon
                   a(href="/#!/checkout/cart")
                     i.icon-icon_cart(ng-class="{'active': cartService.items.length}")
@@ -48,13 +45,11 @@ nav.navbar.navbar-default(role='navigation')
                 div.block(ng-include="'/layout/templates/social.html'" ng-if="block.type=='social'")
                 div.block(ng-include="'/layout/templates/menu.html'" ng-if="block.type=='categoryList'")
                 div.block(ng-include="'/layout/templates/emailsubscribe.html'" ng-if="block.type=='emailsubscribe'")
-                div.block(ng-click="HeaderService.activeBlock='registration'", ng-include="'/layout/templates/registration.html'" ng-if="block.type=='login' && !security.isAuthenticated()")
                 div.block(ng-click="HeaderService.activeBlock='login'", ng-include="'/layout/templates/login.html'" ng-if="block.type=='registration'")
+                div.block(ng-click="HeaderService.activeBlock='registration'", ng-include="'/layout/templates/registration.html'" ng-if="block.type=='login' && !security.isAuthenticated()")
 
-            //- MAIN MENU
+            //- CUSTOM MENUS (header expanded mode)
             .main-menu
-
-              //- CUSTOM MENUS (header expanded mode)
               .menu-items
                 .menu-item.menu-dropdown(ng-repeat="menuItem in menu", ng-if="$index<menu.length/2", ng-class="{'active':(menuItem.name==HeaderService.menuActive.name) && (HeaderService.menuVisible)}", ng-attr-style="background-color:{{menuItem.backgroundColor}}; color:{{menuItem.color}};")
                   a.vertical-align.menu-link(ng-if="menuItem.link",ng-href="{{menuItem.link}}") {{menuItem.name}}

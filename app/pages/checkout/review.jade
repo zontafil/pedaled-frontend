@@ -30,13 +30,19 @@
 			.total-table-content
 				.total-subtotal
 					span.label Subtotal:
-					span.value {{cartService.totals.subtotal.value}} &euro;
+					.value
+						span {{cartService.totals.subtotal.value}}
+						span(ng-bind-html="cartService.defaultCurrency.symbol")
 				.total-shipping
 					span.label Shipping:
-					span.value {{cartService.totals.shipping.value}} &euro;
+					.value
+						span {{cartService.totals.shipping.value}}
+						span(ng-bind-html="cartService.defaultCurrency.symbol")
 				.total-grandtotal
 					span.label Grand Total:
-					span.value {{cartService.totals.grand_total.value}} &euro;
+					.value
+						span {{cartService.totals.grand_total.value}}
+						span(ng-bind-html="cartService.defaultCurrency.symbol")
 		.billingForm-container
 			.billingForm.col-md-offset-3
 				h3 Payment Information

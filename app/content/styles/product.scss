@@ -131,12 +131,14 @@ $description-width: 350px;
 						letter-spacing: 1px;
 						margin-top: 42px;
 					}
-					span{
+					.price{
 						position: absolute;
 						right: 0px;
 						top: 40px;
-
 						font-size: 16px;
+						span{
+							margin-left: 5px;
+						}
 					}
 				}
 			// .product-actions-container{

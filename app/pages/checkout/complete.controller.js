@@ -4,10 +4,13 @@
 		.controller("Complete",Complete);
 
 		Complete.$inject = [
-			"commonData"
+			"commonData",
+			"cartService"
 		];
 
-		function Complete(commonData){
+		function Complete(commonData,cartService){
 			commonData.header.shrinked = true;
+
+			cartService.fetchState({bypassCache:true});
 		}
 })();

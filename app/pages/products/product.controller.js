@@ -36,6 +36,7 @@
 			$scope.addToCart = addToCart;
 			$scope.changeSize = changeSize;
 			$scope.changeColor = changeColor;
+			$scope.cartService = cartService;
 			commonData.header.shrinked = true;
 			commonData.header.filterBarVisible = false;
 
@@ -50,15 +51,19 @@
 				sizeModel.findAll();
 				sizeModel.bindAll({},$scope,"sizes");
 
-				productModel.find(id,{bypassCache:true})
-				.then(function(product){
+				//bypass jsdata to pass store parameter to .find call (FIXME?)
+				return $http.get(config.API.basePath+"/products/"+id+"?storeId="+cartService.activeStoreId,{withCredentials:true})
+				.then(function(data){
+					if (!data.data) return $q.reject("Can't fetch product");
+					productModel.inject(data.data);
+					var product = productModel.get(id);
 					if (product) {
 						if (!product.models.length) return $q.reject("No models in this product");
 						else return product.loadAttributes();
 					}
 					else return $q.reject("No valid product");
 				})
-				.then(fillModelsGalleries)
+				.then(fillModelsGalleries) //if there are too few images in a model, fill them from other models
 				.then(function(product){
 					product.computeAttributesCombinations();
 					setCurrentModel(product.models[0]);

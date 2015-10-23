@@ -50,7 +50,6 @@
 				initialize();
 
 				function initialize(){
-					console.log(scope.itemsToSlide);
 					initSlides();
 
 					scope.$watch(scope.getElementDimensions, function (newValue, oldValue) {
@@ -59,12 +58,11 @@
 						scope.carouselHeight = (scope.ratio) ? newValue.w/scope.items/scope.ratio : scope.height;
 					}, true);
 
-					scope.$watch("slides",function(newValue,oldValue){
-					})
 				}
 
 				function initSlides(){
 					var index;
+					if (!scope.slides.length) return false;
 					for (index=0;index<(scope.items);index++) addSlide(index,false);	
 					for (index=0;index<scope.itemsToSlide;index++) {
 						addSlide(index,false);	
@@ -74,6 +72,7 @@
 
 				function addSlide(index,left){
 					if (!index) index = 0;
+
 					while (index>=scope.slides.length) index-=scope.slides.length;
 					while (index<0) index+=scope.slides.length;
 

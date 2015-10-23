@@ -11,10 +11,11 @@
 		 	"$http",
 			"config",
 			"$timeout",
-			"$location"
+			"$location",
+			"cartService"
 		];
 
-		function Products($scope,commonData, productModel,categoryModel,$http,config,$timeout,$location){
+		function Products($scope,commonData, productModel,categoryModel,$http,config,$timeout,$location,cartService){
 
 			$scope.openProduct = openProduct;
 			$scope.filters = commonData.productsFilters = {};
@@ -40,7 +41,7 @@
 
 				categoryModel.bindAll({},$scope,"categories");
 				productModel.bindAll({},$scope,"products");
-				productModel.findAll()
+				productModel.findAll({storeId:cartService.activeStoreId})
 				.then(function(products){
 
 					products.forEach(function(product){

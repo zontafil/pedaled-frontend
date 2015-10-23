@@ -1,6 +1,6 @@
 #products-page
 	.products-list.row
-		.category(ng-show="(category.products | filter:filters).length", ng-repeat="category in categories")
+		.category(ng-if="(category.products | filter:filters).length", ng-repeat="category in categories")
 			product-item.col-md-3(ng-click="openProduct(product)",ang-show="$index<3", class="before-cat", ng-class="{'before-cat-hidden': $index>=category.position}",ng-repeat="product in category.products | filter:filters",product="product")
 			category-item.col-md-3(ng-click="selectCategory(category)",category="category")
 			product-item.col-md-3(ng-click="openProduct(product)",ang-show="$index<3", ng-class="{'after-cat-hidden': $index<category.position}",ng-repeat="product in category.products | filter:filters",product="product")

@@ -3,9 +3,9 @@
         .module('app')
         .factory('categoryModel',categoryModel);
 
-        categoryModel.$inject = ['DS',"productModel"];
+        categoryModel.$inject = ['DS',"productModel","cartService"];
 
-        function categoryModel(DS,productModel){
+        function categoryModel(DS,productModel,cartService){
 
             return DS.defineResource({
                 name: 'category',
@@ -32,7 +32,7 @@
                         //populate products
                         var category = this;
                         var categoryProducts = [];
-                        DS.findAll("product")
+                        DS.findAll("product",{storeId:cartService.activeStoreId})
                         .then(function(products){
                             products.forEach(function(product){
                                 if (product.categories) product.categories.forEach(function(cat){

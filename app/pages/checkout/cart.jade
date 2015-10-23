@@ -27,7 +27,9 @@
 				.color.cell
 					.cell-content.color(ng-attr-style="background-color: {{item.productObj.color.label}}")
 				.price.cell
-					.cell-content {{item.productObj.price}} &euro;
+					.cell-content
+						span {{item.productObj.price}} 
+						span.price(ng-bind-html="cartService.defaultCurrency.symbol")
 				.quantity.cell
 					.cell-content
 						.quantity-picker
@@ -38,7 +40,8 @@
 						i.icon-trash(ng-click="cartService.removeItem(item.itemId)")
 				.subtotal.cell
 					.cell-content
-						.subtotal-value {{item.quantity*item.price}} &euro;
+						span.subtotal-value {{item.quantity*item.price}}
+						span.price(ng-bind-html="cartService.defaultCurrency.symbol")
 		.coupon
 			.text Redeem a gift voucher or enter a discount code
 			input.number(type="number",ng-model="item.quantity", ng-change="quantityChanged(item)", placeholder="YOUR CODE HERE...")
@@ -48,7 +51,9 @@
 			.subtotals
 				.subtotal
 					span.name Sub-total 
-					span.value {{cartService.totals.subtotal.value}} &euro;
+					.value
+						value {{cartService.totals.subtotal.value}}
+						value(ng-bind-html="cartService.defaultCurrency.symbol")
 				.discount
 					span.name Discount applied
 					span.value 0,00 &euro;
@@ -56,7 +61,8 @@
 			.total-table-content
 				.total-price
 					span.label Total:
-					span.value {{cartService.subTotal}} &euro;
+					span.value {{cartService.subTotal}}
+					span.value(ng-bind-html="cartService.defaultCurrency.symbol")
 		.actions(ng-show="cartService.items.length")   
 			.button
 				button(ng-click="changePage('/#!/products')", type="") Continue shopping

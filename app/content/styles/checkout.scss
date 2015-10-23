@@ -92,6 +92,12 @@
             cursor: pointer;
         }
     }
+    .price.cell,.subtotal.cell{
+        span{
+            display: inline-block;
+            margin-left: 5px;
+        }
+    }
     .cell {
         float: left;
         display: inline-block;
@@ -315,6 +321,7 @@
                     padding-left: 0px;
                     font-weight: 300;
                     color: black;
+                    margin-left: 5px;
                     &.value {
                         font-weight: normal;
                     }
@@ -583,7 +590,7 @@
     }
     .total-table{
         .value{
-            width: 70px;
+            width: 120px;
             display: inline-block;
         }
         .label{
@@ -593,6 +600,10 @@
         }
         .total-grandtotal{
             margin-top: 10px;
+            span{
+                display: inline-block;
+                margin-left: 5px;
+            }
             .label,.value{
                 font-size: 25px;
                 font-weight: bold;
