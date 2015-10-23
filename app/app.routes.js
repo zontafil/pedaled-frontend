@@ -87,6 +87,10 @@
           templateUrl: 'pages/instagram.html',
           controller: 'Instagram',
         })
+        .when('/dressliveride', {
+          templateUrl: 'pages/instagram.html',
+          controller: 'Instagram',
+        })
         .when('/storefinder', {
           templateUrl: 'pages/storefinder.html',
           controller: 'Storefinder',
