@@ -129,6 +129,8 @@ div.category{
 		}
 		.product-subname{
 			font-family: $font-captions;
+			display: block;
+			height: 56px;
 		}
 	}
 	&:hover{
