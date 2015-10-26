@@ -13,10 +13,11 @@
             "HeaderService",
             "colorModel",
             "sizeModel",
-            "$timeout"
+            "$timeout",
+            "categoryModel"
         ];
 
-        function Header($scope,commonData,$location,utils,cartService,security, HeaderService,colorModel,sizeModel, $timeout){
+        function Header($scope,commonData,$location,utils,cartService,security, HeaderService,colorModel,sizeModel, $timeout,categoryModel){
 
             $scope.commonData = commonData;
             $scope.cartService = cartService;
@@ -269,6 +270,12 @@
                 $scope.activeCurrency = $scope.currencies[0];
 
                 cartService.fetchBasket()
+                .then(function(){
+                    var categories = categoryModel.getAll();
+                    categories.forEach(function(category){
+                        category.loadProducts(); //reload products from category... for some reasons, fetchBasket() overwrites categories in data store
+                    })
+                })
                 .catch(console.error);
 
                 security.fetchAccount()
