@@ -5,10 +5,11 @@
 
 		productItem.$inject = [
 			"productItemService",
-			"config"
+			"config",
+			"cartService"
 		];
 
-		function productItem(productItemService,config){
+		function productItem(productItemService,config,cartService){
 
 			Controller.$inject = ["$scope"];
 
@@ -28,6 +29,7 @@
 
 				$scope.activeImageIndex = 0;
 				$scope.changeColor = changeColor;
+				$scope.cartService = cartService;
 
 				initialize();
 

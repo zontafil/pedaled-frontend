@@ -7,4 +7,5 @@
       .color(ng-show="product.color.length", ng-mouseover="changeColor(color)", ng-repeat='color in product.color', ng-attr-style='background: {{color.label}};')  
       .color(ng-show="product.color.label", ng-attr-style='background: {{product.color.label}};')  
     .price
-      | € {{product.price}}
+        span(ng-bind-html="cartService.defaultCurrency.symbol")
+        span {{product.price}}
