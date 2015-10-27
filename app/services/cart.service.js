@@ -41,8 +41,7 @@
 				saveShippingMethod: saveShippingMethod,
 				savePaymentMethod: savePaymentMethod,
 				sendOrder: sendOrder,
-				fetchStores: fetchStores,
-				fetchCurrencies: fetchCurrencies
+				fetchStores: fetchStores
 			};
 
 			initialize();
@@ -331,22 +330,11 @@
 					if (reload) location.reload();
 
 					//set default currency of the store
-					service.fetchCurrencies();
+					service.defaultCurrency = {
+						symbol: store.symbol,
+						name: store.currency
+					}
 				}
-			}
-
-			function fetchCurrencies(){
-				return $http.get(config.API.basePath+"/currencies?storeId="+service.activeStoreId)
-					.then(function(data){
-						if ((data) && (data.data)){
-							service.currencies = data.data;
-							data.data.forEach(function(currency){
-								if (currency.default) service.defaultCurrency = currency;
-							})
-							return service.currencies;
-						}
-						else return $q.reject("Can't fetch currencies");
-					})
 			}
 
 			function initialize(){
