@@ -220,7 +220,7 @@ form{
 }
 
 
-@for $i from 4 to 5{
+@for $i from 4 to 8{
 	.col-xs-fraction-#{$i}{
 		width: 100%/$i;
 		float: left;
@@ -244,7 +244,7 @@ form{
 		}
 	}
 }
-@for $i from 5 to 6{
+@for $i from 5 to 8{
 	.col-xs-fraction-#{$i}{
 		width: 100%/$i;
 		float: left;

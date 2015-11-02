@@ -478,6 +478,13 @@
         text-align: center;
         padding-top: 50px;
         font-family: $font-headers;
+
+        &.shop-all{
+            display: block;
+            margin-top: 270px;
+            text-align: center;
+        }
+
         i {
             font-size: 40px;
         }
@@ -508,6 +515,7 @@
 .block,
 .block-container {
     height: 100%;
+    height: calc(100% - 200px);
     padding: 0px;
     a{
         color: inherit;
