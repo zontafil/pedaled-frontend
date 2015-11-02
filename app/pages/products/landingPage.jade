@@ -1,0 +1,8 @@
+#products-page.landing-page
+    .cover-image
+        img(ng-if="!category.headerImage", src="/content/images/products/front_landing.jpg")
+        .cover-title.vertical-align
+            h1 {{title}}
+    .products-list.row
+        product-item.col-md-3(ng-click="openProduct(product)", ng-repeat="product in products",product="product")
+        //- product-item.col-md-3(ng-click="openProduct(product)", ng-repeat="product in products track by product.longSku",product="product")

@@ -51,6 +51,34 @@
           templateUrl: 'pages/products/category.html',
           controller: 'Category',
         })
+        .when('/newarrivals', {
+          templateUrl: 'pages/products/landingPage.html',
+          controller: 'LandingPage',
+          resolve:{
+            shopId: function(){return 1;}
+          }
+        })
+        .when('/limited', {
+          templateUrl: 'pages/products/landingPage.html',
+          controller: 'LandingPage',
+          resolve:{
+            shopId: function(){return 2;}
+          }
+        })
+        .when('/bestseller', {
+          templateUrl: 'pages/products/landingPage.html',
+          controller: 'LandingPage',
+          resolve:{
+            shopId: function(){return 3;}
+          }
+        })
+        .when('/shop/:shopId', {
+          templateUrl: 'pages/products/landingPage.html',
+          controller: 'LandingPage',
+          resolve:{
+            shopId: function(){return;}
+          }
+        })
         .when('/products', {
           templateUrl: 'pages/products/products.html',
           controller: 'Products',

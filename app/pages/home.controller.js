@@ -3,7 +3,7 @@
         .module('app')
         .controller('Home',Home);
 
-        Home.$inject = ["$scope","commonData"]
+        Home.$inject = ["$scope","commonData"];
 
         function Home($scope,commonData){
 
@@ -80,7 +80,7 @@
                             sizeXS: 12,
                             background: '/content/images_api/homeContent/new/bestseller.jpg',
                             content:'<p>BEST SELLER</p><h3><strong>unique cycling collection</strong></h3>',
-                            link: 'http://www.google.it',
+                            link: '#!/bestseller',
                         },
                     ]
 

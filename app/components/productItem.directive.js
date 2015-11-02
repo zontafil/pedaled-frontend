@@ -35,7 +35,9 @@
 
 				function initialize(){
 					$scope.$watch("product",function(newValue,oldValue){
-						if ((newValue.color) && (newValue.color.length)) $scope.activeImageIndex = searchGalleryForColor(newValue.color[0]);
+						var color = newValue.defaultColor;
+						if ((!color) && (newValue.color) && (newValue.color.length)) color = newValue.color[0];
+						if (color) changeColor(color);	
 					})
 				}
 
@@ -44,13 +46,19 @@
 				}
 
 				function searchGalleryForColor(color){
+					//color: color object || color string/number
+					if (typeof color == "string") color = parseInt(color);
 					var colorIndex = 0;
 					if (color){
 						$scope.product.gallery.forEach(function(galleryItem,i){
+							if (colorIndex) return;
 							var filename = galleryItem.replace(/^.*\/|\.[^.]*$/g, '');
 							var galleryColorId = parseInt(filename.slice(9,11));
 							var galleryColor = config.colors[galleryColorId];
-							if ((galleryColor) && (galleryColor.string==color.admin_label)) colorIndex = i;
+
+							if ((typeof color == "number") && (color==galleryColorId)) colorIndex = i; 
+							else if ((galleryColor) && (galleryColor.string==color.admin_label)) colorIndex = i;
+
 						})
 					}
 					return colorIndex;
@@ -64,7 +72,7 @@
 				scope.imageHeight = 0;
 
 				scope.$watch(scope.getElementDimensions, function (newValue, oldValue) {
-					scope.height = newValue.w+110;
+					scope.height = newValue.w+130;
 					scope.imageHeight = newValue.w - 30;
 					if (scope.height>productItemService.height) productItemService.height = scope.height;
 					else scope.height = productItemService.height;

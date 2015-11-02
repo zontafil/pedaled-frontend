@@ -44,6 +44,7 @@ nav.navbar.navbar-default(role='navigation')
                 div.block(ng-include="'/layout/templates/title.html'" ng-if="block.type=='description'")
                 div.block(ng-include="'/layout/templates/social.html'" ng-if="block.type=='social'")
                 div.block(ng-include="'/layout/templates/menu.html'" ng-if="block.type=='categoryList'")
+                div.block(ng-include="'/layout/templates/shopall.html'" ng-if="block.type=='shopAll'")
                 div.block(ng-include="'/layout/templates/emailsubscribe.html'" ng-if="block.type=='emailsubscribe'")
                 div.block(ng-click="HeaderService.activeBlock='login'", ng-include="'/layout/templates/login.html'" ng-if="block.type=='registration'")
                 div.block(ng-click="HeaderService.activeBlock='registration'", ng-include="'/layout/templates/registration.html'" ng-if="block.type=='login' && !security.isAuthenticated()")
@@ -107,13 +108,13 @@ nav.navbar.navbar-default(role='navigation')
               i.icon-icon_youtube
 
 
-
 //- SUBMENU
 #submenu(ng-mouseleave="toggleMenu()", ng-class="{'visible':HeaderService.menuVisible}",ng-attr-style="background-color:{{HeaderService.menuActive.backgroundColor}}; color:{{HeaderService.menuActive.color}};")
-  .submenu-block(ng-if="!HeaderService.menuActive.link",ng-repeat="block in HeaderService.menuActive.submenu" ng-class="{'col-md-fraction-4':block.type=='description' || block.type=='social', 'col-md-fraction-8': block.type=='categoryList'}")
+  .submenu-block(ng-if="!HeaderService.menuActive.link",ng-repeat="block in HeaderService.menuActive.submenu" ng-class="{'col-md-fraction-5':block.type=='description' || block.type=='social', 'col-md-fraction-8': block.type=='categoryListo', 'col-md-fraction-5': block.type=='categoryList' || block.type=='description' || block.type=='social'}")
     div.block(ng-include="'/layout/templates/title.html'" ng-if="block.type=='description'")
     div.block(ng-include="'/layout/templates/social.html'" ng-if="block.type=='social'")
     div.block(ng-include="'/layout/templates/menu.html'" ng-if="block.type=='categoryList'")
+    div.block(ng-include="'/layout/templates/shopall.html'" ng-if="block.type=='shopAll'")
     div.block(ng-include="'/layout/templates/registration.html'" ng-if="block.type=='login'")
     div.block(ng-include="'/layout/templates/login.html'" ng-if="block.type=='registration'")
 
@@ -198,5 +199,9 @@ script(type="text/ng-template" id="/layout/templates/menu.html")
 
     div.category-links
       a.link(ng-repeat="link in block.links",ng-href="{{link.href}}") {{link.name}}
+
+script(type="text/ng-template" id="/layout/templates/shopall.html")
+  div.block-container.menu-block.shop-all
+    a.link(href="#!/products") Shop All
 
 

@@ -121,98 +121,65 @@
                     name: 'SHOP',
                     mainLink: "/#!/products",
                     submenu:[
+                        // {
+                        //     type: 'categoryList',
+                        //     // name: 'new arrivals',
+                        //     name: '',
+                        //     links:[
+                        //     ]
+                        // },
                         {
                             type: 'categoryList',
-                            name: 'bestseller',
+                            // name: 'new arrivals',
+                            name: '',
                             links:[
-                                { name:'See All', href: '/#!/products'},
-                                { name:'Discovery Shell', href: '/#!/products'},
-                                { name:'Gufo Windbreaker', href: '/#!/products'},
-                                { name:'Denim Adventure', href: '/#!/products'},
-                                { name:'Linen Adventure', href: '/#!/products'},
                             ]
                         },
                         {
                             type: 'categoryList',
-                            name: 'jackets',
+                            name: 'new arrivals',
                             links:[
-                                { name:'See All', href: '/#!/products'},
-                                { name:'Discovery Shell', href: '/#!/products'},
-                                { name:'Gufo Windbreaker', href: '/#!/products'},
-                                { name:'Saddle Packable', href: '/#!/products'},
-                                { name:'Lab Jacket', href: '/#!/products'},
-                                { name:'Rainfrog', href: '/#!/products'},
-                                { name:'Denim Adventure', href: '/#!/products'},
-                                { name:'Linen Adventure', href: '/#!/products'},
+                                { name:'Kaido jersey long sleeve', href: '/#!/products'},
+                                { name:'Kaze access vest', href: '/#!/products'},
+                                { name:'Daikann winter bibshort', href: '/#!/products'},
+                                { name:'Ultralight baselayer', href: '/#!/products'},
+                                { name:'See All', href: '/#!/newarrivals'},
                             ]
                         },
                         {
                             type: 'categoryList',
-                            name: 'jersey & baselayer',
+                            name: 'SHOP BY CATEGORIES ',
                             links:[
-                                { name:'See All', href: '/#!/products'},
-                                { name:'Kaido', href: '/#!/products'},
-                                { name:'Okabe', href: '/#!/products'},
-                                { name:'Wiki', href: '/#!/products'},
+                                { name:'Jerseys & baselayers', href: '/#!/products'},
+                                { name:'Bib shorts', href: '/#!/Bib%20Shorts'},
+                                { name:'Jackets', href: '/#!/Jackets'},
+                                { name:'Tops & T-shirts', href: '/#!/Tops%20&%20T-Shirts'},
+                                { name:'Trousers & Shorts', href: '/#!/Trousers%20&%20Shorts'},
+                                { name:'Accessories & Shoes ', href: '/#!/Accessories%20&%20Shoes'},
+                                // { name:'See All', href: '/#!/products'},
                             ]
                         },
                         {
                             type: 'categoryList',
-                            name: 'pants & shorts',
+                            name: 'LIMITED & SPECIAL EDITION',
                             links:[
-                                { name:'See All', href: '/#!/products'},
-                                { name:'Raku Bibshort', href: '/#!/products'},
-                                { name:'Discovery Short', href: '/#!/products'},
-                                { name:'Riding Denim', href: '/#!/products'},
-                                { name:'Riding Chino', href: '/#!/products'},
-                            ]
-                        },
-                        {
-                            type: 'categoryList',
-                            name: 'shirts & t-shirts',
-                            links:[
-                                { name:'See All', href: '/#!/products'},
-                                { name:'Garage Shirt', href: '/#!/products'},
-                                { name:'Oxford Shirt', href: '/#!/products'},
-                                { name:'Logo T-shirt', href: '/#!/products'},
-                            ]
-                        },
-                        {
-                            type: 'categoryList',
-                            name: 'Hats & Caps',
-                            links:[
-                                { name:'See All', href: '/#!/products'},
-                                { name:'Winter Hat', href: '/#!/products'},
-                                { name:'Bandana Cap', href: '/#!/products'},
-                            ]
-                        },
-                        {
-                            type: 'categoryList',
-                            name: 'Shoes & Accessories',
-                            links:[
-                                { name:'See All', href: '/#!/products'},
-                                { name:'Winter Boots', href: '/#!/products'},
-                                { name:'Armwarmers', href: '/#!/products'},
-                                { name:'Elastica Belt', href: '/#!/products'},
-                            ]
-                        },
-                        {
-                            type: 'categoryList',
-                            name: 'Limited & Special edition',
-                            links:[
-                                { name:'See All', href: '/#!/products'},
+                                { name:'Transcontinental', href: '/#!/products'},
                                 { name:'RHC Crit', href: '/#!/products'},
-                                { name:'Paper Collection', href: '/#!/products'},
-                                { name:'Born Again', href: '/#!/products'},
+                                { name:'Retro Wool Polo', href: '/#!/products'},
+                                { name:'CMWC belt', href: '/#!/products'},
+                                { name:'See All', href: '/#!/limited', class: "bold"},
                             ]
                         },
+                        {
+                            type: 'shopAll'
+                        }
                     ]
                 },
                 {
                     backgroundColor: '#656725',
                     color: 'white',
                     name: 'WHAT\'S NEW',
-                    link: "/#!/about"
+                    link: "/#!/newarrivals"
                 },
                 {
                     backgroundColor: '#656725',
@@ -229,23 +196,28 @@
                     submenu:[
                         {
                             type: 'description',
+                            link: "",
+                            text: '',
+                        },
+                        {
+                            type: 'description',
                             link: "/#!/instagram",
                             text: '<h3>#dressliveride</h3><p>Discover the most inspiring way to dress, live and ride around the world and be part of this journey.</p>',
                         },
                         {
                             type: 'social'
                         },
-                        {
-                            type: 'categoryList',
-                            name: 'ambassador',
-                            links:[
-                                { name:'See All', href: '/#!/products'},
-                                { name:'Hideto Suzuki', href: '/#!/products'},
-                                { name:'Ale Gallo', href: '/#!/products'},
-                                { name:'Recep Yesil', href: '/#!/products'},
-                                { name:'David Millar', href: '/#!/products'},
-                            ]
-                        },
+                        // {
+                        //     type: 'categoryList',
+                        //     name: 'ambassador',
+                        //     links:[
+                        //         { name:'See All', href: '/#!/products'},
+                        //         { name:'Hideto Suzuki', href: '/#!/products'},
+                        //         { name:'Ale Gallo', href: '/#!/products'},
+                        //         { name:'Recep Yesil', href: '/#!/products'},
+                        //         { name:'David Millar', href: '/#!/products'},
+                        //     ]
+                        // },
                         {
                             type: 'categoryList',
                             name: 'stories',

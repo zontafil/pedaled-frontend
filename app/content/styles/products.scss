@@ -134,7 +134,7 @@ div.category{
 		.product-subname{
 			font-family: $font-captions;
 			display: block;
-			height: 56px;
+			height: 80px;
 		}
 	}
 	&:hover{
@@ -179,6 +179,11 @@ div.category{
 			}
 		}
 	}
+}
+
+// LANDING PAGE
+#products-page.landing-page{
+	padding-top: 43px;
 }
 
 

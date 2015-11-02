@@ -27,9 +27,11 @@
                        var product = this;
                         return $q.all([
                             DS.findAll("color"),
-                            DS.findAll("size")
+                            DS.findAll("size"),
+                            angular.copy(product)
                         ])
                         .then(function(data){
+                            var product = data[2];
                             var colorsIndex = utils.indexBy(data[0],"id");
                             var sizesIndex = utils.indexBy(data[1],"id");
 
