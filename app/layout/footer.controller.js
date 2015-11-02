@@ -20,30 +20,12 @@
 					{
 						title: "by category",
 						items:[
-							{	
-								name: "New Arrivals",
-								href:"/#!/products",
-							},
-							{		
-								name: "Jerseys",
-								href:"",
-							},
-							{		
-								name: "Jackets",
-								href:"",
-							},
-							{		
-								name: "Bottoms",
-								href:"",
-							},
-							{		
-								name: "Shoes & Accessories",
-								href:"",
-							},
-							{		
-								name: "Bundles",
-								href:"",
-							},
+							{ name:'Jerseys & baselayers', href: '/#!/products'},
+							{ name:'Bib shorts', href: '/#!/products'},
+							{ name:'Jackets', href: '/#!/products'},
+							{ name:'Tops & T-shirts', href: '/#!/products'},
+							{ name:'Trousers & Shorts', href: '/#!/products'},
+							{ name:'Accessories & Shoes ', href: '/#!/products'},
 						]
 
 					},	
