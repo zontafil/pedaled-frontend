@@ -14,17 +14,7 @@
 			function initialize(){
 				commonData.header.shrinked = true;
 				commonData.header.filterBarVisible = false;
-				commonData.header.breadcrumb = [
-					{
-						text: "Home",
-						link:"/#!/"
-					},
-					{
-						text: "Instagram",
-						link: "/"
-					}
-				];
-
+				commonData.header.breadcrumbVisible = false;
 
 				instagramModel.findAll();
 				instagramModel.bindAll({},$scope,"photos");
