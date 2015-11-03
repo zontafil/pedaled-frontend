@@ -45,23 +45,23 @@
 			function initialize(){
 				$anchorScroll();
 				var id = $routeParams.id;
+				var findByName = isNaN($routeParams.id); //id is a string, find by name instead of by id
 
 				colorModel.findAll();
 				colorModel.bindAll({},$scope,"colors");
 				sizeModel.findAll();
 				sizeModel.bindAll({},$scope,"sizes");
 
-				//bypass jsdata to pass store parameter to .find call (FIXME?)
-				return $http.get(config.API.basePath+"/products/"+id+"?storeId="+cartService.activeStoreId,{withCredentials:true})
-				.then(function(data){
-					if (!data.data) return $q.reject("Can't fetch product");
-					productModel.inject(data.data);
-					var product = productModel.get(id);
-					if (product) {
+				if (!findByName) action = productModel.findById($routeParams.id,cartService.activeStoreId);
+				else action = productModel.findByName($routeParams.id,cartService.activeStoreId);
+
+				action
+				.then(function(product){
+					if (!product) return $q.reject("Can't fetch product");
+					else{
 						if (!product.models.length) return $q.reject("No models in this product");
 						else return product.loadAttributes();
 					}
-					else return $q.reject("No valid product");
 				})
 				.then(fillModelsGalleries) //if there are too few images in a model, fill them from other models
 				.then(function(product){

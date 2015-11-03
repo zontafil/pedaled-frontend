@@ -139,10 +139,10 @@
                             type: 'categoryList',
                             name: 'new arrivals',
                             links:[
-                                { name:'Kaido jersey long sleeve', href: '/#!/products'},
-                                { name:'Kaze access vest', href: '/#!/products'},
-                                { name:'Daikann winter bibshort', href: '/#!/products'},
-                                { name:'Ultralight baselayer', href: '/#!/products'},
+                                { name:'Kaido jersey long sleeve', href: '/#!/products/kaido jersey long'},
+                                { name:'Kaze access vest', href: '/#!/products/kaze access vest'},
+                                { name:'Daikann winter bibshort', href: '/#!/products/daikann winter bibshort'},
+                                { name:'Ultralight baselayer', href: '/#!/products/ultralight baselayer'},
                                 { name:'See All', href: '/#!/newarrivals'},
                             ]
                         },
@@ -150,12 +150,12 @@
                             type: 'categoryList',
                             name: 'SHOP BY CATEGORIES ',
                             links:[
-                                { name:'Jerseys & baselayers', href: '/#!/products'},
-                                { name:'Bib shorts', href: '/#!/Bib%20Shorts'},
-                                { name:'Jackets', href: '/#!/Jackets'},
-                                { name:'Tops & T-shirts', href: '/#!/Tops%20&%20T-Shirts'},
-                                { name:'Trousers & Shorts', href: '/#!/Trousers%20&%20Shorts'},
-                                { name:'Accessories & Shoes ', href: '/#!/Accessories%20&%20Shoes'},
+                                { name:'Jerseys & baselayers', href: '/#!/category/Jerseys & Baselayers'},
+                                { name:'Bib shorts', href: '/#!/category/Bib%20Shorts'},
+                                { name:'Jackets', href: '/#!/category/Jackets'},
+                                { name:'Tops & T-shirts', href: '/#!/category/Tops%20&%20T-Shirts'},
+                                { name:'Trousers & Shorts', href: '/#!/category/Trousers%20&%20Shorts'},
+                                { name:'Accessories & Shoes ', href: '/#!/category/Accessories%20&%20Shoes'},
                                 // { name:'See All', href: '/#!/products'},
                             ]
                         },
@@ -163,7 +163,7 @@
                             type: 'categoryList',
                             name: 'LIMITED & SPECIAL EDITION',
                             links:[
-                                { name:'Transcontinental', href: '/#!/products'},
+                                { name:'Transcontinental', href: '/#!/products/transcontinetal cap 2015'},
                                 { name:'RHC Crit', href: '/#!/products'},
                                 { name:'Retro Wool Polo', href: '/#!/products'},
                                 { name:'CMWC belt', href: '/#!/products'},

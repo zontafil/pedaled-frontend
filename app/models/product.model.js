@@ -3,14 +3,36 @@
         .module('app')
         .factory('productModel',productModel);
 
-        productModel.$inject = ['DS',"$q","colorModel","sizeModel","utils"];
+        productModel.$inject = ['DS',"$q","$http","colorModel","sizeModel","utils"];
 
-        function productModel(DS,$q,colorModel,sizeModel,utils){
+        function productModel(DS,$q,$http, colorModel,sizeModel,utils){
 
             return DS.defineResource({
                 name: 'product',
                 endpoint: "products",
                 idAttribute: "id",
+                findByName:function(name,store){
+                    var storeString = (store) ? "?storeId="+store : "";
+                    if (!name) return $q.reject("Missing name parameter");
+                    else return $http.get(DS.defaults.basePath+this.endpoint+"/name/"+name+storeString)
+                        .then(function(data){
+                            if ((data) && (data.data) && (data.data.id)) {
+                                DS.inject("product",data.data);
+                                return DS.get("product",data.data.id);
+                            }
+                        })
+                },
+                findById:function(id,store){
+                    var storeString = (store) ? "?storeId="+store : "";
+                    if (!id) return $q.reject("Missing id parameter");
+                    else return $http.get(DS.defaults.basePath+this.endpoint+"/"+id+storeString)
+                        .then(function(data){
+                            if ((data) && (data.data) && (data.data.id)) {
+                                DS.inject("product",data.data);
+                                return DS.get("product",data.data.id);
+                            }
+                        })
+                },
                 methods:{
                     loadCategories: function(){
                         var product = this;
