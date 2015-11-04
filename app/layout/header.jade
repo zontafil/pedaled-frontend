@@ -135,8 +135,8 @@ script(type="text/ng-template" id="/layout/templates/registration.html")
         input(type="text",placeholder="Email Address",ng-model="cartService.billing_address.email")
         input(type="password",placeholder="Password",ng-model="cartService.billing_address.password")
         input(type="password",placeholder="Confirm Password",ng-model="cartService.billing_address.confirmPassword")
-        input(type="text",placeholder="First Name",ng-model="cartService.billing_address.first_name")
-        input(type="text",placeholder="Last Name",ng-model="cartService.billing_address.last_name")
+        input(type="text",placeholder="First Name",ng-model="cartService.billing_address.firstname")
+        input(type="text",placeholder="Last Name",ng-model="cartService.billing_address.lastname")
         button.btn(type="submit") Register
         label.validation-error {{registerError}}
 

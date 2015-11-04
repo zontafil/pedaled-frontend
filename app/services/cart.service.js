@@ -41,7 +41,8 @@
 				saveShippingMethod: saveShippingMethod,
 				savePaymentMethod: savePaymentMethod,
 				sendOrder: sendOrder,
-				fetchStores: fetchStores
+				fetchStores: fetchStores,
+				populateCart: populateCart
 			};
 
 			initialize();
@@ -60,7 +61,7 @@
 							service.subTotal = data.data.subTotal || 0;
 						}
 
-						return populateProducts(service.items);
+						// return populateProducts(service.items);
 					});
 				
 			}
@@ -69,7 +70,15 @@
 				if ((!productId) || (!quantity)) return $q.reject("missing productId or quantity");
 
 				return $http.get(config.API.basePath+"/basket/add/"+productId+"/"+quantity+"?storeId="+service.activeStoreId,{withCredentials:true})
-					.then(fetchBasket);
+					.then(fetchBasket)
+			}
+
+			function populateCart(){
+				return populateProducts(service.items)
+				.then(function(items){
+					service.items = items;
+					return buildState();
+				})
 			}
 
 			function populateProducts(products){
@@ -97,10 +106,14 @@
 						}
 					}
 					else{
-						if ((data) && (data.data)) service.billing_address = data.data.billing_address;
+						if ((data) && (data.data)) {
+							if ((data.data.billing_address_validation) && (data.data.billing_address_validation.length)) return $q.reject(data.data.billing_address_validation);
+							else service.billing_address = data.data.billing_address;
+							if (!data.data.billing_address) return $q.reject(data.data.error);
+						}
 						else service.billing_address = {};
-						if (!data.data.billing_address) return $q.reject(data.data.error);
-						else return service.billing_address;
+
+						return service.billing_address;
 					}
 				}
 			}
@@ -114,6 +127,7 @@
 					})
 					.then(function(){
 						if (typeof service.shipping_address_validation=="string") return $q.reject(service.shipping_address_validation);
+						else if ((service.shipping_address_validation) && (service.shipping_address_validation.length)) return $q.reject(service.shipping_address_validation);
 						else return buildState();
 					})
 					.catch(function(err){
@@ -123,32 +137,45 @@
 			}
 
 			function populateProduct(product){
+				//populate cart item simple product, with parentObj and productObj
 				if (product){
-					var promises = [$http.get(config.API.basePath+"/products/"+product.id+"?storeId="+service.activeStoreId,{withCredentials:true})];
-					// var promises = [productModel.find(product.id)];
-					// if (product.parentId) promises.push(productModel.find(product.parentId));
-					if (product.parentId) promises.push($http.get(config.API.basePath+"/products/"+product.parentId+"?storeId="+service.activeStoreId,{withCredentials:true}));
-					return $q.all(promises)
-					.then(function(productsObj){
-						var productObj, parentObj;
-						if (productsObj[0]){
-							productModel.inject(productsObj[0].data);
-							productObj = productModel.get(productsObj[0].data.id);
+					var promise;
+					if (product.parentId) promise = $http.get(config.API.basePath+"/products/"+product.parentId+"?storeId="+service.activeStoreId,{withCredentials:true});
+					else promise = $http.get(config.API.basePath+"/products/"+product.id+"?storeId="+service.activeStoreId,{withCredentials:true});
+
+					return promise
+					.then(function(productObj){
+						if (productObj.data) productObj = productObj.data;
+						else return $q.reject("Can't fetch product");
+
+						if (!product.parentId) product.productObj = productObj;
+						else{
+							//try to populate productObj from configurable parent
+							product.parentObj = productObj;
+							productObj.models.forEach(function(model){
+								if (model.id==product.id) product.productObj = model;
+							})
 						}
-						if (productsObj[1]){
-							productModel.inject(productsObj[1].data);
-							parentObj = productModel.get(productsObj[1].data.id);
+
+						//inject into the datastore
+						productModel.inject(product.productObj);
+						product.productObj = productModel.get(product.id);
+						if (product.parentId){
+							productModel.inject(product.parentObj);
+							product.parentObj = productModel.get(product.parentId);
 						}
-						return $q.all([
-							productObj.loadAttributes(),
-							parentObj.loadAttributes()
-						]);
+
+						//load attributes
+						var promises = [product.productObj.loadAttributes()];
+						if (product.parentId) promises.push(product.parentObj.loadAttributes());
+
+						return $q.all(promises);
 					})
 					.then(function(products){
-						product.productObj = products[0] || {};
-						product.parentObj = products[1] || {};
+						product.productObj = products[0];
+						product.parentObj = products[1];
 						return product;
-					});
+					})
 				}
 			}
 
@@ -234,11 +261,14 @@
 						service.subTotal = data.cart.grandTotal;
 						service.totals = data.totals;
 						service.shipping_address_validation = data.shipping_address_validation;
-						populateProducts(data.cart.items)
-						.then(function(items){
-							service.items = items;
-							resolve(buildState());
-						})
+						service.items = data.cart.items;
+
+						resolve(buildState());
+						// populateProducts(data.cart.items)
+						// .then(function(items){
+						// 	service.items = items;
+						// 	resolve(buildState());
+						// })
 					}
 					else reject("data missing");					
 				})

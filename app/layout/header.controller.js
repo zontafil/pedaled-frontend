@@ -243,10 +243,10 @@
 
                 cartService.fetchBasket()
                 .then(function(){
-                    var categories = categoryModel.getAll();
-                    categories.forEach(function(category){
-                        category.loadProducts(); //reload products from category... for some reasons, fetchBasket() overwrites categories in data store
-                    })
+                    // var categories = categoryModel.getAll();
+                    // categories.forEach(function(category){
+                    //     category.loadProducts(); //reload products from category... for some reasons, fetchBasket() overwrites categories in data store
+                    // })
                 })
                 .catch(console.error);
 

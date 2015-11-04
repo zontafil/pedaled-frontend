@@ -1,7 +1,7 @@
 #checkout-menu(ng-include="'pages/checkout/menu.html'", ng-controller="CheckoutMenu")
 
 #cart-page.review
-	.table-title.col-md-12 REVIEW
+	.table-title.col-md-12 PAYMENT
 	.cart-table.col-md-12
 		.info-review.row
 			.info-container
@@ -59,11 +59,11 @@
 							input(type="text", ng-model="cartService.payment.cc_number")
 						fieldset.expiration
 							label Expiration Date
-							input.half(type="text", ng-model="cartService.payment.cc_exp_month")
-							input.half(type="text", ng-model="cartService.payment.cc_exp_year")
+							input.half(type="text", placeholder="mm", ng-model="cartService.payment.cc_exp_month")
+							input.half(type="text", placeholder="yyyy", ng-model="cartService.payment.cc_exp_year")
 						fieldset.code
 							label Card Verification Number
-							input(type="number", ng-model="cartService.payment.cc_cid")
+							input(type="text", ng-model="cartService.payment.cc_cid", maxlength="3")
 		.row
 
 		.actions

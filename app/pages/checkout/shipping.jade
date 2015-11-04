@@ -31,16 +31,16 @@
 			fieldset
 				label Telephone
 				input(type="text", ng-model="cartService.shipping_address.telephone")
-			button.btn(type="submit") Save
+			button.btn.proceed(type="submit") Save
+			span.validation-error {{validationError}}
 	.default-billing.col-md-6(ng-show="isAuthenticated() && cartService.default_shipping_address")
 		h3 if you already shop here
-		input(type="radio",value="true", ng-model="defaultShipping")
-		label Use default shipping address
 		.default-billing-content(ng-show="cartService.shipping_address")
-			li {{cartService.default_shipping_address.firstname}} {{cartService.default_shipping_address.lastname}}
+			li.name {{cartService.default_shipping_address.firstname}} {{cartService.default_shipping_address.lastname}}
 			li {{cartService.default_shipping_address.company}}
 			li {{cartService.default_shipping_address.street}}
 			li {{cartService.default_shipping_address.city}} {{cartService.default_shipping_address.postcode}}
 			li {{cartService.default_shipping_address.country_id}}
 			li T: {{cartService.default_shipping_address.telephone}}
+		button.btn(type="submit", ng-click="formSubmit(true)") Use default shipping address
 	.row

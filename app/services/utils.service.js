@@ -30,10 +30,13 @@
 				//convert href link to $location.path link
 				if (url){
 					if (url.indexOf("/#!/")!=-1) return url.split("/#!")[1];
-					if (url.indexOf("/#/")!=-1) return url.split("/#")[1];
+					else if (url.indexOf("/#/")!=-1) return url.split("/#")[1];
+					else return url;
 				}
 			}
 			function isPageActive(path,fixed) {
+			  path = normalizeUrl(path);
+
 			  if (fixed==true) return path === $location.path();
 			  else if ($location.path().substr(0, path.length) == path) return true;
 			  else return false;

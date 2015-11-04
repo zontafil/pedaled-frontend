@@ -1,6 +1,11 @@
 // bower:scss
 // endbower
 @import 'vars';
+
+body.checkout{
+    background-color: white;
+}
+
 #checkout-page {
     font-family: $font-headers;
 
@@ -190,6 +195,9 @@
             width: 28%;
             text-align: center;
             padding: 4px;
+            border: 1px solid #777;
+            padding: 5px;
+            padding-bottom: 5px;
         }
         button {
             float: left;
@@ -343,6 +351,12 @@
     min-height: 600px;
     border: 1px solid #ddd;
     border-top: none;
+    button.btn{
+        width: 100%;
+        border-radius: 0px;
+        margin-left: 0px;
+        text-transform: none;
+    }
     .logged-in{
         span{
             font-size: 15px;
@@ -371,17 +385,25 @@
             }
         }
         button {
-            margin-top: 20px;
+            margin-top: 10px;
             margin-left: 15px;
+            margin-left: 0px;
             float: left;
             color: white;
             background-color: #97191f;
+            padding: 8px;
         }
     }
     #login-box {
         padding: 20px 50px;
         form {
-            padding-top: 40px;
+            input{
+                width: 100%;
+                padding: 9px;
+                padding-bottom: 5px;
+                margin-bottom: 9px;
+            }
+            padding-top: 30px;
             fieldset {
                 height: 40px;
                 input {
@@ -412,12 +434,14 @@
                 user-select: none;
                 background-image: none;
                 border: 1px solid transparent;
-                border-radius: 4px;
-                margin-top: 20px;
+                // border-radius: 4px;
+                margin-top: 0px;
                 margin-left: 15px;
+                margin-left: 0px;
                 float: left;
                 color: white;
                 background-color: #97191f;
+                padding: 8px;
             }
         }
     }
@@ -428,8 +452,50 @@
     max-width: 1000px;
     background-color: white;
     font-family: "Roboto Condensed";
+    border: 1px solid #ddd;
+    border-top: none;
+    button {
+        display: inline-block;
+        padding: 6px 12px;
+        margin-bottom: 0;
+        font-size: 14px;
+        font-weight: normal;
+        line-height: 1.42857143;
+        text-align: center;
+        white-space: nowrap;
+        vertical-align: middle;
+        cursor: pointer;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+        background-image: none;
+        border: 1px solid transparent;
+        border-radius: 4px;
+        margin-top: 20px;
+        float: left;
+        color: white;
+        background-color: #97191f;
+        margin-left: 55%;
+        display: block;
+          float: none;
+          margin-bottom: 10px;
+        margin: auto;
+        width: calc(100% - 30px);
+        border-radius: 0px;
+        margin-top: 20px;
+        padding: 8px;
+        text-transform: none;
+        &.btn{
+            background-color: $main-red;
+        }
+    }
+    button.proceed{
+        margin-right: 0px;
+    }
     .billingForm {
         padding: 20px 50px;
+        padding-left: 0px;
         h3 {
             text-align: center;
         }
@@ -441,6 +507,10 @@
                     float: left;
                     width: 45%;
                     margin-left: 10%
+                }
+                input#use-billing{
+                    text-align: left;
+                    width: 14px;
                 }
                 select {
                     float: left;
@@ -454,29 +524,10 @@
                     width: 45%;
                 }
             }
-            button {
-                display: inline-block;
-                padding: 6px 12px;
-                margin-bottom: 0;
-                font-size: 14px;
-                font-weight: normal;
-                line-height: 1.42857143;
+
+            .validation-error{
                 text-align: center;
-                white-space: nowrap;
-                vertical-align: middle;
-                cursor: pointer;
-                -webkit-user-select: none;
-                -moz-user-select: none;
-                -ms-user-select: none;
-                user-select: none;
-                background-image: none;
-                border: 1px solid transparent;
-                border-radius: 4px;
-                margin-top: 20px;
-                float: left;
-                color: white;
-                background-color: #97191f;
-                margin-left: 55%;
+                display: block;
             }
         }
     }
@@ -485,6 +536,15 @@
         h3 {
             text-align: center;
             padding-bottom: 20px;
+        }
+        li{
+            list-style-type: none;
+            margin-left: 18px;
+            margin-top: 7px;
+            font-size: 15px;
+            &.name{
+                font-weight: bold;
+            }
         }
     }
 }
@@ -553,6 +613,12 @@
                 color: white;
                 background-color: #97191f;
                 margin-left: 55%;
+                float: none;
+                  margin-bottom: 20px;
+            }
+            .validation-error{
+                float: none;
+                margin-bottom: 20px;
             }
         }
     }
@@ -573,6 +639,9 @@
 }
 
 #cart-page.review{
+    a{
+        color: $main-red;
+    }
     .info-review{
         max-width: 1000px;
         margin: auto;
@@ -625,6 +694,19 @@
         text-align: left;
         padding-left: 60px;
         padding-top: 40px;
+        padding-left: 0px;
+        margin-left: 240px;
+        h3{
+            text-align: right;
+              padding-right: 76px;
+        }
+
+        form.cc-info{
+            margin-right: 0px;
+            margin-left: auto;
+
+
+        }
 
         .cc-info{
             padding-top: 10px;
@@ -665,13 +747,22 @@
     .actions{
         padding-top: 0px;
         .button{
+          display: block;
+            float: none;
+            margin-right: 23px;
+            margin-left: auto;
+        }
+
+        .button{
             text-align: left;
             padding-left: 32px;
             padding-right: 32px;
             width: 393px;
+            padding: 0px;
             button{
                 text-align: center;
                 padding-left: 32px;
+                padding-left: 0px;
                 background: $main-red;
             }
         }

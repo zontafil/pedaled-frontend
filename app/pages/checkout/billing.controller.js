@@ -40,10 +40,9 @@
 				if ($routeParams.param=="register") $scope.register = true;
 			}
 
-			function formSubmit(){
+			function formSubmit(defaultBilling){
 
-				if ($scope.defaultBilling) {
-					console.log("using default")
+				if (defaultBilling) {
 					$scope.billing_address = cartService.default_billing_address;
 					$scope.useBillingForShipping = false;
 				}
@@ -53,22 +52,41 @@
 
 				$q(function(r){r()})
 				.then(function(){
-					if ($scope.register) return cartService.saveBillingAddress(true);
+					//make VAT required for IT country
+					if ((cartService.billing_address.country_id=="IT") && (!cartService.billing_address.taxvat)) return $q.reject("Tax/VAT number is required");
+				})
+				.then(function(){
+					if ($scope.register) {
+						cartService.billing_address.is_default_billing = true;
+						cartService.billing_address.is_default_shipping = true;
+						return cartService.saveBillingAddress(true);
+					}
 					else return true;
 				})
 				.then(function(){
 					cartService.billing_address = $scope.billing_address;
 					return cartService.saveBillingAddress();	
 				})
-				.then(cartService.saveShippingAddress)
+				// .then(cartService.saveShippingAddress)
 				.then(function(){
+					// if ($scope.useBillingForShipping) console.log("use billing for shipping")
+					if ($scope.useBillingForShipping) return cartService.saveShippingAddress();
+					else return true;
+				})
+				.then(function(){
+					if ($scope.useBillingForShipping) console.log("use billing for shipping")
 					if ($scope.useBillingForShipping) return cartService.saveShippingMethod();
 					else return true;
 				})
 				// .then(cartService.saveShippingMethod)
 				.then(function(){
-					if ($scope.useBillingForShipping) window.location.href = "#!/checkout/review";
+					if ($scope.useBillingForShipping) window.location.href = "#!/checkout/payment";
 					else window.location.href = "#!/checkout/shipping";
+				})
+				.catch(function(err){
+					if ((typeof err=="object") && (err.length)) err = err[0];
+
+					$scope.validationError = err;
 				})
 			}
 

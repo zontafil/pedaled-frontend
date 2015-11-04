@@ -26,6 +26,9 @@
 				label Country
 				select(ng-options="country.country_id as country.name for country in countryCodes", ng-model="billing_address.country_id")
 			fieldset
+				label Tax/VAT Number
+				input(type="text", ng-model="billing_address.taxvat")
+			fieldset
 				label ZIP/Postal Code
 				input(type="text", ng-model="billing_address.postcode")
 			fieldset
@@ -38,18 +41,18 @@
 				label Confirm Password
 				input(type="password", ng-model="billing_address.confirmPassword")
 			fieldset
-				input(type="checkbox", ng-model="useBillingForShipping")
-				label Ship to this address
-			button.btn(type="submit") Proceed
+				label(for="use-billing") Ship to this address
+				input#use-billing(type="checkbox", ng-model="useBillingForShipping")
+			button.btn.proceed(type="submit") Proceed
+			span.validation-error {{validationError}}
 	.default-billing.col-md-6(ng-show="isAuthenticated() && cartService.default_billing_address")
 		h3 if you already shop here
-		input(type="radio",value="true", ng-model="defaultBilling")
-		label Use default billing address
 		.default-billing-content(ng-show="cartService.default_billing_address")
-			li {{cartService.default_billing_address.firstname}} {{cartService.default_billing_address.lastname}}
+			li.name {{cartService.default_billing_address.firstname}} {{cartService.default_billing_address.lastname}}
 			li {{cartService.default_billing_address.company}}
 			li {{cartService.default_billing_address.street}}
 			li {{cartService.default_billing_address.city}} {{cartService.default_billing_address.postcode}}
 			li {{cartService.default_billing_address.country_id}}
 			li T: {{cartService.default_billing_address.telephone}}
+		button.btn(type="submit", ng-click="formSubmit(true)") Use default billing address
 	.row		

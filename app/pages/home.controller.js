@@ -33,7 +33,7 @@
                 },
                 {
                     image: '/content/images_api/homeSlides/tcr.jpg',
-                    link: 'http://pedaled.local:9000/#!/stories/11',
+                    link: '/#!/stories/11',
                     caption:{
                         backgrund: "transparent",
                         color: "white",
@@ -47,6 +47,7 @@
                 },
                 {
                     image: '/content/images_api/homeSlides/newcollection.jpg',
+                    link: '/#!/newarrivals',
                     caption:{
                         backgrund: "transparent",
                         color: "white",

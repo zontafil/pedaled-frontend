@@ -15,6 +15,7 @@
 			$scope.cartService = cartService;
 			$scope.total = {price:0};
 			$scope.quantityChanged = quantityChanged;
+			$scope.items = [];
 
 			//methods
 			$scope.decQuantity = decQuantity;
@@ -29,7 +30,14 @@
 				commonData.header.filterBarVisible = false;
 				commonData.header.breadcrumbVisible = false;
 
-				cartService.fetchState({byPassCache:true});
+				cartService.fetchState({byPassCache:true})
+				.then(function(){
+					return cartService.populateCart();
+				})
+				.then(function(){
+					$scope.items = cartService.items;
+				})
+
 			}
 
 			function decQuantity(item){

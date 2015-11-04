@@ -112,14 +112,21 @@
 			function addToCart(){
 				cartService.addToCart($scope.currentModel.id,$scope.productOptions.quantity)
 				.then(function(items){
-					items.forEach(function(item){
-						if (item.parentId==$routeParams.id) alertService.lastMessage = {
+						alertService.lastMessage = {
 							name: $scope.product.name,
 							image: ($scope.product.gallery) ? $scope.product.gallery[0] : null,
-							price: item.price*item.quantity,
+							price: $scope.product.price*$scope.product.quantity,
 							subTotal: cartService.subTotal
 						};
-					})
+					// items.forEach(function(item){
+					// 	if (item.parentId==$routeParams.id) console.warn("sending alert");
+					// 	if (item.parentId==$routeParams.id) alertService.lastMessage = {
+					// 		name: $scope.product.name,
+					// 		image: ($scope.product.gallery) ? $scope.product.gallery[0] : null,
+					// 		price: item.price*item.quantity,
+					// 		subTotal: cartService.subTotal
+					// 	};
+					// })
 				})
 			}
 

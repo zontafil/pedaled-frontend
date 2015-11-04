@@ -18,7 +18,7 @@
 				.cell Quantity
 				.cell Item Total
 		.products-list
-			.product(ng-repeat="item in cartService.items")
+			.product(ng-repeat="item in items")
 				.photo.cell(ng-attr-style="background-image:url('{{item.parentObj.gallery[0]}}');")
 				.name.cell
 					.cell-content {{item.parentObj.name}}

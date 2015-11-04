@@ -39,6 +39,10 @@
           templateUrl: 'pages/checkout/review.html',
           controller: 'Review',
         })
+        .when('/checkout/payment', {
+          templateUrl: 'pages/checkout/review.html',
+          controller: 'Review',
+        })
         .when('/checkout/complete', {
           templateUrl: 'pages/checkout/complete.html',
           controller: 'Complete',
