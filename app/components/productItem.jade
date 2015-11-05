@@ -1,8 +1,7 @@
-.product-item(ng-attr-style='height: {{height}}px;')
-  .product-image(ng-attr-style='height: {{imageHeight}}px; background-image: url("{{product.gallery[activeImageIndex]}}")')
+.product-item()
+  .product-image(ng-attr-style='background-image: url("{{product.gallery[activeImageIndex]}}")')
   .product-text
     h4.product-name {{product.name}} 
-    //- h4.product-name {{product.name}} {{product.longSku}} {{product.sku}}
     span.product-subname(ng-bind-html="product.short_description")
     .color-palette(ng-show="!product.defaultColor")
       .color(ng-show="product.color.length", ng-mouseover="changeColor(color)", ng-repeat='color in product.color', ng-attr-style='background: {{color.label}};')  

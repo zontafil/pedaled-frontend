@@ -111,6 +111,7 @@ div.category{
 	margin-bottom: 20px;
 	.product-image{
 		background-size: cover;
+		padding-top: 100%;
 	}
 	.color-palette{
 		margin-top: 5px;
@@ -125,6 +126,7 @@ div.category{
 	}
 	.product-text{
 		text-align: center;
+		height: 150px;
 		h4{
 			text-transform: uppercase;
 			font-weight: bold;
@@ -146,6 +148,7 @@ div.category{
 	font-family: $font-headers;
 	margin-bottom: 20px;
 	.category-image{
+		padding-top: calc(100% + 50px);
 		position: relative;
 		background-size: cover;
 		.category-name{
