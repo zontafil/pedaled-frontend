@@ -52,6 +52,7 @@
 				sizeModel.findAll();
 				sizeModel.bindAll({},$scope,"sizes");
 
+				var action;
 				if (!findByName) action = productModel.findById($routeParams.id,cartService.activeStoreId);
 				else action = productModel.findByName($routeParams.id,cartService.activeStoreId);
 
