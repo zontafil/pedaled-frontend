@@ -11,10 +11,11 @@
 		 	"$http",
 			"config",
 			"$location",
-			"$routeParams"
+			"$routeParams",
+			"$q"
 		];
 
-		function Category($scope,commonData, productModel,categoryModel,$http,config,$location,$routeParams){
+		function Category($scope,commonData, productModel,categoryModel,$http,config,$location,$routeParams,$q){
 
 			$scope.colors = [
 				{value: '#656725'},
@@ -56,7 +57,12 @@
 					}
 				})
 				.then(function(products){
-					$scope.category.loadProducts();
+					return $q.all(products.map(function(product){
+						return product.loadAttributes();
+					}))
+				})		
+				.then(function(products){
+					$scope.category.loadProducts(products);
 				});
 
 			}

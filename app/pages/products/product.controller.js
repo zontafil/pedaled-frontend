@@ -24,6 +24,7 @@
 
 			$scope.product = {};
 			$scope.colors = commonData.colors;
+			$scope.currentModel = {};
 			$scope.productOptions = {
 				quantity: 1,
 				otherItemsMenu: 0
@@ -44,6 +45,10 @@
 
 			function initialize(){
 				$anchorScroll();
+
+				//set placeholder model
+				// setCurrentModel();
+
 				var id = $routeParams.id;
 				var findByName = isNaN($routeParams.id); //id is a string, find by name instead of by id
 
@@ -85,9 +90,12 @@
 				//build complementary items
 				productModel.findAll()
 				.then(function(products){
-					products.forEach(function(product){
-						product.loadAttributes();
-					})
+					return $q.all(products.map(function(product){
+						return product.loadAttributes();
+					}))
+				})
+				.then(function(products){
+					// debugger
 					$scope.products = products;
 					$scope.complementaryItems = $scope.products;
 					$scope.relatedItems = $scope.products;
@@ -112,22 +120,13 @@
 
 			function addToCart(){
 				cartService.addToCart($scope.currentModel.id,$scope.productOptions.quantity)
-				.then(function(items){
-						alertService.lastMessage = {
-							name: $scope.product.name,
-							image: ($scope.product.gallery) ? $scope.product.gallery[0] : null,
-							price: $scope.product.price*$scope.product.quantity,
-							subTotal: cartService.subTotal
-						};
-					// items.forEach(function(item){
-					// 	if (item.parentId==$routeParams.id) console.warn("sending alert");
-					// 	if (item.parentId==$routeParams.id) alertService.lastMessage = {
-					// 		name: $scope.product.name,
-					// 		image: ($scope.product.gallery) ? $scope.product.gallery[0] : null,
-					// 		price: item.price*item.quantity,
-					// 		subTotal: cartService.subTotal
-					// 	};
-					// })
+				.then(function(){
+					alertService.lastMessage = {
+						name: $scope.product.name,
+						image: ($scope.product.gallery) ? $scope.product.gallery[0] : null,
+						price: $scope.product.price*$scope.productOptions.quantity,
+						subTotal: cartService.subTotal
+					};
 				})
 			}
 
@@ -225,6 +224,13 @@
 					$scope.currentModel = model;
 					$scope.productOptions.quantity = (model.quantity) ? 1 : 0;
 					commonData.activeImage.url = (model.gallery.length) ? model.gallery[0] : "";
+				}
+				else{
+					//set a placeholder model if model is not present
+					$scope.currentModel = {
+						name: "-",
+						description: "-",
+					}
 				}
 			}
 

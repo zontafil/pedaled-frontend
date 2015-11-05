@@ -1,8 +1,9 @@
-#product-page(ng-if="currentModel")
+#product-page(ang-if="currentModel")
 	.product-content.row
-		.active-images.col-md-fraction-2-3
+		.active-images.col-md-fraction-2-3(ng-class="{'active':commonData.activeImage.url}")
 			.first-image.col-md-12
-				img(ng-src="{{commonData.activeImage.url}}")
+				img(ng-if="commonData.activeImage.url", ng-src="{{commonData.activeImage.url}}")
+				img(ng-if="!commonData.activeImage.url", src="")
 		.product-carousel.col-md-12(ng-if="currentModel.gallery.length && commonData.viewPort=='XS'",multi-slider,active-image="commonData.activeImage",ratio="1",slides="currentModel.gallery",items="4")
 		.product-detail.col-md-4
 			.product-header
@@ -33,7 +34,7 @@
 					.add-to-cart.row
 						button.btn(ng-click="addToCart()") Add to Cart
 					.comment(ng-bind-html="product.comment")
-	.product-carousel.col-md-8(ng-if="currentModel && commonData.viewPort=='MD'",multi-slider,active-image="commonData.activeImage",ratio="1",slides="currentModel.gallery",items="6", items-to-slide="1")
+	.product-carousel.col-md-8(ng-if="currentModel.gallery.length && commonData.viewPort=='MD'",multi-slider,active-image="commonData.activeImage",ratio="1",slides="currentModel.gallery",items="6", items-to-slide="1")
 	.product-additional.col-md-4
 		//- .row.product-icons
 			i(ng-repeat="type in commonData.types" class="type {{type.icon}}")

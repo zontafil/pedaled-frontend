@@ -49,9 +49,7 @@
 							if (sku.substring(0,9)==product.sku){
 								skip = true;
 								if (sku.length>9) product.defaultColor = sku.substring(9);
-								// console.log("defaultColor "+product.defaultColor)
 								product.longSku = sku;
-								// console.log("adding "+sku);
 								promises.push(product.loadAttributes());
 							}
 						})

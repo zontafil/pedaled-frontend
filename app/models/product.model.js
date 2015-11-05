@@ -50,7 +50,8 @@
                         return $q.all([
                             DS.findAll("color"),
                             DS.findAll("size"),
-                            angular.copy(product)
+                            // angular.copy(product)
+                            product
                         ])
                         .then(function(data){
                             var product = data[2];
@@ -81,6 +82,9 @@
 
                             }
                             else if (typeof product.size == "number") product.size = sizesIndex[product.size];
+
+                            DS.eject("product",product.id);
+                            DS.inject("product",product);
 
                             return product;
                         })
