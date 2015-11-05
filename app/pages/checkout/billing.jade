@@ -43,8 +43,8 @@
 			fieldset
 				label(for="use-billing") Ship to this address
 				input#use-billing(type="checkbox", ng-model="useBillingForShipping")
-			button.btn.proceed(type="submit") Proceed
 			span.validation-error {{validationError}}
+			button.btn.proceed(type="submit") Proceed
 	.default-billing.col-md-6(ng-show="isAuthenticated() && cartService.default_billing_address")
 		h3 if you already shop here
 		.default-billing-content(ng-show="cartService.default_billing_address")

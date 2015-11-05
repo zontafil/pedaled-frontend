@@ -528,6 +528,9 @@ body.checkout{
             .validation-error{
                 text-align: center;
                 display: block;
+                color: $main-red;
+                margin-left: 30px;
+                margin-top: 10px;
             }
         }
     }
