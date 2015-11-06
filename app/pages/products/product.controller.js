@@ -38,6 +38,7 @@
 			$scope.changeSize = changeSize;
 			$scope.changeColor = changeColor;
 			$scope.cartService = cartService;
+			$scope.activeImage = {};
 			commonData.header.shrinked = true;
 			commonData.header.filterBarVisible = false;
 
@@ -223,7 +224,7 @@
 				if (model){
 					$scope.currentModel = model;
 					$scope.productOptions.quantity = (model.quantity) ? 1 : 0;
-					commonData.activeImage.url = (model.gallery.length) ? model.gallery[0] : "";
+					$scope.activeImage.url = (model.gallery.length) ? model.gallery[0] : "";
 				}
 				else{
 					//set a placeholder model if model is not present

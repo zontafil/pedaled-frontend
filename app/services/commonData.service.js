@@ -9,9 +9,6 @@
             var service = {
                 viewPort: "MD",
                 mobileMenuActive: false,
-                activeImage: {
-                    url: ""
-                },
             	header:{
             		menuVisible: false,
                     shrinked: false
