@@ -27,6 +27,11 @@
 					if (!cartService.items.length) window.location.href = "/#!/checkout/cart";
 					if (cartService.shipping_address=="use_billing") $scope.shipping_address = cartService.billing_address;
 					else $scope.shipping_address = cartService.shipping_address;
+
+					return cartService.populateCart();
+				})
+				.then(function(){
+						$scope.items = cartService.items;
 				})
 			}
 
@@ -38,6 +43,7 @@
 					window.location.href = "#!/checkout/complete";
 				})
 				.catch(function(err){
+					console.log("dsafds")
 					$scope.sendError = err;
 					$scope.loading = false;
 				})
