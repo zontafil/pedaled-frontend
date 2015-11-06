@@ -20,6 +20,41 @@
 
 	.cover-image{
 		position: relative;
+		opacity: 0;
+		transition: opacity 1s;
+		&.active{
+			opacity: 1;
+		}
+	}
+
+	.loader-container{
+		opacity: 0;
+		transition: opacity 1s;
+		&.inactive{
+			height: 0px !important;
+		}
+		&.active{
+			opacity: 1;
+		}
+		.loader{
+			width: 150px;
+			height: 150px;
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%,-50%);
+			font-size: 30px;
+			color: #7D7B75;
+			background-color: #D2CEC4;
+			border-radius: 4px;
+			i{
+				position: absolute;
+				top: 50%;
+				left: 50%;
+				margin-left: -23px;
+				margin-top: -23px;
+			}
+		}
 	}
 }
 
@@ -27,6 +62,11 @@
 // PRODUCTS LIST
 .products-list{
 	margin-top: 17px;
+	opacity: 0;
+	transition: opacity 1s;
+	&.active{
+		opacity: 1;
+	}
 	img{
 		width: 100%;
 	}

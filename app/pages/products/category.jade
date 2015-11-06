@@ -1,9 +1,12 @@
 #products-page
-	.cover-image
+	.cover-image(ng-class="{'active':category.products.length}") 
 		img(ng-if="!category.headerImage", src="/content/images_api/products/front.jpg")
 		img(ng-if="category.headerImage", ng-src="{{category.headerImage}}")
 		.cover-title.vertical-align
 			h1 {{category.name}}
 			h2 {{category.meta_description}}
-	.products-list.row
+	.products-list.row(ng-class="{'active':category.products.length}") 
 		product-item.col-md-3(ng-click="openProduct(product)",colors="colors",ng-repeat="product in category.products",product="product")
+	.loader-container(adapt-to-window, ng-class="{'active':!category.products.length, 'inactive':category.products.length}")
+		.loader
+			i.icon-spin4.animate-spin
