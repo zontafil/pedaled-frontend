@@ -57,13 +57,10 @@
 						if (!skip) console.log("missing sku: "+sku)
 					})
 
-					$q.all(promises)
-					.then(function(products){
-						products.forEach(function(product){
-							$scope.products.push(angular.copy(product));
-						})
-					})
-
+					return $q.all(promises);
+				})
+				.then(function(products){
+					$scope.products = products;
 				})
 
 			}

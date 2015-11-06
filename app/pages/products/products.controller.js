@@ -12,10 +12,11 @@
 			"config",
 			"$timeout",
 			"$location",
-			"cartService"
+			"cartService",
+			"$q"
 		];
 
-		function Products($scope,commonData, productModel,categoryModel,$http,config,$timeout,$location,cartService){
+		function Products($scope,commonData, productModel,categoryModel,$http,config,$timeout,$location,cartService, $q){
 
 			$scope.openProduct = openProduct;
 			$scope.filters = commonData.productsFilters = {};
@@ -40,19 +41,19 @@
 				];	
 
 				categoryModel.bindAll({},$scope,"categories");
-				productModel.bindAll({},$scope,"products");
 				productModel.findAll({storeId:cartService.activeStoreId})
 				.then(function(products){
-
-					products.forEach(function(product){
-						product.loadAttributes();
-					})
-
+					return $q.all(products.map(function(product){
+						return product.loadAttributes();
+					}))
+				})
+				.then(function(products){
+					$scope.products = products;
 					return categoryModel.findAll();
 				})
 				.then(function(categories){
 					categories.forEach(function(category){
-						category.loadProducts();
+						category.loadProducts($scope.products);
 					})
 				})
 
