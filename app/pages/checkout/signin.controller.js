@@ -18,6 +18,7 @@
 			$scope.guestError = null;
 			$scope.signinMethod = "guest";
 			$scope.countryCodes = commonData.countryCodes;
+			$scope.loading = false;
 
 			//methods
 			$scope.proceed = proceed;
@@ -61,6 +62,7 @@
 			}
 
 			function proceed(method){
+				$scope.loading = true;
 				$scope.signinMethod = method || $scope.signinMethod;
 
 				if (method=="login"){
@@ -69,6 +71,7 @@
 						window.location.href = "#!/checkout/billing";
 					})
 					.catch(function(err){
+						$scope.loading = false;
 						$scope.loginError = err;
 					})
 				}
@@ -81,6 +84,7 @@
 						else if ($scope.signinMethod=="guest") window.location.href = "#!/checkout/billing";
 					})
 					.catch(function(err){
+						$scope.loading = false;
 						$scope.guestError = err;
 					})
 			}

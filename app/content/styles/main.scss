@@ -208,6 +208,31 @@ form{
 	}
 }
 
+.full-page-loader{
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    right: 0px;
+    bottom: 0px;
+    background-color: rgba(255,255,255,0.8);
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.6s;
+    &.active{
+    	z-index: 10;
+    	opacity: 1;
+    }
+    i{
+    	position: absolute;
+    	left: 50%;
+    	top: 50%;
+    	font-size: 40px;
+    	color: #bbb;
+    	margin-left: -28px;
+    	margin-top: -28px;
+    }
+}
+
 
 //MOBILE VERSION
 @media (max-width: 767px){

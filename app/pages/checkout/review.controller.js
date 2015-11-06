@@ -16,6 +16,7 @@
 			$scope.creditCardTypes = cartService.creditCardTypes;
 			$scope.sendError = "";
 			$scope.shipping_address = null;
+			$scope.loading = false;
 
 			initialize();
 
@@ -30,6 +31,7 @@
 			}
 
 			function sendOrder(){
+				$scope.loading = true;
 				cartService.savePaymentMethod()	
 				.then(cartService.sendOrder)
 				.then(function(){
@@ -37,6 +39,7 @@
 				})
 				.catch(function(err){
 					$scope.sendError = err;
+					$scope.loading = false;
 				})
 			}
 

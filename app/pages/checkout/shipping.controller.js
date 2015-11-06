@@ -17,6 +17,7 @@
 			$scope.formSubmit = formSubmit;
 			$scope.countryCodes = commonData.countryCodes;
 			$scope.defaultShipping = false;
+			$scope.loading = false;
 
 			//methods
 			$scope.isAuthenticated = security.isAuthenticated;
@@ -34,6 +35,8 @@
 
 			function formSubmit(defaultShipping){
 
+				$scope.loading = true;
+
 				if (defaultShipping) cartService.shipping_address = cartService.default_shipping_address;
 
 				if (cartService.shipping_methods.length) cartService.shipping_method = cartService.shipping_methods[0].id;
@@ -47,6 +50,8 @@
 					if (err.length) err = err[0];
 
 					$scope.validationError = err;
+
+					$scope.loading = false;
 				})
 			}
 

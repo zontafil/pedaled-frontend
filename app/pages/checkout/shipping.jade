@@ -44,3 +44,6 @@
 			li T: {{cartService.default_shipping_address.telephone}}
 		button.btn(type="submit", ng-click="formSubmit(true)") Use default shipping address
 	.row
+	.full-page-loader(ng-class="{'active': loading}")
+		i.icon-spin4.animate-spin
+	

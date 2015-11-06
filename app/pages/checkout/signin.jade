@@ -20,3 +20,5 @@
 				span Logged in is as {{security.user.email}}
 				button.btn(ng-click="proceed('logged')") Proceed
 		.row
+	.full-page-loader(ng-class="{'active': loading}")
+		i.icon-spin4.animate-spin

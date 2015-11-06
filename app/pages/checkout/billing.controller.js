@@ -21,6 +21,7 @@
 			$scope.useBillingForShipping = false;
 			$scope.defaultBilling = false;
 			$scope.billing_address = null;	
+			$scope.loading = false;
 
 			//methods
 			$scope.isAuthenticated = security.isAuthenticated;
@@ -49,6 +50,8 @@
 
 				if ($scope.useBillingForShipping) cartService.shipping_address = "use_billing";
 				else cartService.shipping_address = {};
+
+				$scope.loading = true;
 
 				$q(function(r){r()})
 				.then(function(){
@@ -87,6 +90,8 @@
 					if ((typeof err=="object") && (err.length)) err = err[0];
 
 					$scope.validationError = err;
+
+					$scope.loading = false;
 				})
 			}
 

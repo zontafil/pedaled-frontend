@@ -65,10 +65,10 @@
 							label Card Verification Number
 							input(type="text", ng-model="cartService.payment.cc_cid", maxlength="3")
 		.row
-
 		.actions
 			.button
 				button(ng-click="sendOrder()", type="") Place Order
 				span.validation-error {{sendError}}
-
-
+	.row
+	.full-page-loader(ng-class="{'active': loading}")
+		i.icon-spin4.animate-spin

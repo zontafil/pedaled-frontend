@@ -216,7 +216,7 @@ body.checkout{
         padding: 40px;
         padding-top: 10px;
         padding-right: 30px;
-        padding-bottom: 65px;
+        padding-bottom: 10px;
         border: solid 1px #dddddd;
         border-top: none;
         .text{
@@ -258,6 +258,36 @@ body.checkout{
         padding-left: 0px;
         padding-right: 0px;
         background-color: white;
+
+        .loader-container{
+            height: 150px;
+            opacity: 0;
+            // transition: opacity 1s;
+            &.inactive{
+                height: 0px !important;
+            }
+            &.active{
+                opacity: 1;
+            }
+            .loader{
+                max-width: 1000px;
+                display: block;
+                float: none;
+                margin: auto;
+                height: 100%;
+                border: 1px solid #ddd;
+                border-top: none;
+                i{
+                    position: absolute;
+                    top: 50%;
+                    left: 50%;
+                    font-size: 18px;
+                    color: #777;
+                    margin-left: -12px;
+                    margin-top: -12px;
+                }
+            }
+        }
     }
     .actions{
         padding: 25px;
@@ -342,6 +372,7 @@ body.checkout{
 
 #signin-page-container{
     background-color: white;
+    position: relative;
 }
 #signin-page {
     margin: auto;
@@ -356,6 +387,13 @@ body.checkout{
         border-radius: 0px;
         margin-left: 0px;
         text-transform: none;
+    }
+    .login-error{
+        text-align: center;
+        width: 100%;
+        color: $main-red;
+        font-weight: normal;
+        font-size: 14px;
     }
     .logged-in{
         span{
@@ -454,6 +492,7 @@ body.checkout{
     font-family: "Roboto Condensed";
     border: 1px solid #ddd;
     border-top: none;
+    position: relative;
     button {
         display: inline-block;
         padding: 6px 12px;
@@ -642,6 +681,7 @@ body.checkout{
 }
 
 #cart-page.review{
+    position: relative;
     a{
         color: $main-red;
     }
@@ -775,6 +815,7 @@ body.checkout{
             margin-top: 10px;
             display: block;
             color: $main-red;
+            text-align: center;
         }
     }
 }

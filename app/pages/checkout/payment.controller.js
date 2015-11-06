@@ -15,6 +15,7 @@
 			$scope.proceed = proceed;
 			$scope.creditCardTypes = cartService.creditCardTypes;
 			$scope.validationError = "";
+			$scope.loading = true;
 
 			initialize();
 
@@ -27,18 +28,18 @@
 			}
 
 			function proceed(){
+				$scope.loading = true;
+
 				cartService.savePaymentMethod()
 				.then(function(){
 					window.location.href = "#!/checkout/review";
 				})
 				.catch(function(err){
 					$scope.validationError = err;
+					$scope.loading = false;
 				})
 			}
 
-			$scope.porcodio = function(value){
-				debugger
-			}
 
 		}
 })();
