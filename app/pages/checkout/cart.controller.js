@@ -30,7 +30,7 @@
 				commonData.header.filterBarVisible = false;
 				commonData.header.breadcrumbVisible = false;
 
-				cartService.fetchState({byPassCache:true})
+				cartService.fetchState({bypassCache:true})
 				.then(function(){
 					return cartService.populateCart();
 				})
