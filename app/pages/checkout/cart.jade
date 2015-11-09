@@ -36,18 +36,18 @@
 				.quantity.cell
 					.cell-content
 						.quantity-picker
-							//- input.quantity-action(type="submit", value="-", ng-click="decQuantity(item)")
-							//- input.number(type="number",ng-model="item.quantity", ng-change="quantityChanged(item)") 
-							//- input.quantity-action(type="submit",value="+", ng-click="incQuantity(item)")
-							span.number-static {{item.quantity}}
-						i.icon-trash(ng-click="cartService.removeItem(item.itemId)")
+							input.quantity-action(type="submit", value="-", ng-click="decQuantity(item)")
+							input.number(type="number",ng-model="item.quantity", ng-change="quantityChanged(item)") 
+							input.quantity-action(type="submit",value="+", ng-click="incQuantity(item)")
+							//- span.number-static {{item.quantity}}
+						//- i.icon-trash(ng-click="cartService.removeItem(item.itemId)")
 				.subtotal.cell
 					.cell-content
 						span.subtotal-value {{item.quantity*item.price}}
 						span.price(ng-bind-html="cartService.defaultCurrency.symbol")
 		.coupon.row
 			.text Redeem a gift voucher or enter a discount code
-			input.number(type="number",ng-model="item.quantity", ng-change="quantityChanged(item)", placeholder="YOUR CODE HERE...")
+			input.number(type="number",ng-model="item.quantity", placeholder="YOUR CODE HERE...")
 			button(ng-click="", type="") APPLY
 		.total-recap.row
 			.text For all questions about orders or general enquiries please contact:+39 0444 461225
@@ -55,7 +55,7 @@
 				.subtotal
 					span.name Sub-total 
 					.value
-						value {{cartService.totals.subtotal.value}}
+						value {{totals.subtotal.value}}
 						value(ng-bind-html="cartService.defaultCurrency.symbol")
 				.discount
 					span.name Discount applied
@@ -64,10 +64,14 @@
 			.total-table-content
 				.total-price
 					span.label Total:
-					span.value {{cartService.subTotal}}
+					span.value {{totals.grand_total.value}}
 					span.value(ng-bind-html="cartService.defaultCurrency.symbol")
 		.actions(ng-show="cartService.items.length")   
 			.button
 				button(ng-click="changePage('/#!/products')", type="") Continue shopping
 			.button
 				button(ng-click="openNextPage()", type="submit") Proceed to Checkout		
+	.row
+	.full-page-loader(ng-class="{'active': loading}")
+		i.icon-spin4.animate-spin
+
