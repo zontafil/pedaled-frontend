@@ -35,7 +35,7 @@
 				.then(function(state){
 					if (!cartService.items.length) window.location.href = "/#!/checkout/cart";
 					if (state.shipping_address=="use_billing") $scope.useBillingForShipping = true;
-					$scope.billing_address = state.billing_address;
+					$scope.billing_address = (state.billing_address=="default") ? angular.copy(state.default_billing_address): state.billing_address;
 				})
 
 				if ($routeParams.param=="register") $scope.register = true;
@@ -43,8 +43,9 @@
 
 			function formSubmit(defaultBilling){
 
+				if (defaultBilling) cartService.billing_address = $scope.billing_address = "default";
 				if (defaultBilling) {
-					$scope.billing_address = cartService.default_billing_address;
+					// $scope.billing_address = cartService.default_billing_address;
 					$scope.useBillingForShipping = false;
 				}
 

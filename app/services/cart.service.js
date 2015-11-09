@@ -95,6 +95,7 @@
 
 				//register: boolean
 				if (register) return $http.post(config.API.basePath+"/account/register",{customer: service.billing_address},{withCredentials:true}).then(cb);
+				else if (service.billing_address=="default") $http.post(config.API.basePath+"/checkout/setBillingAddress","default",{withCredentials:true}).then(cb);
 				else return $http.post(config.API.basePath+"/checkout/setBillingAddress",{address: service.billing_address},{withCredentials:true}).then(cb);
 
 				function cb(data){
@@ -118,9 +119,8 @@
 				}
 			}
 			function saveShippingAddress(){
-				return $http.post(config.API.basePath+"/checkout/setShippingAddress",{
-						address: service.shipping_address
-					},{withCredentials:true})
+				var params = (service.shipping_address=="default") ? "default" : {address:service.shipping_address};
+				return $http.post(config.API.basePath+"/checkout/setShippingAddress",params,{withCredentials:true})
 					.then(function(data){
 						if ((data) && (data.data)) return saveStateFromData(data.data);
 						else return $q.reject("unknown error");

@@ -268,10 +268,28 @@
 
             function register(){
 
+                //remove additional billing_address parameters (they may be filled from previous sessions)
+                cartService.billing_address.city = null;
+                cartService.billing_address.company = null;
+                cartService.billing_address.country_id = null;
+                cartService.billing_address.middlename = null;
+                cartService.billing_address.postcode = null;
+                cartService.billing_address.prefix = null;
+                cartService.billing_address.region = null;
+                cartService.billing_address.region_id = null;
+                cartService.billing_address.street = null;
+                cartService.billing_address.suffix = null;
+                cartService.billing_address.taxvat = null;
+                cartService.billing_address.telephone = null;
+                cartService.default_billing_address = null;
+
                 if (!utils.validateEmail(cartService.billing_address.email)) setValidationError("Please enter a valid email address","registerError");
                 else if (cartService.billing_address.password!=cartService.billing_address.confirmPassword) setValidationError("Passwords don't match","registerError");
                 else if (!cartService.billing_address.password) setValidationError("Please insert a password","registerError");
                 else cartService.saveBillingAddress(true)
+                    .then(function(){
+                        return cartService.saveBillingAddress();
+                    })
                     .catch(function(err){
                         setValidationError(err,"registerError");
                     })
