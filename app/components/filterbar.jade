@@ -6,7 +6,7 @@
 			.filter-menu-content
 				.color(ng-click="filters.color=color", ng-class="{'active':color.id==filters.color.id}", ng-repeat="color in colors", ng-attr-style="background: {{color.label}}")
 				button.btn.btn.default(ng-click="resetFilter('color')") Clear Filter
-	.filter-block(ng-mouseleave="toggleFilterMenu()", ng-click="toggleFilterMenu('size')")
+	.filter-block(ng-mouseleave="toggleFilterMenu()", ng-class="{'filtering': filters.size.id}", ng-click="toggleFilterMenu('size')")
 		span.filter-title Size
 		img(src="/content/images/arrow_down_black.png")
 		.filter-menu(ng-class="{'active':activeMenu=='size'}")
