@@ -20,12 +20,12 @@
 					{
 						title: "by category",
 						items:[
-							{ name:'Jerseys & baselayers', href: '/#!/products'},
-							{ name:'Bib shorts', href: '/#!/products'},
-							{ name:'Jackets', href: '/#!/products'},
-							{ name:'Tops & T-shirts', href: '/#!/products'},
-							{ name:'Trousers & Shorts', href: '/#!/products'},
-							{ name:'Accessories & Shoes ', href: '/#!/products'},
+							{ name:'Jerseys & baselayers', href: '/#!/category/Jerseys & Baselayers'},
+							{ name:'Bib shorts', href: '/#!/category/Bib%20Shorts'},
+							{ name:'Jackets', href: '/#!/category/Jackets'},
+							{ name:'Tops & T-shirts', href: '/#!/category/Tops%20&%20T-Shirts'},
+							{ name:'Trousers & Shorts', href: '/#!/category/Trousers%20&%20Shorts'},
+							{ name:'Accessories & Shoes ', href: '/#!/category/Accessories%20&%20Shoes'},
 						]
 
 					},	
