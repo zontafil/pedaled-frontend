@@ -11,54 +11,7 @@
             commonData.header.filterBarVisible = false;
             commonData.header.shrinked = false;
             $scope.viewPort = commonData.viewPort;
-
-        	$scope.slides = [
-                {
-                    // image: '/content/images_api/homeSlides/still.jpg',
-                    // video: '/content/images_api/homeSlides/out.mp4',
-                    // video: '/content/images_api/homeSlides/out2.mp4',
-                    // video: '/content/images_api/homeSlides/PEdAL ED Great Ocean Road-HD.mp4',
-                    video: '/content/images_api/homeSlides/PEdAL ED Great Ocean Road-HD_1.mp4',
-                    // video: '/content/images_api/homeSlides/video.mp4',
-                    link: '/#!/stories/',
-                    caption:{
-                        backgrund: "transparent",
-                        color: "white",
-                        title: 'THE GREAT OCEAN ROAD',
-                        text: 'Discover how we rode through Australia natural wonders, exploring mountains and coast lines...',
-                        top: '190px',
-                        horizontalAlign: true,
-                        width: '990px'
-                    }
-                },
-                {
-                    image: '/content/images_api/homeSlides/tcr.jpg',
-                    link: '/#!/stories/11',
-                    caption:{
-                        backgrund: "transparent",
-                        color: "white",
-                        title: '15 DAYS - 13 HOURS - 14 MINUTES',
-                        text: 'The Transcontinental race 2015 is now finished. A special thanks to our brave guys for testing our gear to the extreme and giving us the joy to follow them along...',
-                        top: '340px',
-                        horizontalAlign: true,
-                        width: '990px',
-                        readMore: true
-                    }
-                },
-                {
-                    image: '/content/images_api/homeSlides/newcollection.jpg',
-                    link: '/#!/newarrivals',
-                    caption:{
-                        backgrund: "transparent",
-                        color: "white",
-                        title: 'NEW ARRIVALS',
-                        text: 'Our latest designs, colors and fabrics are now ready to get you on the road',
-                        top: '190px',
-                        horizontalAlign: true,
-                        width: '990px'
-                    }
-                }
-        	];
+            $scope.slides = getSlides();
 
         	$scope.homeContent = [
         		{
@@ -138,6 +91,56 @@
 
         		}
         	];
+
+            function getSlides(){
+                var slides = [
+                    {
+                        video: '/content/images_api/homeSlides/PEdAL ED Great Ocean Road-HD_1.mp4',
+                        link: '/#!/stories/',
+                        caption:{
+                            backgrund: "transparent",
+                            color: "white",
+                            title: 'THE GREAT OCEAN ROAD',
+                            text: 'Discover how we rode through Australia natural wonders, exploring mountains and coast lines...',
+                            top: '190px',
+                            horizontalAlign: true,
+                            width: '990px'
+                        }
+                    },
+                    {
+                        image: '/content/images_api/homeSlides/tcr.jpg',
+                        link: '/#!/stories/11',
+                        caption:{
+                            backgrund: "transparent",
+                            color: "white",
+                            title: '15 DAYS - 13 HOURS - 14 MINUTES',
+                            text: 'The Transcontinental race 2015 is now finished. A special thanks to our brave guys for testing our gear to the extreme and giving us the joy to follow them along...',
+                            top: '340px',
+                            horizontalAlign: true,
+                            width: '990px',
+                            readMore: true
+                        }
+                    },
+                    {
+                        image: '/content/images_api/homeSlides/newcollection.jpg',
+                        link: '/#!/newarrivals',
+                        caption:{
+                            backgrund: "transparent",
+                            color: "white",
+                            title: 'NEW ARRIVALS',
+                            text: 'Our latest designs, colors and fabrics are now ready to get you on the road',
+                            top: '190px',
+                            horizontalAlign: true,
+                            width: '990px'
+                        }
+                    }
+                ];
+
+                return slides.filter(function(slide){
+                    if ((commonData.viewPort=="XS") && (slide.video)) return false; //strip video slides in mobile mode
+                    else return true;
+                })
+            }
             
         }
 })();

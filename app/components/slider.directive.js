@@ -3,9 +3,9 @@
 		.module('app')
 		.directive('slider',slider);
 
-		slider.$inject = ['$window',"$interval","config","utilsUI"];
+		slider.$inject = ['$window',"$interval","config","utilsUI","commonData"];
 
-		function slider($window,$interval,config,utilsUI){
+		function slider($window,$interval,config,utilsUI, commonData){
 
 			Controller.$inject = ["$scope"];
 
@@ -46,10 +46,11 @@
 
 				function initialize(){
 					scope.items = 1;
-					scope.height = $window.innerHeight-30;
+					var heightOffset = (commonData.viewPort=="XS") ? 80 : 30;
+					scope.height = $window.innerHeight- heightOffset;
 
 					scope.$watch(scope.getWindowDimension, function (newValue, oldValue) {
-						if (newValue!=oldValue) scope.height = newValue.h-30;
+						if (newValue!=oldValue) scope.height = newValue.h- heightOffset;
 					}, true);
 
 					changePage(0);
