@@ -30,7 +30,7 @@
 				span {{column.title}}
 				select(onchange="selectChange")
 					option(selected) {{column.title}}
-					option(value="{{item.link}}", ng-repeat="item in column.items") {{item.name}}
+					option(value="{{item.href}}", ng-repeat="item in column.items") {{item.name}}
 			
 	div(class="footer-column contact-us row {{footerColumnClasses}}")
 		li.footer-category
