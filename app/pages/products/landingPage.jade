@@ -4,7 +4,7 @@
         .cover-title.vertical-align
             h1 {{title}}
     .products-list.row(ng-class="{'active':products.length}") 
-        product-item.col-md-3(ng-click="openProduct(product)", ng-repeat="product in products",product="product")
+        product-item.col-md-3(ng-click="openProduct(product)", ng-repeat="product in products track by product.longSku",product="product")
         //- product-item.col-md-3(ng-click="openProduct(product)", ng-repeat="product in products track by product.longSku",product="product")
     .loader-container(adapt-to-window, ng-class="{'active':!products.length, 'inactive':products.length}")
         .loader

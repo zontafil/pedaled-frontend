@@ -50,8 +50,7 @@
                         return $q.all([
                             DS.findAll("color"),
                             DS.findAll("size"),
-                            // angular.copy(product)
-                            product
+                            angular.copy(product)
                         ])
                         .then(function(data){
                             var product = data[2];
