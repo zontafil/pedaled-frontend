@@ -308,6 +308,9 @@
             font-family: $font-headers;
             display: inline-block;
             transition: transform $animation-time;
+            a{
+                text-transform: uppercase;
+            }
             // text-transform: uppercase;
         }
         padding-right: 0px;
@@ -608,14 +611,34 @@
                         color: white;
                         vertical-align: middle;
                     }
-                    i {
+                    i{
+                        font-size: 35px;
+                    }
+                    i.flag-icon {
                         font-size: 36px;
+                        // left: -20px !important;
+                        position: absolute;
+                        left: 0px;
+                        // top: -20px; 
+                        // font-size: 50px !important;
                     }
                     .currency-icon-container {
                         border: 2px solid white;
                         margin-right: 7px;
                         width: 36px;
                         height: 36px;
+                        position: relative;
+                        margin-bottom: 2px;
+
+                        select{
+                            position: absolute;
+                            top: 0px;
+                            left: 0px;
+                            opacity: 0;
+                            z-index: 9000;
+                            width: 100%;
+                            height: 100%;
+                        }
                         .currency-icon-inner-container {
                             width: 24px;
                             height: 24px;
@@ -624,6 +647,8 @@
                             i {
                                 left: -10px;
                                 font-size: 33px;
+                                font-size: 25px;
+                                left: -5px;
                             }
                         }
                     }

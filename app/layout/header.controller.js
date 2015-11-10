@@ -118,7 +118,7 @@
                 {
                     backgroundColor: 'rgba(0,0,0,0.95)',
                     color: 'white',
-                    name: 'SHOP',
+                    name: 'Shop',
                     mainLink: "/#!/products",
                     submenu:[
                         // {
@@ -137,7 +137,8 @@
                         },
                         {
                             type: 'categoryList',
-                            name: 'new arrivals',
+                            name: 'New arrivals',
+                            href: "/#!/newarrivals",
                             links:[
                                 { name:'Kaido jersey long sleeve', href: '/#!/products/kaido jersey long'},
                                 { name:'Kaze access vest', href: '/#!/products/kaze access vest'},
@@ -148,7 +149,8 @@
                         },
                         {
                             type: 'categoryList',
-                            name: 'SHOP BY CATEGORIES ',
+                            name: 'Shop by categories ',
+                            href: "/#!/products",
                             links:[
                                 { name:'Jerseys & baselayers', href: '/#!/category/Jerseys & Baselayers'},
                                 { name:'Bib shorts', href: '/#!/category/Bib%20Shorts'},
@@ -161,7 +163,8 @@
                         },
                         {
                             type: 'categoryList',
-                            name: 'LIMITED & SPECIAL EDITION',
+                            name: 'Limited & special edition',
+                            href: "/#!/limited",
                             links:[
                                 { name:'Transcontinental', href: '/#!/products/transcontinetal cap 2015'},
                                 { name:'RHC Crit', href: '/#!/products'},
@@ -178,21 +181,22 @@
                 {
                     backgroundColor: '#656725',
                     color: 'white',
-                    name: 'WHAT\'S NEW',
+                    name: 'What\'s new',
                     link: "/#!/newarrivals"
                 },
                 {
                     backgroundColor: '#656725',
                     color: 'white',
-                    name: 'ABOUT',
+                    name: 'About',
                     link: "/#!/about"
                 },
                 {
                     // backgroundColor: '#656725',
                     backgroundColor: 'rgba(0,0,0,0.95)',
                     color: 'white',
-                    name: 'STORIES',
+                    name: 'Stories',
                     mainLink: "/#!/stories",
+                    link: "/#!/stories",
                     submenu:[
                         {
                             type: 'description',
@@ -207,20 +211,9 @@
                         {
                             type: 'social'
                         },
-                        // {
-                        //     type: 'categoryList',
-                        //     name: 'ambassador',
-                        //     links:[
-                        //         { name:'See All', href: '/#!/products'},
-                        //         { name:'Hideto Suzuki', href: '/#!/products'},
-                        //         { name:'Ale Gallo', href: '/#!/products'},
-                        //         { name:'Recep Yesil', href: '/#!/products'},
-                        //         { name:'David Millar', href: '/#!/products'},
-                        //     ]
-                        // },
                         {
                             type: 'categoryList',
-                            name: 'stories',
+                            name: 'Stories',
                             links:[
                                 { name:'See All', href: '/#!/stories'},
                                 { name:'Why we design', href: '/#!/products'},

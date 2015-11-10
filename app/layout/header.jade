@@ -30,7 +30,6 @@ nav.navbar.navbar-default(role='navigation')
                   //- cart icon
                   a(href="/#!/checkout/cart")
                     i.icon-icon_cart(ng-class="{'active': cartService.items.length}")
-                      //- span.basket-length(ng-show="cartService.items.length") {{cartService.items.length}}
                   i.icon-icon_search(ng-click="login()")
 
               //- CUSTOM MENUS (header collapsed mode)
@@ -77,18 +76,24 @@ nav.navbar.navbar-default(role='navigation')
       .menu-content-container(ng-class="{'active':commonData.mobileMenuActive}")
         .menu-content
           .option-icons
-            .currency-icon-container
-              .currency-icon-inner-container
-                i.flag-icon(class="{{activeCurrency.icon}}")
-            i.icon-icon_cart
+
+            .currency(ng-click="currencyMenuActive=!currencyMenuActive")
+              .currency-icon-container
+                .currency-icon-inner-container
+                  i.flag-icon(class="flag-icon-{{cartService.activeStore.code}}")
+                select(onchange="cartService.setActiveStoreId")
+                  option(value="{{store.id}}", ng-repeat="store in stores") {{store.name}}
+
+            a(href="/#!/checkout/cart")
+              i.icon-icon_cart(ng-class="{'active': cartService.items.length}")
             i.icon-icon_find
           .menu-items
             .menu-item(ng-repeat="menuItem in menu")
               span.menu-item-name {{menuItem.name}}
               a(ng-href="{{menuItem.link}}",ng-show="menuItem.link")
               select(ng-if="!menuItem.link", onchange="selectChange")
-                option(selected) {{menuItem.name}}
-                option(value="{{block.links[0].href}}", ng-repeat="block in menuItem.submenu",ng-if="block.type=='categoryList' && block.name") {{block.name}}
+                option(selected, value="{{menuItem.mainLink}}") {{menuItem.name}}
+                option(value="{{block.href}}", ng-repeat="block in menuItem.submenu",ng-if="block.type=='categoryList' && block.name") {{block.name}}
           div.social-icons.row
             div.col-xs-3
               i.icon-icon_facebook

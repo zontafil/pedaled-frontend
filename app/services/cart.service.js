@@ -31,8 +31,10 @@
 				activeStore: {},
 				activeStoreId: null,
 				defaultCurrency: {},
+				stores: [],
 
 				setActiveStore: setActiveStore,
+				setActiveStoreId: setActiveStoreId,
 				addToCart: addToCart,
 				fetchBasket: fetchBasket,
 				removeItem: removeItem,
@@ -364,6 +366,15 @@
 						symbol: store.symbol,
 						name: store.currency
 					}
+				}
+			}
+
+			function setActiveStoreId(storeId){
+				if (storeId) {
+					var store = service.stores.filter(function(store){
+						return (store.id==storeId);
+					})[0];
+					service.setActiveStore(store,true);
 				}
 			}
 
