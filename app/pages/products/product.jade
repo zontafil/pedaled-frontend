@@ -3,9 +3,11 @@
 		.active-images.col-md-fraction-2-3
 			.first-image.col-md-12
 				img(ng-if="activeImage.url", ng-src="{{activeImage.url}}")
-				//- img(ng-if="!activeImage.url", src="")
 				i.icon-spin4.animate-spin
-		.product-carousel.col-md-12(ng-if="currentModel.gallery.length && commonData.viewPort=='XS'",multi-slider,active-image="activeImage",ratio="1",slides="currentModel.gallery",items="4")
+
+		//- Carousel mobile version
+		.product-carousel.col-md-12(ng-if="currentModel.gallery.length && commonData.viewPort=='XS'",multi-slider,active-image="activeImage",ratio="1",slides="currentModel.gallery",items="3", items-to-slide="1")
+
 		.product-detail.col-md-4
 			.product-header
 				h1 {{product.name}}
@@ -22,8 +24,7 @@
 				div.product-buttons.visible
 					.color-palette.row
 						.color.col-xs-2(ng-click="changeColor(color)", ng-repeat="color in product.colors", ng-class="{'active':currentModel.colorsAvailableIndex[color.id],'selected':currentModel.color.id==color.id}")
-							div(style="background:{{color.label}};color:{{color.text}};")
-								//- span{{color.label}}
+							div(ng-attr-style="background-color:{{color.label}}")
 					.sizes-list-container
 						.sizes-list.row
 							.size.col-xs-2(ng-click="changeSize(size)", ng-repeat="size in product.sizes", ng-class="{'active':currentModel.sizesAvailableIndex[size.id], 'selected':currentModel.size.id==size.id}")
@@ -36,6 +37,8 @@
 					.add-to-cart.row
 						button.btn(ng-click="addToCart()") Add to Cart
 					.comment(ng-bind-html="product.comment")
+
+	//- Carousel desktop version
 	.product-carousel.col-md-8(ng-if="currentModel.gallery.length && commonData.viewPort=='MD'",multi-slider,active-image="activeImage",ratio="1",slides="currentModel.gallery",items="6", items-to-slide="1")
 	.product-additional.col-md-4
 		//- .row.product-icons
