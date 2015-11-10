@@ -238,6 +238,18 @@ div.category{
 	#products-page{
 		padding-top: 0px;
 		margin-top: -10px;
+		.products-list{
+			margin-top: 10px;
+			.product-item{
+				margin-bottom: 20px;
+			}
+			.product-text{
+				height: auto;
+				.product-subname{
+					height: auto;
+				}
+			}
+		}
 		.category{
 			border-bottom: none;
 			.category-item{
@@ -257,6 +269,17 @@ div.category{
 				width: auto;
 				margin-left: -50%;
 			}
+		}
+		.cover-title{
+			h1{
+				font-size: 30px;
+			}
+		}
+	}
+	#products-page.landing-page{
+		padding-top: 13px;
+		h1{
+			font-size: 30px;
 		}
 	}
 }
