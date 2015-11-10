@@ -30,6 +30,8 @@
 	.loader-container{
 		opacity: 0;
 		transition: opacity 1s;
+		overflow: hidden;
+		position: relative;
 		&.inactive{
 			height: 0px !important;
 		}
@@ -199,6 +201,7 @@ div.category{
 			text-transform: uppercase;
 			color: white;
 			font-weight: bold;
+			text-align: center;
 		}
 		img{
 			width: 100%;
