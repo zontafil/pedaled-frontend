@@ -44,7 +44,10 @@
 			}
 
 			function decQuantity(item){
-				if (item) item.quantity--;
+				if (item){
+					if (item.quantity<=0) item.quantity=0;
+					else item.quantity--;
+				}
 				computeManualTotals();
 				quantityChanged(item);
 			}
@@ -62,7 +65,7 @@
 				//bypass magento and compute manual totals...
 				//it's not a good idea, but delete/readd products every time was too slow.
 				var total = 0;
-				$scope.items.forEach(function(item){
+				cartService.items.forEach(function(item){
 					total += item.price*item.quantity;
 				})
 				$scope.totals.grand_total = {value: total};
@@ -79,8 +82,9 @@
 						else return false;
 					});
 
+
 				$q.all(itemsToSave.map(function(item){
-					return cartService.removeItem(item.id);
+					return cartService.removeItem(item.itemId);
 				}))
 				.then(function(){
 					return $q.all(itemsToSave.map(function(item){
