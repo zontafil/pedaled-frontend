@@ -15,6 +15,7 @@
 		function cartService(commonData,$http,config,$q,productModel,security){
 			var service = {
 				items: [],
+				itemsPopulated: false,
 				subTotal: 0,
 				fetchState: fetchState,
 				totals: {},
@@ -79,6 +80,7 @@
 				return populateProducts(service.items)
 				.then(function(items){
 					service.items = items;
+					service.itemsPopulated = true;
 					return buildState();
 				})
 			}
@@ -97,7 +99,6 @@
 
 				//register: boolean
 				if (register) return $http.post(config.API.basePath+"/account/register",{customer: service.billing_address},{withCredentials:true}).then(cb);
-				else if (service.billing_address=="default") $http.post(config.API.basePath+"/checkout/setBillingAddress","default",{withCredentials:true}).then(cb);
 				else return $http.post(config.API.basePath+"/checkout/setBillingAddress",{address: service.billing_address},{withCredentials:true}).then(cb);
 
 				function cb(data){
@@ -121,7 +122,7 @@
 				}
 			}
 			function saveShippingAddress(){
-				var params = (service.shipping_address=="default") ? "default" : {address:service.shipping_address};
+				var params = {address:service.shipping_address};
 				return $http.post(config.API.basePath+"/checkout/setShippingAddress",params,{withCredentials:true})
 					.then(function(data){
 						if ((data) && (data.data)) return saveStateFromData(data.data);
@@ -264,6 +265,7 @@
 						service.totals = data.totals;
 						service.shipping_address_validation = data.shipping_address_validation;
 						service.items = data.cart.items;
+						service.itemsPopulated = false;
 
 						resolve(buildState());
 						// populateProducts(data.cart.items)
@@ -387,6 +389,7 @@
 				service.totals = {};
 
 				service.payment = {method:"authnetcim"};
+				// service.payment = {method:"ccsave"};
 
 				service.activeStoreId = localStorage.getItem('store');
 

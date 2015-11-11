@@ -57,7 +57,7 @@
 				$q(function(r){r()})
 				.then(function(){
 					//make VAT required for IT country
-					if ((cartService.billing_address.country_id=="IT") && (!cartService.billing_address.taxvat)) return $q.reject("Tax/VAT number is required");
+					if ((cartService.billing_address.country_id=="IT") && (!cartService.billing_address.vat_id)) return $q.reject("Tax/VAT number is required");
 				})
 				.then(function(){
 					if ($scope.register) {

@@ -17,11 +17,11 @@
 				.cell Item Price
 				.cell Quantity
 				.cell Item Total
-		.loader-container.row.col-md-12(ng-class="{'active':!items.length, 'inactive':items.length}")
+		.loader-container.row.col-md-12(ng-class="{'active':!cartService.itemsPopulated, 'inactive':cartService.itemsPopulated}")
 			.loader
 				i.icon-spin4.animate-spin
-		.products-list.row(ng-class="{'active':items.length}") 
-			.product(ng-repeat="item in items")
+		.products-list.row(ng-class="{'active':cartService.itemsPopulated}") 
+			.product(ng-repeat="item in cartService.items", ng-if="cartService.itemsPopulated")
 				.photo.cell(ng-attr-style="background-image:url('{{item.parentObj.gallery[0]}}');")
 				.name.cell
 					.cell-content {{item.parentObj.name}}

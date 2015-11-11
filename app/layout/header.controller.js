@@ -298,6 +298,12 @@
 
             function login(){
                 security.login($scope.login.email,$scope.login.password)
+                .then(function(){
+                    return cartService.fetchState({bypassCache:true});
+                })
+                .then(function(){
+                    cartService.populateCart();
+                })
                 .catch(function(err){
                     $scope.login.error = err;
                 })

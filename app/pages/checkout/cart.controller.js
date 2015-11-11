@@ -15,7 +15,6 @@
 
 			$scope.cartService = cartService;
 			$scope.total = {price:0};
-			$scope.items = [];
 			$scope.loading = false;
 			$scope.error = null;
 
@@ -33,12 +32,12 @@
 				commonData.header.filterBarVisible = false;
 				commonData.header.breadcrumbVisible = false;
 
+				cartService.items = [];
 				cartService.fetchState({bypassCache:true})
 				.then(function(){
 					return cartService.populateCart();
 				})
 				.then(function(){
-					$scope.items = cartService.items;
 					$scope.totals = cartService.totals;
 				})
 
@@ -75,7 +74,7 @@
 				$scope.loading = true;
 
 				//check if some items are changed, and save them (magento requires to delete and readd the products)
-				var itemsToSave = $scope.items.filter(function(item){
+				var itemsToSave = cartService.items.filter(function(item){
 						if (item.changed) return true;
 						else return false;
 					});

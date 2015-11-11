@@ -66,12 +66,12 @@
 							.title
 								h4 Billing Address
 								a(href="/#!/checkout/billing") Change
-							li {{cartService.billing_address.firstname}} {{cartService.billing_address.lastname}}
-							li {{cartService.billing_address.company}}
-							li {{cartService.billing_address.street}}
-							li {{cartService.billing_address.city}} {{cartService.billing_address.postcode}}
-							li {{cartService.billing_address.country_id}}
-							li T: {{cartService.billing_address.telephone}}
+							li {{billing_address.firstname}} {{billing_address.lastname}}
+							li {{billing_address.company}}
+							li {{billing_address.street}}
+							li {{billing_address.city}} {{billing_address.postcode}}
+							li {{billing_address.country_id}}
+							li T: {{billing_address.telephone}}
 					.info-container.col-md-6
 						.billing-info
 							.title
@@ -87,7 +87,7 @@
 				.billingForm
 					h3 Payment Information
 					form.cc-info(ng-submit="proceed()")
-						.credit-card(ng-show="cartService.payment.method=='authnetcim'")
+						.credit-card
 							fieldset.name
 								label Name on card
 								input.single(type="text", ng-model="cartService.payment.cc_owner")

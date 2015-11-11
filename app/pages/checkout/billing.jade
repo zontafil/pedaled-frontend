@@ -27,7 +27,7 @@
 				select(ng-options="country.country_id as country.name for country in countryCodes", ng-model="billing_address.country_id")
 			fieldset
 				label Tax/VAT Number
-				input(type="text", ng-model="billing_address.taxvat")
+				input(type="text", ng-model="billing_address.vat_id")
 			fieldset
 				label ZIP/Postal Code
 				input(type="text", ng-model="billing_address.postcode")
