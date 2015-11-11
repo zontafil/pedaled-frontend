@@ -40,7 +40,7 @@
 							input.number(type="number", min="0", ng-model="item.quantity", ng-change="quantityChanged(item)") 
 							input.quantity-action(type="submit",value="+", ng-click="incQuantity(item)")
 							//- span.number-static {{item.quantity}}
-						//- i.icon-trash(ng-click="cartService.removeItem(item.itemId)")
+						i.icon-trash(ng-click="cartService.removeItem(item.itemId)")
 				.subtotal.cell
 					.cell-content
 						span.subtotal-value {{item.quantity*item.price}}
