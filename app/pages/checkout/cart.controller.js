@@ -24,6 +24,7 @@
 			$scope.quantityChanged = quantityChanged;
 			$scope.openNextPage = openNextPage;
 			$scope.changePage = changePage;
+			$scope.removeItem = removeItem;
 
 			initialize();
 
@@ -70,6 +71,16 @@
 				})
 				$scope.totals.grand_total = {value: total};
 				$scope.totals.subtotal = {value: total};
+			}
+
+			function removeItem(itemId){
+				if (itemId){
+					cartService.itemsPopulated = false;
+					cartService.removeItem(itemId)
+					.then(function(){
+						cartService.itemsPopulated = true;
+					})
+				}
 			}
 
 			function openNextPage(){

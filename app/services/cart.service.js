@@ -14,10 +14,9 @@
 
 		function cartService(commonData,$http,config,$q,productModel,security){
 			var service = {
-				items: [],
-				itemsPopulated: false,
+				items: [], //basket items
+				itemsPopulated: false, //true if items have been populated with colors,size,parent models
 				subTotal: 0,
-				fetchState: fetchState,
 				totals: {},
 				billing_address: {},
 				default_billing_address: {},
@@ -34,6 +33,7 @@
 				defaultCurrency: {},
 				stores: [],
 
+				fetchState: fetchState,
 				setActiveStore: setActiveStore,
 				setActiveStoreId: setActiveStoreId,
 				addToCart: addToCart,
@@ -63,8 +63,6 @@
 							service.items = data.data.items || [];
 							service.subTotal = data.data.subTotal || 0;
 						}
-
-						// return populateProducts(service.items);
 					});
 				
 			}
@@ -268,11 +266,6 @@
 						service.itemsPopulated = false;
 
 						resolve(buildState());
-						// populateProducts(data.cart.items)
-						// .then(function(items){
-						// 	service.items = items;
-						// 	resolve(buildState());
-						// })
 					}
 					else reject("data missing");					
 				})
@@ -327,12 +320,17 @@
 			}
 
 			function updateItemsQuantities(itemsNew){
-				service.items.forEach(function(item,i){
+				//update service items quantities from itemsNew, and remove not existent items
+				//use this to avoid repopulating service.items.
+				service.items = service.items.filter(function(item){
 					var toDelete = true;
 					itemsNew.forEach(function(itemNew){
-						if (item.id==itemNew.id) item.quantity = itemNew.quantity;
+						if (item.id==itemNew.id) {
+							toDelete = false;
+							item.quantity = itemNew.quantity;
+						}
 					})
-					if (toDelete) service.items.splice(i,1);
+					return !toDelete;
 				})
 			}
 
@@ -383,7 +381,6 @@
 			function initialize(){
 				service.items = [];
 				service.subTotal = 0;
-				service.fetchState = fetchState;
 				service.billing_address = {};
 				service.shipping_address = {};
 				service.totals = {};
@@ -391,8 +388,8 @@
 				service.payment = {method:"authnetcim"};
 				// service.payment = {method:"ccsave"};
 
+				//fetch active store from previous session and fetch stores from backend
 				service.activeStoreId = localStorage.getItem('store');
-
 				service.fetchStores();
 			}
 
