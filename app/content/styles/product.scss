@@ -442,8 +442,8 @@ $description-width: 350px;
 		left: 50%;
 		font-size: 50px;
 		color: #ccc;
-		margin-left: -50px;
-		margin-top: -50px;
+		margin-left: -35px;
+		margin-top: -35px;
 	}
 	.product-description i.icon-spin4{
 		position: absolute;
@@ -451,7 +451,7 @@ $description-width: 350px;
 		left: 50%;
 		color: #ccc;
 		font-size: 18px;
-		margin-left: -17px;
+		margin-left: -12px;
 		margin-top: -49px;
 	}
 }	
@@ -466,6 +466,7 @@ $description-width: 350px;
 			.product-detail{
 				position: static;
 				.product-header{
+					padding-top: 10px;
 					h1{
 						margin-top: 10px;
 						margin-bottom: 5px;
@@ -477,9 +478,19 @@ $description-width: 350px;
 						opacity: 0.8;
 						margin-bottom: 5px;
 					}
+					.price{
+						position: static;
+						padding: 5px;
+						span{
+							display: inline-block;
+						}
+					}
 				}
 				.product-description{
 					width: 100%;
+					i.icon-spin4{
+						margin-top: -20px;
+					}
 				}
 				.product-actions{
 					.product-features{
