@@ -33,6 +33,7 @@
 					.cell-content
 						span {{item.productObj.price}} 
 						span.price(ng-bind-html="cartService.defaultCurrency.symbol")
+				.cell.separator
 				.quantity.cell
 					.cell-content
 						.quantity-picker
@@ -45,6 +46,7 @@
 					.cell-content
 						span.subtotal-value {{item.quantity*item.price}}
 						span.price(ng-bind-html="cartService.defaultCurrency.symbol")
+				.cell.separator
 		.coupon.row
 			.text Redeem a gift voucher or enter a discount code
 			input.number(type="number",ng-model="item.quantity", placeholder="YOUR CODE HERE...")

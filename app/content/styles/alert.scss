@@ -104,4 +104,23 @@
 	span{
 		line-height: 43px;
 	}
+
+}
+
+@media (max-width: 767px){
+	.alert{
+		width: 100%;
+		height: auto;
+		left: 0px;
+		.product-description{
+			margin-bottom: 25px;
+		}
+		.cart-action{
+			width: 100%;
+			text-align: center;
+			.subtotal{
+				text-align: center;
+			}
+		}
+	}
 }
