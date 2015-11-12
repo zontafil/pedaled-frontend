@@ -32,7 +32,7 @@
 				commonData.header.filterBarVisible = false;
 				commonData.header.breadcrumbVisible = false;
 
-				cartService.items = [];
+				cartService.itemsPopulated = false;
 				cartService.fetchState({bypassCache:true})
 				.then(function(){
 					return cartService.populateCart();
