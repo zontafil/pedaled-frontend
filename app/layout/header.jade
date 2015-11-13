@@ -73,7 +73,7 @@ nav.navbar.navbar-default(role='navigation')
         img(src="/content/images/logo_small.png")
     .menu.pull-right(ng-click="commonData.mobileMenuActive=!commonData.mobileMenuActive")
       i.menu-icon.icon-menu
-      .menu-content-container(ng-class="{'active':commonData.mobileMenuActive}")
+      .menu-content-container(ng-class="{'active':commonData.mobileMenuActive, 'logged': security.isAuthenticated()}")
         .menu-content
           .option-icons
 
@@ -95,6 +95,9 @@ nav.navbar.navbar-default(role='navigation')
                 option(disabled, selected) Select an option
                 option(value="{{menuItem.mainLink}}") {{menuItem.name}}
                 option(value="{{block.href}}", ng-repeat="block in menuItem.submenu",ng-if="block.type=='categoryList' && block.name") {{block.name}}
+          .user-logout(ng-show="security.isAuthenticated()")
+            span {{security.user.email}}
+            button.btn(ng-click="security.logout()") Logout
           div.social-icons.row
             div.col-xs-3
               i.icon-icon_facebook

@@ -596,6 +596,9 @@
                 &.active {
                     height: 500px;
                 }
+                &.active.logged {
+                    height: 620px;
+                }
             }
             .menu-content {
                 width: 100%;
@@ -711,6 +714,24 @@
                     i {
                         font-size: 28px;
                         opacity: 0.7;
+                    }
+                }
+                .user-logout{
+                    padding-bottom: 10px;
+                    border-bottom: 1px solid #333;
+                    span{
+                        color: white;
+                        display: block;
+                        margin: 10px auto;
+                    }
+                    button{
+                        width: calc(100% - 40px);
+                        border-radius: 0px;
+                        background-color: $main-red;
+                        color: white;
+                        text-transform: uppercase;
+                        padding: 5px 12px;
+                        max-width: 260px;
                     }
                 }
             }
