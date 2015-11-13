@@ -6,10 +6,11 @@
 		Review.$inject = [
 			"$scope",
 			"cartService",
-			"commonData"
+			"commonData",
+			"$q"
 		];
 
-		function Review($scope,cartService,commonData){
+		function Review($scope,cartService,commonData, $q){
 
 			$scope.cartService = cartService;
 			$scope.sendOrder = sendOrder;
@@ -41,7 +42,12 @@
 
 			function sendOrder(){
 				$scope.loading = true;
-				cartService.savePaymentMethod()	
+
+				$q(function(r){r();})
+				.then(function(){
+					if (!checkDateValidity()) return $q.reject("please enter a valid expiration date");
+				})
+				.then(cartService.savePaymentMethod)
 				.then(cartService.sendOrder)
 				.then(function(){
 					window.location.href = "#!/checkout/complete";
@@ -50,6 +56,13 @@
 					$scope.sendError = err;
 					$scope.loading = false;
 				})
+			}
+
+			function checkDateValidity(){
+				var month = parseInt(cartService.payment.cc_exp_month);
+				var year = parseInt(cartService.payment.cc_exp_year);
+				if ((month<1) || (month>12)) return false;
+				else return true;
 			}
 
 		}
