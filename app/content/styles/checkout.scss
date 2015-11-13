@@ -1236,4 +1236,19 @@ body.checkout{
             }
         }
     }
+
+    #checkout-complete-page{
+        padding-left: 10px;
+        padding-right: 10px;
+        span{
+            font-size: 17px;
+        }
+        span.strong{
+            margin-bottom: 15px;
+            line-height: 31px;
+            text-align: center;
+            text-transform: uppercase;
+            font-size: 25px;
+        }
+    }
 }
