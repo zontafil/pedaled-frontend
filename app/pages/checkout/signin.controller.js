@@ -68,6 +68,9 @@
 				if (method=="login"){
 					security.login($scope.loginParams.email,$scope.loginParams.password)
 					.then(function(){
+						return cartService.fetchState({bypassCache:true});
+					})
+					.then(function(){
 						window.location.href = "#!/checkout/billing";
 					})
 					.catch(function(err){
