@@ -1,6 +1,7 @@
 #products-page.landing-page
     .cover-image(ng-class="{'active':products.length}") 
-        img(ng-if="!category.headerImage", src="/content/images/products/front_landing.jpg")
+        img(ng-if="!page.image", src="/content/images/products/front_landing.jpg")
+        img(ng-if="page.image", ng-src="{{page.image}}")
         .cover-title.vertical-align
             h1 {{title}}
     .products-list.row(ng-class="{'active':products.length}") 
