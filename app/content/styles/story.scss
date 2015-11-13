@@ -90,5 +90,19 @@
 				display: none;
 			}
 		}
+		.story-content .gallery{
+			margin-top: 20px;
+			margin-bottom: 20px;
+		}
+		.story-content .gallery .gallery-item{
+			height: auto;
+			padding-bottom: 33%;
+			position: relative;
+			> div{
+				height: 100%;
+				position: absolute;
+				width: 100%;
+			}
+		}
 	}
 }

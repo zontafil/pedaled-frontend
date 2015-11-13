@@ -100,6 +100,7 @@ body.stories{
 			.story{
 				width: 100%;
 				margin-bottom: 40px;
+				padding: 0px;
 			}
 		}
 		.cover-image{
@@ -107,6 +108,17 @@ body.stories{
 			background-size: cover;
 			img{
 				display: none;
+			}
+			.cover-title{
+				padding: 10px;
+			}
+		}
+		.stories-list{
+			.story:nth-child(3n+1){
+				padding-right: 0px;
+			}
+			.story:nth-child(3n+3){
+				padding-left: 0px;
 			}
 		}
 	}
