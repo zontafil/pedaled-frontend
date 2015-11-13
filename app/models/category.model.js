@@ -44,7 +44,6 @@
                                 })
                             })
                             category.products = categoryProducts;
-                            console.log(category.name + " - "+category.products.length + " - "+products.length)
                         })
                     }
                 }

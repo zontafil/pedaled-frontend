@@ -82,9 +82,6 @@
                             }
                             else if (typeof product.size == "number") product.size = sizesIndex[product.size];
 
-                            DS.eject("product",product.id);
-                            DS.inject("product",product);
-
                             return product;
                         })
 
