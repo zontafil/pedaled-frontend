@@ -32,6 +32,8 @@
             $scope.login = {};
             $scope.stores = [];
             $scope.activeStore = {};
+            $scope.loggingIn = false;
+            $scope.registering = false;
 
             //methods
             $scope.toggleMenu = HeaderService.toggleMenu;
@@ -279,13 +281,20 @@
                 if (!utils.validateEmail(cartService.billing_address.email)) setValidationError("Please enter a valid email address","registerError");
                 else if (cartService.billing_address.password!=cartService.billing_address.confirmPassword) setValidationError("Passwords don't match","registerError");
                 else if (!cartService.billing_address.password) setValidationError("Please insert a password","registerError");
-                else cartService.saveBillingAddress(true)
-                    .then(function(){
-                        return cartService.saveBillingAddress();
-                    })
-                    .catch(function(err){
-                        setValidationError(err,"registerError");
-                    })
+                else {
+                    $scope.registering = true;
+                    cartService.saveBillingAddress(true)
+                        .then(function(){
+                            $scope.registering = false;
+                        })
+                        .then(function(){
+                            return cartService.saveBillingAddress();
+                        })
+                        .catch(function(err){
+                            $scope.registering = false;
+                            setValidationError(err,"registerError");
+                        })
+                }
 
             }
 
@@ -297,6 +306,7 @@
             }
 
             function login(){
+                $scope.loggingIn = true;
                 security.login($scope.login.email,$scope.login.password)
                 .then(function(){
                     return cartService.fetchState({bypassCache:true});
@@ -304,7 +314,11 @@
                 .then(function(){
                     cartService.populateCart();
                 })
+                .then(function(){
+                    $scope.loggingIn = false;
+                })
                 .catch(function(err){
+                    $scope.loggingIn = false;
                     $scope.login.error = err;
                 })
             }

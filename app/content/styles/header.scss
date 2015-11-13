@@ -536,8 +536,13 @@
     .toggle-content{
         opacity: 0;
         transition: opacity $animation-time;
+        height: 0px;
+        overflow: hidden;
+        padding: 0px;
         &.active{
             opacity: 1;
+            height: auto;
+            // padding: inherit;
         }
     }
 

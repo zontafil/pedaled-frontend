@@ -146,7 +146,8 @@ script(type="text/ng-template" id="/layout/templates/registration.html")
         input(type="password",placeholder="Confirm Password",ng-model="cartService.billing_address.confirmPassword")
         input(type="text",placeholder="First Name",ng-model="cartService.billing_address.firstname")
         input(type="text",placeholder="Last Name",ng-model="cartService.billing_address.lastname")
-        button.btn(type="submit") Register
+        button.btn(ng-if="registering", disabled, type="submit") Registering
+        button.btn(ng-if="!registering", type="submit") Register
         label.validation-error {{registerError}}
 
 script(type="text/ng-template" id="/layout/templates/login.html")
@@ -156,7 +157,8 @@ script(type="text/ng-template" id="/layout/templates/login.html")
       form.registration-form(ng-submit="login()", ng-class="{'active': HeaderService.activeBlock=='login'}", class="toggle-content")
         input(type="text",placeholder="Email Address",ng-model="login.email")
         input(type="password",placeholder="Password",ng-model="login.password")
-        button.btn(type="submit") Sign in
+        button.btn(disabled, ng-if="loggingIn", type="submit") Signing in...
+        button.btn(ng-if="!loggingIn", type="submit") Sign in
         label.validation-error {{login.error}}
   div.block-container.subscribe-block.toggle-menu(ng-submit="security.logout()", ng-show="security.isAuthenticated()")
     .vertical-align
