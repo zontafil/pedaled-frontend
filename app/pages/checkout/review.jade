@@ -17,6 +17,7 @@
 				i.icon-spin4.animate-spin
 		.products-list.row(ng-class="{'active':items.length}") 
 			.product(ng-repeat="item in items")
+				.photo.cell(ng-attr-style="background-image:url('{{item.parentObj.gallery[0]}}');")
 				.name.cell
 					.cell-content {{item.parentObj.name}}
 				.size.available.cell
@@ -24,6 +25,8 @@
 				.color.cell
 					.cell-content {{item.productObj.color.admin_label}}
 					//- .cell-content.color(ng-attr-style="background-color: {{item.productObj.color.label}}")
+				.quantity-mobile.cell
+					span.number-static Quantity: {{item.quantity}}
 				.price.cell
 					.cell-content
 						span {{item.productObj.price}} 
@@ -99,8 +102,8 @@
 								input.single(type="text", ng-model="cartService.payment.cc_number")
 							fieldset.expiration
 								label Expiration Date
-								input.half(type="text", placeholder="mm", ng-model="cartService.payment.cc_exp_month")
-								input.half(type="text", placeholder="yyyy", ng-model="cartService.payment.cc_exp_year")
+								input.month.half(type="text", placeholder="mm", ng-model="cartService.payment.cc_exp_month")
+								input.year.half(type="text", placeholder="yyyy", ng-model="cartService.payment.cc_exp_year")
 							fieldset.code
 								label Card Verification Number
 								input.single(type="text", ng-model="cartService.payment.cc_cid", maxlength="3")
