@@ -59,7 +59,10 @@
 			}
 
 			function quantityChanged(item){
-				if (item) item.changed = true;
+				if (item) {
+					item.changed = true;
+					computeManualTotals();
+				}
 			}
 
 			function computeManualTotals(){
