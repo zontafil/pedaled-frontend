@@ -84,3 +84,16 @@
 		}
 	}
 }
+
+// MOBILE VERSION
+@media (max-width: 767px) {
+	.popover-background.active  .popover-content{
+		width: 100%;
+		.description{
+			font-size: 16px;
+		}
+		form{
+			padding-top: 5px;
+		}
+	}		
+}
