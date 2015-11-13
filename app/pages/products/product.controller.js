@@ -29,26 +29,26 @@
 				quantity: 1,
 				otherItemsMenu: 0
 			};
+			$scope.carouselItemsNumber = 6;
+			$scope.activeImage = {};
+			$scope.addingToCart = false;
+			$scope.commonData = commonData;
+			$scope.cartService = cartService;
+			
 			$scope.switchOtherItems = switchOtherItems;
 			$scope.random = random;
-			$scope.commonData = commonData;
 			$scope.openProduct = openProduct;
-			$scope.carouselItemsNumber = 6;
 			$scope.addToCart = addToCart;
 			$scope.changeSize = changeSize;
 			$scope.changeColor = changeColor;
-			$scope.cartService = cartService;
-			$scope.activeImage = {};
-			commonData.header.shrinked = true;
-			commonData.header.filterBarVisible = false;
 
 			initialize();
 
 			function initialize(){
 				$anchorScroll();
 
-				//set placeholder model
-				// setCurrentModel();
+				commonData.header.shrinked = true;
+				commonData.header.filterBarVisible = false;
 
 				var id = $routeParams.id;
 				var findByName = isNaN($routeParams.id); //id is a string, find by name instead of by id
@@ -96,7 +96,6 @@
 					}))
 				})
 				.then(function(products){
-					// debugger
 					$scope.products = products;
 					$scope.complementaryItems = $scope.products;
 					$scope.relatedItems = $scope.products;
@@ -120,14 +119,20 @@
 			}
 
 			function addToCart(){
+				$scope.addingToCart = true;
 				cartService.addToCart($scope.currentModel.id,$scope.productOptions.quantity)
 				.then(function(){
+					$scope.addingToCart = false;
 					alertService.lastMessage = {
 						name: $scope.product.name,
 						image: ($scope.product.gallery) ? $scope.product.gallery[0] : null,
 						price: $scope.product.price*$scope.productOptions.quantity,
 						subTotal: cartService.subTotal
 					};
+				})
+				.catch(function(err){
+					//TODO: manage error in a message box?
+					$scope.addingToCart = false;
 				})
 			}
 

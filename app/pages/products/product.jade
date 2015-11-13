@@ -35,7 +35,8 @@
 						input(type="number",ng-model="productOptions.quantity", min="0", max="product.quantity") 
 						input.quantity-action(ng-disabled="productOptions.quantity>=currentModel.quantity", type="submit",value="+", ng-click="productOptions.quantity=productOptions.quantity+1")
 					.add-to-cart.row
-						button.btn(ng-click="addToCart()") Add to Cart
+						button.btn(ng-show="addingToCart", disabled, ng-click="addToCart()") Adding to Cart...
+						button.btn(ng-show="!addingToCart", ng-click="addToCart()") Add to Cart
 					.comment(ng-bind-html="product.comment")
 
 	//- Carousel desktop version
