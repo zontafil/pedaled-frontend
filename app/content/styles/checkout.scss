@@ -134,6 +134,7 @@ body.checkout{
         max-width: 1000px;
         background-color: white;
         font-family: "Roboto Condensed";
+        padding-top: 40px;
         .product {
             height: 150px;
             margin-bottom: 0px;
@@ -145,6 +146,9 @@ body.checkout{
                 background-position: center center;
             }
             .separator{
+                display: none;
+            }
+            .quantity-mobile{
                 display: none;
             }
             .name {}
@@ -705,6 +709,7 @@ body.checkout{
         border-left: 1px solid #ddd;
         border-right: 1px solid #ddd;
         transition: none;
+        padding-top: 40px;
         .product{
             border-top: none;
             height: 70px;
