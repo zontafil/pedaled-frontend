@@ -90,8 +90,8 @@ nav.navbar.navbar-default(role='navigation')
           .menu-items
             .menu-item(ng-repeat="menuItem in menu")
               span.menu-item-name {{menuItem.name}}
-              a(ng-href="{{menuItem.link}}",ng-show="menuItem.link")
-              select(ng-if="!menuItem.link", onchange="selectChange")
+              a(ng-href="{{menuItem.mobileLink}}",ng-show="menuItem.mobileLink")
+              select(ng-if="!menuItem.mobileLink", onchange="selectChange")
                 option(disabled, selected) Select an option
                 option(value="{{menuItem.mainLink}}") {{menuItem.name}}
                 option(value="{{block.href}}", ng-repeat="block in menuItem.submenu",ng-if="block.type=='categoryList' && block.name") {{block.name}}

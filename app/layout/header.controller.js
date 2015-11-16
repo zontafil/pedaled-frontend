@@ -184,13 +184,15 @@
                     backgroundColor: '#656725',
                     color: 'white',
                     name: 'What\'s new',
-                    link: "/#!/newarrivals"
+                    link: "/#!/newarrivals",
+                    mobileLink: "/#!/newarrivals"
                 },
                 {
                     backgroundColor: '#656725',
                     color: 'white',
                     name: 'About',
-                    link: "/#!/about"
+                    link: "/#!/about",
+                    mobileLink: "/#!/about"
                 },
                 {
                     // backgroundColor: '#656725',
@@ -198,7 +200,7 @@
                     color: 'white',
                     name: 'Stories',
                     mainLink: "/#!/stories",
-                    link: "/#!/stories",
+                    mobileLink: "/#!/stories",
                     submenu:[
                         {
                             type: 'description',
