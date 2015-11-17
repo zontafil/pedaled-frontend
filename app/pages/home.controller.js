@@ -96,7 +96,7 @@
                 var slides = [
                     {
                         video: '/content/images_api/homeSlides/PEdAL ED Great Ocean Road-HD_1.mp4',
-                        link: '/#!/products/',
+                        link: '/#!/stories/13/',
                         caption:{
                             backgrund: "transparent",
                             color: "white",

@@ -396,6 +396,342 @@
             function getStories(){
                 var items = [
                     {
+                        id: 13,
+                        title: 'AUSTRALIA GREAT OCEAN ROAD',
+                        description: 'The week before was crazy with the CMWC and we were all happy but still so tired. Kit hosted Thomas, Nico...',
+                        image: '/content/images_api/stories_new/GOR/small/158C0817.jpg',
+                        authors: "",
+                        topImage: '/content/images_api/stories_new/GOR/top.jpg',
+                        text: '<p>The week before was crazy with the CMWC and we were all happy but still so tired. Kit hosted Thomas, Nico, and myself which made our departure much easier. Excited and happy, after a coffee around the corner at this famous place in Abbotsford, the Admiral Chen-go, we were off. First time for Thomas and Nico outside of the city. Bring on the Coast!</p><p><strong>Staurday 11th March<br/>Torquay - Skene’s Creek by bike 87km</strong></p><p><img src="/content/images_api/stories_new/GOR/big/158C1103.jpg"/></p><div class="gallery"><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/GOR/small/158C1161.jpg\');"></div></div><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/GOR/small/158C1137.jpg\');"></div></div><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/GOR/small/158C0877.jpg\');"></div></div></div><p>On the road from Melbourne to Torquay, Nico realized that Torquay was the city with the beach where the legendary Point Break was filmed. Indeed Brodi aka Patrick Swayze, rode the last wave of his tragically short life on Bells Beach. Excited by the idea to walk on this beach, we started our journey with a stop here. Torquay is the start of the Great Ocean Road, or GOR, and to avoid some traffic, we drove here to start our ride.</p><div class="gallery"><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/GOR/small/158C0496.jpg\');"></div></div><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/GOR/small/158C0629.jpg\');"></div></div><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/GOR/small/158C0666.jpg\');"></div></div></div><p>Walking on the beach and making jokes about the film made us realize for the first time that we\'re making this bike trip, for real.  Kit had already ridden this road 4 or 5 times, but for Thomas and Nico, it was the first time, but even more, the first time in Australia. </p><p><img src="/content/images_api/stories_new/GOR/big/158C4804.jpg"/></p><div class="gallery"><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/GOR/small/158C4750.jpg\');"></div></div><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/GOR/small/158C4971.jpg\');"></div></div><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/GOR/small/158C0908.jpg\');"></div></div></div><p>Immediately the landscape, turn after turn, impressed everyone with an continual succession of beach along coastline which instantly immersed us in the reality of the landscape of this part of the country. The State of Victoria is the greenest and humid part of Australia, so that means that on your left you have the Indian Ocean and on your right you have trees, forest or lowland. You won’t ever cross desert like in the middle of the country or on the west side.</p><p>Victoria is big like the United Kingdom but the smallest state of the country, and the 2nd most populated. Fun fact: you can fit 14 France’s in the entire country of Australia!</p><p><img src="/content/images_api/stories_new/GOR/big/158C0854.jpg"/></p><div class="gallery"><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/GOR/small/158C5013.jpg\');"></div></div><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/GOR/small/158C5028.jpg\');"></div></div><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/GOR/small/158C5060.jpg\');"></div></div></div><p>Next Stop: Lorne Jetty. </p><p>Till that moment the weather was pretty nice but steadily the wind started to pick up. Time for a break, eat some fruits and have a walk on the pier. To be in front of the Indian Ocean is to have the sensation to be in the middle of nowhere. The guys had a chat with a local, but if you’re not Australian or english, you can’t even understand what one says! </p><p><img src="/content/images_api/stories_new/GOR/big/158C5126.jpg"/></p><div class="gallery"><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/GOR/small/158C5117.jpg\');"></div></div><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/GOR/small/158C5197.jpg\');"></div></div><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/GOR/small/158C5164.jpg\');"></div></div></div><p>As is usual for this state, you can have 4 seasons in the same day… This first day was no different. Humid and sunny in the morning, then windy, sunny and rainy… After we left, some kilometers later the sun was back and it was super warm, so warm that Kit emptied his bidon on his head - each time the guys would stop to admire the landscape! This part of the road offered us a good view of the ocean and the beach, but not so much of the land to the east.</p><div class="gallery"><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/GOR/small/158C5446.jpg\');"></div></div><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/GOR/small/158C5488.jpg\');"></div></div><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/GOR/small/158C5500.jpg\');"></div></div></div><div class="gallery"><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/GOR/small/158C5622.jpg\');"></div></div><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/GOR/small/158C5606.jpg\');"></div></div><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/GOR/small/158C5791.jpg\');"></div></div></div><p>This time of year, the sun goes down around 6. Due to the lots of stop we’ve made, we arrived just before nightfall at our first hotel in Skene’s Creek. After time to chill and shower, we went to the tiny city center. The main problem on this road was to find a good restaurant… not easy at all! Exhausted and starving, we ended up in a junk food place. Happy to be around a table together, jokes and funny stupid things happened.  Before going to sleep, we had a quick chat about the planning for the 2nd day: alarm clocks at 6am to catch the sunrise on the beach!</p><div class="gallery"><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/GOR/small/158C5937.jpg\');"></div></div><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/GOR/small/158C5895.jpg\');"></div></div><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/GOR/small/158C5900.jpg\');"></div></div></div><p><strong>Sunday 12th March<br/>Skenes Creek - Port Campbell -100km</strong></p><p>6.30am -  2nd day was the most impressive.  Absolutely no one is around, the road is our road. On foot at the beach and we understand what a great show we’re gonna have. Sand on our right, rocks on our left, ocean in front. some small waves stranded in between the rock and the hole that the saltwater created with time.It’s cold, as the wind from the ocean is still there, but we dont care. Nico walks away from us to enjoy the view. Kit doesn’t say a word and Thomas smiles facing the sunrise. Clouds hide a part of the sky.</p><p><img src="/content/images_api/stories_new/GOR/big/158C6029.jpg"/></p><div class="gallery"><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/GOR/small/158C6078.jpg\');"></div></div><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/GOR/small/158C6134.jpg\');"></div></div><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/GOR/small/158C6155.jpg\');"></div></div></div><p>After few minutes we’re back on the road. Strange sensation to not have any cars around… it’s a real no man’s land!</p><div class="gallery"><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/GOR/small/158C6271.jpg\');"></div></div><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/GOR/small/158C6291.jpg\');"></div></div><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/GOR/small/158C6338.jpg\');"></div></div></div><p>8am, time to get breakfast. Once again Nico impressed us by the quantity of food he can eat!  It’ll be a double breakfast for him: bread, eggs, jam, butter, apple kind…. and Red Bull of course.</p><p><img src="/content/images_api/stories_new/GOR/big/158C6440.jpg"/></p><p>Upon leaving, our friend the rain comes to annoy us for an hour. Along with the clouds, it gave a dramatic face to the landscape. After one turn, we could see a huge and empty beach where sky and sea were separated only by a line of rocks going far away into the ocean. the sand is super humid and sticks to our shoes. We really enjoy the feeling of the wind mixed with the salt and fresh air, like a deep breath which gives you positive energy. The rain stops at some point</p><p><img src="/content/images_api/stories_new/GOR/big/158C6499.jpg"/></p><div class="gallery"><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/GOR/small/158C6651.jpg\');"></div></div><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/GOR/small/158C6511.jpg\');"></div></div><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/GOR/small/158C6515.jpg\');"></div></div></div><p>We enter then in Great Otway. Since a few kilometers the beach has given way to tropical forest. We heard that we could find waterfalls around. The first try was a fail, but we walked in the forest with the sensation to be in another country, maybe somewhere in Equador… lots of wild noise and bird vocals diving at us in this tropical atmosphere. After meeting a Koala (Kangaroo and Koala are pretty shy, so it was a great discovery) we made a stop to have a lunch. Probably the worst lunch we never had in our entire life! I dont how its even possible to serve food like that… </p><p><img src="/content/images_api/stories_new/GOR/big/158C6848.jpg"/></p><div class="gallery"><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/GOR/small/158C6914.jpg\');"></div></div><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/GOR/small/158C6969.jpg\');"></div></div><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/GOR/small/158C6941.jpg\');"></div></div></div><p><img src="/content/images_api/stories_new/GOR/big/158C7333.jpg"/></p><p>Anyway, let’s go back in the forest to find waterfalls. After a walk of about 1 hour we find one. One hour before we were on a lowland in England, and now in the middle of eucalyptus forest!</p><p>It’s so good to be so far from the city. Far from the cars, the noise, the sometimes stupid people. Surrounded by trees, animals and water, what else? Each of the guys took his time to admire the scenery… they know that they won’t have another opportunity like that again soon… SERENITY is the perfect word to describe the situation.</p><div class="gallery"><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/GOR/small/158C9068.jpg\');"></div></div><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/GOR/small/158C9057.jpg\');"></div></div><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/GOR/small/158C9106.jpg\');"></div></div></div><p>Back on the road quickly to be just in time at The 12 Apostles Bay. The 12 Apostles are 12 pieces of rock which are in the water separated from the land and the cliff. This day is neverending… each stop is the opportunity to see a landscape more beautiful than the one before! How is it possible? The sunset is perfect and the light is unbelievable. Guys can’t believe what they have in front of them and are smiling like kids.</p><p><img src="/content/images_api/stories_new/GOR/big/158C9416.jpg"/></p><div class="gallery"><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/GOR/small/158C9409.jpg\');"></div></div><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/GOR/small/158C9436.jpg\');"></div></div><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/GOR/small/158C9526.jpg\');"></div></div></div><p>Port Campbell: Went to the grocery to get food and cook in this amazing apartment with an ocean view. And guess what, we get to watch Paris-Roubaix!</p><p><strong>Monday 13th March<br/>Port Campbell - Warrnambool by bike 80km</strong></p><p>Not enough satiated by sunrise the previous morning, will dedicated ourselves to catch the golden light. </p><p>Again, another straight road with nobody and no cars around. We met a kangaroo.  He crossed the road in front of the car. It’s super freezing and the guys shake a lot but they forget the temperature because of the light and the scenery.</p><p>Another stop along the ocean, on the top of the cliff. </p><div class="gallery"><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/GOR/small/158C9623.jpg\');"></div></div><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/GOR/small/158C9732.jpg\');"></div></div><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/GOR/small/158C9749.jpg\');"></div></div></div><p><img src="/content/images_api/stories_new/GOR/big/158C9648.jpg"/></p><p>Then it’s back to the apartment to have a breakfast on the terrace in the morning sun.</p><p>Time for the guys to check the map and discuss about the last day on the GOR. </p><p><img src="/content/images_api/stories_new/GOR/big/158C0226.jpg"/></p><div class="gallery"><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/GOR/small/158C0199.jpg\');"></div></div><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/GOR/small/158C0253.jpg\');"></div></div><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/GOR/small/158C0271.jpg\');"></div></div></div><p>Back on the road for the last part of the trip. On this part the roads are super straight for 10 or even 20km… surrounded by lowland. Cars and trucks are back because we’re close to the big city of the region, Warrnambool. Lots of farmland around with cow and cattle. Some dead fox are suspended on a barrier… the ground seems to melt when you look away from the road.</p><div class="gallery"><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/GOR/small/158C4692.jpg\');"></div></div><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/GOR/small/158C0909.jpg\');"></div></div><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/GOR/small/158C4694.jpg\');"></div></div></div><p><img src="/content/images_api/stories_new/GOR/big/158C0817.jpg"/></p><p>10k before the city the main road become a sort of Highway. Kit and Thomas understand the danger but Nico doesn’t want to get off his bike. Head on the handlebar, he keep going.  The day winds down. We didn’t eat lunch today to be sure to be in time to the city. After food, its time to be back in Melbourne, which is 3 hours by car. Some of them fall asleep while others make jokes.  In one week, we’ll be together again to discover the streets of Melbourne!</p>',
+                        gallery:[
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C0199.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C0199.jpg",
+                                id: 0
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C0226.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C0226.jpg",
+                                id: 1
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C0253.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C0253.jpg",
+                                id: 2
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C0271.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C0271.jpg",
+                                id: 3
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C0496.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C0496.jpg",
+                                id: 4
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C0629.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C0629.jpg",
+                                id: 5
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C0666.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C0666.jpg",
+                                id: 6
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C0817.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C0817.jpg",
+                                id: 7
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C0854.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C0854.jpg",
+                                id: 8
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C0877.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C0877.jpg",
+                                id: 9
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C0908.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C0908.jpg",
+                                id: 10
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C0909.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C0909.jpg",
+                                id: 11
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C1103.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C1103.jpg",
+                                id: 12
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C1137.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C1137.jpg",
+                                id: 13
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C1161.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C1161.jpg",
+                                id: 14
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C4692.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C4692.jpg",
+                                id: 15
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C4694.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C4694.jpg",
+                                id: 16
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C4750.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C4750.jpg",
+                                id: 17
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C4804.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C4804.jpg",
+                                id: 18
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C4971.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C4971.jpg",
+                                id: 19
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C5013.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C5013.jpg",
+                                id: 20
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C5028.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C5028.jpg",
+                                id: 21
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C5060.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C5060.jpg",
+                                id: 22
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C5117.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C5117.jpg",
+                                id: 23
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C5126.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C5126.jpg",
+                                id: 24
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C5164.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C5164.jpg",
+                                id: 25
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C5197.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C5197.jpg",
+                                id: 26
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C5446.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C5446.jpg",
+                                id: 27
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C5488.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C5488.jpg",
+                                id: 28
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C5500.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C5500.jpg",
+                                id: 29
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C5606.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C5606.jpg",
+                                id: 30
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C5622.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C5622.jpg",
+                                id: 31
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C5791.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C5791.jpg",
+                                id: 32
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C5895.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C5895.jpg",
+                                id: 33
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C5900.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C5900.jpg",
+                                id: 34
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C5937.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C5937.jpg",
+                                id: 35
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C6029.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C6029.jpg",
+                                id: 36
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C6078.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C6078.jpg",
+                                id: 37
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C6134.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C6134.jpg",
+                                id: 38
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C6155.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C6155.jpg",
+                                id: 39
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C6271.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C6271.jpg",
+                                id: 40
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C6291.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C6291.jpg",
+                                id: 41
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C6338.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C6338.jpg",
+                                id: 42
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C6440.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C6440.jpg",
+                                id: 43
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C6499.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C6499.jpg",
+                                id: 44
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C6511.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C6511.jpg",
+                                id: 45
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C6515.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C6515.jpg",
+                                id: 46
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C6651.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C6651.jpg",
+                                id: 47
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C6848.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C6848.jpg",
+                                id: 48
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C6914.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C6914.jpg",
+                                id: 49
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C6941.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C6941.jpg",
+                                id: 50
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C6969.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C6969.jpg",
+                                id: 51
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C7333.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C7333.jpg",
+                                id: 52
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C9057.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C9057.jpg",
+                                id: 53
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C9068.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C9068.jpg",
+                                id: 54
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C9106.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C9106.jpg",
+                                id: 55
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C9409 2.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C9409 2.jpg",
+                                id: 56
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C9409.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C9409.jpg",
+                                id: 57
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C9416.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C9416.jpg",
+                                id: 58
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C9436.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C9436.jpg",
+                                id: 59
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C9526.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C9526.jpg",
+                                id: 60
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C9623.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C9623.jpg",
+                                id: 61
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C9648.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C9648.jpg",
+                                id: 62
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C9732.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C9732.jpg",
+                                id: 63
+                            },
+                            {
+                                small: "/content/images_api/stories_new/GOR/small/158C9749.jpg",
+                                big: "/content/images_api/stories_new/GOR/big/158C9749.jpg",
+                                id: 64
+                            }
+                        ]
+                    },
+                    {
                         id: 1,
                         title: 'FROM JAPAN TO THE WORLD',
                         description: 'In 2007, Hideto Suzuki left the high-paced Japanese fashion world to create beautiful and functional apparel...',
@@ -1509,7 +1845,7 @@
                             },
 
                         ]
-                    }
+                    },
                 ];
 
 
