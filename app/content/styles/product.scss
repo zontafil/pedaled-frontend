@@ -35,6 +35,9 @@ $description-width: 350px;
 	i.icon-spin4{
 		display: none;
 	}
+	img.loader{
+		display: none;
+	}
 
 	.breadcrumb{
 		position: fixed;
@@ -432,8 +435,15 @@ $description-width: 350px;
 		display: none;
 	}
 
-	i.icon-spin4{
+	i.icon-spin4,img.loader{
 		display: block;
+	}
+	img.loader{
+		width: 150px !important;
+		position: absolute !important;
+		left: 50% !important;
+		top: 50% !important;
+		transform: translate(-50%,-50%) !important;
 	}
 
 	.active-images i.icon-spin4{

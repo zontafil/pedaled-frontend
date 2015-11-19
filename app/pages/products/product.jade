@@ -3,7 +3,8 @@
 		.active-images.col-md-fraction-2-3
 			.first-image.col-md-12
 				img(ng-if="activeImage.url", ng-src="{{activeImage.url}}")
-				i.icon-spin4.animate-spin
+				img.loader(src="/content/images/spinner_pedaled.gif")
+				//- i.icon-spin4.animate-spin
 
 		//- Carousel mobile version
 		.product-carousel.col-md-12(ng-if="currentModel.gallery.length && commonData.viewPort=='XS'",multi-slider,active-image="activeImage",ratio="1",slides="currentModel.gallery",items="3", items-to-slide="1")

@@ -22,8 +22,10 @@
 		position: relative;
 		opacity: 0;
 		transition: opacity 1s;
+		position: absolute;
 		&.active{
 			opacity: 1;
+			position: static;
 		}
 	}
 

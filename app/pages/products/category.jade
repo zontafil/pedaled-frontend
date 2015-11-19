@@ -8,5 +8,6 @@
 	.products-list.row(ng-class="{'active':category.products.length}") 
 		product-item.col-md-3(ng-click="openProduct(product)",colors="colors",ng-repeat="product in category.products",product="product")
 	.loader-container(adapt-to-window, ng-class="{'active':!category.products.length, 'inactive':category.products.length}")
-		.loader
+		img.loader(src="/content/images/spinner_pedaled.gif")
+		//- .loader
 			i.icon-spin4.animate-spin
