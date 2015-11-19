@@ -25,7 +25,7 @@
 		position: absolute;
 		&.active{
 			opacity: 1;
-			position: static;
+			position: relative;
 		}
 	}
 
