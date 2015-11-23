@@ -20,7 +20,7 @@
 			};
 
 			function controller($scope){
-				$scope.muted = false;
+				$scope.muted = true;
 
 			}
 

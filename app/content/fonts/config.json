@@ -735,15 +735,27 @@
       ]
     },
     {
-      "uid": "559647a6f430b3aeadbecd67194451dd",
-      "css": "menu",
+      "uid": "9bd60140934a1eb9236fd7a8ab1ff6ba",
+      "css": "spin4",
       "code": 59444,
-      "src": "fontawesome"
+      "src": "fontelico"
     },
     {
       "uid": "3ab2abf6f936d3e53ee8c184cedaed82",
       "css": "trash",
       "code": 59445,
+      "src": "elusive"
+    },
+    {
+      "uid": "8489d61496923b1159b01d8a0a7b2df0",
+      "css": "volume-mute",
+      "code": 59447,
+      "src": "elusive"
+    },
+    {
+      "uid": "012ff5762ccb18c16bdfdd6baf187406",
+      "css": "volume-up",
+      "code": 59446,
       "src": "elusive"
     }
   ]
