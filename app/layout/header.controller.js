@@ -220,11 +220,11 @@
                             name: 'Stories',
                             links:[
                                 { name:'See All', href: '/#!/stories'},
-                                { name:'Why we design', href: '/#!/products'},
-                                { name:'Our Caps', href: '/#!/products'}, 
-                                { name:'Our Shoes', href: '/#!/products'},
-                                { name:'Our Jackets', href: '/#!/products'},
-                                { name:'Our Founder', href: '/#!/products'},
+                                { name:'Australia Great Ocean Road', href: '/#!/stories/13'},
+                                { name:'From Japan To The World', href: '/#!/stories/1'},
+                                { name:'Artcrank', href: '/#!/stories/2'},
+                                { name:'Castaway On A Bicycle', href: '/#!/stories/3'},
+                                { name:'CMWC 2015', href: '/#!/stories/4'}
                             ]
                         },
                     ]
