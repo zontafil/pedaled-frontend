@@ -95,7 +95,7 @@
             function getSlides(){
                 var slides = [
                     {
-                        video: '/content/images_api/homeSlides/PEdAL ED Great Ocean Road-HD_1.mp4',
+                        video: '/content/images_api/homeSlides/PEdAL ED Great Ocean Road-HD_Audio.mp4',
                         link: '/#!/stories/13/',
                         caption:{
                             backgrund: "transparent",
