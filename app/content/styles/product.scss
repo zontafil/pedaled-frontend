@@ -346,9 +346,20 @@ $description-width: 350px;
 	.product-additional{
 		padding: 10px;
 		text-align: center;
+		padding-bottom: 11%;
+		padding-top: 0px;
+		height: 0px;
+		position: relative;
 		.product-icons{
 			font-size: 28px;
 			opacity: 0.5;
+		}
+		.row{
+			position: absolute;
+			width: 100%;
+			left: 0%;
+			top: 50%;
+			transform: translate(0,-50%);
 		}
 		.product-materials{
 			font-family: $font-captions;

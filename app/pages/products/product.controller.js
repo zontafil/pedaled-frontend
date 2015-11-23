@@ -34,6 +34,8 @@
 			$scope.addingToCart = false;
 			$scope.commonData = commonData;
 			$scope.cartService = cartService;
+			$scope.sizechartActive = false;
+			$scope.sizechartItems = [];
 			
 			$scope.switchOtherItems = switchOtherItems;
 			$scope.random = random;
@@ -41,6 +43,7 @@
 			$scope.addToCart = addToCart;
 			$scope.changeSize = changeSize;
 			$scope.changeColor = changeColor;
+
 
 			initialize();
 
@@ -103,6 +106,11 @@
 					$scope.relatedItems = $scope.products;
 					switchOtherItems(0);
 				})
+
+				//set sizechart
+				$scope.sizechartItems = [
+					"/content/images/sizechart.jpg"
+				]
 
 			}
 

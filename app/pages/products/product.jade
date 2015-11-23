@@ -48,9 +48,9 @@
 		//- .row.product-materials
 			li 40% Polyamide ultralight
 			li 60% Recycled Cotton
-		//- .row
+		.row
 			//- button product care
-			button size chart
+			button(ng-click="sizechartActive=true") size chart
 	.other-items
 		.other-items-bar
 			.col-xs-6(ng-class="{'active':productOptions.otherItemsMenu==0}",ng-click="switchOtherItems(0)") Complete the look with...
@@ -58,3 +58,4 @@
 		.products-list.row(ng-class="{'active':otherItems.length}") 
 			product-item.col-md-3(ng-hide="($index>3 && commonData.viewPort=='XS') || ($index>3 && commonData.viewPort!='XS')", ng-click="openProduct(product)",ng-repeat="product in otherItems",product="product",colors="colors")
 		.row
+	.sizechart-gallery(genericgallery, items="sizechartItems", active="sizechartActive", active-index="sizechartIndex")
