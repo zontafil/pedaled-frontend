@@ -1,0 +1,7 @@
+video(autoplay,loop,amuted)
+	source(ng-src="{{videosrc}}")
+.video-controls
+	.mute(ng-click="toggleVolume()", ng-show="muted")
+		i.icon-volume-off
+	.unmute(ng-click="toggleVolume()", ng-show="!muted")
+		i.icon-volume-up

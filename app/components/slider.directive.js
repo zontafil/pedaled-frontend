@@ -53,6 +53,8 @@
 						if (newValue!=oldValue) scope.height = newValue.h- heightOffset;
 					}, true);
 
+					buildVideoControls();
+
 					changePage(0);
 				}
 
@@ -125,7 +127,14 @@
 				    window.location.href = link;
 				}
 
+				function buildVideoControls(){
+					// var video = document.getElementById("video");
+					var video = angular.element(element[0].querySelectorAll(".video"));
 
+					// debugger
+
+
+				}
 
 			}
 		}
