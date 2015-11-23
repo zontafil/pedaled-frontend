@@ -58,6 +58,14 @@
 						scope.carouselHeight = (scope.ratio) ? newValue.w/scope.items/scope.ratio : scope.height;
 					}, true);
 
+					scope.$watch("slides",function(newValue,oldValue){
+						if (newValue!=oldValue) {
+							scope.leftSlides = [];
+							scope.rightSlides = [];
+							initSlides();
+						}
+					})
+
 				}
 
 				function initSlides(){

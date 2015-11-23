@@ -72,6 +72,8 @@
 				})
 				.then(fillModelsGalleries) //if there are too few images in a model, fill them from other models
 				.then(function(product){
+
+					//set model on scope
 					product.computeAttributesCombinations();
 					setCurrentModel(product.models[0]);
 					product.indexAttributes();
@@ -106,13 +108,25 @@
 
 			function fillModelsGalleries(product){
 				//fill galleries of products if there are too few images
+				//we have to fill all models... fill model i with images from model j
+				// return product;
+
 				product.models.forEach(function(model,i){
 					if (!model.gallery) model.gallery = [];
 
-					if (model.gallery.length<6) product.models.forEach(function(modelFill,j){
-						if ((model.gallery.length>=6) || (i==j)) return;
-						else if (model.gallery.indexOf(modelFill.gallery[0])==-1) model.gallery.push(modelFill.gallery[0]);
-					})
+					for (var imageIndex=0;imageIndex<=4;imageIndex++){
+						//try to get second,third,fourth images from other models (skip the first, because they're all the same)
+						if (model.gallery.length<6) product.models.forEach(function(modelFill,j){
+							if ((model.gallery.length>=6) || (i==j)) return;
+							else if (!modelFill.gallery[imageIndex]) return;
+							else if (model.gallery.indexOf(modelFill.gallery[imageIndex])==-1) {
+								console.log("madonna")
+								console.log(imageIndex)
+								console.log(modelFill.gallery[imageIndex]);
+								model.gallery.push(modelFill.gallery[imageIndex]);
+							}
+						})
+					}
 				})
 
 				return product;
