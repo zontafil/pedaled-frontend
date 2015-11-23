@@ -89,6 +89,16 @@
 
 					buildBreadcrumb();
 				})
+				.then(function(){
+
+					//hardcoded code for choosing the correct size chart page
+					if ($scope.product.categories.length){
+						var categoriesSecondPage = ["Bib Shorts","Trousers & Shorts"];
+						var categoryName = $scope.product.categories[0].name;
+						if (categoriesSecondPage.indexOf(categoryName)!=-1) $scope.sizechartItems = ["/content/images_api/sizechart/2.jpg"];
+						else $scope.sizechartItems = ["/content/images_api/sizechart/1.jpg"];
+					}
+				})
 				.catch(function(err){
 					console.error(err);
 				})
@@ -109,7 +119,7 @@
 
 				//set sizechart
 				$scope.sizechartItems = [
-					"/content/images/sizechart.jpg"
+					"/content/images_api/sizechart/1.jpg"
 				]
 
 			}
@@ -128,9 +138,6 @@
 							if ((model.gallery.length>=6) || (i==j)) return;
 							else if (!modelFill.gallery[imageIndex]) return;
 							else if (model.gallery.indexOf(modelFill.gallery[imageIndex])==-1) {
-								console.log("madonna")
-								console.log(imageIndex)
-								console.log(modelFill.gallery[imageIndex]);
 								model.gallery.push(modelFill.gallery[imageIndex]);
 							}
 						})
