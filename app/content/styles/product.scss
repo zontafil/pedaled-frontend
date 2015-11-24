@@ -234,6 +234,9 @@ $description-width: 350px;
 						text-transform: uppercase;
 						font-family: $font-headers;
 						position: relative;
+						float: none;
+						margin: auto;
+						display: inline-block;
 
 						width: 41.666666px;
 						height: 41.666666px;
@@ -360,6 +363,7 @@ $description-width: 350px;
 			left: 0%;
 			top: 50%;
 			transform: translate(0,-50%);
+			top: 30px;
 		}
 		.product-materials{
 			font-family: $font-captions;
