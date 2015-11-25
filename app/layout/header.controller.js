@@ -43,6 +43,7 @@
             $scope.register = register;
             $scope.openLink = openLink;
             $scope.login = login;
+            $scope.search = search;
 
             $scope.currencies = [
                 {
@@ -333,5 +334,14 @@
                     },5000);
                 }
             }
+
+            function search(searchText){
+                // redirect to products page with text filter
+                if (searchText){
+                    commonData.productsSearchText = searchText;
+                    window.location.href = "/#!/products/s";
+                }
+            }
+
         }
 })();

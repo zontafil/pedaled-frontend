@@ -11,6 +11,7 @@
 				menuVisible: false,
 				infoMenuVisible: false,
 				activeBlock: "login",
+				searchMenuActive: false,
 				toggleMenu: toggleMenu,
 				toggleInfoMenu: toggleInfoMenu
 			};
@@ -26,6 +27,7 @@
 			    }
 			    else {
 			        service.menuVisible = false;
+			        service.searchMenuActive = false;
 			    }
 			}
 

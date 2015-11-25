@@ -1,4 +1,10 @@
 .filter-bar
+	//- SEARCH TEXT FILTER
+	.filter-block.text-filter(ng-class="{'filtering': searchtext}")
+		input(type="text", ng-model="searchtext", placeholder="Search a product")
+		i.icon-search
+
+	//- COLOR FILTER
 	.filter-block(ng-mouseleave="toggleFilterMenu()", ng-click="toggleFilterMenu('color')", ng-class="{'filtering': filters.color.id}")
 		span.filter-title Color
 		img(src="/content/images/arrow_down_black.png")
@@ -6,6 +12,8 @@
 			.filter-menu-content
 				.color(ng-click="filters.color=color", ng-class="{'active':color.id==filters.color.id}", ng-repeat="color in colors", ng-attr-style="background: {{color.label}}")
 				button.btn.btn.default(ng-click="resetFilter('color')") Clear Filter
+
+	//- SIZE FILTER
 	.filter-block(ng-mouseleave="toggleFilterMenu()", ng-class="{'filtering': filters.size.id}", ng-click="toggleFilterMenu('size')")
 		span.filter-title Size
 		img(src="/content/images/arrow_down_black.png")
@@ -14,23 +22,7 @@
 				.size(ng-click="filters.size=size", ng-class="{'active':size.id==filters.size.id}", ng-repeat="size in sizes", ng-attr-style="background: {{size.label}}")
 					span {{size.label}}
 				button.btn.btn.default(ng-click="resetFilter('size')") Clear Filter
-	//- .filter-block(ng-if="true",ng-click="filterMenuActive=!filterMenuActive")
-		span.filter-title Weather
-		img(src="/content/images/arrow_down_black.png")
-		//- .filter-menu(ng-class="{'active':filterMenuActive}")
-			.filter-menu-content
-				input(type="checkbox") 
-				span.checkbox-text Rain
-				br
-				input(type="checkbox") 
-				span.checkbox-text Sun
-				br
-				input(type="checkbox") 
-				span.checkbox-text Snow
-				br
-				button.btn.btn.default Clear Filter
-	//- .filter-block
-		span.filter-title Collections
-		img(src="/content/images/arrow_down_black.png")
+
+	//- CLEAR FILTER BUTTON
 	.filter-block.filter-button-container
 		button.btn.btn.default(ng-click="resetFilter()") Clear Filters

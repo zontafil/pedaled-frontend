@@ -47,6 +47,13 @@
           templateUrl: 'pages/checkout/complete.html',
           controller: 'Complete',
         })
+        .when('/products/s', { //products, search mode
+          templateUrl: 'pages/products/products.html',
+          controller: 'Products',
+          resolve:{
+            searchMode: function(){return true;}
+          }
+        })
         .when('/products/:id/:colorId', {
           templateUrl: 'pages/products/product.html',
           controller: 'Product',
@@ -58,6 +65,13 @@
         .when('/category/:catName', {
           templateUrl: 'pages/products/category.html',
           controller: 'Category',
+        })
+        .when('/products', {
+          templateUrl: 'pages/products/products.html',
+          controller: 'Products',
+          resolve:{
+            searchMode: function(){return false;}
+          }
         })
         .when('/newarrivals', {
           templateUrl: 'pages/products/landingPage.html',
@@ -86,10 +100,6 @@
           resolve:{
             shopId: function(){return;}
           }
-        })
-        .when('/products', {
-          templateUrl: 'pages/products/products.html',
-          controller: 'Products',
         })
         .when('/stories', {
           templateUrl: 'pages/stories.html',

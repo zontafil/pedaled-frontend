@@ -15,7 +15,8 @@
 				scope:{
 					colors: "=",
 					sizes: "=",
-					filters: "="
+					filters: "=",
+					searchtext: "="
 				},
 				controller: Controller
 			}
@@ -31,6 +32,7 @@
 					else {
 						$scope.filters.color = {};
 						$scope.filters.size = {};
+						$scope.searchtext = null;
 					}
 				}
 

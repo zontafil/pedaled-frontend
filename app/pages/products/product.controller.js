@@ -85,7 +85,7 @@
 				})
 				.then(function(categories){
 					$scope.product.loadCategories();
-					$scope.product = angular.extend(commonData.products[0],$scope.product); //fill missing product info from commonData service. DEPRECATED
+					// $scope.product = angular.extend(commonData.products[0],$scope.product); //fill missing product info from commonData service. DEPRECATED
 
 					buildBreadcrumb();
 				})

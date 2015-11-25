@@ -30,12 +30,18 @@ nav.navbar.navbar-default(role='navigation')
                   //- cart icon
                   a(href="/#!/checkout/cart")
                     i.icon-icon_cart(ng-class="{'active': cartService.items.length}")
-                  i.icon-icon_search(ng-click="login()")
+
+                  i.search-icon.icon-icon_search(ng-click="HeaderService.searchMenuActive=!HeaderService.searchMenuActive")
+                    .search-menu(ng-click="$event.stopPropagation()", ng-class="{'active':HeaderService.searchMenuActive}")
+                      .search-menu-content
+                        form(ng-submit="search(searchText)")
+                          input(set-focus="HeaderService.searchMenuActive", ng-model="searchText", type="text", placeholder="Search for products", autofocus)
+                        i.icon-search
 
               //- CUSTOM MENUS (header collapsed mode)
               .menu-item.menu-dropdown(ng-repeat="menuItem in menu", ng-class="{'active':(menuItem.name==HeaderService.menuActive.name) && (HeaderService.menuVisible)}", ng-attr-style="background-color:{{menuItem.backgroundColor}}; color:{{menuItem.color}};")
                 a.vertical-align.menu-link(ng-if="menuItem.link",ng-href="{{menuItem.link}}") {{menuItem.name}}
-                a.vertical-align(ng-if="!menuItem.link",ang-href="{{menuItem.mainLink}}", ng-mouseover="toggleMenu(menuItem)",  ng-click="openLink(menuItem.mainLink)") {{menuItem.name}}
+                a.vertical-align(ng-if="!menuItem.link", ng-mouseover="toggleMenu(menuItem)", ng-click="openLink(menuItem.mainLink)") {{menuItem.name}}
 
             //- USER/INFO MENU (with login/registration/newsletter)
             .info-menu(ng-class="{'inactive': !HeaderService.infoMenuVisible, 'active': HeaderService.infoMenuVisible, 'extended': HeaderService.activeBlock=='registration'}",ng-mouseleave="HeaderService.infoMenuVisible=false")
@@ -62,7 +68,7 @@ nav.navbar.navbar-default(role='navigation')
                   a.vertical-align(ng-mouseover="toggleMenu(menuItem,true)", ng-if="!menuItem.link" href="" ng-click="openLink(menuItem.mainLink)") {{menuItem.name}}
                  
             //- FILTER BAR
-            div(ng-show="commonData.header.filterBarVisible",filterbar, colors="colors", sizes="sizes", filters="commonData.productsFilters")
+            div(ng-show="commonData.header.filterBarVisible",filterbar, colors="colors", sizes="sizes", filters="commonData.productsFilters", searchtext="commonData.productsSearchText")
             //- BREADCRUMB
             div(ng-show="commonData.header.breadcrumbVisible",breadcrumb="commonData.header.breadcrumb")
 

@@ -13,10 +13,11 @@
 			"$timeout",
 			"$location",
 			"cartService",
-			"$q"
+			"$q",
+			"searchMode"
 		];
 
-		function Products($scope,commonData, productModel,categoryModel,$http,config,$timeout,$location,cartService, $q){
+		function Products($scope,commonData, productModel,categoryModel,$http,config,$timeout,$location,cartService, $q, searchMode){
 
 			$scope.openProduct = openProduct;
 			$scope.filters = commonData.productsFilters = {};
@@ -39,6 +40,10 @@
 						link: "/"
 					}
 				];	
+
+				//clear filters if not in search mode
+				commonData.productsFilters = {};
+				if (!searchMode) commonData.productsSearchText = null;
 
 				categoryModel.bindAll({},$scope,"categories");
 				productModel.findAll({storeId:cartService.activeStoreId})
@@ -64,7 +69,6 @@
 					$location.path("/products/"+product[productModel.idAttribute]);
 				}
 			}
-
 
 		}
 })();
