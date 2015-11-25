@@ -59,17 +59,17 @@
 					}, true);
 
 					scope.$watch("slides",function(newValue,oldValue){
-						if (newValue!=oldValue) {
-							scope.leftSlides = [];
-							scope.rightSlides = [];
-							initSlides();
-						}
+						if (newValue!=oldValue) initSlides();
 					})
 
 				}
 
 				function initSlides(){
 					var index;
+					scope.rightSlides = [];
+					scope.leftSlides = [];
+					scope.carouselPosition = 0;
+					scope.activeIndex = 0;
 					if (!scope.slides.length) return false;
 					for (index=0;index<(scope.items);index++) addSlide(index,false);	
 					for (index=0;index<scope.itemsToSlide;index++) {
