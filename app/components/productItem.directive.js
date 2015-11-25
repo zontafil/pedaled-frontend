@@ -1,3 +1,5 @@
+//product box (whith title, image and color palette)
+
 (function(){
 	angular
 		.module("app")
@@ -27,8 +29,10 @@
 			function Controller($scope){
 
 				$scope.activeImageIndex = 0;
+				$scope.activeColor = null;
 				$scope.changeColor = changeColor;
 				$scope.cartService = cartService;
+				$scope.openProductColor = openProductColor;
 
 				initialize();
 
@@ -41,7 +45,10 @@
 				}
 
 				function changeColor(color){
-					if (color) $scope.activeImageIndex = searchGalleryForColor(color);
+					if (color) {
+						$scope.activeImageIndex = searchGalleryForColor(color);
+						$scope.activeColor = color;
+					}
 				}
 
 				function searchGalleryForColor(color){
@@ -61,6 +68,11 @@
 						})
 					}
 					return colorIndex;
+				}
+
+				function openProductColor(color){
+					if (color) window.location.href = "/#!/products/"+$scope.product.id+"/"+color.id;	
+					else window.location.href = "/#!/products/"+$scope.product.id;
 				}
 			}
 

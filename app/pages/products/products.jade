@@ -2,9 +2,9 @@
 	.spinner
 	.products-list.row(ng-class="{'active':categories.length}")
 		.category(ng-if="(category.products | filter:filters).length", ng-repeat="category in categories")
-			product-item.col-md-3(ng-click="openProduct(product)",ang-show="$index<3", class="before-cat", ng-class="{'before-cat-hidden': $index>=category.position}",ng-repeat="product in category.products | filter:filters",product="product")
+			product-item.col-md-3(class="before-cat", ng-class="{'before-cat-hidden': $index>=category.position}",ng-repeat="product in category.products | filter:filters",product="product")
 			category-item.col-md-3(ng-click="selectCategory(category)",category="category")
-			product-item.col-md-3(ng-click="openProduct(product)",ang-show="$index<3", ng-class="{'after-cat-hidden': $index<category.position}",ng-repeat="product in category.products | filter:filters",product="product")
+			product-item.col-md-3(ng-class="{'after-cat-hidden': $index<category.position}",ng-repeat="product in category.products | filter:filters",product="product")
 	.loader-container(adapt-to-window, ng-class="{'active':!categories.length, 'inactive':categories.length}")
 		img.loader(src="/content/images/spinner_pedaled.gif")
 		//- .loader

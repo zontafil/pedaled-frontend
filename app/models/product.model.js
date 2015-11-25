@@ -87,6 +87,7 @@
 
                     },
                     computeAttributesCombinations: function(){
+                        //compute size/color combination availability
                         var product = this;
 
                         if ((this.models) && (this.models.length)) this.models.forEach(function(model){

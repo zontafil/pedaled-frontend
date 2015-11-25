@@ -47,6 +47,10 @@
           templateUrl: 'pages/checkout/complete.html',
           controller: 'Complete',
         })
+        .when('/products/:id/:colorId', {
+          templateUrl: 'pages/products/product.html',
+          controller: 'Product',
+        })
         .when('/products/:id', {
           templateUrl: 'pages/products/product.html',
           controller: 'Product',

@@ -77,15 +77,15 @@
 				.then(function(product){
 
 					//set model on scope
-					product.computeAttributesCombinations();
-					setCurrentModel(product.models[0]);
-					product.indexAttributes();
 					$scope.product = product;
+					product.computeAttributesCombinations();
+					setCurrentModelByColor($routeParams.colorId); //try to set a color if colorId is set, else set the first model
+					product.indexAttributes();
 					return categoryModel.findAll();
 				})
 				.then(function(categories){
 					$scope.product.loadCategories();
-					$scope.product = angular.extend(commonData.products[0],$scope.product);
+					$scope.product = angular.extend(commonData.products[0],$scope.product); //fill missing product info from commonData service. DEPRECATED
 
 					buildBreadcrumb();
 				})
@@ -103,6 +103,7 @@
 					console.error(err);
 				})
 
+
 				//build complementary items
 				productModel.findAll()
 				.then(function(products){
@@ -117,7 +118,7 @@
 					switchOtherItems(0);
 				})
 
-				//set sizechart
+				//set default sizechart
 				$scope.sizechartItems = [
 					"/content/images_api/sizechart/1.jpg"
 				]
@@ -193,6 +194,7 @@
 			}
 
 			function switchOtherItems(menu){
+				//change otheritems/related products menu
 				var otherItems = [];
 				if (menu==0){
 					otherItems = $scope.complementaryItems;
@@ -266,6 +268,18 @@
 						name: "-",
 						description: "-",
 					}
+				}
+			}
+
+			function setCurrentModelByColor(colorId){
+				if (!colorId) setCurrentModel($scope.product.models[0]);
+				else{
+					var currentModel;
+					$scope.product.models.forEach(function(model){
+						if (currentModel) return;
+						if (model.color.id==colorId) currentModel = model;
+					})
+					setCurrentModel(currentModel);
 				}
 			}
 
