@@ -25,9 +25,11 @@
 			fieldset
 				label Country
 				select(ng-options="country.country_id as country.name for country in countryCodes", ng-model="billing_address.country_id")
-			fieldset
+			fieldset.required
 				label Tax/VAT Number
+				//- h4 {{billing_address.country_id}
 				input(type="text", ng-model="billing_address.vat_id")
+				label.required(ng-show="billing_address.country_id=='IT'") * required
 			fieldset
 				label ZIP/Postal Code
 				input(type="text", ng-model="billing_address.postcode")

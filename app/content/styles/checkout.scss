@@ -573,6 +573,23 @@ body.checkout{
                 }
             }
 
+            fieldset.required{
+                height: 50px;
+                label{
+                    margin-bottom: 0px;
+                }
+                label.required{
+                    font-size: 12px;
+                    font-weight: normal;
+                    text-align: left;
+                    margin-left: 0px;
+                    float: left;
+                    clear: both;
+                    text-align: right;
+                    line-height: 11px;
+                }
+            }
+
             .validation-error{
                 text-align: center;
                 display: block;
