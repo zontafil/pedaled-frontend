@@ -6,3 +6,11 @@
 				a.box(ng-href="{{box.link}}",style="background-image:url('{{box.background}}')",ng-class="{'image-box':!!box.background}")
 					.box-content(ng-bind-html="box.content",ng-class="{'vertical-align':row.hasImages}")
 		.row
+		.newsletter-bottom-bar
+			.newsletter-bottom-bar-content
+				form(ng-submit="newsletterSubscribe(newsletterSubscribe())")
+					span {{newsletter.label}}
+					input(type="text",placeholder="Insert your email address",ng-model="newsletter.email")
+					button.btn(ng-if="!newsletter.loading", type="submit") Subscribe
+					button.btn(ng-if="newsletter.loading", disabled, type="submit") Subscribing
+					span.validation-error {{newsletter.alertMessage}}

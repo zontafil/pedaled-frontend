@@ -3,15 +3,26 @@
         .module('app')
         .controller('Home',Home);
 
-        Home.$inject = ["$scope","commonData"];
+        Home.$inject = ["$scope","commonData", "NewsletterService"];
 
-        function Home($scope,commonData){
+        function Home($scope,commonData, NewsletterService){
 
             commonData.header.breadcrumb = [];
             commonData.header.filterBarVisible = false;
             commonData.header.shrinked = false;
             $scope.viewPort = commonData.viewPort;
             $scope.slides = getSlides();
+            $scope.newsletter = {
+                email: null,
+                alertMessage: null,
+                loading: false,
+                label: null
+            };
+
+            //methods
+            $scope.newsletterSubscribe = newsletterSubscribe;
+
+            initialize();
 
         	$scope.homeContent = [
         		{
@@ -140,6 +151,27 @@
                     if ((commonData.viewPort=="XS") && (slide.video)) return false; //strip video slides in mobile mode
                     else return true;
                 })
+            }
+
+            function initialize(){
+                $scope.newsletter.label = "Keep in touch with PEdAL ED";
+            }
+
+            function newsletterSubscribe(){
+                if ($scope.newsletter.email) {
+                    $scope.newsletter.loading = true;
+                    $scope.newsletter.label = null;
+                    NewsletterService.subscribe($scope.newsletter.email)
+                    .then(function(response){
+                        $scope.newsletter.loading = false;
+                        $scope.newsletter.label = "you have been subscribed to the newsletter";
+                    })
+                    .catch(function(err){
+                        $scope.newsletter.loading = false;
+                        $scope.newsletter.label = err;
+                    })
+                }
+
             }
             
         }
