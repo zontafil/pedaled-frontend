@@ -45,52 +45,7 @@
             $scope.login = login;
             $scope.search = search;
 
-            $scope.currencies = [
-                {
-                    id: 1,
-                    countryCode: "it",
-                    country: "Italy",
-                    currency: "Euro",
-                    icon: "flag-icon-it",
-                },
-                {
-                    id: 2,
-                    countryCode: "en",
-                    country: "UK",
-                    currency: "Pound Sterling",
-                    icon: "flag-icon-gb",
-                },
-                {
-                    id: 3,
-                    countryCode: "us",
-                    country: "USA",
-                    currency: "Dollar",
-                    icon: "flag-icon-us",
-                },
-                {
-                    id: 1,
-                    countryCode: "it",
-                    country: "Italy",
-                    currency: "Euro",
-                    icon: "flag-icon-it",
-                },
-                {
-                    id: 2,
-                    countryCode: "en",
-                    country: "UK",
-                    currency: "Pound Sterling",
-                    icon: "flag-icon-gb",
-                },
-                {
-                    id: 3,
-                    countryCode: "us",
-                    country: "USA",
-                    currency: "Dollar",
-                    icon: "flag-icon-us",
-                },
-            ]
-
-            $scope.infoMenu = [
+            $scope.infoMenu = [ // move to the CMS in the future
                 {
                     type: 'void',
                     class: "col-md-3"
@@ -107,33 +62,16 @@
                     type: "login",
                     class: "col-md-3"
                 },
-                // {
-                //     type: 'description',
-                //     text: '<h3>OUR UNIQUE FEATURES</h3>We do not pursue innovation for innovation\'s sake.<br>We have the ambition that our garments can stand the test of time.',
-                //     class: "col-md-fraction-2-5"
-                // },
-                // {
-                //     type: "social",
-                //     class: "col-md-fraction-5"
-                // }
             ]
-            $scope.menu = [
+            $scope.menu = [ // move to the CMS in the future
                 {
                     backgroundColor: 'rgba(0,0,0,0.95)',
                     color: 'white',
                     name: 'Shop',
                     mainLink: "/#!/products",
                     submenu:[
-                        // {
-                        //     type: 'categoryList',
-                        //     // name: 'new arrivals',
-                        //     name: '',
-                        //     links:[
-                        //     ]
-                        // },
                         {
                             type: 'categoryList',
-                            // name: 'new arrivals',
                             name: '',
                             links:[
                             ]
@@ -161,7 +99,6 @@
                                 { name:'Tops & T-shirts', href: '/#!/category/Tops%20&%20T-Shirts'},
                                 { name:'Trousers & Shorts', href: '/#!/category/Trousers%20&%20Shorts'},
                                 { name:'Accessories & Shoes ', href: '/#!/category/Accessories%20&%20Shoes'},
-                                // { name:'See All', href: '/#!/products'},
                             ]
                         },
                         {
@@ -237,15 +174,8 @@
 
         	function initialize(){
                 commonData.breadcrumb = [];
-                $scope.activeCurrency = $scope.currencies[0];
 
                 cartService.fetchBasket()
-                .then(function(){
-                    // var categories = categoryModel.getAll();
-                    // categories.forEach(function(category){
-                    //     category.loadProducts(); //reload products from category... for some reasons, fetchBasket() overwrites categories in data store
-                    // })
-                })
                 .catch(console.error);
 
                 security.fetchAccount()
