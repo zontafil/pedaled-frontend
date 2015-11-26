@@ -45,6 +45,9 @@
 			fieldset
 				label(for="use-billing") Ship to this address
 				input#use-billing(type="checkbox", ng-model="useBillingForShipping")
+			fieldset(ng-show="register")
+				label(for="newsletter-subscribe") Subscribe to the newsletter
+				input#newsletter-subscribe(type="checkbox", ng-model="newsletterSubscribe")
 			span.validation-error {{validationError}}
 			button.btn.proceed(type="submit") Proceed
 	.default-billing.col-md-6(ng-show="isAuthenticated() && cartService.default_billing_address")

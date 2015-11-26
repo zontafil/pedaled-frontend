@@ -10,10 +10,11 @@
 			"cartService",
 			"$routeParams",
 			"security",
-			"$q"
+			"$q",
+			"NewsletterService"
 		];
 
-		function Billing($scope,commonData,config,cartService,$routeParams, security, $q){
+		function Billing($scope,commonData,config,cartService,$routeParams, security, $q, NewsletterService){
 
 			$scope.cartService = cartService;
 			$scope.countryCodes = commonData.countryCodes;
@@ -22,6 +23,7 @@
 			$scope.defaultBilling = false;
 			$scope.billing_address = null;	
 			$scope.loading = false;
+			$scope.newsletterSubscribe = false;
 
 			//methods
 			$scope.isAuthenticated = security.isAuthenticated;
@@ -82,7 +84,17 @@
 					if ($scope.useBillingForShipping) return cartService.saveShippingMethod();
 					else return true;
 				})
-				// .then(cartService.saveShippingMethod)
+				.then(function(){
+					if ($scope.newsletterSubscribe){
+						if (!cartService.billing_address.email) console.warn("Can't subscribe to the newsletter: missing email");
+						else return NewsletterService.subscribe(cartService.billing_address.email)
+							.catch(function(err){
+								console.warn("can't subscribe to the newsletter: "+err);
+								return true;
+							})
+					}
+					else return true;
+				})
 				.then(function(){
 					if ($scope.useBillingForShipping) window.location.href = "#!/checkout/payment";
 					else window.location.href = "#!/checkout/shipping";
