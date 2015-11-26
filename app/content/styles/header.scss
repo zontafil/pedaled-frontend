@@ -9,6 +9,12 @@
     left: 0px;
     width: 100%;
     z-index: 9999;
+
+    .validation-error{
+        display: block;
+        margin-top: 5px;
+    }
+
     img.down-arrow {
         font-size: 14px;
         width: 14px;

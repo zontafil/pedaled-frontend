@@ -14,10 +14,11 @@
             "colorModel",
             "sizeModel",
             "$timeout",
-            "categoryModel"
+            "categoryModel",
+            "NewsletterService"
         ];
 
-        function Header($scope,commonData,$location,utils,cartService,security, HeaderService,colorModel,sizeModel, $timeout,categoryModel){
+        function Header($scope,commonData,$location,utils,cartService,security, HeaderService,colorModel,sizeModel, $timeout,categoryModel, NewsletterService){
 
             $scope.commonData = commonData;
             $scope.cartService = cartService;
@@ -34,6 +35,11 @@
             $scope.activeStore = {};
             $scope.loggingIn = false;
             $scope.registering = false;
+            $scope.newsletter = {
+                email: null,
+                alertMessage: null,
+                loading: false
+            };
 
             //methods
             $scope.toggleMenu = HeaderService.toggleMenu;
@@ -44,6 +50,7 @@
             $scope.openLink = openLink;
             $scope.login = login;
             $scope.search = search;
+            $scope.newsletterSubscribe = newsletterSubscribe;
 
             $scope.infoMenu = [ // move to the CMS in the future
                 {
@@ -271,6 +278,23 @@
                     commonData.productsSearchText = searchText;
                     window.location.href = "/#!/products/s";
                 }
+            }
+
+            function newsletterSubscribe(){
+                if ($scope.newsletter.email) {
+                    $scope.newsletter.loading = true;
+                    $scope.newsletter.alertMessage = null;
+                    NewsletterService.subscribe($scope.newsletter.email)
+                    .then(function(response){
+                        $scope.newsletter.loading = false;
+                        $scope.newsletter.alertMessage = "you have been subscribed to the newsletter";
+                    })
+                    .catch(function(err){
+                        $scope.newsletter.loading = false;
+                        $scope.newsletter.alertMessage = err;
+                    })
+                }
+
             }
 
         }

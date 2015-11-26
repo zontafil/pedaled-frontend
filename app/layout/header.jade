@@ -139,7 +139,11 @@ script(type="text/ng-template" id="/layout/templates/emailsubscribe.html")
   div.block-container.subscribe-block
     .vertical-align
       span.description Subscribe to the newsletter
-      input(type="text",placeholder="Insert your email address",ng-model="subscribe.email")
+      form(ng-submit="newsletterSubscribe()")
+        input(type="text",placeholder="Insert your email address",ng-model="newsletter.email")
+        button.btn(ng-if="!newsletter.loading", type="submit") Subscribe
+        button.btn(ng-if="newsletter.loading", disabled, type="submit") Subscribing
+        span.validation-error {{newsletter.alertMessage}}
 
 
 script(type="text/ng-template" id="/layout/templates/registration.html")
