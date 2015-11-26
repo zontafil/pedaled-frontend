@@ -11,6 +11,15 @@
                 name: 'product',
                 endpoint: "products",
                 idAttribute: "id",
+                beforeInject: function(resource,instances){
+                    //make materials an array (splitted by '-')
+                    if ((instances) && (instances.length)) instances.forEach(function(product){
+                        if (product.materials) product.materials = product.materials.split("-");
+                    })
+                    else if ((instances) && (instances.materials)) {
+                        instances.materials = instances.materials.split("-");
+                    }
+                },
                 findByName:function(name,store){
                     var storeString = (store) ? "?storeId="+store : "";
                     if (!name) return $q.reject("Missing name parameter");

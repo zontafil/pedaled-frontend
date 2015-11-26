@@ -353,6 +353,12 @@ $description-width: 350px;
 		padding-top: 0px;
 		height: 0px;
 		position: relative;
+		.product-additional-content{
+			position: absolute;
+			left: 50%;
+			top: 50%;
+			transform: translate(-50%,-50%);
+		}
 		.product-icons{
 			font-size: 28px;
 			opacity: 0.5;
@@ -360,10 +366,14 @@ $description-width: 350px;
 		.row{
 			position: absolute;
 			width: 100%;
+			width: auto;
 			left: 0%;
 			top: 50%;
 			transform: translate(0,-50%);
 			top: 30px;
+
+			position: static;
+			transform: none;
 		}
 		.product-materials{
 			font-family: $font-captions;
@@ -373,6 +383,7 @@ $description-width: 350px;
 			color: #555;
 			li{
 				list-style-type: none;
+				font-size: 12px;
 			}
 		}
 		button{
