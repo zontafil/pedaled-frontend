@@ -12,12 +12,14 @@
                 endpoint: "products",
                 idAttribute: "id",
                 beforeInject: function(resource,instances){
-                    //make materials an array (splitted by '-')
+                    //make materials an array (splitted by '-'), split features
                     if ((instances) && (instances.length)) instances.forEach(function(product){
                         if (product.materials) product.materials = product.materials.split("-");
+                        if (product.short_description) product.features = product.short_description.split(", ");
                     })
                     else if ((instances) && (instances.materials)) {
                         instances.materials = instances.materials.split("-");
+                        if (instances.short_description) instances.features = instances.short_description.split(", ");
                     }
                 },
                 findByNameOrId: function(nameId,store){
