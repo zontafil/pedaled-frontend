@@ -17,6 +17,12 @@
 	background-color: rgba($bg-yellow,0.8);
 	z-index: 99999;
 
+	.popover-content.subscribed{
+		.description,.promise{
+			visibility: hidden;
+		}
+	}
+
 	.popover-content{
 		position: absolute;
 		left: 50%;
@@ -38,6 +44,13 @@
 		.promise{
 			width: 270px;
 			margin: auto;
+		}
+		.btn{
+			background-color: transparent;
+			border: 1px solid white;
+			color: white;
+			text-transform: lowercase;
+			width: 200px;
 		}
 		.close-button{
 			width: 30px;
@@ -61,6 +74,7 @@
 			}
 		}
 		form{
+			padding-top: 20px;
 			input{
 				display: block;
 				margin: 10px auto;
