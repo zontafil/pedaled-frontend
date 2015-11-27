@@ -72,8 +72,6 @@
 				cartService.items.forEach(function(item){
 					total += item.price*item.quantity;
 				})
-				$scope.totals.grand_total = {value: total};
-				$scope.totals.subtotal = {value: total};
 			}
 
 			function removeItem(itemId){
@@ -82,6 +80,8 @@
 					cartService.removeItem(itemId)
 					.then(function(){
 						cartService.itemsPopulated = true;
+						$scope.totals.grand_total = {value: service.grandTotal};
+						$scope.totals.subtotal = {value: service.grandTotal};
 					})
 				}
 			}

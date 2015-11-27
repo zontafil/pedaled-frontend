@@ -309,8 +309,10 @@
 					.then(function(data){
 						if ((data.data) && (data.data.models)){
 							service.grandTotal = data.data.models.grandTotal;
+							service.totals.grand_total.value = data.data.models.grandTotal;
 							updateItemsQuantities(data.data.models.items);
 							service.subTotal = data.data.models.subTotal;
+							service.totals.subtotal.value = data.data.models.subTotal;
 						}
 					})
 					.catch(function(err){
