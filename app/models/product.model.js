@@ -20,6 +20,12 @@
                         instances.materials = instances.materials.split("-");
                     }
                 },
+                findByNameOrId: function(nameId,store){
+                    //redirect to findByName or Id depending on nameId type
+                    var findByName = isNaN(nameId); //id is a string, find by name instead of by id
+                    if (findByName) return this.findByName(nameId,store);
+                    else return this.findById(nameId,store);
+                },
                 findByName:function(name,store){
                     var storeString = (store) ? "?storeId="+store : "";
                     if (!name) return $q.reject("Missing name parameter");
@@ -53,6 +59,43 @@
                             })
                         })
                         this.categories = productCategories;
+                    },
+                    loadRelatedProducts: function(){
+                        //populate related, upsells and crosssells products
+                        var product = this;
+                        var fields = ["similar","upsell"]; //fields to populate
+                        // var fields = ["crosssell","similar","upsell"]; //fields to populate
+                        return DS.findAll("product")
+                            .then(function(products){
+                                var productsIndex = utils.indexBy(products,"id");
+
+                                // fields.forEach(function(field){
+                                return $q.all(fields.map(function(field){
+                                    if (product[field]) {
+
+                                        //fill min(4,products.length) random products if there are less than 4 products
+                                        var n = (products.length>4) ? 4 : products.length;
+                                        while (product[field].length<n){
+                                            var index = Math.floor(Math.random()*products.length);
+                                            var id = products[index].id;
+                                            if (product[field].indexOf(id)==-1) product[field].push(id);
+                                        }
+
+                                        //populate products and populate colors/sizes
+                                        return $q.all(product[field].map(function(item){
+                                            var relatedItem = DS.get("product",item);
+                                            return relatedItem.loadAttributes();
+                                        }))
+                                    }
+                                }))
+                            })
+                            .then(function(relatedGroups){
+                                fields.forEach(function(field,i){
+                                    product[field] = relatedGroups[i];
+                                })
+
+                                return product;
+                            })
                     },
                     loadAttributes: function(){
                        var product = this;
@@ -115,7 +158,6 @@
                             model.sizesAvailableIndex = utils.indexBy(model.sizesAvailable,"id");
 
                         })
-                        // debugger
                     },
                     indexAttributes: function(){
                         var product = this;

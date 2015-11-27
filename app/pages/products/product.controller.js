@@ -36,14 +36,12 @@
 			$scope.cartService = cartService;
 			$scope.sizechartActive = false;
 			$scope.sizechartItems = [];
+			$scope.currentRelatedField = "similar"; // active related prducts tab (similar/upsell/crosssell)
 			
-			$scope.switchOtherItems = switchOtherItems;
-			$scope.random = random;
 			$scope.openProduct = openProduct;
 			$scope.addToCart = addToCart;
 			$scope.changeSize = changeSize;
 			$scope.changeColor = changeColor;
-
 
 			initialize();
 
@@ -53,19 +51,12 @@
 				commonData.header.shrinked = true;
 				commonData.header.filterBarVisible = false;
 
-				var id = $routeParams.id;
-				var findByName = isNaN($routeParams.id); //id is a string, find by name instead of by id
-
 				colorModel.findAll();
 				colorModel.bindAll({},$scope,"colors");
 				sizeModel.findAll();
 				sizeModel.bindAll({},$scope,"sizes");
 
-				var action;
-				if (!findByName) action = productModel.findById($routeParams.id,cartService.activeStoreId);
-				else action = productModel.findByName($routeParams.id,cartService.activeStoreId);
-
-				action
+				productModel.findByNameOrId($routeParams.id,cartService.activeStoreId)
 				.then(function(product){
 					if (!product) return $q.reject("Can't fetch product");
 					else{
@@ -81,17 +72,23 @@
 					product.computeAttributesCombinations();
 					setCurrentModelByColor($routeParams.colorId); //try to set a color if colorId is set, else set the first model
 					product.indexAttributes();
-					return categoryModel.findAll();
-				})
-				.then(function(categories){
-					$scope.product.loadCategories();
-					// $scope.product = angular.extend(commonData.products[0],$scope.product); //fill missing product info from commonData service. DEPRECATED
 
-					buildBreadcrumb();
+					return product;
+				})
+				.then(function(product){
+					return product.loadRelatedProducts();
 				})
 				.then(function(){
+					//load parent category info
+					return categoryModel.findAll()
+						.then(function(){
+							return $scope.product.loadCategories();
+						})
+				})
+				.then(function(){
+					buildBreadcrumb();
 
-					//hardcoded code for choosing the correct size chart page
+					//hardcoded code for choosing the correct size chart page, to remove when CMS is ready
 					if ($scope.product.categories.length){
 						var categoriesSecondPage = ["Bib Shorts","Trousers & Shorts"];
 						var categoryName = $scope.product.categories[0].name;
@@ -103,22 +100,7 @@
 					console.error(err);
 				})
 
-
-				//build complementary items
-				productModel.findAll()
-				.then(function(products){
-					return $q.all(products.map(function(product){
-						return product.loadAttributes();
-					}))
-				})
-				.then(function(products){
-					$scope.products = products;
-					$scope.complementaryItems = $scope.products;
-					$scope.relatedItems = $scope.products;
-					switchOtherItems(0);
-				})
-
-				//set default sizechart
+				//set default sizechart, hardcoded... should be removed when the CMS is ready
 				$scope.sizechartItems = [
 					"/content/images_api/sizechart/1.jpg"
 				]
@@ -191,24 +173,6 @@
 					}
 				);
 
-			}
-
-			function switchOtherItems(menu){
-				//change otheritems/related products menu
-				var otherItems = [];
-				if (menu==0){
-					otherItems = $scope.complementaryItems;
-					$scope.productOptions.otherItemsMenu=0;
-				}
-				else if (menu==1){
-					otherItems = $scope.relatedItems;
-					$scope.productOptions.otherItemsMenu=1;
-				}
-				// $scope.otherItems = _.shuffle(otherItems);
-				$scope.otherItems = otherItems;
-			}
-			function random(){
-				return 0.5 - Math.random();
 			}
 
 			function openProduct(product){

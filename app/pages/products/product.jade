@@ -51,11 +51,12 @@
 			.row
 				//- button product care
 				button(ng-click="sizechartActive=true") size chart
+	.row
 	.other-items
-		.other-items-bar
-			.col-xs-6(ng-class="{'active':productOptions.otherItemsMenu==0}",ng-click="switchOtherItems(0)") Complete the look with...
-			.col-xs-6(ng-class="{'active':productOptions.otherItemsMenu==1}",ng-click="switchOtherItems(1)") Or wear with...
-		.products-list.row(ng-class="{'active':otherItems.length}") 
-			product-item.col-md-3(ng-hide="($index>3 && commonData.viewPort=='XS') || ($index>3 && commonData.viewPort!='XS')", ng-repeat="product in otherItems",product="product",colors="colors")
+		.other-items-bar.row
+			.col-xs-6(ng-class="{'active':currentRelatedField=='similar'}", ng-click="currentRelatedField=\'similar\'") Complete the look with...
+			.col-xs-6(ng-class="{'active':currentRelatedField=='upsell'}", ng-click="currentRelatedField=\'upsell\'") Complete the look with...
+		.products-list.row.active(ang-class="{'active':product[currentRelatedField].length}", ng-show="product.similar.length") 
+			product-item.col-md-3(ng-repeat="product in product[currentRelatedField]",product="product",colors="colors")
 		.row
 	.sizechart-gallery(genericgallery, items="sizechartItems", active="sizechartActive", active-index="sizechartIndex")
