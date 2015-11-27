@@ -13,6 +13,7 @@
     .validation-error{
         display: block;
         margin-top: 5px;
+        text-align: center;
     }
 
     img.down-arrow {
@@ -171,6 +172,12 @@
             transition: height $animation-time;
             color: white;
             width: 100%;
+            .logout-button{
+                margin-top: 21px;
+            }
+            .login-name{
+                margin-top: 19px;
+            }
             > * {
                 position: relative;
                 height: 100%;

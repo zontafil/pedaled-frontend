@@ -173,10 +173,10 @@ script(type="text/ng-template" id="/layout/templates/login.html")
   div.block-container.subscribe-block.toggle-menu(ng-submit="security.logout()", ng-show="security.isAuthenticated()")
     .vertical-align
       span.pointer.description Logged As
-      span.pointer.description.strong {{security.user.email}}
+      span.pointer.description.strong.login-name {{security.user.email}}
       //- form.registration-form(ng-class="{'active': HeaderService.activeBlock=='login'}", class="toggle-content")
       form.registration-form
-        button.btn(type="submit") Logout
+        button.logout-button.btn(type="submit") Logout
 
 script(type="text/ng-template" id="/layout/templates/title.html")
   div.block-container.title-block
