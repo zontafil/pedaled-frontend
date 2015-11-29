@@ -29,6 +29,32 @@
 		}
 	}
 
+	.no-results{
+		position: relative;
+		.no-results-content{
+			position: absolute;
+			top: 50%;
+			transform: translate(0,-50%);
+			width: 100%;
+			span{
+				text-align: center;
+				font-size: 18px;
+				width: 100%;
+				display: block;
+			}
+			button{
+				display: block;
+				margin: auto;
+				margin-top: 14px;
+				padding: 8px 16px;
+				background-color: $main-red;
+				border-radius: 0px;
+				color: white;
+				text-transform: uppercase;
+			}
+		}
+	}
+
 	.loader-container{
 		opacity: 0;
 		transition: opacity 1s;

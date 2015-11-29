@@ -19,9 +19,13 @@
 
 		function Products($scope,commonData, productModel,categoryModel,$http,config,$timeout,$location,cartService, $q, searchMode){
 
-			$scope.openProduct = openProduct;
 			$scope.filters = commonData.productsFilters = {};
 			$scope.commonData = commonData;
+			$scope.categories = [];
+			$scope.products = [];
+
+			$scope.openProduct = openProduct;
+			$scope.resetFilters = resetFilters;
 
 			initialize();
 
@@ -46,6 +50,8 @@
 				if (!searchMode) commonData.productsSearchText = null;
 
 				categoryModel.bindAll({},$scope,"categories");
+				productModel.bindAll({},$scope,"products");
+
 				productModel.findAll({storeId:cartService.activeStoreId})
 				.then(function(products){
 					return $q.all(products.map(function(product){
@@ -68,6 +74,11 @@
 				if (product){
 					$location.path("/products/"+product[productModel.idAttribute]);
 				}
+			}
+
+			function resetFilters(){
+				commonData.productsFilters = {};
+				commonData.productsSearchText = null;
 			}
 
 		}
