@@ -37,6 +37,7 @@
 			$scope.sizechartActive = false;
 			$scope.sizechartItems = [];
 			$scope.currentRelatedField = "similar"; // active related prducts tab (similar/upsell/crosssell)
+			$scope.loading = false;
 			
 			$scope.openProduct = openProduct;
 			$scope.addToCart = addToCart;
@@ -46,6 +47,8 @@
 			initialize();
 
 			function initialize(){
+				$scope.loading = true;
+
 				$anchorScroll();
 
 				commonData.header.shrinked = true;
@@ -72,6 +75,7 @@
 					product.computeAttributesCombinations();
 					setCurrentModelByColor($routeParams.colorId); //try to set a color if colorId is set, else set the first model
 					product.indexAttributes();
+					$scope.loading = false;
 
 					return product;
 				})
@@ -97,6 +101,7 @@
 					}
 				})
 				.catch(function(err){
+					$scope.loading = false;
 					console.error(err);
 				})
 
@@ -242,8 +247,11 @@
 					$scope.product.models.forEach(function(model){
 						if (currentModel) return;
 						if (model.color.id==colorId) currentModel = model;
+						console.log(model.color.id+" --- "+colorId)
 					})
-					setCurrentModel(currentModel);
+
+					if (!currentModel) console.warn("Can't find a suitable color");
+					else setCurrentModel(currentModel);
 				}
 			}
 

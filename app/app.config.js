@@ -28,10 +28,10 @@
         colors: {
           '0': { code: 0, string: 'Black' },
           '1': { code: 1, string: 'White' },
-          '2': { code: 2, string: 'LightGrey' },
+          '2': { code: 2, string: 'Grey' },
           '3': { code: 3, string: 'MilitaryGreen' },
           '4': { code: 4, string: 'Beige' },
-          '5': { code: 5, string: 'Slate' },
+          '5': { code: 5, string: 'Navy' },
           '6': { code: 6, string: 'Red' },
           '7': { code: 7, string: 'Blue' },
           '9': { code: 9, string: 'Indigo' },

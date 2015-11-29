@@ -1,10 +1,9 @@
-#product-page(ng-class="{'active':currentModel.id, 'inactive':!currentModel.id}")
+#product-page(ng-class="{'active':!loading, 'inactive':loading}")
 	.product-content.row
 		.active-images.col-md-fraction-2-3
 			.first-image.col-md-12
-				img(ng-if="activeImage.url", ng-src="{{activeImage.url}}")
+				img(ng-if="!loading", ng-src="{{activeImage.url}}")
 				img.loader(src="/content/images/spinner_pedaled.gif")
-				//- i.icon-spin4.animate-spin
 
 		//- Carousel mobile version
 		.product-carousel.col-md-12(ng-if="currentModel.gallery.length && commonData.viewPort=='XS'",multi-slider,active-image="activeImage",ratio="1",slides="currentModel.gallery",items="3", items-to-slide="1")

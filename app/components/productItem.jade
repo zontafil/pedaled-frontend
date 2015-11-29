@@ -3,7 +3,7 @@
   .product-text
     h4.product-name {{product.name}} 
     span.product-subname(ng-bind-html="product.short_description")
-    .color-palette(ng-show="!product.defaultColor")
+    .color-palette(ng-show="!forceGalleryColor")
       .color(ng-click="openProductColor(color)", ng-show="product.color.length", ng-mouseover="changeColor(color)", ng-repeat='color in product.color', ng-attr-style='background: {{color.label}};')  
       .color(ng-click="openProductColor(product.color)", ng-show="product.color.label", ng-attr-style='background: {{product.color.label}};')  
     .price

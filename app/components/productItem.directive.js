@@ -12,12 +12,13 @@
 
 		function productItem(config,cartService){
 
-			Controller.$inject = ["$scope"];
+			Controller.$inject = ["$scope","colorModel", "$q"];
 
 			var directive = {
 				restrict: "EA",
 				scope:{
-					product: "="
+					product: "=",
+					forceGalleryColor: "=" //display only a color (must be in SKU format -- i.e. EE144JSKI00 -- we have to convert it to the corresponding magento color id)
 				},
 				link: link,
 				templateUrl: "components/productItem.html",
@@ -26,7 +27,7 @@
 			}
 			return directive;
 
-			function Controller($scope){
+			function Controller($scope, colorModel, $q){
 
 				$scope.activeImageIndex = 0;
 				$scope.activeColor = null;
@@ -38,9 +39,19 @@
 
 				function initialize(){
 					$scope.$watch("product",function(newValue,oldValue){
-						var color = newValue.defaultColor;
-						if ((!color) && (newValue.color) && (newValue.color.length)) color = newValue.color[0];
-						if (color) changeColor(color);	
+						var color;
+
+						//if forceGalleryColor is set, convert it to a magento color id
+						if ($scope.forceGalleryColor) convertColorSkuToMagento($scope.forceGalleryColor)
+							.then(function(color){
+								changeColor(color);
+							})
+
+						else if ((newValue.color) && (newValue.color.length)) {
+							//take the first color available
+							color = newValue.color[0];
+							changeColor(color);	
+						}
 					})
 				}
 
@@ -70,8 +81,28 @@
 					return colorIndex;
 				}
 
+				function convertColorSkuToMagento(color){
+					//color is a SKU color. Search colors from magento and get the magento ID
+					var colorName;
+					var colorObj = config.colors[parseInt(color)];
+					if (!colorObj) return $q.resolve();
+					else colorName = colorObj.string;
+
+					return colorModel.findAll()
+					.then(function(colors){
+						var ret;
+						colors.forEach(function(magentoColor){
+							if (ret) return;
+							if (magentoColor.admin_label==colorName) ret = magentoColor;
+						})
+
+						return ret;
+					})
+				}
+
 				function openProductColor(color){
-					if (color) window.location.href = "/#!/products/"+$scope.product.id+"/"+color.id;	
+					var colorId = (typeof color=="object") ? color.id : color;
+					if (color) window.location.href = "/#!/products/"+$scope.product.id+"/"+colorId;	
 					else window.location.href = "/#!/products/"+$scope.product.id;
 				}
 			}

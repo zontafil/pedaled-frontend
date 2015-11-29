@@ -50,7 +50,7 @@
 							if (skip) return;
 							if (sku.substring(0,9)==product.sku){
 								skip = true;
-								if (sku.length>9) product.defaultColor = sku.substring(9);
+								if (sku.length>9) product.forceGalleryColor = sku.substring(9);
 								product.longSku = sku;
 								promises.push(product.loadAttributes());
 							}
