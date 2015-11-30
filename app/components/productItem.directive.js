@@ -65,10 +65,10 @@
 				function searchGalleryForColor(color){
 					//color: color object || color string/number
 					if (typeof color == "string") color = parseInt(color);
-					var colorIndex = 0;
+					var colorIndex = null;
 					if (color){
 						$scope.product.gallery.forEach(function(galleryItem,i){
-							if (colorIndex) return;
+							if (typeof colorIndex=="number") return;
 							var filename = galleryItem.replace(/^.*\/|\.[^.]*$/g, '');
 							var galleryColorId = parseInt(filename.slice(9,11));
 							var galleryColor = config.colors[galleryColorId];

@@ -3,9 +3,9 @@
         .module('app')
         .factory('productModel',productModel);
 
-        productModel.$inject = ['DS',"$q","$http","colorModel","sizeModel","utils"];
+        productModel.$inject = ['DS',"$q","$http","colorModel","sizeModel","utils", "config"];
 
-        function productModel(DS,$q,$http, colorModel,sizeModel,utils){
+        function productModel(DS,$q,$http, colorModel,sizeModel,utils, config){
 
             return DS.defineResource({
                 name: 'product',
@@ -138,8 +138,31 @@
                             }
                             else if (typeof product.size == "number") product.size = sizesIndex[product.size];
 
-                            return product;
+                            return orderColors(product);
                         })
+
+                        function orderColors(product){
+                            var colors = [];
+                            var colorsIndex = [];
+
+                            product.gallery.forEach(function(image){
+                                var filename = image.replace(/^.*\/|\.[^.]*$/g, '');
+                                var galleryColorId = parseInt(filename.slice(9,11));
+                                var galleryColorName = config.colors[galleryColorId];
+                                if (galleryColorName) galleryColorName = galleryColorName.string;
+                                else return;
+
+                                product.color.forEach(function(color){
+                                    if ((color.admin_label==galleryColorName) && (colorsIndex.indexOf(color.id)==-1)){
+                                        colors.push(color);
+                                        colorsIndex.push(color.id);
+                                    }
+                                })
+                            })
+
+                            product.color = colors;
+                            return product;
+                        }
 
                     },
                     computeAttributesCombinations: function(){
