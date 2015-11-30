@@ -16,10 +16,12 @@
                     if ((instances) && (instances.length)) instances.forEach(function(product){
                         if (product.materials) product.materials = product.materials.split("-");
                         if (product.short_description) product.features = product.short_description.split(", ");
+                        if (product.sizeChart) product.sizeCharts = [product.sizeChart];
                     })
                     else if ((instances) && (instances.materials)) {
                         instances.materials = instances.materials.split("-");
                         if (instances.short_description) instances.features = instances.short_description.split(", ");
+                        if (instances.sizeChart) instances.sizeCharts = [instances.sizeChart];
                     }
                 },
                 findByNameOrId: function(nameId,store){

@@ -47,7 +47,7 @@
 				i(ng-repeat="type in commonData.types" class="type {{type.icon}}")
 			.row.product-materials
 				li(ng-repeat="material in product.materials") {{material}}
-			.row
+			.row(ng-show="product.sizeChart")
 				//- button product care
 				button(ng-click="sizechartActive=true") size chart
 	.row
@@ -58,4 +58,4 @@
 		.products-list.row.active(ang-class="{'active':product[currentRelatedField].length}", ng-show="product.similar.length") 
 			product-item.col-md-3(ng-repeat="product in product[currentRelatedField]",product="product",colors="colors")
 		.row
-	.sizechart-gallery(genericgallery, items="sizechartItems", active="sizechartActive", active-index="sizechartIndex")
+	.sizechart-gallery(genericgallery, items="product.sizeCharts", active="sizechartActive", active-index="sizechartIndex")

@@ -91,24 +91,11 @@
 				})
 				.then(function(){
 					buildBreadcrumb();
-
-					//hardcoded code for choosing the correct size chart page, to remove when CMS is ready
-					if ($scope.product.categories.length){
-						var categoriesSecondPage = ["Bib Shorts","Trousers & Shorts"];
-						var categoryName = $scope.product.categories[0].name;
-						if (categoriesSecondPage.indexOf(categoryName)!=-1) $scope.sizechartItems = ["/content/images_api/sizechart/2.jpg"];
-						else $scope.sizechartItems = ["/content/images_api/sizechart/1.jpg"];
-					}
 				})
 				.catch(function(err){
 					$scope.loading = false;
 					console.error(err);
 				})
-
-				//set default sizechart, hardcoded... should be removed when the CMS is ready
-				$scope.sizechartItems = [
-					"/content/images_api/sizechart/1.jpg"
-				]
 
 			}
 
