@@ -50,7 +50,6 @@
 				if (!searchMode) commonData.productsSearchText = null;
 
 				categoryModel.bindAll({},$scope,"categories");
-				productModel.bindAll({},$scope,"products");
 
 				productModel.findAll({storeId:cartService.activeStoreId})
 				.then(function(products){
@@ -66,6 +65,7 @@
 					categories.forEach(function(category){
 						category.loadProducts($scope.products);
 					})
+
 				})
 
 			}
