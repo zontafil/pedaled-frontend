@@ -3,22 +3,28 @@
 		.module('app')
 		.controller('Body',Body);
 
-		Body.$inject = ['$scope','$location',"config", "alertService"];
+		Body.$inject = ['$scope','$location',"config", "alertService", "security"];
 
-		function Body($scope,$location,config, alertService){
+		function Body($scope,$location,config, alertService, security){
 			$scope.getBodyClass = getBodyClass;
-			$scope.popoverClosed = false;
-			$scope.popoverTimes = config.popover.popoverTimes;
+			$scope.popoverClosed = true;
 			$scope.alertService = alertService;
 
 			initialize();
 
 			function initialize(){
-				//inc site load counter
-				var siteLoadCounter = parseInt(localStorage.getItem("siteLoadCounter"));
-				siteLoadCounter = (siteLoadCounter) ? siteLoadCounter+1: 1;
-				localStorage.setItem("siteLoadCounter",siteLoadCounter);
-				$scope.siteLoadCounter = siteLoadCounter;	
+				//check login status
+				security.fetchAccount()
+				.then(function(user){
+					if (!user){
+						var siteLoadCounter = parseInt(localStorage.getItem("siteLoadCounter"));
+						siteLoadCounter = (siteLoadCounter) ? siteLoadCounter+1: 1;
+						localStorage.setItem("siteLoadCounter",siteLoadCounter);
+
+						if (siteLoadCounter<=config.popover.popoverTimes) $scope.popoverClosed = false;
+					}
+				})
+
 			}
 
 			function getBodyClass(){
