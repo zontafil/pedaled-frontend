@@ -3,9 +3,12 @@
 		.module('app')
 		.controller('Story',Story);
 
-		Story.$inject = ['$scope','commonData','$routeParams','utils',"$anchorScroll","$sce"];
+		Story.$inject = ['$scope','commonData','$routeParams','utils',"$anchorScroll","$sce", "config"];
 
-		function Story($scope,commonData,$routeParams,utils,$anchorScroll, $sce){
+		function Story($scope,commonData,$routeParams,utils,$anchorScroll, $sce, config){
+
+			$scope.openShareLink = openShareLink;
+
 			initialize();
 
 			function initialize(){
@@ -19,6 +22,10 @@
 				var story = storiesObj[id];
 
 				story.text = "<gallery items='story.gallery'>"+story.text+"</gallery>";
+				story.shareUrl = window.encodeURIComponent(config.baseUrl+"#!/stories/"+story.id);
+				story.shareImage = window.encodeURIComponent(config.baseUrl+story.image);
+				story.shareDescription = window.encodeURIComponent(story.description);
+				story.shareTitle = window.encodeURIComponent(story.title);
 
 				$scope.story = story;
 				$scope.story.textSafe = $sce.trustAsHtml($scope.story.text);
@@ -38,6 +45,12 @@
 						link:""
 					}
 				]
+			}
+
+			function openShareLink(link){
+				if (link) {
+					window.open(link, 'titolo', 'width=500, height=400, resizable, status, scrollbars=1, location');
+				}
 			}
 		}
 })();

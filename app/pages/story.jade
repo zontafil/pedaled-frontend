@@ -10,13 +10,18 @@
 				span Share
 				.social-icons.row
 					div.col-xs-fraction-5
-						i.icon-icon_facebook_full
+						a(ng-if="story.shareUrl", ng-click="openShareLink('https://www.facebook.com/sharer/sharer.php?u='+story.shareUrl)")
+							i.icon-icon_facebook_full
 					div.col-xs-fraction-5
-						i.icon-icon_twitter_full
+						a(ng-if="story.shareUrl", ng-click="openShareLink('https://twitter.com/home?status='+story.shareUrl)")
+							i.icon-icon_twitter_full
 					div.col-xs-fraction-5
-						i.icon-icon_tumbler_full
+						a(ng-if="story.shareUrl", ng-click="openShareLink('http://www.tumblr.com/share/link?url='+story.shareUrl)")
+							i.icon-icon_tumbler_full
 					div.col-xs-fraction-5
-						i.icon-icon_pinterest_full
+						a(ng-if="story.shareUrl", ng-click="openShareLink('https://pinterest.com/pin/create/button/?url='+story.shareUrl+'&media='+story.shareImage+'&description='+story.shareTitle)")
+							i.icon-icon_pinterest_full
 					div.col-xs-fraction-5
-						i.icon-icon_googleplus_full
+						a(ng-if="story.shareUrl", ng-click="openShareLink('https://plus.google.com/share?url='+story.shareUrl)")
+							i.icon-icon_googleplus_full
 				.separator
