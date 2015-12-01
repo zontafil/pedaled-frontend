@@ -37,7 +37,7 @@
           '9': { code: 9, string: 'Indigo' },
           '11': { code: 11, string: 'Green' },
           '13': { code: 13, string: 'Bordeaux' },
-          '14': { code: 14, string: 'Khaki' },
+          '14': { code: 14, string: 'Brown' },
           '16': { code: 16, string: 'LightGreyMelange' },
           '27': { code: 27, string: 'Petrol' },
           '47': { code: 47, string: 'Blue' },
