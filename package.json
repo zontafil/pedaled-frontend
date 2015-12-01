@@ -4,7 +4,9 @@
   "dependencies": {
     "compression": "^1.5.1",
     "grunt-contrib-jade": "^0.14.1",
-    "grunt-sails-linker": "^0.9.5"
+    "grunt-sails-linker": "^0.9.5",
+    "jade": "^1.11.0",
+    "lodash": "^3.10.1"
   },
   "devDependencies": {
     "grunt": "^0.4.1",
