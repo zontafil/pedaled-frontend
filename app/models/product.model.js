@@ -152,7 +152,7 @@
                                 if (galleryColorName) galleryColorName = galleryColorName.string;
                                 else return;
 
-                                product.color.forEach(function(color){
+                                if (product.color.forEach) product.color.forEach(function(color){
                                     if ((color.admin_label==galleryColorName) && (colorsIndex.indexOf(color.id)==-1)){
                                         colors.push(color);
                                         colorsIndex.push(color.id);
