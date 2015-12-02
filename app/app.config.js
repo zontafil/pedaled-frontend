@@ -24,7 +24,8 @@
           popoverTimes: 2
         },
         screenSize:{
-          xs: 767
+          xs: 767,
+          md: 1025
         },
         colors: {
           '0': { code: 0, string: 'Black' },
