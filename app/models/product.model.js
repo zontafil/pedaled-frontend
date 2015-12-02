@@ -138,12 +138,18 @@
                             }
                             else if (typeof product.size == "number") product.size = sizesIndex[product.size];
 
-                            return orderColors(product);
+                            product = orderColors(product);
+
+                            return product;
                         })
 
                         function orderColors(product){
+                            //sort colors based on square (configurable) images order
                             var colors = [];
                             var colorsIndex = [];
+
+                            //if !product.color.forEach -> product.color is a single color object, already filled
+                            if (!product.color.forEach) return product;
 
                             product.gallery.forEach(function(image){
                                 var filename = image.replace(/^.*\/|\.[^.]*$/g, '');
@@ -152,7 +158,7 @@
                                 if (galleryColorName) galleryColorName = galleryColorName.string;
                                 else return;
 
-                                if (product.color.forEach) product.color.forEach(function(color){
+                                product.color.forEach(function(color){
                                     if ((color.admin_label==galleryColorName) && (colorsIndex.indexOf(color.id)==-1)){
                                         colors.push(color);
                                         colorsIndex.push(color.id);
@@ -160,7 +166,12 @@
                                 })
                             })
 
-                            product.color = colors;
+                            //fill orphan colors (those which don't have square images)
+                            product.color = colors.concat(product.color.filter(function(color){
+                                if (colorsIndex.indexOf(color.id)==-1) return true;
+                                else return false;
+                            }))
+
                             return product;
                         }
 

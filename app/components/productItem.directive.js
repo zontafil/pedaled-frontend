@@ -78,7 +78,7 @@
 
 						})
 					}
-					return colorIndex;
+					return colorIndex || 0;
 				}
 
 				function convertColorSkuToMagento(color){
