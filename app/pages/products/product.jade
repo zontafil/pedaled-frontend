@@ -56,6 +56,6 @@
 			.col-xs-6(ng-class="{'active':currentRelatedField=='similar'}", ng-click="currentRelatedField=\'similar\'") COMPLETE THE LOOK WITH...
 			.col-xs-6(ng-class="{'active':currentRelatedField=='upsell'}", ng-click="currentRelatedField=\'upsell\'") WEAR WITH...
 		.products-list.row.active(ang-class="{'active':product[currentRelatedField].length}", ng-show="product.similar.length") 
-			product-item.col-md-3(ng-repeat="product in product[currentRelatedField]",product="product",colors="colors")
+			product-item.col-xs-6.col-md-3(ng-repeat="product in product[currentRelatedField]",product="product",colors="colors")
 		.row
 	.sizechart-gallery(genericgallery, items="product.sizeCharts", active="sizechartActive", active-index="sizechartIndex")

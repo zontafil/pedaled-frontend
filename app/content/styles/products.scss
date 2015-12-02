@@ -263,6 +263,11 @@ div.category{
 	padding-top: 43px;
 }
 
+@media (max-width: 1024px){
+	#products-page{
+		padding-top: 48px;
+	}
+}
 
 // MOBILE VERSION
 @media (max-width: 767px){
@@ -273,11 +278,19 @@ div.category{
 			margin-top: 10px;
 			.product-item{
 				margin-bottom: 20px;
+				margin-bottom: 30px;
 			}
 			.product-text{
-				height: auto;
+				position: relative;
+				height: 170px;
+				.product-text-content{
+					position: absolute;
+					bottom: 0px;
+				}
+				// height: auto;
 				.product-subname{
 					height: auto;
+					font-size: 11px;
 				}
 			}
 		}
