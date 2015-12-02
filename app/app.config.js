@@ -25,7 +25,7 @@
         },
         screenSize:{
           xs: 767,
-          md: 1025
+          md: 1024
         },
         colors: {
           '0': { code: 0, string: 'Black' },
