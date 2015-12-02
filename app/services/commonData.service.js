@@ -278,7 +278,7 @@
             function getStories(){
                 var items = [
                     {
-                        id: 13,
+                        id: 16,
                         title: 'Australia Great Ocean Road',
                         description: 'The week before was crazy with the CMWC and we were all happy but still so tired. Kit hosted Thomas, Nico...',
                         image: '/content/images_api/stories_new/GOR/small/158C0817.jpg',
