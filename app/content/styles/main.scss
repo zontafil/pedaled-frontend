@@ -367,6 +367,13 @@ form{
 	}
 }
 
+@media (min-width: 768px){
+	.col-sm-fraction-1-5{
+		width: 20%;
+		float: left;
+	}
+}
+
 // SCROLLBARS
 /// Mixin to customize scrollbars
 /// Beware, this does not work in all browsers

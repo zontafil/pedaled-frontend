@@ -7,7 +7,7 @@
 
         function Footer($scope){
 
-        	$scope.footerColumnClasses = "col-md-2 col-xs-12";
+        	$scope.footerColumnClasses = "col-md-2 col-xs-12 col-sm-fraction-1-5";
         	$scope.footerColumns = getFooterColumns();
         	$scope.selectChange = selectChange;
 
