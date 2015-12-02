@@ -41,10 +41,13 @@
 				scope.changePage = changePage;
 				scope.changePageAnimated = changePageAnimated;
 				scope.scrollDown = scrollDown;
+				scope.isMobile = false;
 
 				initialize();
 
 				function initialize(){
+					scope.isMobile = isMobile.any;
+
 					scope.items = 1;
 					var heightOffset = (commonData.viewPort=="XS") ? 80 : 30;
 					scope.height = $window.innerHeight- heightOffset;

@@ -148,7 +148,7 @@
                 ];
 
                 return slides.filter(function(slide){
-                    if ((commonData.viewPort=="XS") && (slide.video)) return false; //strip video slides in mobile mode
+                    if ((slide.video) && (isMobile.any)) return false;
                     else return true;
                 })
             }
