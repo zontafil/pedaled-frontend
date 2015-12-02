@@ -16,7 +16,8 @@
                 email: null,
                 alertMessage: null,
                 loading: false,
-                label: null
+                label: null,
+                mobileLabel: null
             };
 
             //methods
@@ -163,14 +164,17 @@
                 if ($scope.newsletter.email) {
                     $scope.newsletter.loading = true;
                     $scope.newsletter.label = null;
+                    $scope.newsletter.mobileLabel = null;
                     NewsletterService.subscribe($scope.newsletter.email)
                     .then(function(response){
                         $scope.newsletter.loading = false;
-                        $scope.newsletter.label = "you have been subscribed to the newsletter";
+                        $scope.newsletter.label = "You have been subscribed to the newsletter";
+                        $scope.newsletter.mobileLabel = "You have been subscribed to the newsletter";
                     })
                     .catch(function(err){
                         $scope.newsletter.loading = false;
                         $scope.newsletter.label = err;
+                        $scope.newsletter.mobileLabel = err;
                     })
                 }
 
