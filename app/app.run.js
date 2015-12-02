@@ -7,7 +7,7 @@
 
 		function Run(config,commonData){
 			if (config.screenSize.xs>=window.screen.width) commonData.viewPort = "XS";
-			else if (config.screenSize.md>=window.screen.width) commonData.viewPort = "XMD";
+			else if (config.screenSize.md>=window.screen.width) commonData.viewPort = "MD";
 			else commonData.viewPort = "LG";
 		}
 })();

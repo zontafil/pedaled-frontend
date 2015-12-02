@@ -266,3 +266,13 @@
 		}
 	}
 }
+
+@media (min-width: 767px) and (max-width: 1025px){
+	#home-page{
+		#home-carousel{
+			.caption{
+				width: 100% !important;
+			}
+		}
+	}
+}

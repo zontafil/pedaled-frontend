@@ -30,6 +30,7 @@
                     hasImages: true,
                     height:{
                         MD: "350px",
+                        LG: "350px",
                         XS: "350px"
                     },
                     items:[
@@ -66,6 +67,7 @@
                     position: 2,
                     height:{
                         MD: "350px",
+                        LG: "350px",
                         XS: "200px"
                     },
 					hasImages: true,
