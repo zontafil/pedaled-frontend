@@ -374,6 +374,17 @@ form{
 	}
 }
 
+@media (min-width: $lg-breakpoint-min){
+	.mobile{
+		display: none;
+	}
+}
+@media (max-width: $lg-breakpoint-max){
+	.desktop{
+		display: none;
+	}
+}
+
 // SCROLLBARS
 /// Mixin to customize scrollbars
 /// Beware, this does not work in all browsers

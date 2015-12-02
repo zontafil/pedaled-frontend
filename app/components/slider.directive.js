@@ -49,7 +49,7 @@
 					scope.isMobile = isMobile.any;
 
 					scope.items = 1;
-					var heightOffset = (commonData.viewPort=="XS") ? 80 : 30;
+					var heightOffset = (commonData.viewPort=="XS") ? 90 : 30;
 					scope.height = $window.innerHeight- heightOffset;
 
 					scope.$watch(scope.getWindowDimension, function (newValue, oldValue) {

@@ -276,3 +276,36 @@
 		}
 	}
 }
+
+@media (max-width: $lg-breakpoint-max){
+	#home-page .newsletter-bottom-bar{
+		position: fixed;
+		bottom: 0px;
+		left: 0px;
+		width: 100%;
+		z-index: 9999;
+		padding: 0px;
+		height: 40px;
+		.newsletter-bottom-bar-content{
+			input{
+				height: 40px;
+				position: static;
+				transform: none;
+				left: 0px;
+				display: inline-block;
+				width: calc(100% - 40px);
+			}
+			button{
+				position: static;
+				display: inline-block;
+				transform: none;
+				width: 40px;
+				margin: 0px;
+				padding: 0px;
+				margin-left: -3px;
+				margin-right: -1px;
+				height: 40px;
+			}
+		}
+	}
+}
