@@ -151,6 +151,7 @@ $description-width: 350px;
 			// .product-actions-container{
 				.product-actions{
 					flex-grow: 1;
+					flex-grow: 0;
 					// position: absolute;
 					// bottom: 0px;
 					width: 100%;
@@ -455,9 +456,15 @@ $description-width: 350px;
 			.product-description{
 				height: 50px;
 				margin-top: 50px;
+				.description-title{
+					display: none;
+				}
 			}
 			.product-actions{
 				flex-grow: 0;
+				.product-features{
+					border: none;
+				}
 			}
 		}
 	}
