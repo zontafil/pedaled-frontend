@@ -374,6 +374,12 @@ form{
 	}
 }
 
+@media (min-width: 992px){
+	.col-md-2 {
+	  width: 16.66666667%;
+	}
+}
+
 @media (min-width: $lg-breakpoint-min){
 	.mobile{
 		display: none;
