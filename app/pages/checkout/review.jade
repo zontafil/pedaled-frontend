@@ -89,6 +89,12 @@
 			.billingForm-container.col-md-6
 				.billingForm
 					h3 Payment Information
+
+					.payments-icons
+						a.paypal-button(ng-click="paypalOrder()")
+							img(src="/content/images/paypal_button.png")
+						.or-separator or
+						img.credit-card(src="/content/images/credit_cards_button.png")
 					form.cc-info(ng-submit="proceed()")
 						.credit-card
 							fieldset.name

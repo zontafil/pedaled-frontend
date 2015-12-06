@@ -43,6 +43,10 @@
           templateUrl: 'pages/checkout/review.html',
           controller: 'Review',
         })
+        .when('/checkout/paypal', { //return callback from paypal
+          templateUrl: 'pages/checkout/paypalCallback.html',
+          controller: 'PaypalCallback',
+        })
         .when('/checkout/complete', {
           templateUrl: 'pages/checkout/complete.html',
           controller: 'Complete',

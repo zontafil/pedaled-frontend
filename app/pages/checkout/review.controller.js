@@ -13,12 +13,14 @@
 		function Review($scope,cartService,commonData, $q){
 
 			$scope.cartService = cartService;
-			$scope.sendOrder = sendOrder;
 			$scope.creditCardTypes = cartService.creditCardTypes;
 			$scope.sendError = "";
 			$scope.billing_address = null;
 			$scope.shipping_address = null;
 			$scope.loading = false;
+
+			$scope.sendOrder = sendOrder;
+			$scope.paypalOrder = paypalOrder;
 
 			initialize();
 
@@ -65,5 +67,10 @@
 				else return true;
 			}
 
+			function paypalOrder(){
+				cartService.payment = {method:"paypal_express"};
+				cartService.savePaymentMethod()
+				.then(cartService.paypalRedirect);
+			}
 		}
 })();

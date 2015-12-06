@@ -45,7 +45,9 @@
 				savePaymentMethod: savePaymentMethod,
 				sendOrder: sendOrder,
 				fetchStores: fetchStores,
-				populateCart: populateCart
+				populateCart: populateCart,
+				paypalRedirect: paypalRedirect,
+				authorizePaypalPayment: authorizePaypalPayment
 			};
 
 			initialize();
@@ -94,6 +96,12 @@
 			}
 
 			function saveBillingAddress(register){
+
+				if (typeof service.billing_address == "object"){
+					//save return and cancel url callbacks. For paypal
+					service.billing_address.returnUrl = "porcodio";
+					console.warn("madonna!")
+				}
 
 				//register: boolean
 				if (register) return $http.post(config.API.basePath+"/account/register",{customer: service.billing_address},{withCredentials:true}).then(cb);
@@ -393,6 +401,25 @@
 				//fetch active store from previous session and fetch stores from backend
 				service.activeStoreId = localStorage.getItem('store');
 				service.fetchStores();
+			}
+
+			function paypalRedirect(){
+				$http.get(config.API.basePath+"paypal/start", {withCredentials:true})
+				.then(function(data){
+					if ((!data) || (!data.data) || (typeof data.data!="string")) return $q.reject("Can't redirect to paypal");
+					else window.location.href = data.data;
+				})
+			}
+
+			function authorizePaypalPayment(token,payerId){
+				return $http.get(config.API.basePath+"paypal/authorize?token="+token+"&PayerID="+payerId, {withCredentials:true})
+				.then(function(data){
+					if ((data.data) && (data.data.success)) return;
+					else{
+						if (data.data) return $q.reject(data.data.message);
+						else return $q.reject();
+					}
+				})
 			}
 
 		}
