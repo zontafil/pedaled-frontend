@@ -148,8 +148,7 @@
                             var colors = [];
                             var colorsIndex = [];
 
-                            //if !product.color.forEach -> product.color is a single color object, already filled
-                            if (!product.color.forEach) return product;
+                            if ((!product.color) || (!product.color.forEach)) return product;
 
                             product.gallery.forEach(function(image){
                                 var filename = image.replace(/^.*\/|\.[^.]*$/g, '');
