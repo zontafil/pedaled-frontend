@@ -240,13 +240,25 @@
 			}
 
 			function setCurrentModelByColor(colorId){
+				//colorId can be an Id or a color Name
 				if (!colorId) setCurrentModel($scope.product.models[0]);
 				else{
 					var currentModel;
-					$scope.product.models.forEach(function(model){
+
+					//colorId is a name
+					if ((parseInt(colorId)!=0) && (!parseInt(colorId))){
+						$scope.product.models.forEach(function(model){
+							console.log(model.color.admin_label+" --- "+colorId)
+							if (currentModel) return;
+							if (model.color.admin_label==colorId) currentModel = model;
+						})
+					}
+
+					//colorId is an id
+					else $scope.product.models.forEach(function(model){
+						console.log(model.color.id+" --- "+colorId)
 						if (currentModel) return;
 						if (model.color.id==colorId) currentModel = model;
-						console.log(model.color.id+" --- "+colorId)
 					})
 
 					if (!currentModel) console.warn("Can't find a suitable color");
