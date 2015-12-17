@@ -157,7 +157,8 @@
             }
 
             function initialize(){
-                $scope.newsletter.label = "Keep in touch with PEdAL ED";
+                $scope.newsletter.label = "";
+                // $scope.newsletter.label = "Keep in touch with PEdAL ED";
             }
 
             function newsletterSubscribe(){

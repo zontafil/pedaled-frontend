@@ -117,11 +117,14 @@
     	background-color: #EEECE5;
     	margin-top: 50px;
     	font-family: $font-captions;
+    	margin-bottom: 15px;
+    	background-color: transparent;
+    	height: 40px;
     	form{
     		padding: 0px;
     	}
     	.newsletter-bottom-bar-content{
-    		$input-width: 250px;
+    		$input-width: 330px;
     		// position: absolute;
     		// left: 50%;
     		// height: 100%;
@@ -133,16 +136,16 @@
     		}
     		input{
     			width: $input-width;
-    			height: 50px;
+    			height: 40px;
     			border: none;
     			position: absolute;
-    			left: 50%;
+    			left: calc(50% - 60px);
     			transform: translate(-50%,0);
     			text-align: center;
     		}
     		span{
     			position: absolute;
-    			right: calc(50% + #{$input-width/2});
+    			right: calc(50% + #{$input-width/2 + 60px});
     			margin-right: 15px;
     			line-height: 51px;
     			color: #333;
@@ -150,7 +153,7 @@
     		}
     		button{
     			position: absolute;
-    			left: calc(50% + #{$input-width/2});
+    			left: calc(50% + #{$input-width/2 - 52px});
     			height: 100%;
     			padding-left: 20px;
     			padding-right: 20px;
@@ -160,6 +163,8 @@
     			text-transform: uppercase;
     			font-family: $font-headers;
     			background-color: $main-red;
+    			color: white;
+    			background-color: black;
     		}
     	}	
     }
@@ -286,6 +291,7 @@
 		z-index: 9999;
 		padding: 0px;
 		height: 40px;
+		margin-bottom: 0px;
 		.newsletter-bottom-bar-content{
 			input{
 				height: 40px;
@@ -294,6 +300,7 @@
 				left: 0px;
 				display: inline-block;
 				width: calc(100% - 40px);
+				font-size: 12px;
 			}
 			button{
 				position: static;
