@@ -88,10 +88,10 @@
                             name: 'New arrivals',
                             href: "/#!/newarrivals",
                             links:[
-                                { name:'Kaido jersey long sleeve', href: '/#!/products/kaido jersey long'},
-                                { name:'Kaze access vest', href: '/#!/products/kaze access vest'},
-                                { name:'Daikann winter bibshort', href: '/#!/products/daikann winter bibshort'},
-                                { name:'Ultralight baselayer', href: '/#!/products/ultralight baselayer'},
+                                { name:'Kaido jersey long sleeve', href: '/#!/products/name/kaido jersey long'},
+                                { name:'Kaze access vest', href: '/#!/products/name/kaze access vest'},
+                                { name:'Daikann winter bibshort', href: '/#!/products/name/daikann winter bibshort'},
+                                { name:'Ultralight baselayer', href: '/#!/products/name/ultralight baselayer'},
                                 { name:'See All', href: '/#!/newarrivals'},
                             ]
                         },

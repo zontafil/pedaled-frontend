@@ -41,6 +41,17 @@
                             }
                         })
                 },
+                findByUrlKey:function(urlkey,store){
+                    var storeString = (store) ? "?storeId="+store : "";
+                    if (!urlkey) return $q.reject("Missing urlkey parameter");
+                    else return $http.get(DS.defaults.basePath+this.endpoint+"/urlkey/"+urlkey+storeString)
+                        .then(function(data){
+                            if ((data) && (data.data) && (data.data.id)) {
+                                DS.inject("product",data.data);
+                                return DS.get("product",data.data.id);
+                            }
+                        })
+                },
                 findById:function(id,store){
                     var storeString = (store) ? "?storeId="+store : "";
                     if (!id) return $q.reject("Missing id parameter");
@@ -215,3 +226,5 @@
             });
         }
 })();
+
+

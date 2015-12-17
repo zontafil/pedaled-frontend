@@ -58,14 +58,34 @@
             searchMode: function(){return true;}
           }
         })
-        .when('/products/:id/:colorId', {
+
+        //PRODUCT DETAIL (BY ID/NAME/URLKEY)
+        .when('/products/id/:id/:colorId', {
           templateUrl: 'pages/products/product.html',
           controller: 'Product',
         })
-        .when('/products/:id', {
+        .when('/products/id/:id', {
           templateUrl: 'pages/products/product.html',
           controller: 'Product',
         })
+        .when('/products/name/:name/:colorId', {
+          templateUrl: 'pages/products/product.html',
+          controller: 'Product',
+        })
+        .when('/products/name/:name', {
+          templateUrl: 'pages/products/product.html',
+          controller: 'Product',
+        })
+        .when('/products/:urlkey/:colorId', {
+          templateUrl: 'pages/products/product.html',
+          controller: 'Product',
+        })
+        .when('/products/:urlkey', {
+          templateUrl: 'pages/products/product.html',
+          controller: 'Product',
+        })
+
+
         .when('/category/:catName', {
           templateUrl: 'pages/products/category.html',
           controller: 'Category',

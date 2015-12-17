@@ -1,4 +1,7 @@
 (function(){
+
+	"use strict";
+
 	angular
 		.module('app')
 		.controller('Product',Product);
@@ -59,7 +62,16 @@
 				sizeModel.findAll();
 				sizeModel.bindAll({},$scope,"sizes");
 
-				productModel.findByNameOrId($routeParams.id,cartService.activeStoreId)
+				var action;
+				if ($routeParams.id) action = productModel.findById($routeParams.id,cartService.activeStoreId);
+				else if ($routeParams.name) action = productModel.findByName($routeParams.name,cartService.activeStoreId);
+				else if ($routeParams.urlkey) action = productModel.findByUrlKey($routeParams.urlkey,cartService.activeStoreId);
+				else{
+					console.err("Invalid product id/name/urlkey");
+					return;
+				}
+
+				action
 				.then(function(product){
 					if (!product) return $q.reject("Can't fetch product");
 					else{

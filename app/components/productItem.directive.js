@@ -102,8 +102,8 @@
 
 				function openProductColor(color){
 					var colorId = (typeof color=="object") ? color.id : color;
-					if (color) window.location.href = "/#!/products/"+$scope.product.id+"/"+colorId;	
-					else window.location.href = "/#!/products/"+$scope.product.id;
+					if (color) window.location.href = "/#!/products/id/"+$scope.product.id+"/"+colorId;	
+					else window.location.href = "/#!/products/id/"+$scope.product.id;
 				}
 			}
 
