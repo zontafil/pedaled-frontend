@@ -113,11 +113,11 @@
                             name: 'Limited & special edition',
                             href: "/#!/limited",
                             links:[
-                                { name:'Transcontinental', href: '/#!/products/transcontinetal cap 2015'},
-                                { name:'RHC Crit', href: '/#!/products'},
-                                { name:'Retro Wool Polo', href: '/#!/products'},
-                                { name:'CMWC belt', href: '/#!/products'},
-                                { name:'See All', href: '/#!/limited', class: "bold"},
+                                { name:'Transcontinental', href: '/#!/products/name/transcontinetal cap 2015'},
+                                { name:'Retro Wool Polo', href: '/#!/products/name/retro wool polo'},
+                                // { name:'Retro Wool Polo', href: '/#!/products'},
+                                // { name:'CMWC belt', href: '/#!/products'},
+                                // { name:'See All', href: '/#!/limited', class: "bold"},
                             ]
                         },
                         {
