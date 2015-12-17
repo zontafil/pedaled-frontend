@@ -117,7 +117,7 @@
                                 { name:'Retro Wool Polo', href: '/#!/products/name/retro wool polo'},
                                 // { name:'Retro Wool Polo', href: '/#!/products'},
                                 // { name:'CMWC belt', href: '/#!/products'},
-                                // { name:'See All', href: '/#!/limited', class: "bold"},
+                                { name:'See All', href: '/#!/limited', class: "bold"},
                             ]
                         },
                         {
