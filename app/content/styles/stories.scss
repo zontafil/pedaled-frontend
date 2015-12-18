@@ -47,6 +47,9 @@
 			&:last-child{
 				padding-left: 0px;
 			}
+			&.story.alone{
+				margin-left: 33.33%;
+			}
 			.title{
 				font-family: $font-headers;
 				margin-top: 15px;
