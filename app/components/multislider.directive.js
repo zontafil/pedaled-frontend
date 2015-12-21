@@ -11,12 +11,12 @@
 
 			return {
 				scope:{
-					slides: '=',
+					slides: '=', //slides data
 					activeImage: '=',
-					items: '@',
+					items: '@', //number of slides to show
 					ratio: "@",
 					height: "@",
-					itemsToSlide: "@"
+					itemsToSlide: "@" //number of items to slide when right and left button are clicked
 				},
 				link: link,
 				restrict: 'EA',
@@ -59,22 +59,29 @@
 					}, true);
 
 					scope.$watch("slides",function(newValue,oldValue){
+						console.log("slides: "+scope.slides.length)
 						if (newValue!=oldValue) initSlides();
 					})
 
 				}
 
-				function initSlides(){
+				function initSlides(){	
 					var index;
 					scope.rightSlides = [];
 					scope.leftSlides = [];
 					scope.carouselPosition = 0;
 					scope.activeIndex = 0;
 					if (!scope.slides.length) return false;
+
+					//Add images to gallery
 					for (index=0;index<(scope.items);index++) addSlide(index,false);	
-					for (index=0;index<scope.itemsToSlide;index++) {
+
+					//Add left and right buffer to gallery
+					for (index=scope.items;index<(scope.itemsToSlide+scope.items);index++) {
 						addSlide(index,false);	
-						addSlide(index,true);	
+					}
+					for (index=1;index<=scope.itemsToSlide;index++) {
+						addSlide(-index,true);	
 					}
 				}
 
