@@ -101,9 +101,14 @@
 				}
 
 				function openProductColor(color){
-					var colorId = (typeof color=="object") ? color.id : color;
-					if (color) window.location.href = "/#!/products/id/"+$scope.product.id+"/"+colorId;	
-					else window.location.href = "/#!/products/id/"+$scope.product.id;
+					var color = (typeof color=="object") ? color.admin_label : color; //color = color name OR color id
+
+					var url;
+					if ($scope.product.urlKey) url = "/#!/products/"+$scope.product.urlKey;
+					else url = "/#!/products/id/"+$scope.product.id;
+					if (color)  url += "/"+color;	
+
+					window.location.href = url;
 				}
 			}
 
