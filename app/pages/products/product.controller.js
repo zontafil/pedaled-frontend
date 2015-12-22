@@ -250,7 +250,7 @@
 						$scope.product.models.forEach(function(model){
 							console.log(model.color.admin_label+" --- "+colorId)
 							if (currentModel) return;
-							if (model.color.admin_label==colorId) currentModel = model;
+							if (model.color.admin_label.toLowerCase()==colorId.toLowerCase()) currentModel = model;
 						})
 					}
 

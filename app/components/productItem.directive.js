@@ -101,7 +101,7 @@
 				}
 
 				function openProductColor(color){
-					var color = (typeof color=="object") ? color.admin_label : color; //color = color name OR color id
+					var color = (typeof color=="object") ? color.admin_label.toLowerCase() : color; //color = color name OR color id
 
 					var url;
 					if ($scope.product.urlKey) url = "/#!/products/"+$scope.product.urlKey;
