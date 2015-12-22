@@ -278,153 +278,6 @@
             function getStories(){
                 var items = [
                     {
-                        id: 17,
-                        title: 'The Transcontinental Race 2015 is over',
-                        description: 'Our friends Niccolò and Jacopo are back to their normal life, they closed the race in 15 days, 13 hours and ...',
-                        image: '/content/images_api/stories_new/TCR2015/big/TCR3-250715-075.jpg',
-                        // authors: "Words by Kristof Allegaert<br>Photos by Matthias Wjst",
-                        text: '<p><img src="/content/images_api/stories_new/TCR2015/small/TCR-DAY-ARRIVE-060.jpg"/></p><p>Our friends Niccolò and Jacopo are back to their normal life, they closed the race in 15 days, 13 hours and 14 minutes. We share with you a brief interview we made. We are just waiting for the next edition, see you there!</p><strong>One word to describe the TCR experience?</strong><p>N: Fear</p><p>J: Delirium (not in Vegas)</p><strong>How many kilometers did you ride in total?</strong><p>N: I would say from about 3.900 to 4.100 kilometers, actually in Albania the Garmin decided to party hard…</p><p>J: No Garmin No Rules, at a certain moment i turned it off, i trust much more Niccolò</p><strong>Which day was the most beautiful?</strong><p>N: For me the Albanian stage, from Kotor to Burrel, climbing up the Lovcen and escaping from zombie dogs</p><p>J: Defenitely the Assietta one, we had a group ride with many friends and then we climbed down to Torino chilling with some beers at the bar</p><strong>And what about the most strenuous one?</strong><p>N: Every day when i assumed it was an easy one</p><p>J: Well, the day after Torino, i had too many beers the night before</p><strong>Did you have technical and mechanical troubles during the race?</strong><p>N-J : Not having them during the TCR is like reading a book without turning pages</p><strong>And what about psychological and physical ones?</strong><p>N: One day, you realize you have tendons and knees and you discover the magical power of anti-inflammatory drug</p><p>J: The physical ones disappear, you have already the psychological ones if you decided to race the TCR</p><strong>Did you sometimes get lost?</strong><p>N: Yes sir! In Bosnia we took a wrong turn, that resulted in a 6 hour ride with 50 Km of gravel road and 3.000 meters of climbing</p><p>J: Bosnians have problems with cartography, it’s not our fault!</p><strong>Did you ever doubt you would ever reach Istanbul?</strong><p>N: Every single moment, even just before the finish line, i was scared to be crashed from a Taxi</p><p>J: Yes, till the end i was in doubt. The last 5 km i rode on my back rim, but i promised to myself to finish it even walking and carrying my bike</p><strong>What was your daily food?</strong><p>N: Totally random trash food, just looking for calories</p><p>J: Red Bull, Mars, Bread. Repeat 8 times a day for 15 days</p><strong>Did you train in some special way before the race?</strong><p>N: Absolutely not, i was sure that Assietta was in Tuscany , i am sure you can imagine the rest.</p><p>J: There is not training for this kind of race, i mean i have a life and for me there are more important things to do than training for the TCR. Kind of like Cavendish-style when he is overweight..</p><strong>What kind of weather conditions did you ride through?</strong><p>N – J: We had rainy days crossing every single country border and of course we rode headwind for 2.700 km…</p><strong>Did you meet other companions along the way?</strong><p>N: Yes, Jacopo</p><p>J: Yes, Niccolò</p><strong>What are you missing more after your return to normal life?</strong><p>N: When i sleep in my bed i miss the sky and the stars, but when i was sleeping under the sky, i was missing my bed</p><p>J: An E-Bike</p><strong>Describe your feelings once entering Istanbul.</strong><p>N: Hell yeah! Turkish coffee!</p><p>J: “ If you have tears, prepare to shed them now” that’s a Shakespeare verse taken from the Julius Cesar</p><strong>Who would you thank?</strong><p>J: My body, thanks body for keeping strong! And of course Niccolò, my buddy.</p><p>N: Those who know, they know, i want to hug them all!</p><p><img src="/content/images_api/stories_new/TCR2015/small/TCR-DAY-ARRIVE-058.jpg"/></p>',
-                        // topImage: '/content/images_api/stories_new/TCR2015/TCR3-DAY5-290715-027_header.jpg',
-                        gallery:[]
-                    },
-                    {
-                        id: 16,
-                        title: 'Transcontinental Race 2015',
-                        description: 'The Tour de France has changed over the last 102 editions from a treacherous, long-distance race that relied...',
-                        image: '/content/images_api/stories_new/TCR2015/small/TCR3-DAY5-290715-020.jpg',
-                        // authors: "Words by Kristof Allegaert<br>Photos by Matthias Wjst",
-                        text: '<p><img src="/content/images_api/stories_new/TCR2015/big/TCR3-DAY5-290715-020.jpg"/></p><p>The Tour de France has changed over the last 102 editions from a treacherous, long-distance race that relied solely on the adventurous and resourceful spirits of its entrants, to the great corporate caravan it is today. It\'s still a great spectacle, but the original glory of the event no longer holds every rider in awe.</p><p>It is that authenticity that the Transcontinental hopes to provide to the modern age — an unsupported, single stage competition, in which the boundaries of the riders\' courage and preparation are truly tested. The 2015 event started on July 24th and finished with countless stories of bravery and endurance.</p><div class="gallery"><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/TCR2015/small/TCR-DAY4-034.jpg\');"></div></div><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/TCR2015/small/TCR-DAY4-032.jpg\');"></div></div><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/TCR2015/small/TCR-DAY4-149.jpg\');"></div></div></div><p>PEdALED were the main sponsors of the event for the second time, with riders Niccolò and Jacopo, who like the other racers, brought along only the minimum essentials for the 4,000km ride. Among these were included the Kaido Jersey, Kaze Access Vest, Raku Bib Short, Gufo Jacket, Kaido Arm Warmers and, of course, the standard issue Transcontinental Cap.</p><p><img src="/content/images_api/stories_new/TCR2015/big/TCR3-250715-075.jpg"/></p><div class="gallery"><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/TCR2015/small/TCR3-270715-141.jpg\');"></div></div><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/TCR2015/small/TCR-DAY1-122.jpg\');"></div></div><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/TCR2015/small/TCR-DAY4-020.jpg\');"></div></div></div><p>This was the third Transcontinental Race, in which 175 racers set off from the Muur van Geraardsbergen in Belgium, finishing in the Bosphorus strait in Istanbul. There were four checkpoints: Mont Ventoux in Provence, the Strada dell’Assietta on the French-Italian border, Vukovar in Croatia, and finally Montenegro’s Mount Lovcen.</p><div class="gallery"><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/TCR2015/small/TCR-DAY4-005.jpg\');"></div></div><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/TCR2015/small/TCR-DAY5-015.jpg\');"></div></div><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/TCR2015/small/TCR-DAY8-019.jpg\');"></div></div></div><p>Completing the race within the competitive time frame meant riding up to 250 kilometres a day and sleeping only when absolutely necessary, in any location possible. Sometimes by the side of the road, other times in underground car parks.</p><div class="gallery"><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/TCR2015/small/TCR-DAY9-007.jpg\');"></div></div><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/TCR2015/small/TCR3-250715-088.jpg\');"></div></div><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/TCR2015/small/TCR-DAY9-070.jpg\');"></div></div></div><p>Its a long road with wind and rain and many days between, but PEdALED gear is made for real living. The Kaido Jersey, for example, is made from breathable Merino wool, which doesn\'t smell, even after being worn for many days and only washed by the rain.</p><p><img src="/content/images_api/stories_new/TCR2015/big/TCR3-270715-162.jpg"/></p><div class="gallery"><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/TCR2015/small/TCR-DAY9-074.jpg\');"></div></div><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/TCR2015/small/TCR-DAY9-072.jpg\');"></div></div><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/TCR2015/small/TCR-DAY9-076.jpg\');"></div></div></div><p>Even after such hardship, Niccolò and Jacopo still managed to stay relatively comfortable, and as anyone who has completed such feats will testify, the less you have to think about your kit, the easier it is to manage the pain and keep your mind focused on reaching your goal.</p><p>Niccolò and Jacopo finished in 15 days, 13 hours and 14 minutes.</p><p>Read Niccolò and Jacopo\'s post-race interview <a href="/#!/stories/17">here</a>.</p><div class="gallery"><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/TCR2015/small/TCR-DAY-ARRIVE-059.jpg\');"></div></div><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/TCR2015/small/TCR-DAY-ARRIVE-060.jpg\');"></div></div><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/TCR2015/small/TCR-DAY-ARRIVE-065.jpg\');"></div></div></div><p><img src="/content/images_api/stories_new/TCR2015/big/TCR-DAY-ARRIVE-058.jpg"/></p><p>Special thanks to Giovanni Maria Pizzato for the exceptional photography</p><p>Special thanks to Adam Leddin, founder of Cycle EXIF, for writing this story</p>',
-                        topImage: '/content/images_api/stories_new/TCR2015/TCR3-DAY5-290715-027_header.jpg',
-                        gallery:[
-                            {
-                                small:"/content/images_api/stories_new/TCR2015/small/TCR3-250715-075.jpg",
-                                big:"/content/images_api/stories_new/TCR2015/big/TCR3-250715-075.jpg",
-                                id: 1
-                            },
-                            {
-                                small:"/content/images_api/stories_new/TCR2015/small/TCR3-250715-088 (1).jpg",
-                                big:"/content/images_api/stories_new/TCR2015/big/TCR3-250715-088 (1).jpg",
-                                id: 2
-                            },
-                            {
-                                small:"/content/images_api/stories_new/TCR2015/small/TCR3-270715-141.jpg",
-                                big:"/content/images_api/stories_new/TCR2015/big/TCR3-270715-141.jpg",
-                                id: 3
-                            },
-                            {
-                                small:"/content/images_api/stories_new/TCR2015/small/TCR3-270715-162.jpg",
-                                big:"/content/images_api/stories_new/TCR2015/big/TCR3-270715-162.jpg",
-                                id: 4
-                            },
-                            {
-                                small:"/content/images_api/stories_new/TCR2015/small/TCR3-DAY5-290715-020.jpg",
-                                big:"/content/images_api/stories_new/TCR2015/big/TCR3-DAY5-290715-020.jpg",
-                                id: 5
-                            },
-                            {
-                                small:"/content/images_api/stories_new/TCR2015/small/TCR-DAY1-122.jpg",
-                                big:"/content/images_api/stories_new/TCR2015/big/TCR-DAY1-122.jpg",
-                                id: 6
-                            },
-                            {
-                                small:"/content/images_api/stories_new/TCR2015/small/TCR-DAY4-005.jpg",
-                                big:"/content/images_api/stories_new/TCR2015/big/TCR-DAY4-005.jpg",
-                                id: 7
-                            },
-                            {
-                                small:"/content/images_api/stories_new/TCR2015/small/TCR-DAY4-020.jpg",
-                                big:"/content/images_api/stories_new/TCR2015/big/TCR-DAY4-020.jpg",
-                                id: 8
-                            },
-                            {
-                                small:"/content/images_api/stories_new/TCR2015/small/TCR-DAY4-032.jpg",
-                                big:"/content/images_api/stories_new/TCR2015/big/TCR-DAY4-032.jpg",
-                                id: 9
-                            },
-                            {
-                                small:"/content/images_api/stories_new/TCR2015/small/TCR-DAY4-034.jpg",
-                                big:"/content/images_api/stories_new/TCR2015/big/TCR-DAY4-034.jpg",
-                                id: 10
-                            },
-                            {
-                                small:"/content/images_api/stories_new/TCR2015/small/TCR-DAY4-149.jpg",
-                                big:"/content/images_api/stories_new/TCR2015/big/TCR-DAY4-149.jpg",
-                                id: 11
-                            },
-                            {
-                                small:"/content/images_api/stories_new/TCR2015/small/TCR-DAY5-015.jpg",
-                                big:"/content/images_api/stories_new/TCR2015/big/TCR-DAY5-015.jpg",
-                                id: 12
-                            },
-                            {
-                                small:"/content/images_api/stories_new/TCR2015/small/TCR-DAY5-029.jpg",
-                                big:"/content/images_api/stories_new/TCR2015/big/TCR-DAY5-029.jpg",
-                                id: 13
-                            },
-                            {
-                                small:"/content/images_api/stories_new/TCR2015/small/TCR-DAY5-036.jpg",
-                                big:"/content/images_api/stories_new/TCR2015/big/TCR-DAY5-036.jpg",
-                                id: 14
-                            },
-                            {
-                                small:"/content/images_api/stories_new/TCR2015/small/TCR-DAY5-045.jpg",
-                                big:"/content/images_api/stories_new/TCR2015/big/TCR-DAY5-045.jpg",
-                                id: 15
-                            },
-                            {
-                                small:"/content/images_api/stories_new/TCR2015/small/TCR-DAY8-019.jpg",
-                                big:"/content/images_api/stories_new/TCR2015/big/TCR-DAY8-019.jpg",
-                                id: 16
-                            },
-                            {
-                                small:"/content/images_api/stories_new/TCR2015/small/TCR-DAY9-007.jpg",
-                                big:"/content/images_api/stories_new/TCR2015/big/TCR-DAY9-007.jpg",
-                                id: 17
-                            },
-                            {
-                                small:"/content/images_api/stories_new/TCR2015/small/TCR-DAY9-070.jpg",
-                                big:"/content/images_api/stories_new/TCR2015/big/TCR-DAY9-070.jpg",
-                                id: 18
-                            },
-                            {
-                                small:"/content/images_api/stories_new/TCR2015/small/TCR-DAY9-072.jpg",
-                                big:"/content/images_api/stories_new/TCR2015/big/TCR-DAY9-072.jpg",
-                                id: 19
-                            },
-                            {
-                                small:"/content/images_api/stories_new/TCR2015/small/TCR-DAY9-074.jpg",
-                                big:"/content/images_api/stories_new/TCR2015/big/TCR-DAY9-074.jpg",
-                                id: 20
-                            },
-                            {
-                                small:"/content/images_api/stories_new/TCR2015/small/TCR-DAY9-076.jpg",
-                                big:"/content/images_api/stories_new/TCR2015/big/TCR-DAY9-076.jpg",
-                                id: 21
-                            },
-                            {
-                                small:"/content/images_api/stories_new/TCR2015/small/TCR-DAY-ARRIVE-058.jpg",
-                                big:"/content/images_api/stories_new/TCR2015/big/TCR-DAY-ARRIVE-058.jpg",
-                                id: 22
-                            },
-                            {
-                                small:"/content/images_api/stories_new/TCR2015/small/TCR-DAY-ARRIVE-059.jpg",
-                                big:"/content/images_api/stories_new/TCR2015/big/TCR-DAY-ARRIVE-059.jpg",
-                                id: 23
-                            },
-                            {
-                                small:"/content/images_api/stories_new/TCR2015/small/TCR-DAY-ARRIVE-060.jpg",
-                                big:"/content/images_api/stories_new/TCR2015/big/TCR-DAY-ARRIVE-060.jpg",
-                                id: 24
-                            },
-                            {
-                                small:"/content/images_api/stories_new/TCR2015/small/TCR-DAY-ARRIVE-065.jpg",
-                                big:"/content/images_api/stories_new/TCR2015/big/TCR-DAY-ARRIVE-065.jpg",
-                                id: 25
-                            }
-
-                        ]
-                    },
-                    {
                         id: 15,
                         title: 'Australia Great Ocean Road',
                         description: 'The week before was crazy with the CMWC and we were all happy but still so tired. Kit hosted Thomas, Nico...',
@@ -758,6 +611,153 @@
                                 big: "/content/images_api/stories_new/GOR/big/158C9749.jpg",
                                 id: 64
                             }
+                        ]
+                    },
+                    {
+                        id: 17,
+                        title: 'The Transcontinental Race 2015 is over',
+                        description: 'Our friends Niccolò and Jacopo are back to their normal life, they closed the race in 15 days, 13 hours and ...',
+                        image: '/content/images_api/stories_new/TCR2015/big/TCR3-250715-075.jpg',
+                        // authors: "Words by Kristof Allegaert<br>Photos by Matthias Wjst",
+                        text: '<p><img src="/content/images_api/stories_new/TCR2015/small/TCR-DAY-ARRIVE-060.jpg"/></p><p>Our friends Niccolò and Jacopo are back to their normal life, they closed the race in 15 days, 13 hours and 14 minutes. We share with you a brief interview we made. We are just waiting for the next edition, see you there!</p><strong>One word to describe the TCR experience?</strong><p>N: Fear</p><p>J: Delirium (not in Vegas)</p><strong>How many kilometers did you ride in total?</strong><p>N: I would say from about 3.900 to 4.100 kilometers, actually in Albania the Garmin decided to party hard…</p><p>J: No Garmin No Rules, at a certain moment i turned it off, i trust much more Niccolò</p><strong>Which day was the most beautiful?</strong><p>N: For me the Albanian stage, from Kotor to Burrel, climbing up the Lovcen and escaping from zombie dogs</p><p>J: Defenitely the Assietta one, we had a group ride with many friends and then we climbed down to Torino chilling with some beers at the bar</p><strong>And what about the most strenuous one?</strong><p>N: Every day when i assumed it was an easy one</p><p>J: Well, the day after Torino, i had too many beers the night before</p><strong>Did you have technical and mechanical troubles during the race?</strong><p>N-J : Not having them during the TCR is like reading a book without turning pages</p><strong>And what about psychological and physical ones?</strong><p>N: One day, you realize you have tendons and knees and you discover the magical power of anti-inflammatory drug</p><p>J: The physical ones disappear, you have already the psychological ones if you decided to race the TCR</p><strong>Did you sometimes get lost?</strong><p>N: Yes sir! In Bosnia we took a wrong turn, that resulted in a 6 hour ride with 50 Km of gravel road and 3.000 meters of climbing</p><p>J: Bosnians have problems with cartography, it’s not our fault!</p><strong>Did you ever doubt you would ever reach Istanbul?</strong><p>N: Every single moment, even just before the finish line, i was scared to be crashed from a Taxi</p><p>J: Yes, till the end i was in doubt. The last 5 km i rode on my back rim, but i promised to myself to finish it even walking and carrying my bike</p><strong>What was your daily food?</strong><p>N: Totally random trash food, just looking for calories</p><p>J: Red Bull, Mars, Bread. Repeat 8 times a day for 15 days</p><strong>Did you train in some special way before the race?</strong><p>N: Absolutely not, i was sure that Assietta was in Tuscany , i am sure you can imagine the rest.</p><p>J: There is not training for this kind of race, i mean i have a life and for me there are more important things to do than training for the TCR. Kind of like Cavendish-style when he is overweight..</p><strong>What kind of weather conditions did you ride through?</strong><p>N – J: We had rainy days crossing every single country border and of course we rode headwind for 2.700 km…</p><strong>Did you meet other companions along the way?</strong><p>N: Yes, Jacopo</p><p>J: Yes, Niccolò</p><strong>What are you missing more after your return to normal life?</strong><p>N: When i sleep in my bed i miss the sky and the stars, but when i was sleeping under the sky, i was missing my bed</p><p>J: An E-Bike</p><strong>Describe your feelings once entering Istanbul.</strong><p>N: Hell yeah! Turkish coffee!</p><p>J: “ If you have tears, prepare to shed them now” that’s a Shakespeare verse taken from the Julius Cesar</p><strong>Who would you thank?</strong><p>J: My body, thanks body for keeping strong! And of course Niccolò, my buddy.</p><p>N: Those who know, they know, i want to hug them all!</p><p><img src="/content/images_api/stories_new/TCR2015/small/TCR-DAY-ARRIVE-058.jpg"/></p>',
+                        // topImage: '/content/images_api/stories_new/TCR2015/TCR3-DAY5-290715-027_header.jpg',
+                        gallery:[]
+                    },
+                    {
+                        id: 16,
+                        title: 'Transcontinental Race 2015',
+                        description: 'The Tour de France has changed over the last 102 editions from a treacherous, long-distance race that relied...',
+                        image: '/content/images_api/stories_new/TCR2015/small/TCR3-DAY5-290715-020.jpg',
+                        // authors: "Words by Kristof Allegaert<br>Photos by Matthias Wjst",
+                        text: '<p><img src="/content/images_api/stories_new/TCR2015/big/TCR3-DAY5-290715-020.jpg"/></p><p>The Tour de France has changed over the last 102 editions from a treacherous, long-distance race that relied solely on the adventurous and resourceful spirits of its entrants, to the great corporate caravan it is today. It\'s still a great spectacle, but the original glory of the event no longer holds every rider in awe.</p><p>It is that authenticity that the Transcontinental hopes to provide to the modern age — an unsupported, single stage competition, in which the boundaries of the riders\' courage and preparation are truly tested. The 2015 event started on July 24th and finished with countless stories of bravery and endurance.</p><div class="gallery"><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/TCR2015/small/TCR-DAY4-034.jpg\');"></div></div><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/TCR2015/small/TCR-DAY4-032.jpg\');"></div></div><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/TCR2015/small/TCR-DAY4-149.jpg\');"></div></div></div><p>PEdALED were the main sponsors of the event for the second time, with riders Niccolò and Jacopo, who like the other racers, brought along only the minimum essentials for the 4,000km ride. Among these were included the Kaido Jersey, Kaze Access Vest, Raku Bib Short, Gufo Jacket, Kaido Arm Warmers and, of course, the standard issue Transcontinental Cap.</p><p><img src="/content/images_api/stories_new/TCR2015/big/TCR3-250715-075.jpg"/></p><div class="gallery"><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/TCR2015/small/TCR3-270715-141.jpg\');"></div></div><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/TCR2015/small/TCR-DAY1-122.jpg\');"></div></div><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/TCR2015/small/TCR-DAY4-020.jpg\');"></div></div></div><p>This was the third Transcontinental Race, in which 175 racers set off from the Muur van Geraardsbergen in Belgium, finishing in the Bosphorus strait in Istanbul. There were four checkpoints: Mont Ventoux in Provence, the Strada dell’Assietta on the French-Italian border, Vukovar in Croatia, and finally Montenegro’s Mount Lovcen.</p><div class="gallery"><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/TCR2015/small/TCR-DAY4-005.jpg\');"></div></div><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/TCR2015/small/TCR-DAY5-015.jpg\');"></div></div><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/TCR2015/small/TCR-DAY8-019.jpg\');"></div></div></div><p>Completing the race within the competitive time frame meant riding up to 250 kilometres a day and sleeping only when absolutely necessary, in any location possible. Sometimes by the side of the road, other times in underground car parks.</p><div class="gallery"><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/TCR2015/small/TCR-DAY9-007.jpg\');"></div></div><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/TCR2015/small/TCR3-250715-088.jpg\');"></div></div><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/TCR2015/small/TCR-DAY9-070.jpg\');"></div></div></div><p>Its a long road with wind and rain and many days between, but PEdALED gear is made for real living. The Kaido Jersey, for example, is made from breathable Merino wool, which doesn\'t smell, even after being worn for many days and only washed by the rain.</p><p><img src="/content/images_api/stories_new/TCR2015/big/TCR3-270715-162.jpg"/></p><div class="gallery"><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/TCR2015/small/TCR-DAY9-074.jpg\');"></div></div><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/TCR2015/small/TCR-DAY9-072.jpg\');"></div></div><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/TCR2015/small/TCR-DAY9-076.jpg\');"></div></div></div><p>Even after such hardship, Niccolò and Jacopo still managed to stay relatively comfortable, and as anyone who has completed such feats will testify, the less you have to think about your kit, the easier it is to manage the pain and keep your mind focused on reaching your goal.</p><p>Niccolò and Jacopo finished in 15 days, 13 hours and 14 minutes.</p><p>Read Niccolò and Jacopo\'s post-race interview <a href="/#!/stories/17">here</a>.</p><div class="gallery"><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/TCR2015/small/TCR-DAY-ARRIVE-059.jpg\');"></div></div><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/TCR2015/small/TCR-DAY-ARRIVE-060.jpg\');"></div></div><div class="gallery-item"><div style="background-image: url(\'/content/images_api/stories_new/TCR2015/small/TCR-DAY-ARRIVE-065.jpg\');"></div></div></div><p><img src="/content/images_api/stories_new/TCR2015/big/TCR-DAY-ARRIVE-058.jpg"/></p><p>Special thanks to Giovanni Maria Pizzato for the exceptional photography</p><p>Special thanks to Adam Leddin, founder of Cycle EXIF, for writing this story</p>',
+                        topImage: '/content/images_api/stories_new/TCR2015/TCR3-DAY5-290715-027_header.jpg',
+                        gallery:[
+                            {
+                                small:"/content/images_api/stories_new/TCR2015/small/TCR3-250715-075.jpg",
+                                big:"/content/images_api/stories_new/TCR2015/big/TCR3-250715-075.jpg",
+                                id: 1
+                            },
+                            {
+                                small:"/content/images_api/stories_new/TCR2015/small/TCR3-250715-088 (1).jpg",
+                                big:"/content/images_api/stories_new/TCR2015/big/TCR3-250715-088 (1).jpg",
+                                id: 2
+                            },
+                            {
+                                small:"/content/images_api/stories_new/TCR2015/small/TCR3-270715-141.jpg",
+                                big:"/content/images_api/stories_new/TCR2015/big/TCR3-270715-141.jpg",
+                                id: 3
+                            },
+                            {
+                                small:"/content/images_api/stories_new/TCR2015/small/TCR3-270715-162.jpg",
+                                big:"/content/images_api/stories_new/TCR2015/big/TCR3-270715-162.jpg",
+                                id: 4
+                            },
+                            {
+                                small:"/content/images_api/stories_new/TCR2015/small/TCR3-DAY5-290715-020.jpg",
+                                big:"/content/images_api/stories_new/TCR2015/big/TCR3-DAY5-290715-020.jpg",
+                                id: 5
+                            },
+                            {
+                                small:"/content/images_api/stories_new/TCR2015/small/TCR-DAY1-122.jpg",
+                                big:"/content/images_api/stories_new/TCR2015/big/TCR-DAY1-122.jpg",
+                                id: 6
+                            },
+                            {
+                                small:"/content/images_api/stories_new/TCR2015/small/TCR-DAY4-005.jpg",
+                                big:"/content/images_api/stories_new/TCR2015/big/TCR-DAY4-005.jpg",
+                                id: 7
+                            },
+                            {
+                                small:"/content/images_api/stories_new/TCR2015/small/TCR-DAY4-020.jpg",
+                                big:"/content/images_api/stories_new/TCR2015/big/TCR-DAY4-020.jpg",
+                                id: 8
+                            },
+                            {
+                                small:"/content/images_api/stories_new/TCR2015/small/TCR-DAY4-032.jpg",
+                                big:"/content/images_api/stories_new/TCR2015/big/TCR-DAY4-032.jpg",
+                                id: 9
+                            },
+                            {
+                                small:"/content/images_api/stories_new/TCR2015/small/TCR-DAY4-034.jpg",
+                                big:"/content/images_api/stories_new/TCR2015/big/TCR-DAY4-034.jpg",
+                                id: 10
+                            },
+                            {
+                                small:"/content/images_api/stories_new/TCR2015/small/TCR-DAY4-149.jpg",
+                                big:"/content/images_api/stories_new/TCR2015/big/TCR-DAY4-149.jpg",
+                                id: 11
+                            },
+                            {
+                                small:"/content/images_api/stories_new/TCR2015/small/TCR-DAY5-015.jpg",
+                                big:"/content/images_api/stories_new/TCR2015/big/TCR-DAY5-015.jpg",
+                                id: 12
+                            },
+                            {
+                                small:"/content/images_api/stories_new/TCR2015/small/TCR-DAY5-029.jpg",
+                                big:"/content/images_api/stories_new/TCR2015/big/TCR-DAY5-029.jpg",
+                                id: 13
+                            },
+                            {
+                                small:"/content/images_api/stories_new/TCR2015/small/TCR-DAY5-036.jpg",
+                                big:"/content/images_api/stories_new/TCR2015/big/TCR-DAY5-036.jpg",
+                                id: 14
+                            },
+                            {
+                                small:"/content/images_api/stories_new/TCR2015/small/TCR-DAY5-045.jpg",
+                                big:"/content/images_api/stories_new/TCR2015/big/TCR-DAY5-045.jpg",
+                                id: 15
+                            },
+                            {
+                                small:"/content/images_api/stories_new/TCR2015/small/TCR-DAY8-019.jpg",
+                                big:"/content/images_api/stories_new/TCR2015/big/TCR-DAY8-019.jpg",
+                                id: 16
+                            },
+                            {
+                                small:"/content/images_api/stories_new/TCR2015/small/TCR-DAY9-007.jpg",
+                                big:"/content/images_api/stories_new/TCR2015/big/TCR-DAY9-007.jpg",
+                                id: 17
+                            },
+                            {
+                                small:"/content/images_api/stories_new/TCR2015/small/TCR-DAY9-070.jpg",
+                                big:"/content/images_api/stories_new/TCR2015/big/TCR-DAY9-070.jpg",
+                                id: 18
+                            },
+                            {
+                                small:"/content/images_api/stories_new/TCR2015/small/TCR-DAY9-072.jpg",
+                                big:"/content/images_api/stories_new/TCR2015/big/TCR-DAY9-072.jpg",
+                                id: 19
+                            },
+                            {
+                                small:"/content/images_api/stories_new/TCR2015/small/TCR-DAY9-074.jpg",
+                                big:"/content/images_api/stories_new/TCR2015/big/TCR-DAY9-074.jpg",
+                                id: 20
+                            },
+                            {
+                                small:"/content/images_api/stories_new/TCR2015/small/TCR-DAY9-076.jpg",
+                                big:"/content/images_api/stories_new/TCR2015/big/TCR-DAY9-076.jpg",
+                                id: 21
+                            },
+                            {
+                                small:"/content/images_api/stories_new/TCR2015/small/TCR-DAY-ARRIVE-058.jpg",
+                                big:"/content/images_api/stories_new/TCR2015/big/TCR-DAY-ARRIVE-058.jpg",
+                                id: 22
+                            },
+                            {
+                                small:"/content/images_api/stories_new/TCR2015/small/TCR-DAY-ARRIVE-059.jpg",
+                                big:"/content/images_api/stories_new/TCR2015/big/TCR-DAY-ARRIVE-059.jpg",
+                                id: 23
+                            },
+                            {
+                                small:"/content/images_api/stories_new/TCR2015/small/TCR-DAY-ARRIVE-060.jpg",
+                                big:"/content/images_api/stories_new/TCR2015/big/TCR-DAY-ARRIVE-060.jpg",
+                                id: 24
+                            },
+                            {
+                                small:"/content/images_api/stories_new/TCR2015/small/TCR-DAY-ARRIVE-065.jpg",
+                                big:"/content/images_api/stories_new/TCR2015/big/TCR-DAY-ARRIVE-065.jpg",
+                                id: 25
+                            }
+
                         ]
                     },
                     {
