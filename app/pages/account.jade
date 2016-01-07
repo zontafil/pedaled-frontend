@@ -13,25 +13,13 @@
 					th Amount
 					th Status
 					th Promocode
-				tbody
+				tbody(ng-repeat="order in orderHistory")
 					tr
-						td 04/09/12
-						td 14-345
-						td &euro; 350.00
-						td PROCESSING
-						td 15-4-fifteen
-					tr
-						td 04/09/12
-						td 14-345
-						td &euro; 350.00
-						td PROCESSING
-						td 15-4-fifteen
-					tr
-						td 04/09/12
-						td 14-345
-						td &euro; 350.00
-						td PROCESSING
-						td 15-4-fifteen
+						td {{order.created_at | date:'dd/MM/yy'}}
+						td {{order.increment_id}}
+						td {{order.grand_total}}
+						td {{order.status}}
+						td {{order.coupon_code}}
 		.work-form.col-xs-12.col-md-6
 			form
 				.title Account Information

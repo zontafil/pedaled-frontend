@@ -47,7 +47,8 @@
 				fetchStores: fetchStores,
 				populateCart: populateCart,
 				paypalRedirect: paypalRedirect,
-				authorizePaypalPayment: authorizePaypalPayment
+				authorizePaypalPayment: authorizePaypalPayment,
+				getOrderHistory: getOrderHistory
 			};
 
 			initialize();
@@ -422,5 +423,15 @@
 				})
 			}
 
+			function getOrderHistory(){
+				return $http.get(config.API.basePath+"account/orderHistory", {withCredentials:true})
+				.then(function(data){
+					data.data.forEach(function(order){
+						order.created_at = new Date(order.created_at);
+						if(!order.coupon_code) order.coupon_code = "-"
+					})
+					return data.data;
+				})
+			}
 		}
 })();
