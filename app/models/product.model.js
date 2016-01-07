@@ -14,14 +14,17 @@
                 beforeInject: function(resource,instances){
                     //make materials an array (splitted by '-'), split features
                     if ((instances) && (instances.length)) instances.forEach(function(product){
+                        product = sanitizeProduct(product);
+                    })
+                    else if (instances) instances = sanitizeProduct(instances);
+
+                    function sanitizeProduct(product){
                         if (product.materials) product.materials = product.materials.split("-");
                         if (product.short_description) product.features = product.short_description.split(", ");
                         if (product.sizeChart) product.sizeCharts = [product.sizeChart];
-                    })
-                    else if ((instances) && (instances.materials)) {
-                        instances.materials = instances.materials.split("-");
-                        if (instances.short_description) instances.features = instances.short_description.split(", ");
-                        if (instances.sizeChart) instances.sizeCharts = [instances.sizeChart];
+                        if (product.urlKey=="undefined") delete product.urlKey;
+
+                        return product;
                     }
                 },
                 findByNameOrId: function(nameId,store){
