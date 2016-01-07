@@ -17,7 +17,7 @@
 					tr
 						td {{order.created_at | date:'dd/MM/yy'}}
 						td {{order.increment_id}}
-						td {{order.grand_total}}
+						td {{order.grand_total | number : 2}} {{order.symbol}} 
 						td {{order.status}}
 						td {{order.coupon_code}}
 		.work-form.col-xs-12.col-md-6
@@ -62,36 +62,36 @@
 					input(type="checkbox")
 					span Subscribe to PEdAL ED Newsletter. I accept the Subscription Terms.
 		.helpdesk.col-xs-12.col-md-6.box
-			.title Help desk
-			.subtitle My support Tickets
-			.no-tickets You have submitted no tickets
-			hr
-			.new-ticket Create New Tickets
-			form
-				span.required *required Fields
-				.form-group
-					label.col-xs-4 Subject*
-					input.col-xs-8.form-control(type="text") 
-				.form-group
-					label.col-xs-4 Department*
-					input.col-xs-8.form-control(type="text") 
-				.form-group
-					label.col-xs-4 Assign Order*
-					input.col-xs-8.form-control(type="text") 
-				.form-group
-					label.col-xs-4 Priority*
-					input.col-xs-8.form-control(type="text") 
-				.form-group.row
-					label.col-xs-4 Message*
-					textarea.col-xs-8(rows="4")
-				.form-group.row.file-upload
-					label.col-xs-3 Attachment
-					.col-xs-9
-						button.btn Choose a file to upload
-						span.no-file No file chosen yet
-				.submit
-					button.btn Submit new Tickets
-					hr
+			//- .title Help desk
+			//- .subtitle My support Tickets
+			//- .no-tickets You have submitted no tickets
+			//- hr
+			//- .new-ticket Create New Tickets
+			//- form
+			//- 	span.required *required Fields
+			//- 	.form-group
+			//- 		label.col-xs-4 Subject*
+			//- 		input.col-xs-8.form-control(type="text") 
+			//- 	.form-group
+			//- 		label.col-xs-4 Department*
+			//- 		input.col-xs-8.form-control(type="text") 
+			//- 	.form-group
+			//- 		label.col-xs-4 Assign Order*
+			//- 		input.col-xs-8.form-control(type="text") 
+			//- 	.form-group
+			//- 		label.col-xs-4 Priority*
+			//- 		input.col-xs-8.form-control(type="text") 
+			//- 	.form-group.row
+			//- 		label.col-xs-4 Message*
+			//- 		textarea.col-xs-8(rows="4")
+			//- 	.form-group.row.file-upload
+			//- 		label.col-xs-3 Attachment
+			//- 		.col-xs-9
+			//- 			button.btn Choose a file to upload
+			//- 			span.no-file No file chosen yet
+			//- 	.submit
+			//- 		button.btn Submit new Tickets
+			//- 		hr
 		.address-book.box.col-xs-12.col-md-6
 			.title Address Book
 			.subtitle Default billing address
