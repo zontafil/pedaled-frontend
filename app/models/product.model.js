@@ -23,6 +23,10 @@
                         if (product.short_description) product.features = product.short_description.split(", ");
                         if (product.sizeChart) product.sizeCharts = [product.sizeChart];
                         if (product.urlKey=="undefined") delete product.urlKey;
+                        product.inStock = product.inStock=="1" ? true : false;
+                        product.models.forEach(function(model){
+                            model.inStock = model.inStock=="1" ? true : false;
+                        })
 
                         return product;
                     }
