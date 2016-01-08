@@ -25,7 +25,7 @@
 				.title Account Information
 				span.required *required Fields
 				.form-group
-					label.col-xs-3 e-mail*
+					label.col-xs-3 Email*
 					input.col-xs-9.form-control(type="email",ng-model="customerInfo.email") 
 				.form-group
 					label.col-xs-3 Name*
@@ -34,7 +34,7 @@
 					label.col-xs-3 Last Name*
 					input.col-xs-9.form-control(type="text",ng-model="customerInfo.lastname") 
 				.form-group.row
-					label.col-xs-3 Date of Birth*
+					label.col-xs-3 Date of Birth
 					input.col-xs-3.form-control(type="text", ng-model="customerInfo.day",placeholder="dd",maxlength="2") 
 					input.col-xs-3.form-control(type="text", ng-model="customerInfo.month",placeholder="mm",maxlength="2") 
 					input.col-xs-3.form-control(type="text", ng-model="customerInfo.year",placeholder="yyyy",maxlength="4") 
@@ -47,11 +47,11 @@
 				hr
 				.form-group.row
 					.title.row Change your Password
-					label.col-xs-3 Current*
+					label.col-xs-3 Current
 					input.col-xs-9.form-control(type="password",placeholder="Must enter your current password", ng-model="customerInfo.oldPassword")
-					label.col-xs-3 New*
+					label.col-xs-3 New
 					input.col-xs-9.form-control(type="password",placeholder="Must be min 8 characters long",ng-model="customerInfo.newPassword")
-					label.col-xs-3 Confirm*
+					label.col-xs-3 Confirm
 					input.col-xs-9.form-control(type="password",placeholder="Re-type your password",ng-model="customerInfo.newPassword2")
 				hr
 				.form-group.subscribe.col-xs-9.col-xs-offset-3

@@ -41,6 +41,17 @@
 				$scope.customerInfo.Dob = "";
 				delete $scope.customerInfo.dob;
 
+				if(!$scope.customerInfo.email){
+					setValidationMessage("Error! Email field is required");
+					return;
+				} else if(!$scope.customerInfo.firstname){
+					setValidationMessage("Error! First name field is required");
+					return;
+				} else if(!$scope.customerInfo.lastname){
+					setValidationMessage("Error! Last name field is required");
+					return;
+				} else
+
 				$scope.customerInfo.Dob = new Date($scope.customerInfo.year+"-"+$scope.customerInfo.month+"-"+$scope.customerInfo.day);
 
 				if(!$scope.customerInfo.Dob.getDate()){
@@ -78,7 +89,6 @@
 					delete $scope.customerInfo.oldPassword;
 					delete $scope.customerInfo.newPassword;
 					delete $scope.customerInfo.newPassword2;
-
 				})
 				.catch(function(error) {
                     setValidationMessage(error);
