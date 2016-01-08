@@ -35,9 +35,9 @@
 					input.col-xs-9.form-control(type="text",ng-model="customerInfo.lastname") 
 				.form-group.row
 					label.col-xs-3 Date of Birth*
-					input.col-xs-3.form-control(type="text") 
-					input.col-xs-3.form-control(type="text") 
-					input.col-xs-3.form-control(type="text") 
+					input.col-xs-3.form-control(type="text", ng-model="customerInfo.day",placeholder="dd",maxlength="2") 
+					input.col-xs-3.form-control(type="text", ng-model="customerInfo.month",placeholder="mm",maxlength="2") 
+					input.col-xs-3.form-control(type="text", ng-model="customerInfo.year",placeholder="yyyy",maxlength="4") 
 				.form-group.row.gender
 					label.col-xs-3 Gender
 					input(type="checkbox", ng-model="customerInfo.gender",ng-true-value="1", ng-false-value="0",ng-checked="customerInfo.gender == 1")

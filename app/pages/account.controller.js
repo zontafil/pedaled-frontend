@@ -23,6 +23,12 @@
 		
 
 			security.fetchAccount({bypassCache : true}).then(function(customerInfo){
+				if(customerInfo.dob){
+					customerInfo.dob = new Date(customerInfo.dob);
+					customerInfo.day = customerInfo.dob.getDate();
+					customerInfo.month = customerInfo.dob.getMonth()+1;
+					customerInfo.year = customerInfo.dob.getFullYear();
+				}
 				$scope.customerInfo = customerInfo;
 			})
 			.catch(function(error){
@@ -31,6 +37,21 @@
 
 
 			$scope.updateCustomer = function (){
+				$scope.customerInfo.Dob = "";
+				$scope.customerInfo.dob = "";
+
+				$scope.customerInfo.Dob = new Date($scope.customerInfo.year+"-"+$scope.customerInfo.month+"-"+$scope.customerInfo.day);
+
+				if(!$scope.customerInfo.Dob.getDate()){
+					if($scope.customerInfo.year || $scope.customerInfo.month || $scope.customerInfo.day){
+						setValidationMessage("Error! Wrong date");
+						$scope.customerInfo.year = "";
+						$scope.customerInfo.month = "";
+						$scope.customerInfo.day = "";
+						return;
+					}
+				}
+
 				cartService.editCustomerInfo($scope.customerInfo).then(function(result) {
 					if(result){
 					setValidationMessage("Account information updated correctly!");
@@ -42,7 +63,6 @@
 					$scope.customerInfo.newPassword2 = "";
 				})
 				.catch(function(error) {
-					debugger;
                     setValidationMessage(error);
 				});
 			}
