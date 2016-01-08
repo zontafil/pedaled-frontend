@@ -59,7 +59,7 @@
 					input(type="checkbox",ng-model='wantToSubscribe')
 					span Subscribe to PEdAL ED Newsletter. I accept the Subscription Terms.
 
-				button.btn.btn-success(type='submit') Update account
+				button.btn.btn-success(type='submit',style="display:block;margin:auto;font-size:15px;padding: 15px 27px") Update account
 				label.validation-error  {{messageValidation}}
 		.helpdesk.col-xs-12.col-md-6.box
 			//- .title Help desk
@@ -92,28 +92,102 @@
 			//- 	.submit
 			//- 		button.btn Submit new Tickets
 			//- 		hr
-		.address-book.box.col-xs-12.col-md-6
+		.address-book.box.col-xs-12.col-md-6(ng-show="defaultBillingAddress && defaultShippingAddress")
 			.title Address Book
 			.subtitle Default billing address
-			li luca mathia
-			li viale venezia 16/n
-			li bassano, 36061
-			li Italy
-			li T: 3490637867
-			button.btn Change billing address
+			.default-address(ng-hide='changingBillingAddress')
+				li {{defaultBillingAddress.firstname}} {{defaultBillingAddress.lastname}}
+				li {{defaultBillingAddress.street}}
+				li {{defaultBillingAddress.city}}, {{defaultBillingAddress.postcode}}
+				li {{defaultBillingAddress.country}} ({{defaultBillingAddress.country_id}})
+				li T: {{defaultBillingAddress.telephone}}
+
+			button.btn(ng-click="changingBillingAddress = !changingBillingAddress") Change billing address
+
+			//-  Form mostrato se si clicca
+			form(ng-submit="billingSubmit()", ng-show='changingBillingAddress', no-validate)
+				.form-group.row
+					label.col-xs-3 First Name
+					input.col-xs-9.form-control(type="text", ng-model="defaultBillingAddress.firstname")
+				.form-group.row
+					label.col-xs-3 Last Name
+					input.col-xs-9.form-control(type="text", ng-model="defaultBillingAddress.lastname")
+				.form-group.row
+					label.col-xs-3 Company
+					input.col-xs-9.form-control(type="text", ng-model="defaultBillingAddress.company")
+				.form-group.row
+					label.col-xs-3 Address
+					input.col-xs-9.form-control(type="text", ng-model="defaultBillingAddress.street")
+				.form-group.row
+					label.col-xs-3 City
+					input.col-xs-9.form-control(type="text", ng-model="defaultBillingAddress.city")
+				.form-group.row
+					label.col-xs-3 Country
+					select.col-xs-9.form-control(ng-options="country.country_id as country.name for country in countryCodes", ng-model="defaultBillingAddress.country_id")
+				.form-group.row
+					label.col-xs-3.row Tax/VAT Number
+					//- h4 {{billing_address.country_id}
+					input.col-xs-9.form-control(type="text", ng-model="defaultBillingAddress.vat_id")
+					//- label.col-xs-3.required(ng-show="defaultBillingAddress.country_id=='IT'")
+				.form-group.row
+					label.col-xs-3 Postal Code
+					input.col-xs-9.form-control(type="text", ng-model="defaultBillingAddress.postcode")
+				.form-group.row
+					label.col-xs-3 Telephone
+					input.col-xs-9.form-control(type="text", ng-model="defaultBillingAddress.telephone")
+				.form-group.row
+					button.btn.proceed(type="submit") Proceed
+					span.validation-error {{validationError}}
+				
+
+				
 			.subtitle Default Shipping address
-			li luca mathia
-			li viale venezia 16/n
-			li bassano, 36061
-			li Italy
-			li T: 3490637867
-			button.btn Change Shipping address
+			.default-address(ng-hide='changingShippingAddress')
+				li {{defaultShippingAddress.firstname}} {{defaultShippingAddress.lastname}}
+				li {{defaultShippingAddress.street}}
+				li {{defaultShippingAddress.city}}, {{defaultShippingAddress.postcode}}
+				li {{defaultShippingAddress.country}} ({{defaultShippingAddress.country_id}})
+				li T: {{defaultShippingAddress.telephone}}
+				
+			button.btn(ng-click="changingShippingAddress = !changingShippingAddress") Change Shipping address
+
+				//-  Form mostrato se si clicca
+			form(ng-submit="shippingSubmit()", ng-show='changingShippingAddress', no-validate)
+				.form-group.row
+					label.col-xs-3 First Name
+					input.col-xs-9.form-control(type="text", ng-model="defaultShippingAddress.firstname")
+				.form-group.row
+					label.col-xs-3 Last Name
+					input.col-xs-9.form-control(type="text", ng-model="defaultShippingAddress.lastname")
+				.form-group.row
+					label.col-xs-3 Company
+					input.col-xs-9.form-control(type="text", ng-model="defaultShippingAddress.company")
+				.form-group.row
+					label.col-xs-3 Address
+					input.col-xs-9.form-control(type="text", ng-model="defaultShippingAddress.street")
+				.form-group.row
+					label.col-xs-3 City
+					input.col-xs-9.form-control(type="text", ng-model="defaultShippingAddress.city")
+				.form-group.row
+					label.col-xs-3 Country
+					select.col-xs-9.form-control(ng-options="country.country_id as country.name for country in countryCodes", ng-model="defaultShippingAddress.country_id")
+				.form-group.row
+					label.col-xs-3.row Tax/VAT Number
+					//- h4 {{billing_address.country_id}
+					input.col-xs-9.form-control(type="text", ng-model="defaultShippingAddress.vat_id")
+					//- label.col-xs-3.required(ng-show="defaultBillingAddress.country_id=='IT'")
+				.form-group.row
+					label.col-xs-3 Postal Code
+					input.col-xs-9.form-control(type="text", ng-model="defaultShippingAddress.postcode")
+				.form-group.row
+					label.col-xs-3 Telephone
+					input.col-xs-9.form-control(type="text", ng-model="defaultShippingAddress.telephone")
+				.form-group.row
+					button.btn.proceed(type="submit") Proceed
+					span.validation-error {{validationError}}
+
 			.additional
 				li Additional address entries
 				li You have no additional address entries in your address book
 			button.btn.btn-success Add new address
 			hr
-
-
-
-			

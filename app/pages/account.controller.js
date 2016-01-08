@@ -13,6 +13,10 @@
 			$scope.customerInfo = {};
 			$scope.messageValidation = "";
 			$scope.wantToSubscribe = false;
+			$scope.defaultBillingAddress = null;
+			$scope.defaultShippingAddress = null;
+			$scope.changingBillingAddress = false;
+			$scope.changingShippingAddress = false;
 
 			cartService.getOrderHistory().then(function(orderHistory){
 				$scope.orderHistory = orderHistory;
@@ -117,7 +121,18 @@
 				});
 			}
 
-			security.fet
+			
+
+			cartService.fetchState({bypassCache : true}).then(function(state){
+				$scope.defaultBillingAddress = state.default_billing_address;
+				$scope.defaultShippingAddress = state.default_shipping_address;
+			})
+			.catch(function(error){
+				console.warn(error);
+			})
+
+
+			
 
 		}
 
