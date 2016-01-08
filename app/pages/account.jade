@@ -21,21 +21,18 @@
 						td {{order.status}}
 						td {{order.coupon_code}}
 		.work-form.col-xs-12.col-md-6
-			form
+			form(ng-submit="updateCustomer()")
 				.title Account Information
 				span.required *required Fields
 				.form-group
 					label.col-xs-3 e-mail*
-					input.col-xs-9.form-control(type="email") 
+					input.col-xs-9.form-control(type="email",ng-model="customerInfo.email") 
 				.form-group
 					label.col-xs-3 Name*
-					input.col-xs-9.form-control(type="text") 
+					input.col-xs-9.form-control(type="text",ng-model="customerInfo.firstname") 
 				.form-group
 					label.col-xs-3 Last Name*
-					input.col-xs-9.form-control(type="text") 
-				.form-group.row
-					label.col-xs-3 Phone*
-					input.col-xs-9.form-control(type="text") 
+					input.col-xs-9.form-control(type="text",ng-model="customerInfo.lastname") 
 				.form-group.row
 					label.col-xs-3 Date of Birth*
 					input.col-xs-3.form-control(type="text") 
@@ -43,24 +40,27 @@
 					input.col-xs-3.form-control(type="text") 
 				.form-group.row.gender
 					label.col-xs-3 Gender
-					input(type="checkbox")
+					input(type="checkbox", ng-model="customerInfo.gender",ng-true-value="1", ng-false-value="0",ng-checked="customerInfo.gender == 1")
 					| Male
-					input(type="checkbox")
+					input(type="checkbox", ng-model="customerInfo.gender",ng-true-value="0", ng-false-value="1",ng-checked="customerInfo.gender == 0")
 					| Female
 				hr
 				.form-group.row
 					.title.row Change your Password
 					label.col-xs-3 Current*
-					input.col-xs-9.form-control(type="password",placeholder="Must enter your current password")
+					input.col-xs-9.form-control(type="password",placeholder="Must enter your current password", ng-model="customerInfo.oldPassword")
 					label.col-xs-3 New*
-					input.col-xs-9.form-control(type="password",placeholder="Must be min 8 characters long")
+					input.col-xs-9.form-control(type="password",placeholder="Must be min 8 characters long",ng-model="customerInfo.newPassword")
 					label.col-xs-3 Confirm*
-					input.col-xs-9.form-control(type="password",placeholder="Re-type your password")
+					input.col-xs-9.form-control(type="password",placeholder="Re-type your password",ng-model="customerInfo.newPassword2")
 				hr
 				.form-group.subscribe.col-xs-9.col-xs-offset-3
 					.title Subscribe to Newsletter
 					input(type="checkbox")
 					span Subscribe to PEdAL ED Newsletter. I accept the Subscription Terms.
+
+				button.btn.btn-success(type='submit') Update account
+				label.validation-error  {{messageValidation}}
 		.helpdesk.col-xs-12.col-md-6.box
 			//- .title Help desk
 			//- .subtitle My support Tickets
