@@ -438,7 +438,8 @@
 			function editCustomerInfo(customerEdited){
 				return $http.post(config.API.basePath+"account/editCustomerInfo", {"customerEdited":customerEdited},{withCredentials:true})
 				.then(function(data){
-					if(data.data && data.status==200){
+					debugger;
+					if(data.status==200){
 						return true;
 					}else if(data.error || data.status !=200){
 						return false;

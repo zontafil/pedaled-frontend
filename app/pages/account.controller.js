@@ -3,15 +3,16 @@
 		.module('app')
 		.controller('Account',Account);
 
-		Account.$inject = ['$scope',"commonData", "cartService", "utils", "security","$timeout"];
+		Account.$inject = ['$scope',"commonData", "cartService", "utils", "security","$timeout","NewsletterService","$q"];
 
-		function Account($scope,commonData,cartService,utils,security,$timeout){
+		function Account($scope,commonData,cartService,utils,security,$timeout,NewsletterService,$q){
 			commonData.header.shrinked = true;
 			commonData.header.filterBarVisible = false;
 			commonData.header.breadcrumb = [];
 			$scope.orderHistory = {};
 			$scope.customerInfo = {};
 			$scope.messageValidation = "";
+			$scope.wantToSubscribe = false;
 
 			cartService.getOrderHistory().then(function(orderHistory){
 				$scope.orderHistory = orderHistory;
@@ -38,7 +39,7 @@
 
 			$scope.updateCustomer = function (){
 				$scope.customerInfo.Dob = "";
-				$scope.customerInfo.dob = "";
+				delete $scope.customerInfo.dob;
 
 				$scope.customerInfo.Dob = new Date($scope.customerInfo.year+"-"+$scope.customerInfo.month+"-"+$scope.customerInfo.day);
 
@@ -52,15 +53,32 @@
 					}
 				}
 
-				cartService.editCustomerInfo($scope.customerInfo).then(function(result) {
-					if(result){
-					setValidationMessage("Account information updated correctly!");
-				}else{
-					setValidationMessage("Error! Wrong password");
-				}
-					$scope.customerInfo.oldPassword = "";
-					$scope.customerInfo.newPassword = "";
-					$scope.customerInfo.newPassword2 = "";
+				var arrayOperations = [ cartService.editCustomerInfo($scope.customerInfo) ];
+				if($scope.wantToSubscribe) arrayOperations.push(NewsletterService.subscribe($scope.customerInfo.email));
+
+				$q.all(
+					arrayOperations
+				)
+				.then(function(results) {
+					if(results.size==2){
+						if(results[0] && results[1].success){
+							setValidationMessage("Account information updated correctly!");
+						}else if(!results[0]){
+							setValidationMessage("Error! Wrong password");
+						} else if(!results[1].success){
+							setValidationMessage("Error subscribing to newsletter");
+						}
+					}else {
+						if(results[0]){
+							setValidationMessage("Account information updated correctly!");
+						}else {
+							setValidationMessage("Error! Wrong password");
+						}
+					}
+					delete $scope.customerInfo.oldPassword;
+					delete $scope.customerInfo.newPassword;
+					delete $scope.customerInfo.newPassword2;
+
 				})
 				.catch(function(error) {
                     setValidationMessage(error);
