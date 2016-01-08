@@ -3,9 +3,9 @@
 		.module('app')
 		.controller('Account',Account);
 
-		Account.$inject = ['$scope',"commonData", "cartService", "utils", "security","$timeout","NewsletterService","$q"];
+		Account.$inject = ['$scope',"commonData", "cartService", "utils", "security","$timeout","NewsletterService","$q","commonData"];
 
-		function Account($scope,commonData,cartService,utils,security,$timeout,NewsletterService,$q){
+		function Account($scope,commonData,cartService,utils,security,$timeout,NewsletterService,$q,commonData){
 			commonData.header.shrinked = true;
 			commonData.header.filterBarVisible = false;
 			commonData.header.breadcrumb = [];
@@ -17,6 +17,9 @@
 			$scope.defaultShippingAddress = null;
 			$scope.changingBillingAddress = false;
 			$scope.changingShippingAddress = false;
+			$scope.countryCodes = commonData.countryCodes;
+			$scope.shippingSubmit = shippingSubmit;
+			$scope.billingSubmit = billingSubmit;
 
 			cartService.getOrderHistory().then(function(orderHistory){
 				$scope.orderHistory = orderHistory;
@@ -132,7 +135,16 @@
 			})
 
 
-			
+			function shippingSubmit() {
+				
+			}
+
+			function billingSubmit(defaultBilling) {
+				cartService.default_billing_address = $scope.defaultBillingAddress;
+				cartService.saveBillingAddress(false).then(function(result){
+					debugger;
+				});
+			}
 
 		}
 
