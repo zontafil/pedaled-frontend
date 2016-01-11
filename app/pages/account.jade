@@ -105,7 +105,7 @@
 			button.btn(ng-click="changingBillingAddress = !changingBillingAddress") Change billing address
 
 			//-  Form mostrato se si clicca
-			form(ng-submit="billingSubmit(defaultBillingAddress)", ng-show='changingBillingAddress', no-validate)
+			form(ng-submit="billingSubmit()", ng-show='changingBillingAddress', no-validate)
 				.form-group.row
 					label.col-xs-3 First Name
 					input.col-xs-9.form-control(type="text", ng-model="defaultBillingAddress.firstname")

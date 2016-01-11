@@ -107,7 +107,7 @@
 
 				//register: boolean
 				if (register) return $http.post(config.API.basePath+"/account/register",{customer: service.billing_address},{withCredentials:true}).then(cb);
-				else return $http.post(config.API.basePath+"/checkout/setBillingAddress",{address: service.billing_address},{withCredentials:true}).then(cb);
+				else return $http.post(config.API.basePath+"/checkout/setBillingAddress",{address: service.default_billing_address},{withCredentials:true}).then(cb);
 
 				function cb(data){
 					if (register){
@@ -129,8 +129,10 @@
 					}
 				}
 			}
+
 			function saveShippingAddress(){
-				var params = {address:service.shipping_address};
+
+				var params = {address:service.default_shipping_address};
 				return $http.post(config.API.basePath+"/checkout/setShippingAddress",params,{withCredentials:true})
 					.then(function(data){
 						if ((data) && (data.data)) return saveStateFromData(data.data);
@@ -269,10 +271,12 @@
 						service.payment_method = data.payment_method;
 						service.shipping_methods = data.shipping_methods;
 						service.shipping_method = data.shipping_method;
-						service.subTotal = data.cart.grandTotal;
+						if(data.cart){ 
+							service.subTotal = data.cart.grandTotal;
+							service.items = data.cart.items;
+						}
 						service.totals = data.totals;
 						service.shipping_address_validation = data.shipping_address_validation;
-						service.items = data.cart.items;
 						service.itemsPopulated = false;
 
 						resolve(buildState());

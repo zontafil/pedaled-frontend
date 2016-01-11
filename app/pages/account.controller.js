@@ -136,13 +136,20 @@
 
 
 			function shippingSubmit() {
-				
+				cartService.default_shipping_address = $scope.defaultShippingAddress;
+				cartService.saveShippingAddress(false).then(function(result){
+				})
+				.catch(function(error){
+					console.error(error);
+				});
 			}
 
-			function billingSubmit(defaultBilling) {
+			function billingSubmit() {
 				cartService.default_billing_address = $scope.defaultBillingAddress;
 				cartService.saveBillingAddress(false).then(function(result){
-					debugger;
+				})
+				.catch(function(error){
+					console.error(error);
 				});
 			}
 
