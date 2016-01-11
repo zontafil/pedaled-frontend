@@ -22,6 +22,9 @@
 			$scope.countryCodes = commonData.countryCodes;
 			$scope.shippingSubmit = shippingSubmit;
 			$scope.billingSubmit = billingSubmit;
+			$scope.loadingUpdateAccount = false;
+			$scope.loadingUpdateBilling = false;
+			$scope.loadingUpdateShipping = false;
 
 			cartService.getOrderHistory().then(function(orderHistory){
 				$scope.orderHistory = orderHistory;
@@ -47,6 +50,7 @@
 
 
 			$scope.updateCustomer = function (){
+				$scope.loadingUpdateAccount = true;
 				$scope.customerInfo.Dob = "";
 				delete $scope.customerInfo.dob;
 
@@ -80,6 +84,7 @@
 					arrayOperations
 				)
 				.then(function(results) {
+					$scope.loadingUpdateAccount = false;
 					if(results.size==2){
 						if(results[0] && results[1].success){
 							setValidationMessage("messageValidation","Account information updated correctly!");
@@ -95,6 +100,8 @@
 							setValidationMessage("messageValidation","Error! Wrong password");
 						}
 					}
+
+					
 					delete $scope.customerInfo.oldPassword;
 					delete $scope.customerInfo.newPassword;
 					delete $scope.customerInfo.newPassword2;
@@ -109,7 +116,7 @@
                     $scope[StringVarValidation] = stringMessage;
                     $timeout(function(){
                         $scope[StringVarValidation] = null;
-                    },5000);
+                    },5000000);
                 }
             }
 
@@ -138,24 +145,31 @@
 
 
 			function shippingSubmit() {
+				$scope.loadingUpdateShipping = true;
 				cartService.default_shipping_address = $scope.defaultShippingAddress;
+				cartService.shipping_address = $scope.defaultShippingAddress;
 				cartService.saveShippingAddress(true).then(function(result){
 					if(result) {
+						$scope.loadingUpdateShipping = false;
 						setValidationMessage("messageShippingValidation","Shipping address updated correctly");
 						cartService.default_shipping_address = angular.copy(cartService.shipping_address);
 						cartService.shipping_address = "default";
 					}
 				})
 				.catch(function(error){
+					$scope.loadingUpdateShipping = false;
 					if(result) setValidationMessage("messageShippingValidation","Error!");
 					console.error(error);
 				});
 			}
 
 			function billingSubmit() {
+				$scope.loadingUpdateBilling = true;
 				cartService.default_billing_address = $scope.defaultBillingAddress;
+				cartService.billing_address = $scope.defaultBillingAddress;
 				cartService.saveBillingAddress(false, true).then(function(result){
 					if(result){ 
+						$scope.loadingUpdateBilling = false;
 						setValidationMessage("messageBillingValidation","Billing address updated correctly");
 						cartService.default_billing_address = angular.copy(cartService.billing_address);
 						cartService.billing_address = "default";
@@ -163,6 +177,7 @@
 
 				})
 				.catch(function(error){
+					$scope.loadingUpdateBilling = false;
 					if(error) setValidationMessage("messageBillingValidation","Error!");
 					console.error(error);
 				});

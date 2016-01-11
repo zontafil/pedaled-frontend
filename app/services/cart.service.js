@@ -108,7 +108,15 @@
 
 				//register: boolean
 				if (register) return $http.post(config.API.basePath+"/account/register",{customer: service.billing_address},{withCredentials:true}).then(cb);
-				else return $http.post(config.API.basePath+"/checkout/setBillingAddress",{address: service.default_billing_address,isDefaultBilling:isDefaultBilling},{withCredentials:true}).then(cb);
+				else {
+					var params;
+					if(service.billing_address=="default"){
+						params = {address:service.default_billing_address,isDefaultBilling:isDefaultBilling};
+					}else {
+						params = {address:service.billing_address,isDefaultBilling:isDefaultBilling};
+					}
+					return $http.post(config.API.basePath+"/checkout/setBillingAddress",params,{withCredentials:true}).then(cb);
+				}
 
 				function cb(data){
 					if (register){
@@ -132,9 +140,13 @@
 			}
 
 			function saveShippingAddress(isDefaultShipping){
-				console.log("isDefaultShipping="+isDefaultShipping);
 
-				var params = {address:service.default_shipping_address,isDefaultShipping:isDefaultShipping};
+				var params;
+				// if(service.shipping_address=="default"){
+				params = {address:service.default_shipping_address,isDefaultShipping:isDefaultShipping};
+				// } else {
+				// 	params = {address:service.shipping_address,isDefaultShipping:isDefaultShipping};
+				// }
 				return $http.post(config.API.basePath+"/checkout/setShippingAddress",params,{withCredentials:true})
 					.then(function(data){
 						if ((data) && (data.data)) return saveStateFromData(data.data);

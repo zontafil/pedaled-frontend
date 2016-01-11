@@ -98,6 +98,21 @@
 				}
 			}
 		}
+
+		.save-account {
+			margin-left:10%;
+			font-size:15px;
+			padding: 15px 27px;
+		}
+
+		.form-save-account{
+			position: relative;
+		}
+
+		.hr-address{
+			width: 100%;
+		}
+
 		.title{
 			width: 70%;
 			margin: auto;
@@ -109,6 +124,19 @@
 			left: 50%;
 			// transform: translate(-50%,0);
 			font-size: 25px;
+		}
+		.validation-error-account{
+			position: absolute;
+    		bottom: -40px;
+    		left: 10px;
+		}
+
+		.validation-error-shipping{
+		    position: absolute;
+    		bottom: -14px;
+    		min-width: 100%;
+    		left: 0px;
+    	margin-left: 0px;
 		}
 	}
 	.helpdesk{
