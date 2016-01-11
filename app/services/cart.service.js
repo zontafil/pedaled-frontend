@@ -97,7 +97,8 @@
 				}
 			}
 
-			function saveBillingAddress(register){
+			function saveBillingAddress(register, isDefaultBilling){
+				console.log("isDefaultBilling="+isDefaultBilling);
 
 				if (typeof service.billing_address == "object"){
 					//save return and cancel url callbacks. For paypal
@@ -107,7 +108,7 @@
 
 				//register: boolean
 				if (register) return $http.post(config.API.basePath+"/account/register",{customer: service.billing_address},{withCredentials:true}).then(cb);
-				else return $http.post(config.API.basePath+"/checkout/setBillingAddress",{address: service.default_billing_address},{withCredentials:true}).then(cb);
+				else return $http.post(config.API.basePath+"/checkout/setBillingAddress",{address: service.default_billing_address,isDefaultBilling:isDefaultBilling},{withCredentials:true}).then(cb);
 
 				function cb(data){
 					if (register){
@@ -130,9 +131,10 @@
 				}
 			}
 
-			function saveShippingAddress(){
+			function saveShippingAddress(isDefaultShipping){
+				console.log("isDefaultShipping="+isDefaultShipping);
 
-				var params = {address:service.default_shipping_address};
+				var params = {address:service.default_shipping_address,isDefaultShipping:isDefaultShipping};
 				return $http.post(config.API.basePath+"/checkout/setShippingAddress",params,{withCredentials:true})
 					.then(function(data){
 						if ((data) && (data.data)) return saveStateFromData(data.data);

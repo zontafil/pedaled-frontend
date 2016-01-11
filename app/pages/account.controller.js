@@ -139,8 +139,12 @@
 
 			function shippingSubmit() {
 				cartService.default_shipping_address = $scope.defaultShippingAddress;
-				cartService.saveShippingAddress().then(function(result){
-					if(result) setValidationMessage("messageShippingValidation","Shipping address updated correctly");
+				cartService.saveShippingAddress(true).then(function(result){
+					if(result) {
+						setValidationMessage("messageShippingValidation","Shipping address updated correctly");
+						cartService.default_shipping_address = angular.copy(cartService.shipping_address);
+						cartService.shipping_address = "default";
+					}
 				})
 				.catch(function(error){
 					if(result) setValidationMessage("messageShippingValidation","Error!");
@@ -150,11 +154,16 @@
 
 			function billingSubmit() {
 				cartService.default_billing_address = $scope.defaultBillingAddress;
-				cartService.saveBillingAddress(false).then(function(result){
-					if(result) setValidationMessage("messageBillingValidation","Billing address updated correctly");
+				cartService.saveBillingAddress(false, true).then(function(result){
+					if(result){ 
+						setValidationMessage("messageBillingValidation","Billing address updated correctly");
+						cartService.default_billing_address = angular.copy(cartService.billing_address);
+						cartService.billing_address = "default";
+					}
+
 				})
 				.catch(function(error){
-					if(result) setValidationMessage("messageBillingValidation","Error!");
+					if(error) setValidationMessage("messageBillingValidation","Error!");
 					console.error(error);
 				});
 			}

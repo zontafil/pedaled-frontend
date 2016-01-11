@@ -30,7 +30,7 @@
 				.then(function(){
 					if (!cartService.items.length) window.location.href = "/#!/checkout/cart";
 					if (cartService.shipping_address=="use_billing") cartService.shipping_address = angular.copy(cartService.billing_address);
-					else $scope.shipping_address = (state.shipping_address=="default") ? angular.copy(state.default_shipping_address): state.shipping_address;
+					else $scope.shipping_address = (cartService.shipping_address=="default") ? angular.copy(cartService.default_shipping_address): cartService.shipping_address;
 				})
 			}
 
