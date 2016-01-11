@@ -12,6 +12,8 @@
 			$scope.orderHistory = {};
 			$scope.customerInfo = {};
 			$scope.messageValidation = "";
+			$scope.messageShippingValidation = "";
+			$scope.messageBillingValidation = "";
 			$scope.wantToSubscribe = false;
 			$scope.defaultBillingAddress = null;
 			$scope.defaultShippingAddress = null;
@@ -49,13 +51,13 @@
 				delete $scope.customerInfo.dob;
 
 				if(!$scope.customerInfo.email){
-					setValidationMessage("Error! Email field is required");
+					setValidationMessage("messageValidation","Error! Email field is required");
 					return;
 				} else if(!$scope.customerInfo.firstname){
-					setValidationMessage("Error! First name field is required");
+					setValidationMessage("messageValidation","Error! First name field is required");
 					return;
 				} else if(!$scope.customerInfo.lastname){
-					setValidationMessage("Error! Last name field is required");
+					setValidationMessage("messageValidation","Error! Last name field is required");
 					return;
 				} else
 
@@ -63,7 +65,7 @@
 
 				if(!$scope.customerInfo.Dob.getDate()){
 					if($scope.customerInfo.year || $scope.customerInfo.month || $scope.customerInfo.day){
-						setValidationMessage("Error! Wrong date");
+						setValidationMessage("messageValidation","Error! Wrong date");
 						$scope.customerInfo.year = "";
 						$scope.customerInfo.month = "";
 						$scope.customerInfo.day = "";
@@ -80,17 +82,17 @@
 				.then(function(results) {
 					if(results.size==2){
 						if(results[0] && results[1].success){
-							setValidationMessage("Account information updated correctly!");
+							setValidationMessage("messageValidation","Account information updated correctly!");
 						}else if(!results[0]){
-							setValidationMessage("Error! Wrong password");
+							setValidationMessage("messageValidation","Error! Wrong password");
 						} else if(!results[1].success){
-							setValidationMessage("Error subscribing to newsletter");
+							setValidationMessage("messageValidation","Error subscribing to newsletter");
 						}
 					}else {
 						if(results[0]){
-							setValidationMessage("Account information updated correctly!");
+							setValidationMessage("messageValidation","Account information updated correctly!");
 						}else {
-							setValidationMessage("Error! Wrong password");
+							setValidationMessage("messageValidation","Error! Wrong password");
 						}
 					}
 					delete $scope.customerInfo.oldPassword;
@@ -98,15 +100,15 @@
 					delete $scope.customerInfo.newPassword2;
 				})
 				.catch(function(error) {
-                    setValidationMessage(error);
+                    setValidationMessage("messageValidation",error);
 				});
 			}
 
-			function setValidationMessage(stringMessage){
+			function setValidationMessage(StringVarValidation,stringMessage){
                 if (stringMessage){
-                    $scope.messageValidation = stringMessage;
+                    $scope[StringVarValidation] = stringMessage;
                     $timeout(function(){
-                        $scope.messageValidation = null;
+                        $scope[StringVarValidation] = null;
                     },5000);
                 }
             }
@@ -137,9 +139,11 @@
 
 			function shippingSubmit() {
 				cartService.default_shipping_address = $scope.defaultShippingAddress;
-				cartService.saveShippingAddress(false).then(function(result){
+				cartService.saveShippingAddress().then(function(result){
+					if(result) setValidationMessage("messageShippingValidation","Shipping address updated correctly");
 				})
 				.catch(function(error){
+					if(result) setValidationMessage("messageShippingValidation","Error!");
 					console.error(error);
 				});
 			}
@@ -147,8 +151,10 @@
 			function billingSubmit() {
 				cartService.default_billing_address = $scope.defaultBillingAddress;
 				cartService.saveBillingAddress(false).then(function(result){
+					if(result) setValidationMessage("messageBillingValidation","Billing address updated correctly");
 				})
 				.catch(function(error){
+					if(result) setValidationMessage("messageBillingValidation","Error!");
 					console.error(error);
 				});
 			}
