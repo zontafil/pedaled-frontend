@@ -142,11 +142,11 @@
 			function saveShippingAddress(isDefaultShipping){
 
 				var params;
-				// if(service.shipping_address=="default"){
-				params = {address:service.default_shipping_address,isDefaultShipping:isDefaultShipping};
-				// } else {
-				// 	params = {address:service.shipping_address,isDefaultShipping:isDefaultShipping};
-				// }
+				if(service.shipping_address=="default"){
+					params = {address:service.default_shipping_address,isDefaultShipping:isDefaultShipping};
+				} else {
+					params = {address:service.shipping_address,isDefaultShipping:isDefaultShipping};
+				}
 				return $http.post(config.API.basePath+"/checkout/setShippingAddress",params,{withCredentials:true})
 					.then(function(data){
 						if ((data) && (data.data)) return saveStateFromData(data.data);
