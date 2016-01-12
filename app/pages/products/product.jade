@@ -13,7 +13,7 @@
 
 		.product-detail.col-md-4
 			.product-header
-				h1 {{product.name}}
+				h1 {{product.name}} 
 				.price
 					span(ng-bind-html="currentModel.price")
 					span(ng-bind-html="cartService.defaultCurrency.symbol")
@@ -32,8 +32,11 @@
 						input(type="number",ng-model="productOptions.quantity", min="0", max="product.quantity") 
 						input.quantity-action(ng-disabled="productOptions.quantity>=currentModel.quantity", type="submit",value="+", ng-click="productOptions.quantity=productOptions.quantity+1")
 					.add-to-cart.row
-						button.btn(ng-show="addingToCart", disabled, ng-click="addToCart()") Adding to Cart...
-						button.btn(ng-show="!addingToCart", ng-click="addToCart()") Add to Cart
+						.in-stock(ng-show="currentModel.quantity>0 && currentModel.inStock")
+							button.btn(ng-show="addingToCart", disabled, ng-click="addToCart()") Adding to Cart...
+							button.btn(ng-show="!addingToCart", ng-click="addToCart()") Add to Cart
+						.out-of-stock(ng-show="!currentModel.quantity || !currentModel.inStock")
+							button.btn(disabled, ng-show="!addingToCart") Out of Stock
 					.comment(ng-bind-html="product.custom_message")
 				ul.product-features
 					li(ng-repeat="feature in product.features") - {{feature}}
