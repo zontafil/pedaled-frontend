@@ -1,7 +1,7 @@
 #account-page
 	.black-bar.center
 		span.title My account
-		button.btn Log Out
+		button.btn(ng-click="logout()") Log Out
 	.row.content.account-row(ng-class="{'active':allOperationDone}" ng-show="allOperationDone")
 		.orders.col-xs-12.col-md-6.box
 			.title My orders

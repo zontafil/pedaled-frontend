@@ -40,6 +40,7 @@
                 alertMessage: null,
                 loading: false
             };
+            $scope.gotoAccount = gotoAccount;
 
             //methods
             $scope.toggleMenu = HeaderService.toggleMenu;
@@ -297,6 +298,11 @@
                     })
                 }
 
+            }
+
+            function gotoAccount(){
+                $scope.HeaderService.infoMenuVisible = false;
+                window.location.href = "/#!/account";
             }
 
         }

@@ -176,6 +176,7 @@ script(type="text/ng-template" id="/layout/templates/login.html")
       span.pointer.description.strong.login-name {{security.user.email}}
       //- form.registration-form(ng-class="{'active': HeaderService.activeBlock=='login'}", class="toggle-content")
       form.registration-form
+        button.logout-button.btn(type="button" ng-click="gotoAccount()") Account
         button.logout-button.btn(type="submit") Logout
 
 script(type="text/ng-template" id="/layout/templates/title.html")

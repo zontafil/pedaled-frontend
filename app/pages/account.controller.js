@@ -26,6 +26,7 @@
 			$scope.loadingUpdateBilling = false;
 			$scope.loadingUpdateShipping = false;
 			$scope.allOperationDone = false;
+			$scope.logout = logout;
 
 			cartService.getOrderHistory().then(function(orderHistory){
 				$scope.orderHistory = orderHistory;
@@ -37,13 +38,18 @@
 		
 
 			security.fetchAccount({bypassCache : true}).then(function(customerInfo){
-				if(customerInfo.dob){
-					customerInfo.dob = new Date(customerInfo.dob);
-					customerInfo.day = customerInfo.dob.getDate();
-					customerInfo.month = customerInfo.dob.getMonth()+1;
-					customerInfo.year = customerInfo.dob.getFullYear();
+				if(customerInfo){
+					if(customerInfo.dob){
+						customerInfo.dob = new Date(customerInfo.dob);
+						customerInfo.day = customerInfo.dob.getDate();
+						customerInfo.month = customerInfo.dob.getMonth()+1;
+						customerInfo.year = customerInfo.dob.getFullYear();
+					}
+					$scope.customerInfo = customerInfo;
+				}else{
+					// if user is not logged in
+					window.location.href="/#!/home/";
 				}
-				$scope.customerInfo = customerInfo;
 				$scope.allOperationDone = true;
 			})
 			.catch(function(error){
@@ -184,6 +190,14 @@
 					if(error) setValidationMessage("messageBillingValidation","Error!");
 					console.error(error);
 				});
+			}
+
+
+			function logout(){
+				security.logout()
+				.then(function(result){
+					if(result) window.location.href="/#!/home/";
+				})
 			}
 
 		}
