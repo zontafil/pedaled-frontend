@@ -3,9 +3,9 @@
 		.module('app')
 		.controller('Account',Account);
 
-		Account.$inject = ['$scope',"commonData", "cartService", "utils", "security","$timeout","NewsletterService","$q","commonData"];
+		Account.$inject = ['$scope',"commonData", "cartService", "utils", "security","$timeout","NewsletterService","$q"];
 
-		function Account($scope,commonData,cartService,utils,security,$timeout,NewsletterService,$q,commonData){
+		function Account($scope,commonData,cartService,utils,security,$timeout,NewsletterService,$q){
 			commonData.header.shrinked = true;
 			commonData.header.filterBarVisible = false;
 			commonData.header.breadcrumb = [];
