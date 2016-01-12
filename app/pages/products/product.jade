@@ -6,7 +6,7 @@
 				img.loader(src="/content/images/spinner_pedaled.gif")
 
 		//- Carousel mobile version
-		.product-carousel.col-md-12(ng-if="currentModel.gallery.length && commonData.viewPort=='XS'",multi-slider,active-image="activeImage",ratio="1",slides="currentModel.gallery",items="3", items-to-slide="1")
+		.product-carousel.col-md-12(ng-if="currentModel.gallery.length && (commonData.viewPort=='XS')",multi-slider,active-image="activeImage",ratio="1",slides="currentModel.gallery",items="3", items-to-slide="1")
 		
 		//- Carousel tablet version
 		.product-carousel.col-md-12(ng-if="currentModel.gallery.length && commonData.viewPort=='MD'",multi-slider,active-image="activeImage",ratio="1",slides="currentModel.gallery",items="6", items-to-slide="1")
@@ -45,8 +45,29 @@
 				span(ng-bind-html="product.description")
 				i.icon-spin4.animate-spin
 
+		.description-tablet-landscape.product-detail.row
+			.product-additional.col-md-4
+				.product-additional-content
+					//- .row.product-icons
+						i(ng-repeat="type in commonData.types" class="type {{type.icon}}")
+					.row.product-materials
+						li(ng-repeat="material in product.materials") {{material}}
+					.row(ng-show="product.sizeChart")
+						//- button product care
+						button(ng-click="sizechartActive=true") size chart
+			ul.product-features.col-md-4
+				li(ng-repeat="feature in product.features") - {{feature}}
+			.product-description.col-md-4
+				.description-title why we designed it
+				span(ng-bind-html="product.description")
+				i.icon-spin4.animate-spin
+
+	//- Carousel tablet landscape version
+	.product-carousel.col-md-12(ng-if="currentModel.gallery.length && commonData.viewPort=='MDLG'",multi-slider,active-image="activeImage",ratio="1",slides="currentModel.gallery",items="6", items-to-slide="1")
+
 	//- Carousel desktop version
 	.product-carousel.col-md-8(ng-if="currentModel.gallery.length && commonData.viewPort=='LG'",multi-slider,active-image="activeImage",ratio="1",slides="currentModel.gallery",items="6", items-to-slide="1")
+
 	.product-additional.col-md-4
 		.product-additional-content
 			//- .row.product-icons
