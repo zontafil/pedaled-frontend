@@ -55,7 +55,7 @@ function getStoriesTags(req,res,next){
 function getStories(){
     var items = [
         {
-            id: 17,
+            id: 20,
             title: 'The Transcontinental Race 2015 is over',
             description: 'Our friends Niccolò and Jacopo are back to their normal life, they closed the race in 15 days, 13 hours and ...',
             image: '/content/images_api/stories_new/TCR2015/big/TCR3-250715-075.jpg',
@@ -65,7 +65,7 @@ function getStories(){
             gallery:[]
         },
         {
-            id: 16,
+            id: 21,
             title: 'Transcontinental Race 2015',
             description: 'The Tour de France has changed over the last 102 editions from a treacherous, long-distance race that relied...',
             image: '/content/images_api/stories_new/TCR2015/small/TCR3-DAY5-290715-020.jpg',
