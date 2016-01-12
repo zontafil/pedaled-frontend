@@ -28,34 +28,7 @@
 			$scope.allOperationDone = false;
 			$scope.logout = logout;
 
-			cartService.getOrderHistory().then(function(orderHistory){
-				$scope.orderHistory = orderHistory;
-				getCurrencySymbol();
-			})
-			.catch(function(error){
-				console.warn(error);
-			});
-		
-
-			security.fetchAccount({bypassCache : true}).then(function(customerInfo){
-				if(customerInfo){
-					if(customerInfo.dob){
-						customerInfo.dob = new Date(customerInfo.dob);
-						customerInfo.day = customerInfo.dob.getDate();
-						customerInfo.month = customerInfo.dob.getMonth()+1;
-						customerInfo.year = customerInfo.dob.getFullYear();
-					}
-					$scope.customerInfo = customerInfo;
-				}else{
-					// if user is not logged in
-					window.location.href="/#!/home/";
-				}
-				$scope.allOperationDone = true;
-			})
-			.catch(function(error){
-				console.warn(error);
-				$scope.allOperationDone = true;
-			});
+			initialize();
 
 
 			$scope.updateCustomer = function (){
@@ -141,16 +114,7 @@
 					console.warn(error);
 				});
 			}
-
 			
-
-			cartService.fetchState({bypassCache : true}).then(function(state){
-				$scope.defaultBillingAddress = state.default_billing_address;
-				$scope.defaultShippingAddress = state.default_shipping_address;
-			})
-			.catch(function(error){
-				console.warn(error);
-			})
 
 
 			function shippingSubmit() {
@@ -198,6 +162,51 @@
 				.then(function(result){
 					if(result) window.location.href="/#!/home/";
 				})
+			}
+
+			function initialize() {
+				cartService.getOrderHistory().then(function(orderHistory){
+					$scope.orderHistory = orderHistory;
+					getCurrencySymbol();
+				})
+				.catch(function(error){
+					console.warn(error);
+				});
+			
+
+				security.fetchAccount({bypassCache : true}).then(function(customerInfo){
+					if(customerInfo){
+						if(customerInfo.dob){
+							customerInfo.dob = new Date(customerInfo.dob);
+							customerInfo.day = customerInfo.dob.getDate();
+							customerInfo.month = customerInfo.dob.getMonth()+1;
+							customerInfo.year = customerInfo.dob.getFullYear();
+						}
+						$scope.customerInfo = customerInfo;
+					}else{
+						// if user is not logged in
+						window.location.href="/#!/home/";
+					}
+					$scope.allOperationDone = true;
+				})
+				.catch(function(error){
+					console.warn(error);
+					$scope.allOperationDone = true;
+				});
+
+				cartService.fetchState({bypassCache : true}).then(function(state){
+					if(!state){
+						$scope.defaultBillingAddress = {};
+						$scope.defaultShippingAddress = {};
+					}else{
+						$scope.defaultBillingAddress = state.default_billing_address;
+						$scope.defaultShippingAddress = state.default_shipping_address;
+					}
+				})
+				.catch(function(error){
+					console.warn(error);
+				})
+
 			}
 
 		}

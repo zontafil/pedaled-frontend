@@ -94,10 +94,10 @@
 			//- 	.submit
 			//- 		button.btn Submit new Tickets
 			//- 		hr
-		.address-book.box.col-xs-12.col-md-6(ng-show="defaultBillingAddress && defaultShippingAddress")
+		.address-book.box.col-xs-12.col-md-6
 			.title Address Book
 			.subtitle Default billing address
-			.default-address(ng-hide='changingBillingAddress')
+			.default-address(ng-hide='changingBillingAddress || !defaultBillingAddress')
 				li {{defaultBillingAddress.firstname}} {{defaultBillingAddress.lastname}}
 				li {{defaultBillingAddress.street}}
 				li {{defaultBillingAddress.city}}, {{defaultBillingAddress.postcode}}
@@ -145,7 +145,7 @@
 				hr.hr-address
 				
 			.subtitle Default Shipping address
-			.default-address(ng-hide='changingShippingAddress')
+			.default-address(ng-hide='changingShippingAddress || !defaultShippingAddress')
 				li {{defaultShippingAddress.firstname}} {{defaultShippingAddress.lastname}}
 				li {{defaultShippingAddress.street}}
 				li {{defaultShippingAddress.city}}, {{defaultShippingAddress.postcode}}
