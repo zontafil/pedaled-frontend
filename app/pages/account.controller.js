@@ -6,31 +6,89 @@
 		Account.$inject = ['$scope',"commonData", "cartService", "utils", "security","$timeout","NewsletterService","$q"];
 
 		function Account($scope,commonData,cartService,utils,security,$timeout,NewsletterService,$q){
-			commonData.header.shrinked = true;
-			commonData.header.filterBarVisible = false;
-			commonData.header.breadcrumb = [];
-			$scope.orderHistory = {};
-			$scope.customerInfo = {};
-			$scope.messageValidation = "";
-			$scope.messageShippingValidation = "";
-			$scope.messageBillingValidation = "";
-			$scope.wantToSubscribe = false;
-			$scope.defaultBillingAddress = null;
-			$scope.defaultShippingAddress = null;
-			$scope.changingBillingAddress = false;
-			$scope.changingShippingAddress = false;
-			$scope.countryCodes = commonData.countryCodes;
-			$scope.shippingSubmit = shippingSubmit;
-			$scope.billingSubmit = billingSubmit;
-			$scope.loadingUpdateAccount = false;
-			$scope.loadingUpdateBilling = false;
-			$scope.loadingUpdateShipping = false;
-			$scope.allOperationDone = false;
-			$scope.logout = logout;
+			
 
+			
 			initialize();
+			watchSecurity();
 
+			function initialize() {
 
+				commonData.header.shrinked = true;
+				commonData.header.filterBarVisible = false;
+				commonData.header.breadcrumb = [];
+				$scope.orderHistory = {};
+				$scope.customerInfo = {};
+				$scope.messageValidation = "";
+				$scope.messageShippingValidation = "";
+				$scope.messageBillingValidation = "";
+				$scope.wantToSubscribe = false;
+				$scope.defaultBillingAddress = null;
+				$scope.defaultShippingAddress = null;
+				$scope.changingBillingAddress = false;
+				$scope.changingShippingAddress = false;
+				$scope.countryCodes = commonData.countryCodes;
+				$scope.shippingSubmit = shippingSubmit;
+				$scope.billingSubmit = billingSubmit;
+				$scope.loadingUpdateAccount = false;
+				$scope.loadingUpdateBilling = false;
+				$scope.loadingUpdateShipping = false;
+				$scope.allOperationDone = false;
+				$scope.logout = logout;
+				$scope.security = security;
+
+				cartService.getOrderHistory().then(function(orderHistory){
+					$scope.orderHistory = orderHistory;
+					getCurrencySymbol();
+				})
+				.catch(function(error){
+					console.warn(error);
+				});
+			
+
+				security.fetchAccount({bypassCache : true}).then(function(customerInfo){
+					if(customerInfo){
+						if(customerInfo.dob){
+							customerInfo.dob = new Date(customerInfo.dob);
+							customerInfo.day = customerInfo.dob.getDate();
+							customerInfo.month = customerInfo.dob.getMonth()+1;
+							customerInfo.year = customerInfo.dob.getFullYear();
+						}
+						$scope.customerInfo = customerInfo;
+					}else{
+						// if user is not logged in
+						window.location.href="/#!/home/";
+					}
+					$scope.allOperationDone = true;
+				})
+				.catch(function(error){
+					console.warn(error);
+					$scope.allOperationDone = true;
+				});
+
+				cartService.fetchState({bypassCache : true}).then(function(state){
+					if(!state){
+						$scope.defaultBillingAddress = {};
+						$scope.defaultShippingAddress = {};
+					}else{
+						$scope.defaultBillingAddress = state.default_billing_address;
+						$scope.defaultShippingAddress = state.default_shipping_address;
+					}
+				})
+				.catch(function(error){
+					console.warn(error);
+				})
+
+			}
+
+			function watchSecurity() {
+				$scope.$watch("security.user", function(newV,oldV){
+				if(newV != oldV){
+					initialize();
+				}
+				},true)
+			}
+			
 			$scope.updateCustomer = function (){
 				$scope.loadingUpdateAccount = true;
 				$scope.customerInfo.Dob = "";
@@ -164,51 +222,7 @@
 				})
 			}
 
-			function initialize() {
-				cartService.getOrderHistory().then(function(orderHistory){
-					$scope.orderHistory = orderHistory;
-					getCurrencySymbol();
-				})
-				.catch(function(error){
-					console.warn(error);
-				});
 			
-
-				security.fetchAccount({bypassCache : true}).then(function(customerInfo){
-					if(customerInfo){
-						if(customerInfo.dob){
-							customerInfo.dob = new Date(customerInfo.dob);
-							customerInfo.day = customerInfo.dob.getDate();
-							customerInfo.month = customerInfo.dob.getMonth()+1;
-							customerInfo.year = customerInfo.dob.getFullYear();
-						}
-						$scope.customerInfo = customerInfo;
-					}else{
-						// if user is not logged in
-						window.location.href="/#!/home/";
-					}
-					$scope.allOperationDone = true;
-				})
-				.catch(function(error){
-					console.warn(error);
-					$scope.allOperationDone = true;
-				});
-
-				cartService.fetchState({bypassCache : true}).then(function(state){
-					if(!state){
-						$scope.defaultBillingAddress = {};
-						$scope.defaultShippingAddress = {};
-					}else{
-						$scope.defaultBillingAddress = state.default_billing_address;
-						$scope.defaultShippingAddress = state.default_shipping_address;
-					}
-				})
-				.catch(function(error){
-					console.warn(error);
-				})
-
-			}
-
 		}
 
 })();

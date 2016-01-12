@@ -52,6 +52,8 @@
             $scope.login = login;
             $scope.search = search;
             $scope.newsletterSubscribe = newsletterSubscribe;
+            $scope.logout = logout;
+            
 
             $scope.infoMenu = [ // move to the CMS in the future
                 {
@@ -184,6 +186,7 @@
 
         	function initialize(){
                 commonData.breadcrumb = [];
+                $scope.registrationInfo = {};
 
                 cartService.fetchBasket()
                 .catch(console.error);
@@ -220,6 +223,13 @@
                 cartService.billing_address.taxvat = null;
                 cartService.billing_address.telephone = null;
                 cartService.default_billing_address = null;
+                cartService.billing_address.email = $scope.registrationInfo.email;
+                cartService.billing_address.password = $scope.registrationInfo.password;
+                cartService.billing_address.confirmPassword = $scope.registrationInfo.confirmPassword;
+                cartService.billing_address.firstname = $scope.registrationInfo.firstname;
+                cartService.billing_address.lastname = $scope.registrationInfo.lastname;
+
+                
 
                 if (!utils.validateEmail(cartService.billing_address.email)) setValidationError("Please enter a valid email address","registerError");
                 else if (cartService.billing_address.password!=cartService.billing_address.confirmPassword) setValidationError("Passwords don't match","registerError");
@@ -229,6 +239,7 @@
                     cartService.saveBillingAddress(true)
                         .then(function(){
                             $scope.registering = false;
+                            $scope.registrationInfo = {};
                         })
                         .then(function(){
                             return cartService.saveBillingAddress();
@@ -303,6 +314,12 @@
             function gotoAccount(){
                 $scope.HeaderService.infoMenuVisible = false;
                 window.location.href = "/#!/account";
+            }
+
+            function logout(){
+                $scope.security.logout().then(function(){
+                    cartService.fetchState({bypassCache : true});
+                })     
             }
 
         }
