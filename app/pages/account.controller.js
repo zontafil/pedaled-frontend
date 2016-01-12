@@ -25,6 +25,7 @@
 			$scope.loadingUpdateAccount = false;
 			$scope.loadingUpdateBilling = false;
 			$scope.loadingUpdateShipping = false;
+			$scope.allOperationDone = false;
 
 			cartService.getOrderHistory().then(function(orderHistory){
 				$scope.orderHistory = orderHistory;
@@ -43,9 +44,11 @@
 					customerInfo.year = customerInfo.dob.getFullYear();
 				}
 				$scope.customerInfo = customerInfo;
+				$scope.allOperationDone = true;
 			})
 			.catch(function(error){
 				console.warn(error);
+				$scope.allOperationDone = true;
 			});
 
 
@@ -116,7 +119,7 @@
                     $scope[StringVarValidation] = stringMessage;
                     $timeout(function(){
                         $scope[StringVarValidation] = null;
-                    },5000000);
+                    },5000);
                 }
             }
 

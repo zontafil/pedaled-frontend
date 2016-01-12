@@ -2,7 +2,7 @@
 	.black-bar.center
 		span.title My account
 		button.btn Log Out
-	.row.content
+	.row.content.account-row(ng-class="{'active':allOperationDone}" ng-show="allOperationDone")
 		.orders.col-xs-12.col-md-6.box
 			.title My orders
 			.subtitle Order Archive
@@ -191,3 +191,6 @@
 					span.validation-error-shipping {{messageShippingValidation}}
 
 				hr.hr-address
+
+	.loader-container(adapt-to-window, ng-show="!allOperationDone")
+		img.loader.loader-account(src="/content/images/spinner_pedaled.gif")
