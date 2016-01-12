@@ -116,16 +116,34 @@
 					margin-left: auto;
 				}
 			}
+			.row-subscribe{
+				text-align: center;
+			}
+		}
+
+		.subscribe{
+			.title{
+				text-align: center;
+				font-size: 18px;
+				margin-bottom: 10px;
+			}
+			span{
+				display: inline-block;
+				margin-left: 0px;
+				max-width: 230px;
+			}
 		}
 
 		.save-account {
 			margin-left:10%;
 			font-size:15px;
 			padding: 15px 27px;
+			color: #fff;
 		}
 
 		.form-save-account{
 			position: relative;
+			padding-top: 45px;
 		}
 
 		.loading-shipping {
@@ -138,7 +156,7 @@
 		}
 
 		.title{
-			width: 70%;
+			width: 75%;
 			margin: auto;
 			text-align: center;
 			// position: absolute;
