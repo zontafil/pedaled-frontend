@@ -47,7 +47,9 @@
 				fetchStores: fetchStores,
 				populateCart: populateCart,
 				paypalRedirect: paypalRedirect,
-				authorizePaypalPayment: authorizePaypalPayment
+				authorizePaypalPayment: authorizePaypalPayment,
+				getOrderHistory: getOrderHistory,
+				editCustomerInfo: editCustomerInfo
 			};
 
 			initialize();
@@ -95,7 +97,8 @@
 				}
 			}
 
-			function saveBillingAddress(register){
+			function saveBillingAddress(register, isDefaultBilling){
+				console.log("isDefaultBilling="+isDefaultBilling);
 
 				if (typeof service.billing_address == "object"){
 					//save return and cancel url callbacks. For paypal
@@ -105,7 +108,15 @@
 
 				//register: boolean
 				if (register) return $http.post(config.API.basePath+"/account/register",{customer: service.billing_address},{withCredentials:true}).then(cb);
-				else return $http.post(config.API.basePath+"/checkout/setBillingAddress",{address: service.billing_address},{withCredentials:true}).then(cb);
+				else {
+					var params;
+					if(service.billing_address=="default"){
+						params = {address:service.default_billing_address,isDefaultBilling:isDefaultBilling};
+					}else {
+						params = {address:service.billing_address,isDefaultBilling:isDefaultBilling};
+					}
+					return $http.post(config.API.basePath+"/checkout/setBillingAddress",params,{withCredentials:true}).then(cb);
+				}
 
 				function cb(data){
 					if (register){
@@ -127,8 +138,15 @@
 					}
 				}
 			}
-			function saveShippingAddress(){
-				var params = {address:service.shipping_address};
+
+			function saveShippingAddress(isDefaultShipping){
+
+				var params;
+				if(service.shipping_address=="default"){
+					params = {address:service.default_shipping_address,isDefaultShipping:isDefaultShipping};
+				} else {
+					params = {address:service.shipping_address,isDefaultShipping:isDefaultShipping};
+				}
 				return $http.post(config.API.basePath+"/checkout/setShippingAddress",params,{withCredentials:true})
 					.then(function(data){
 						if ((data) && (data.data)) return saveStateFromData(data.data);
@@ -267,10 +285,12 @@
 						service.payment_method = data.payment_method;
 						service.shipping_methods = data.shipping_methods;
 						service.shipping_method = data.shipping_method;
-						service.subTotal = data.cart.grandTotal;
+						if(data.cart){ 
+							service.subTotal = data.cart.grandTotal;
+							service.items = data.cart.items;
+						}
 						service.totals = data.totals;
 						service.shipping_address_validation = data.shipping_address_validation;
-						service.items = data.cart.items;
 						service.itemsPopulated = false;
 
 						resolve(buildState());
@@ -422,5 +442,27 @@
 				})
 			}
 
+			function getOrderHistory(){
+				return $http.get(config.API.basePath+"account/orderHistory", {withCredentials:true})
+				.then(function(data){
+					data.data.forEach(function(order){
+						order.created_at = new Date(order.created_at);
+						if(!order.coupon_code) order.coupon_code = "-"
+					})
+					return data.data;
+				})
+			}
+
+			function editCustomerInfo(customerEdited){
+				return $http.post(config.API.basePath+"account/editCustomerInfo", {"customerEdited":customerEdited},{withCredentials:true})
+				.then(function(data){
+					if(data.status==200){
+						return true;
+					}else if(data.error || data.status !=200){
+						return false;
+					}
+					return false;
+				})
+			}
 		}
 })();

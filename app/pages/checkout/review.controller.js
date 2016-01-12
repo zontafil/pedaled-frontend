@@ -68,9 +68,14 @@
 			}
 
 			function paypalOrder(){
+				$scope.loading = true;
 				cartService.payment = {method:"paypal_express"};
 				cartService.savePaymentMethod()
-				.then(cartService.paypalRedirect);
+				.then(cartService.paypalRedirect)
+				.catch(function(err){
+					$scope.sendError = err;
+					$scope.loading = false;
+				})
 			}
 		}
 })();
