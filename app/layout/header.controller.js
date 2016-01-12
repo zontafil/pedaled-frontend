@@ -270,6 +270,7 @@
                 })
                 .then(function(){
                     $scope.loggingIn = false;
+                    $scope.login = {};
                 })
                 .catch(function(err){
                     $scope.loggingIn = false;
