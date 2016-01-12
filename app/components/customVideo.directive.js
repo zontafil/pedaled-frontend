@@ -25,7 +25,9 @@
 			}
 
 			function link(scope,element,attributes){
+				var video = angular.element(element[0].querySelectorAll("video"));
 				scope.toggleVolume = toggleVolume;
+				video[0].muted = true;
 
 				function toggleVolume(){
 					var video = angular.element(element[0].querySelectorAll("video"));
