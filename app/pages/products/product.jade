@@ -74,7 +74,7 @@
 				i(ng-repeat="type in commonData.types" class="type {{type.icon}}")
 			.row.product-materials
 				li(ng-repeat="material in product.materials") {{material}}
-			.row(ng-show="product.sizeChart")
+			.row(ng-show="product.sizeChart && product.sizeChart != 'no_selection'")
 				//- button product care
 				button(ng-click="sizechartActive=true") size chart
 	.row
