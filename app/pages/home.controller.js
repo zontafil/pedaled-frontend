@@ -38,9 +38,9 @@
                         {
                             sizeMD: 6,
                             sizeXS: 12,
-                            background: '/content/images_api/homeContent/new/dresstoliveride.jpg',
-                            content:'<p>DRESS TO LIVE AND RIDE</p><h3><strong>#dressliveride</strong></h3>',
-                            link: '#!/dressliveride'
+                            background: '/content/images_api/homeContent/new/new_arrivals.jpg',
+                            content:'<p>NEW ARRIVALS</p><h3><strong>check out what\'s new</strong></h3>',
+                            link: '#!/newarrivals'
                         },
                         {
                             sizeMD: 6,
@@ -76,15 +76,15 @@
         				{
         					sizeMD: 3,
         					sizeXS: 6,
-        					background: '/content/images_api/homeContent/new/lookbook.jpg',
-        					content:'<p>LOOKBOOK</p><h3><strong>dress to live and ride</strong></h3>',
-        					link: '#!/dressliveride',
+        					background: '/content/images_api/homeContent/new/ambassador.jpg',
+        					content:'<p>TRANSCONTINENTAL RACE</p><h3><strong>an unsupported competition</strong></h3>',
+        					link: '#!/stories/Transcontinental-Race-2015',
         				},
         				{
         					sizeMD: 3,
         					sizeXS: 6,
-        					background: '/content/images_api/homeContent/new/ambassador.jpg',
-        					content:'<p>AMBASSADORS</p><h3><strong>friends of the world</strong></h3>',
+        					background: '/content/images_api/homeContent/new/dresstoliveride.jpg',
+        					content:'<p>#DRESSLIVERIDE</p><h3><strong>dress to live and ride</strong></h3>',
         					link: '#!/stories'
         				},
         				{
@@ -98,8 +98,8 @@
         					sizeMD: 3,
         					sizeXS: 6,
         					background: '/content/images_api/homeContent/new/madeinitaly.jpg',
-        					content:'<p>MADE IN ITALY</p><h3><strong>designed in japan</strong></h3>',
-        					link: '#!/stories/1'
+        					content:'<p>DESIGNED IN JAPAN</p><h3><strong>made in italy</strong></h3>',
+        					link: '#!/stories/From-Japan-To-The-World'
         				},
         			]
 
@@ -110,7 +110,7 @@
                 var slides = [
                     {
                         video: '/content/images_api/homeSlides/PEdAL ED Great Ocean Road-HD_Audio.mp4',
-                        link: '/#!/stories/15/',
+                        link: '/#!/stories/Australia-Great-Ocean-Road/',
                         caption:{
                             backgrund: "transparent",
                             color: "white",
@@ -123,7 +123,7 @@
                     },
                     {
                         image: '/content/images_api/homeSlides/tcr.jpg',
-                        link: '/#!/stories/11',
+                        link: '/#!/stories/Transcontinental-Race-2015',
                         caption:{
                             backgrund: "transparent",
                             color: "white",

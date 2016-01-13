@@ -72,7 +72,7 @@
 					"1": {
 						name: "New Arrivals",
 						image: "/content/images_api/landing/header-newarrivals.jpg",
-						items: ["EE16WJKWJ","EE16WJSKL","EE164JKVE","EE16SSPBB","EE16WSPBB","EE16WACLW","EE164JSUL","EE164ACWB","EE164WSFL"],
+						items: ["EE16WJKWJ","EE16WJSKL","EE164JKVE","EE16SSPBB","EE16WSPBB","EE16WACLW","EE164JSUL","EE164ACWB"],
 					},
 					"2": {
 						name: "Limited Edition",

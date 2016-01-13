@@ -218,6 +218,13 @@
     						width: calc(100% - #{$box-padding})
     					}
     				}
+  
+    			}
+    			.box-image-center {
+    				
+    				background-repeat: no-repeat;
+    				background-position-x: 50%;
+    				
     			}
     			.box.image-box{
     				.box-content{
@@ -227,7 +234,7 @@
     						font-family: "Roboto Condensed";
     						font-weight: bold;
     						letter-spacing: 1px;
-    						line-height: 20px;
+    						line-height: 30px;
     						font-size: 35px;
     					}
     					strong{
@@ -237,6 +244,7 @@
     						font-weight: normal;
     						font-size: 18px;
     					}
+    					
     				}
     				.box-content.vertical-align{
     					left: 50%;
@@ -322,6 +330,7 @@
 				text-align: center;
 				font-size: 13px;
 				line-height: 42px;
+				color: white;
 			}
 		}
 	}
