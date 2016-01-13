@@ -98,7 +98,7 @@
         					sizeMD: 3,
         					sizeXS: 6,
         					background: '/content/images_api/homeContent/new/madeinitaly.jpg',
-        					content:'<p>MADE IN ITALY</p><h3><strong>designed in japan</strong></h3>',
+        					content:'<p>DESIGNED IN JAPAN</p><h3><strong>made in italy</strong></h3>',
         					link: '#!/stories/From-Japan-To-The-World'
         				},
         			]
