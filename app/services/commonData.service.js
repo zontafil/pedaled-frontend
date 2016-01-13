@@ -278,7 +278,7 @@
             function getStories(){
                 var items = [
                     {
-                        id: 15,
+                        id: 'Australia-Great-Ocean-Road',
                         title: 'Australia Great Ocean Road',
                         description: 'The week before was crazy with the CMWC and we were all happy but still so tired. Kit hosted Thomas, Nico...',
                         image: '/content/images_api/stories_new/GOR/small/158C0817.jpg',
@@ -614,7 +614,7 @@
                         ]
                     },
                     {
-                        id: 20,
+                        id: 'The-Transcontinental-Race-2015-is-over',
                         title: 'The Transcontinental Race 2015 is over',
                         description: 'Our friends Niccolò and Jacopo are back to their normal life, they closed the race in 15 days, 13 hours and ...',
                         image: '/content/images_api/stories_new/TCR2015/big/TCR3-250715-075.jpg',
@@ -624,7 +624,7 @@
                         gallery:[]
                     },
                     {
-                        id: 21,
+                        id: 'Transcontinental-Race-2015',
                         title: 'Transcontinental Race 2015',
                         description: 'The Tour de France has changed over the last 102 editions from a treacherous, long-distance race that relied...',
                         image: '/content/images_api/stories_new/TCR2015/small/TCR3-DAY5-290715-020.jpg',
@@ -761,7 +761,7 @@
                         ]
                     },
                     {
-                        id: 1,
+                        id: 'From-Japan-To-The-World',
                         title: 'From Japan To The World',
                         description: 'In 2007, Hideto Suzuki left the high-paced Japanese fashion world to create beautiful and functional apparel...',
                         image: '/content/images_api/stories_new/ABOUT HIDETO/big/HIDETO-B-001.jpg_small.jpg',
@@ -817,7 +817,7 @@
                         ]
                     },
                     {
-                        id: 2,
+                        id: 'Artcrank',
                         title: 'Artcrank',
                         description: 'There are two ways in Sicily that can give you that castaway feeling, jump on a boat and let yourself go in ...',
                         image: '/content/images_api/stories_new/Artcrank/big/ARTCRANK-B-001.jpeg_small.jpeg',
@@ -848,7 +848,7 @@
                         ]
                     },
                     {
-                        id: 3,
+                        id: 'Castaway-On-A-Bicycle',
                         title: 'Castaway On A Bicycle',
                         description: 'There are two ways in Sicily that can give you that castaway feeling, jump on a boat and let yourself go in ...',
                         image: '/content/images_api/stories_new/Castaway on a Bicycle/big/CASTAWAY-B-001.jpg_small.jpg',
@@ -994,7 +994,7 @@
                         ]    
                     },
                     {
-                        id: 4,
+                        id: 'CMWC-2015',
                         title: 'CMWC 2015',
                         description: 'The Cycle Messenger World Championship (CMWC) is the ultimate urban cycling event. Each year, the strongest,...',
                         image: '/content/images_api/stories_new/CMWC 2015/big/CMWC-B-001.jpg_small.jpg',
@@ -1290,7 +1290,7 @@
                         ]
                     },
                     {
-                        id: 5,
+                        id: 'Cycle2sydney',
                         title: 'Cycle2sydney',
                         description: 'IT’S  not every day you get stopped by Kazakhstan police while relieving yourself on the side of a highway. ...',
                         image: '/content/images_api/stories_new/CYCLE2SYDNEY/big/C2S-B-001.jpg_small.jpg',
@@ -1426,7 +1426,7 @@
                         ]
                     },
                     {
-                        id: 8,
+                        id: 'Dario-Pegoretti',
                         title: 'Dario Pegoretti',
                         description: 'Dario Pegoretti is one of the most colorful characters in the bicycle industry. His hand-painted frames (cou...',
                         image: '/content/images_api/stories_new/Pegoretti/big/DARIO-B-001.jpg_small.jpg',
@@ -1498,7 +1498,7 @@
                         ]
                     },
                     {
-                        id: 9,
+                        id: 'Red-Hook-Criterium-Milano',
                         title: 'Red Hook Criterium Milano',
                         description: 'The third and final race in the 2014 Championship Series took place in Milano Italy on the fastest of this y...',
                         image: '/content/images_api/stories_new/RED HOOK CRITERIUM - MILANO/big/RHC-B-001.jpg_small.jpg',
@@ -1540,7 +1540,7 @@
                         ]
                     },
                     {
-                        id: 10,
+                        id: 'Superenduro-B-Road',
                         title: 'Superenduro B-Road',
                         description: 'A brilliant intuition, a format fun and a great battle for the win are the ingredients of the success of thi...',
                         image: '/content/images_api/stories_new/SUPERENDURO BROAD/big/BROAD-B-001.jpg_small.jpg',
@@ -1642,7 +1642,7 @@
                         ]
                     },
                     {
-                        id: 11,
+                        id: 'Transcontinental-Race-2013',
                         title: 'Transcontinental Race 2013',
                         description: '“London to Istanbul within two weeks, overcoming more than 3100km, 30.000m of altitude gain and crossing 14 ...',
                         image: '/content/images_api/stories_new/TCR 1/big/TCR1-B-001.jpg_small.jpg',
@@ -1714,7 +1714,7 @@
                         ]
                     },
                     {
-                        id: 12,
+                        id: 'Transcontinental-Race-2014',
                         title: 'Transcontinental Race 2014',
                         description: 'As winner of the 1st edition, the expectations were quite high so I came out to meet the expectations. Fairl...',
                         image: '/content/images_api/stories_new/TCR 2/big/TCR2-B-001.jpg_small.jpg',

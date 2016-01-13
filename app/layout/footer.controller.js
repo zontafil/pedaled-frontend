@@ -64,10 +64,6 @@
 							{
 								name: "#dressliveride",
 								href: "/#!/instagram"
-							},
-							{
-								name: "Stockist",
-								href: "/#!/faq"
 							}
 						]
 					},	

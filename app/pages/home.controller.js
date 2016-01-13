@@ -84,7 +84,7 @@
         					sizeMD: 3,
         					sizeXS: 6,
         					background: '/content/images_api/homeContent/new/ambassador.jpg',
-        					content:'<p>AMBASSADORS</p><h3><strong>friends of the world</strong></h3>',
+        					content:'<p>#dressliveride</p><h3><strong>dress to live and ride</strong></h3>',
         					link: '#!/stories'
         				},
         				{
@@ -99,7 +99,7 @@
         					sizeXS: 6,
         					background: '/content/images_api/homeContent/new/madeinitaly.jpg',
         					content:'<p>MADE IN ITALY</p><h3><strong>designed in japan</strong></h3>',
-        					link: '#!/stories/1'
+        					link: '#!/stories/From-Japan-To-The-World'
         				},
         			]
 
@@ -110,7 +110,7 @@
                 var slides = [
                     {
                         video: '/content/images_api/homeSlides/PEdAL ED Great Ocean Road-HD_Audio.mp4',
-                        link: '/#!/stories/15/',
+                        link: '/#!/stories/Australia-Great-Ocean-Road/',
                         caption:{
                             backgrund: "transparent",
                             color: "white",
@@ -123,7 +123,7 @@
                     },
                     {
                         image: '/content/images_api/homeSlides/tcr.jpg',
-                        link: '/#!/stories/11',
+                        link: '/#!/stories/Transcontinental-Race-2015',
                         caption:{
                             backgrund: "transparent",
                             color: "white",
