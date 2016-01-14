@@ -70,8 +70,18 @@
 						$scope.product.gallery.forEach(function(galleryItem,i){
 							if (typeof colorIndex=="number") return;
 							var filename = galleryItem.replace(/^.*\/|\.[^.]*$/g, '');
-							var galleryColorId = parseInt(filename.slice(9,11));
-							var galleryColor = config.colors[galleryColorId];
+							var galleryColorId;
+							if(isNumber(filename.slice(9,13))){ 
+								galleryColorId = parseInt(filename.slice(9,13));
+							} else {
+								galleryColorId = parseInt(filename.slice(9,11));
+							}
+							var galleryColor;
+							if(!isNumber(galleryColorId)){
+								galleryColor = galleryColorId;
+							}else {
+								galleryColor = config.colors[galleryColorId];
+							}
 
 							if ((typeof color == "number") && (color==galleryColorId)) colorIndex = i; 
 							else if ((galleryColor) && (galleryColor.string==color.admin_label)) colorIndex = i;
@@ -80,6 +90,11 @@
 					}
 					return colorIndex || 0;
 				}
+
+				function isNumber (o) {
+  					return ! isNaN (o-0) && o !== null && o !== "" && o !== false;
+				}
+
 
 				function convertColorSkuToMagento(color){
 					//color is a SKU color. Search colors from magento and get the magento ID
