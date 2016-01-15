@@ -60,7 +60,7 @@
 						input(type="checkbox",ng-model='wantToSubscribe')
 						span Subscribe to PEdAL ED Newsletter. I accept the Subscription Terms.
 				.form-group.subscribe.col-xs-9.col-xs-offset-3.form-save-account
-					button.btn.save-account(type='submit',style="margin-left:10%;font-size:15px;padding: 15px 27px") Update account
+					button.btn.save-account.account(type='submit') Update account
 					label.validation-error-account {{messageValidation}} {{loading}}
 					i.icon-spin4.animate-spin(ng-show="loadingUpdateAccount")
 		.helpdesk.col-xs-12.col-md-6.box
