@@ -168,11 +168,11 @@
                             name: 'Stories',
                             links:[
                                 { name:'See All', href: '/#!/stories'},
-                                { name:'Australia Great Ocean Road', href: '/#!/stories/15'},
-                                { name:'The Transcontinental Race 2015 Is Over', href: '/#!/stories/17'},
-                                { name:'The Transcontinental Race', href: '/#!/stories/16'},
-                                { name:'From Japan To The World', href: '/#!/stories/1'},
-                                { name:'Artcrank', href: '/#!/stories/2'},
+                                { name:'Australia Great Ocean Road', href: '/#!/stories/Australia-Great-Ocean-Road'},
+                                { name:'The Transcontinental Race 2015 Is Over', href: '/#!/stories/The-Transcontinental-Race-2015-is-over'},
+                                { name:'The Transcontinental Race', href: '/#!/stories/Transcontinental-Race-2015'},
+                                { name:'From Japan To The World', href: '/#!/stories/From-Japan-To-The-World'},
+                                { name:'Artcrank', href: '/#!/stories/Artcrank'},
                                 // { name:'Castaway On A Bicycle', href: '/#!/stories/3'},
                                 // { name:'CMWC 2015', href: '/#!/stories/4'}
                             ]
