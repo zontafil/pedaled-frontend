@@ -85,7 +85,7 @@
         					sizeXS: 6,
         					background: '/content/images_api/homeContent/new/dresstoliveride.jpg',
         					content:'<p>#DRESSLIVERIDE</p><h3><strong>dress to live and ride</strong></h3>',
-        					link: '#!/stories'
+        					link: '#!/instagram'
         				},
         				{
         					sizeMD: 3,
