@@ -84,8 +84,12 @@
 							}
 
 							if ((typeof color == "number") && (color==galleryColorId)) colorIndex = i; 
-							else if ((galleryColor) && (galleryColor.string==color.admin_label)) colorIndex = i;
-
+							else{
+								var galleryColors = config.colors[galleryColorId];
+								if (galleryColors) galleryColors.forEach(function(galleryColor){
+									if (galleryColor.string==color.admin_label) colorIndex = i;
+								})
+							}
 						})
 					}
 					return colorIndex || 0;
