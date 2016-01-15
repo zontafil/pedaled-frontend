@@ -144,6 +144,11 @@
 		.form-save-account{
 			position: relative;
 			padding-top: 45px;
+			&.account{
+				margin-left:10%;
+				font-size:15px;
+				padding: 15px 27px;
+			}
 		}
 
 		.loading-shipping {
