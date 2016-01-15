@@ -111,9 +111,9 @@
 				else {
 					var params;
 					if(service.billing_address=="default"){
-						params = {address:service.default_billing_address,isDefaultBilling:isDefaultBilling};
+						params = {address:service.default_billing_address,isDefaultBilling:isDefaultBilling,storeId:service.activeStoreId};
 					}else {
-						params = {address:service.billing_address,isDefaultBilling:isDefaultBilling};
+						params = {address:service.billing_address,isDefaultBilling:isDefaultBilling,storeId:service.activeStoreId};
 					}
 					return $http.post(config.API.basePath+"/checkout/setBillingAddress",params,{withCredentials:true}).then(cb);
 				}
@@ -143,9 +143,9 @@
 
 				var params;
 				if(service.shipping_address=="default"){
-					params = {address:service.default_shipping_address,isDefaultShipping:isDefaultShipping};
+					params = {address:service.default_shipping_address,isDefaultShipping:isDefaultShipping,storeId:service.activeStoreId};
 				} else {
-					params = {address:service.shipping_address,isDefaultShipping:isDefaultShipping};
+					params = {address:service.shipping_address,isDefaultShipping:isDefaultShipping,storeId:service.activeStoreId};
 				}
 				return $http.post(config.API.basePath+"/checkout/setShippingAddress",params,{withCredentials:true})
 					.then(function(data){
