@@ -42,6 +42,7 @@
             width: 200px;
             background-color: $upper-black-bar;
             top: 33px;
+            -webkit-transform: translate(-50%, 0);
             transform: translate(-50%, 0);
             height: 0px;
             transition: height $animation-time;
@@ -264,6 +265,7 @@
             .menu-item {
                 height: 40px;
                 transform: translate(0px, -200px);
+                -webkit-transform: translate(0px, -200px);
                 a:not(.active) {
                     color: white;
                     opacity: 0.8;
@@ -354,6 +356,7 @@
             position: absolute;
             left: 50%;
             transform: translate(-50%, 0);
+            -webkit-transform: translate(-50%, 0);
         }
         .menu-item {
             height: $header-height;
@@ -612,6 +615,7 @@
     .upper-black-bar {
         .menu-item {
             transform: translate(0px, 0px);
+            -webkit-transform: translate(0px, 0px);
         }
         .spinoff {
             transform: translate(0px, -60px);
@@ -653,6 +657,8 @@
                 position: absolute;
                 left: 0px;
                 transition: height $animation-time;
+                overflow-y: auto;
+                top: 50px;
                 &.active {
                     height: 500px;
                 }
