@@ -653,6 +653,8 @@
                 position: absolute;
                 left: 0px;
                 transition: height $animation-time;
+                overflow-y: auto;
+                top: 50px;
                 &.active {
                     height: 500px;
                 }

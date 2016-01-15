@@ -79,7 +79,7 @@ nav.navbar.navbar-default(role='navigation')
         img(src="/content/images/logo_small.png")
     .menu.pull-right(ng-click="commonData.mobileMenuActive=!commonData.mobileMenuActive")
       i.menu-icon.icon-menu
-      .menu-content-container(ng-class="{'active':commonData.mobileMenuActive, 'logged': security.isAuthenticated()}")
+    .menu-content-container(adapt-to-window, max-height="true", offset-mult="1", offset="90", ng-class="{'active':commonData.mobileMenuActive, 'logged': security.isAuthenticated()}")
         .menu-content
           .option-icons
 
