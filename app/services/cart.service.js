@@ -116,6 +116,7 @@
 						params = {address:service.billing_address,isDefaultBilling:isDefaultBilling,storeId:service.activeStoreId};
 					}
 					return $http.post(config.API.basePath+"/checkout/setBillingAddress",params,{withCredentials:true}).then(cb);
+					
 				}
 
 				function cb(data){
@@ -232,7 +233,7 @@
 					return $q.reject("Can't set shipping method: invalid id");
 				}
 				else{
-					return $http.post(config.API.basePath+"checkout/setShippingMethod",{code:service.shipping_method},{withCredentials:true})
+					return $http.post(config.API.basePath+"checkout/setShippingMethod",{code:service.shipping_method,storeId:service.activeStoreId},{withCredentials:true})
 						.then(function(data){
 							if (data.data) return saveStateFromData(data.data);
 							else return $q.reject("unknown error");
@@ -245,7 +246,7 @@
 			}
 
 			function savePaymentMethod(){
-				return $http.post(config.API.basePath+"checkout/setPaymentMethod",{payment:service.payment},{withCredentials:true})
+				return $http.post(config.API.basePath+"checkout/setPaymentMethod",{payment:service.payment,storeId:service.activeStoreId},{withCredentials:true})
 					.then(function(data){
 						if ((data) && (data.data)) {
 							if (!data.data.success) return $q.reject(data.data.message);
@@ -262,7 +263,7 @@
 			}
 
 			function sendOrder(){
-				return $http.post(config.API.basePath+"checkout/send",{payment:service.payment},{withCredentials:true})
+				return $http.post(config.API.basePath+"checkout/send",{payment:service.payment,storeId:service.activeStoreId},{withCredentials:true})
 					.then(function(status){
 						if (!status.data.success) return $q.reject(status.data.message);
 						else service.fetchState();

@@ -26,7 +26,7 @@
 
 			function initialize(){
 				commonData.header.shrinked = true;
-				cartService.fetchState()
+				cartService.fetchState({bypassCache:true})
 				.then(function(){
 					if (!cartService.items.length) window.location.href = "/#!/checkout/cart";
 
