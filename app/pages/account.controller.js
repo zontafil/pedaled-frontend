@@ -7,8 +7,6 @@
 
 		function Account($scope,commonData,cartService,utils,security,$timeout,NewsletterService,$q){
 			
-
-			
 			initialize();
 			watchSecurity();
 
@@ -82,7 +80,7 @@
 			}
 
 			function watchSecurity() {
-				$scope.$watch("security.user", function(newV,oldV){
+				$scope.$watch("security.isAuthenticated()", function(newV,oldV){
 				if(newV != oldV){
 					initialize();
 				}
