@@ -23,6 +23,8 @@
 					left: 50%;
 					transform: translate(-50%,-50%);
 					-webkit-transform: translate(-50%,-50%);
+					-moz-transform: translate(-50%,-50%);
+					-o-transform: translate(-50%,-50%);
 					font-size: 26px;
 					max-width: 350px;
 					text-align: center;
@@ -54,6 +56,8 @@
 					left: 50%;
 					transform: translate(-50%,-50%);
 					-webkit-transform: translate(-50%,-50%);
+					-moz-transform: translate(-50%,-50%);
+					-o-transform: translate(-50%,-50%);
 					font-family: $font-captions;
 					font-size: 15px;
 					color: white;
@@ -67,6 +71,8 @@
 				width: 60px;
 				transform: translate(-50%,0);
 				-webkit-transform: translate(-50%,0);
+				-moz-transform: translate(-50%,0);
+				-o-transform: translate(-50%,0);
 			}
 		}
 		.first-page{
@@ -127,6 +133,9 @@
 			width: 100%;
 			max-width: inherit;
 			transform: none;
+			-webkit-transform: none;
+			-moz-transform: none;
+			-o-transform: none;
 			left: auto;
 			top: auto;
 			display: block;
@@ -140,6 +149,9 @@
 				width: 100%;
 				position: static;
 				transform: none;
+				-webkit-transform: none;
+				-moz-transform: none;
+				-o-transform: none;
 				color: #ddd;
 				margin-top: 20px;
 				width: 100%;
@@ -153,6 +165,9 @@
 				position: static;
 				display: block;
 				transform: none;
+				-webkit-transform: none;
+				-moz-transform: none;
+				-o-transform: none;
 			}
 		}
 	}

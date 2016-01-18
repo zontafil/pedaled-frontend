@@ -27,6 +27,8 @@
 		left: 50%;
 		transform: translate(-50%,-50%);
 		-webkit-transform: translate(-50%,-50%);
+		-moz-transform: translate(-50%,-50%);
+		-o-transform: translate(-50%,-50%);
 	}
 	.box.work-text{
 		background: black;
@@ -45,6 +47,8 @@
 			left: 50%;
 			transform: translate(-50%,0);
 			-webkit-transform: translate(-50%,0);
+			-moz-transform: translate(-50%,0);
+			-o-transform: translate(-50%,0);
 		}
 		.title{
 			width: 70%;
@@ -55,6 +59,8 @@
 			left: 50%;
 			transform: translate(-50%,0);
 			-webkit-transform: translate(-50%,0);
+			-moz-transform: translate(-50%,0);
+			-o-transform: translate(-50%,0);
 			font-size: 25px;
 		}
 		img{
@@ -78,15 +84,24 @@
 			.title{
 				position: static;
 				transform: none;
+				-webkit-transform: none;
+				-moz-transform: none;
+				-o-transform: none;
 				margin: auto;
 			}
 			.text{
 				position: static;
 				transform: none;
+				-webkit-transform: none;
+				-moz-transform: none;
+				-o-transform: none;
 			}
 			.footer{
 				position: static;
 				transform: none;
+				-webkit-transform: none;
+				-moz-transform: none;
+				-o-transform: none;
 				margin: auto;
 				margin-top: 30px;	
 			}

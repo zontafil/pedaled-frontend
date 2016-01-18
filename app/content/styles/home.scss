@@ -34,6 +34,9 @@
 	    		font-size: 40px;    position: static;
 			    left: 0px;
 			    transform: none;
+			    -webkit-transform: none;
+        		-moz-transform: none;
+        		-o-transform: none;
 	    		text-transform: uppercase;
 	    		font-weight: bold;
 	    		font-size: 34px;
@@ -64,6 +67,8 @@
 	    	top: calc((100% - 165px)/2 + 165px);
 	    	transform: translate(0,-50%);
 	    	-webkit-transform: translate(0,-50%);
+	    	-moz-transform: translate(0,-50%);
+	    	-o-transform: translate(0,-50%);
 	    	font-size: 22px;
 	    	background-color: transparent;
 	    	color: black;

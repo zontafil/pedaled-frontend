@@ -43,6 +43,8 @@
             background-color: $upper-black-bar;
             top: 33px;
             -webkit-transform: translate(-50%, 0);
+            -moz-transform: translate(-50%, 0);
+            -o-transform: translate(-50%, 0);
             transform: translate(-50%, 0);
             height: 0px;
             transition: height $animation-time;
@@ -266,6 +268,8 @@
                 height: 40px;
                 transform: translate(0px, -200px);
                 -webkit-transform: translate(0px, -200px);
+                -moz-transform: translate(0px, -200px);
+                -o-transform: translate(0px, -200px);
                 a:not(.active) {
                     color: white;
                     opacity: 0.8;
@@ -357,6 +361,8 @@
             left: 50%;
             transform: translate(-50%, 0);
             -webkit-transform: translate(-50%, 0);
+            -moz-transform: translate(-50%, 0);
+            -o-transform: translate(-50%, 0);
         }
         .menu-item {
             height: $header-height;
@@ -616,9 +622,14 @@
         .menu-item {
             transform: translate(0px, 0px);
             -webkit-transform: translate(0px, 0px);
+            -moz-transform: translate(0px, 0px);
+            -o-transform: translate(0px, 0px);
         }
         .spinoff {
             transform: translate(0px, -60px);
+            -webkit-transform: translate(0px, -60px);
+            -moz-transform: translate(0px, -60px);
+            -o-transform: translate(0px, -60px);
             transition: transform $animation-time;
         }
         .small-logo {
@@ -749,6 +760,9 @@
                         display: block;
                         left: 25%;
                         transform: translate(-50%, -50%);
+                        -webkit-transform: translate(-50%, -50%);
+                        -moz-transform: translate(-50%, -50%);
+                        -o-transform: translate(-50%, -50%);
                     }
                     select {
                         z-index: 9999;
@@ -849,5 +863,8 @@
     #header .navbar .menu-items {
         position: static;
         transform: none;
+        -webkit-transform: none;
+        -moz-transform: none;
+        -o-transform: none;
     }
 }

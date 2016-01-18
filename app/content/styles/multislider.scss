@@ -58,6 +58,8 @@ $animation-time: 0.4s;
 				font-size: 29px;
 				transform: translate(-50%,-50%) rotate(180deg);
 				-webkit-transform: translate(-50%,-50%) rotate(180deg);
+				-moz-transform: translate(-50%,-50%) rotate(180deg);
+				-o-transform: translate(-50%,-50%) rotate(180deg);
 			}
 		}
 		&.right-control{
@@ -75,6 +77,8 @@ $animation-time: 0.4s;
 				font-size: 29px;
 				transform: translate(-50%,-50%);
 				-webkit-transform: translate(-50%,-50%);
+				-moz-transform: translate(-50%,-50%);
+				-o-transform: translate(-50%,-50%);
 			}
 		}
 	}
