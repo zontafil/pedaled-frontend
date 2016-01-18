@@ -63,6 +63,7 @@
 	    	position: absolute;
 	    	top: calc((100% - 165px)/2 + 165px);
 	    	transform: translate(0,-50%);
+	    	-webkit-transform: translate(0,-50%);
 	    	font-size: 22px;
 	    	background-color: transparent;
 	    	color: black;
@@ -141,6 +142,7 @@
     			position: absolute;
     			left: calc(50% - 60px);
     			transform: translate(-50%,0);
+    			-webkit-transform: translate(-50%,0);
     			text-align: center;
     		}
     		span{
