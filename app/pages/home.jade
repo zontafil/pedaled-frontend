@@ -8,7 +8,7 @@
 		.row
 		.newsletter-bottom-bar.desktop
 			.newsletter-bottom-bar-content
-				form(ng-submit="newsletterSubscribe(newsletterSubscribe())")
+				form(ng-submit="newsletterSubscribe()")
 					span {{newsletter.label}}
 					input(type="text",placeholder="Signup to get the latest news and product releases...",ng-model="newsletter.email")
 					button.btn(ng-if="!newsletter.loading", type="submit") OK
