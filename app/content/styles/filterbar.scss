@@ -79,6 +79,7 @@
 			-webkit-transform: translate(-50%,0);
 			-moz-transform: translate(-50%,0);
 			-o-transform: translate(-50%,0);
+			-ms-transform: translate(-50%,0);
 			opacity: 0;
 			transition: opacity $animation-time;
 			z-index: -1;
@@ -97,6 +98,7 @@
 					-webkit-transform: translate(-50%,0);
 					-moz-transform: translate(-50%,0);
 					-o-transform: translate(-50%,0);
+					-ms-transform: translate(-50%,0);
 					bottom: 15px;
 				}
 			}

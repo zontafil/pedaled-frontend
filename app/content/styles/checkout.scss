@@ -24,10 +24,11 @@ body.checkout{
         position: absolute;
         top: 50%;
         left: 50%;
+        transform: translate(-50%, -50%);
         -webkit-transform: translate(-50%, -50%);
         -moz-transform: translate(-50%, -50%);
         -o-transform: translate(-50%, -50%);
-        transform: translate(-50%, -50%);
+        -ms-transform: translate(-50%, -50%);
         width: 100%;
         padding: 15px;
 
@@ -45,10 +46,11 @@ body.checkout{
             position: absolute;
             left: 50%;
             top: 0px;
+            transform: translate(-50%, 0);
             -webkit-transform: translate(-50%, 0);
             -moz-transform: translate(-50%, 0);
             -o-transform: translate(-50%, 0);
-            transform: translate(-50%, 0);
+            -ms-transform: translate(-50%, 0);
             li {
                 list-style-type: none;
                 display: inline-block;
@@ -124,10 +126,11 @@ body.checkout{
             position: absolute;
             top: 50%;
             left: 50%;
+            transform: translate(-50%, -50%);
             -webkit-transform: translate(-50%, -50%);
             -moz-transform: translate(-50%, -50%);
             -o-transform: translate(-50%, -50%);
-            transform: translate(-50%, -50%);
+            -ms-transform: translate(-50%, -50%);
             width: 100%;
             padding: 15px;
         }
@@ -1011,6 +1014,7 @@ body.checkout{
             -webkit-transform: translate(-50%,-50%);
             -moz-transform: translate(-50%,-50%);
             -o-transform: translate(-50%,-50%);
+            -ms-transform: translate(-50%,-50%);
             width: 150px;
         }
     }
@@ -1027,6 +1031,7 @@ body.checkout{
             -webkit-transform: translate(-50%,-50%);
             -moz-transform: translate(-50%,-50%);
             -o-transform: translate(-50%,-50%);
+            -ms-transform: translate(-50%,-50%);
             button{
                 display: block;
                 margin: auto;
@@ -1092,6 +1097,11 @@ body.checkout{
                 right: 0px;
                 position: static;
                 transform: none;
+                -webkit-transform: none;
+                -moz-transform: none;
+                -o-transform: none;
+                -ms-transform: none;
+
                 li{
                     float: left;
                     margin-left: 0px;
@@ -1186,6 +1196,10 @@ body.checkout{
                                 padding: 0px;
                                 position: static;
                                 transform: none;
+                                -webkit-transform: none;
+                                -moz-transform: none;
+                                -o-transform: none;
+                                -ms-transform: none;
                             }
                         }
                         &.quantity{
@@ -1202,6 +1216,10 @@ body.checkout{
                                 float: left;
                                 position: static;
                                 transform: none;
+                                -webkit-transform: none;
+                                -moz-transform: none;
+                                -o-transform: none;
+                                -ms-transform: none;
                                 width: 110px;
                                 // width: auto;
                             }
@@ -1308,6 +1326,10 @@ body.checkout{
                         left: auto;
                         top: auto;
                         transform: none;
+                        -webkit-transform: none;
+                        -moz-transform: none;
+                        -o-transform: none;
+                        -ms-transform: none;
                         padding-top: 7px;
                         padding-left: 21px;
                         padding-right: 0px;

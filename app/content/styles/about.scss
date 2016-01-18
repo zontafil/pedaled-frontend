@@ -25,6 +25,7 @@
 					-webkit-transform: translate(-50%,-50%);
 					-moz-transform: translate(-50%,-50%);
 					-o-transform: translate(-50%,-50%);
+					-ms-transform: translate(-50%,-50%);
 					font-size: 26px;
 					max-width: 350px;
 					text-align: center;
@@ -58,6 +59,7 @@
 					-webkit-transform: translate(-50%,-50%);
 					-moz-transform: translate(-50%,-50%);
 					-o-transform: translate(-50%,-50%);
+					-ms-transform: translate(-50%,-50%);
 					font-family: $font-captions;
 					font-size: 15px;
 					color: white;
@@ -73,6 +75,7 @@
 				-webkit-transform: translate(-50%,0);
 				-moz-transform: translate(-50%,0);
 				-o-transform: translate(-50%,0);
+				-ms-transform: translate(-50%,0);
 			}
 		}
 		.first-page{
@@ -136,6 +139,7 @@
 			-webkit-transform: none;
 			-moz-transform: none;
 			-o-transform: none;
+			-ms-transform: none;
 			left: auto;
 			top: auto;
 			display: block;

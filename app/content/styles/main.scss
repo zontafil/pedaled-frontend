@@ -16,6 +16,7 @@ body{
   -webkit-transform: translate(0%,-50%);
   -moz-transform: translate(0%,-50%);
   -o-transform: translate(0%,-50%);
+  -ms-transform: translate(0%,-50%);
   text-align: center;
   width: 100%;
   display: block;
@@ -28,6 +29,7 @@ body{
   -webkit-transform: translate(-50%,0%);
   -moz-transform: translate(-50%,0%);
   -o-transform: translate(-50%,0%);
+  -ms-transform: translate(-50%,0%);
   text-align: center;
   display: block;
   float: none;
@@ -101,6 +103,7 @@ body{
 		-webkit-transform: translate(-50%,0);
 		-moz-transform: translate(-50%,0);
 		-o-transform: translate(-50%,0);
+		-ms-transform: translate(-50%,0);
 	}
 	.title{
 		width: 70%;
@@ -113,7 +116,8 @@ body{
 		-webkit-transform: translate(-50%,0);
 		-moz-transform: translate(-50%,0);
 		-o-transform: translate(-50%,0);
-		  font-size: 25px;
+		-ms-transform: translate(-50%,0);
+		font-size: 25px;
 	}
 	img{
 		width: 100%;

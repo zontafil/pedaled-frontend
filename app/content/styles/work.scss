@@ -29,6 +29,7 @@
 		-webkit-transform: translate(-50%,-50%);
 		-moz-transform: translate(-50%,-50%);
 		-o-transform: translate(-50%,-50%);
+		-ms-transform: translate(-50%,-50%);
 	}
 	.box.work-text{
 		background: black;
@@ -49,6 +50,7 @@
 			-webkit-transform: translate(-50%,0);
 			-moz-transform: translate(-50%,0);
 			-o-transform: translate(-50%,0);
+			-ms-transform: translate(-50%,0);
 		}
 		.title{
 			width: 70%;
@@ -61,6 +63,7 @@
 			-webkit-transform: translate(-50%,0);
 			-moz-transform: translate(-50%,0);
 			-o-transform: translate(-50%,0);
+			-ms-transform: translate(-50%,0);
 			font-size: 25px;
 		}
 		img{
@@ -87,6 +90,7 @@
 				-webkit-transform: none;
 				-moz-transform: none;
 				-o-transform: none;
+				-ms-transform: none;
 				margin: auto;
 			}
 			.text{
@@ -95,6 +99,7 @@
 				-webkit-transform: none;
 				-moz-transform: none;
 				-o-transform: none;
+				-ms-transform: none;
 			}
 			.footer{
 				position: static;
@@ -102,6 +107,7 @@
 				-webkit-transform: none;
 				-moz-transform: none;
 				-o-transform: none;
+				-ms-transform: none;
 				margin: auto;
 				margin-top: 30px;	
 			}

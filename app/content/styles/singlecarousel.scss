@@ -82,6 +82,7 @@ $main-red: #97191f;
 			-webkit-transform: translate(-50%,0);
 			-moz-transform: translate(-50%,0);
 			-o-transform: translate(-50%,0);
+			-ms-transform: translate(-50%,0);
 			bottom: 120px;
 
 			i{
@@ -162,6 +163,7 @@ $main-red: #97191f;
 		-webkit-transform: translate(-50%,0);
 		-moz-transform: translate(-50%,0);
 		-o-transform: translate(-50%,0);
+		-ms-transform: translate(-50%,0);
 		&:hover{
 			cursor: pointer;
 		}

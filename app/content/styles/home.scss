@@ -35,8 +35,9 @@
 			    left: 0px;
 			    transform: none;
 			    -webkit-transform: none;
-        		-moz-transform: none;
-        		-o-transform: none;
+				-moz-transform: none;
+				-o-transform: none;
+				-ms-transform: none;
 	    		text-transform: uppercase;
 	    		font-weight: bold;
 	    		font-size: 34px;
@@ -69,6 +70,7 @@
 	    	-webkit-transform: translate(0,-50%);
 	    	-moz-transform: translate(0,-50%);
 	    	-o-transform: translate(0,-50%);
+	    	-ms-transform: translate(0,-50%);
 	    	font-size: 22px;
 	    	background-color: transparent;
 	    	color: black;
@@ -91,11 +93,16 @@
 	    	background: white;
 		}
 	    .control .glyphicon-chevron-left{
+	    	transform: scaleX(-1);
 	    	-moz-transform: scaleX(-1);
 	    	-o-transform: scaleX(-1);
 	    	-webkit-transform: scaleX(-1);
-	    	transform: scaleX(-1);
+	    	-ms-transform: scaleX(-1);
 	    	filter: FlipH;
+	    	-webkit-filter: FlipH;
+	    	-moz-filter: FlipH;
+	    	-o-filter: FlipH;
+	    	-ms-filter: FlipH;
 	    	background-color: black;
 	    	color: white;
 	    }
@@ -148,6 +155,9 @@
     			left: calc(50% - 60px);
     			transform: translate(-50%,0);
     			-webkit-transform: translate(-50%,0);
+    			-moz-transform: translate(-50%,0);
+    			-o-transform: translate(-50%,0);
+    			-ms-transform: translate(-50%,0);
     			text-align: center;
     		}
     		span{
@@ -257,6 +267,9 @@
     					left: 50%;
     					transform: translate(-50%,-50%);
     					-webkit-transform: translate(-50%,-50%);
+    					-moz-transform: translate(-50%,-50%);
+    					-o-transform: translate(-50%,-50%);
+    					-ms-transform: translate(-50%,-50%);
     				}
     			}
     		}
@@ -271,6 +284,10 @@
 				position: static;
 				left: 0px;
 				transform: none;
+				-webkit-transform: none;
+				-moz-transform: none;
+				-o-transform: none;
+				-ms-transform: none;
 			}
 		}
 		#home-content{
@@ -313,6 +330,10 @@
 				height: 40px;
 				position: static;
 				transform: none;
+				-webkit-transform: none;
+				-moz-transform: none;
+				-o-transform: none;
+				-ms-transform: none;
 				left: 0px;
 				display: inline-block;
 				width: calc(100% - 40px);
@@ -322,6 +343,10 @@
 				position: static;
 				display: inline-block;
 				transform: none;
+				-webkit-transform: none;
+				-moz-transform: none;
+				-o-transform: none;
+				-ms-transform: none;
 				width: 40px;
 				margin: 0px;
 				padding: 0px;
@@ -333,6 +358,10 @@
 				position: static;
 				display: block;
 				transform: none;
+				-webkit-transform: none;
+				-moz-transform: none;
+				-o-transform: none;
+				-ms-transform: none;
 				width: 100%;
 				margin: auto;
 				text-align: center;

@@ -31,6 +31,7 @@
 		-webkit-transform: translate(-50%,-50%);
 		-moz-transform: translate(-50%,-50%);
 		-o-transform: translate(-50%,-50%);
+		-ms-transform: translate(-50%,-50%);
 		background-color: black;
 		color: white;
 		font-family: $font-headers;
@@ -71,6 +72,7 @@
 				-webkit-transform: rotate(45deg);
 				-moz-transform: rotate(45deg);
 				-o-transform: rotate(45deg);
+				-ms-transform: rotate(45deg);
 				display: block;
 				font-family: serif;
 				font-size: 51px;
