@@ -82,12 +82,12 @@
                         })
                         this.categories = productCategories;
                     },
-                    loadRelatedProducts: function(){
+                    loadRelatedProducts: function(store){
                         //populate related, upsells and crosssells products
                         var product = this;
                         var fields = ["similar","upsell"]; //fields to populate
-                        // var fields = ["crosssell","similar","upsell"]; //fields to populate
-                        return DS.findAll("product")
+                        var storeOption = store ? {store: store} : null;
+                        return DS.findAll("product",storeOption)
                             .then(function(products){
                                 var productsIndex = utils.indexBy(products,"id");
 

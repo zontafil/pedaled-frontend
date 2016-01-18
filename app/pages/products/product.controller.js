@@ -92,7 +92,7 @@
 					return product;
 				})
 				.then(function(product){
-					return product.loadRelatedProducts();
+					return product.loadRelatedProducts(cartService.activeStoreId);
 				})
 				.then(function(){
 					//load parent category info
