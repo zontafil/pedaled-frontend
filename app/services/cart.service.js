@@ -402,10 +402,11 @@
 
 			function setActiveStoreId(storeId){
 				if (storeId) {
-					var store = service.stores.filter(function(store){
-						return (store.id==storeId);
-					})[0];
-					service.setActiveStore(store,true);
+					var store = null;
+					service.stores.forEach(function(s){
+						if (s.id==storeId) store = s
+					});
+					if (store) service.setActiveStore(store,true);
 				}
 			}
 
