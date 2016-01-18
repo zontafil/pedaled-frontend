@@ -23,7 +23,7 @@
 					.then(function(data){
 						if ((data) && (data.data)){
 							if (data.data.success) return data.data;
-							else return $q.reject(data.message);
+							else return $q.reject(data.data.message);
 						}
 					})
 			}
