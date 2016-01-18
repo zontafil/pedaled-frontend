@@ -1,5 +1,5 @@
 #story-page
-	.cover-image(ng-style="{'background-image':'url(\"/content/images_api/story/front.jpg\")'}")
+	.cover-image(ng-if="story.topImage", ng-style="{'background-image':'url(\"{{story.topImage}}\")'}")
 		img(ng-src="{{story.topImage}}")
 	.story-content
 		.title {{story.title}}
