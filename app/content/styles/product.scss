@@ -277,6 +277,7 @@ $description-width: 350px;
 								padding: 10px;
 								top: 50%;
 								transform: translate(0,-50%);
+								-webkit-transform: translate(0,-50%);
 								width: 100%;
 								left: 0px;
 								text-align: center;
@@ -369,6 +370,7 @@ $description-width: 350px;
 			left: 50%;
 			top: 50%;
 			transform: translate(-50%,-50%);
+			-webkit-transform: translate(-50%,-50%);
 		}
 		.product-icons{
 			font-size: 28px;
@@ -381,6 +383,7 @@ $description-width: 350px;
 			left: 0%;
 			top: 50%;
 			transform: translate(0,-50%);
+			-webkit-transform: translate(0,-50%);
 			top: 30px;
 
 			position: static;
@@ -487,6 +490,7 @@ $description-width: 350px;
 		left: 50% !important;
 		top: 50% !important;
 		transform: translate(-50%,-50%) !important;
+		-webkit-transform: translate(-50%,-50%) !important;
 	}
 
 	.active-images i.icon-spin4{
