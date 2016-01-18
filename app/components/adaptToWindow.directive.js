@@ -20,7 +20,7 @@
 
 			function link(scope,element,attrs){
 				var offset = parseInt(scope.offset || 0);
-				var offsetMult = parseInt(scope.offsetMult || 0.8);
+				var offsetMult = parseFloat(scope.offsetMult || 0.8);
 				var attribute = scope.maxHeight ? "max-height" : "height";
 
 				element.css(attribute,($window.innerHeight*offsetMult-offset)+"px");
