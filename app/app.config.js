@@ -10,7 +10,7 @@
           basePath: 'http://hideto.pedaled.com:15000/',
           idAttribute: 'entity_id',
         },
-        baseUrl: "http://hideto.pedaled.com/",
+        baseUrl: "http://pedaled.com/",
         lang:{
           langs: ['it','en','de','fr'],
           defaultLang: 'it'

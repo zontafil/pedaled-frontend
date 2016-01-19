@@ -1,6 +1,6 @@
 {
   "name": "pedaled",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "dependencies": {
     "compression": "^1.5.1",
     "express": "^4.13.3",
