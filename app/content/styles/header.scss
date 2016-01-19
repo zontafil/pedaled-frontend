@@ -424,6 +424,7 @@
                 margin-top: 0px;
                 opacity: 0.5;
                 line-height: 0px;
+                color: white;
             }
             i:hover {
                 opacity: 1;
@@ -794,7 +795,7 @@
                 }
                 .social-icons {
                     color: white;
-                    width: 160px;
+                    width: 20%;
                     margin: auto;
                     padding-top: 2px;
                     > * {
@@ -804,6 +805,7 @@
                     i {
                         font-size: 28px;
                         opacity: 0.7;
+                        color: white;
                     }
                 }
                 .user-logout{
