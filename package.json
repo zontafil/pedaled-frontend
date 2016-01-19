@@ -1,6 +1,6 @@
 {
-  "name": "caseificiosanrocco",
-  "version": "0.0.0",
+  "name": "pedaled",
+  "version": "1.0.0",
   "dependencies": {
     "compression": "^1.5.1",
     "express": "^4.13.3",
