@@ -111,11 +111,12 @@
 				else {
 					var params;
 					if(service.billing_address=="default"){
-						params = {address:service.default_billing_address,isDefaultBilling:isDefaultBilling};
+						params = {address:service.default_billing_address,isDefaultBilling:isDefaultBilling,storeId:service.activeStoreId};
 					}else {
-						params = {address:service.billing_address,isDefaultBilling:isDefaultBilling};
+						params = {address:service.billing_address,isDefaultBilling:isDefaultBilling,storeId:service.activeStoreId};
 					}
 					return $http.post(config.API.basePath+"/checkout/setBillingAddress",params,{withCredentials:true}).then(cb);
+					
 				}
 
 				function cb(data){
@@ -143,9 +144,9 @@
 
 				var params;
 				if(service.shipping_address=="default"){
-					params = {address:service.default_shipping_address,isDefaultShipping:isDefaultShipping};
+					params = {address:service.default_shipping_address,isDefaultShipping:isDefaultShipping,storeId:service.activeStoreId};
 				} else {
-					params = {address:service.shipping_address,isDefaultShipping:isDefaultShipping};
+					params = {address:service.shipping_address,isDefaultShipping:isDefaultShipping,storeId:service.activeStoreId};
 				}
 				return $http.post(config.API.basePath+"/checkout/setShippingAddress",params,{withCredentials:true})
 					.then(function(data){
@@ -232,7 +233,7 @@
 					return $q.reject("Can't set shipping method: invalid id");
 				}
 				else{
-					return $http.post(config.API.basePath+"checkout/setShippingMethod",{code:service.shipping_method},{withCredentials:true})
+					return $http.post(config.API.basePath+"checkout/setShippingMethod",{code:service.shipping_method,storeId:service.activeStoreId},{withCredentials:true})
 						.then(function(data){
 							if (data.data) return saveStateFromData(data.data);
 							else return $q.reject("unknown error");
@@ -245,7 +246,7 @@
 			}
 
 			function savePaymentMethod(){
-				return $http.post(config.API.basePath+"checkout/setPaymentMethod",{payment:service.payment},{withCredentials:true})
+				return $http.post(config.API.basePath+"checkout/setPaymentMethod",{payment:service.payment,storeId:service.activeStoreId},{withCredentials:true})
 					.then(function(data){
 						if ((data) && (data.data)) {
 							if (!data.data.success) return $q.reject(data.data.message);
@@ -262,7 +263,8 @@
 			}
 
 			function sendOrder(){
-				return $http.post(config.API.basePath+"checkout/send",{payment:service.payment},{withCredentials:true})
+				var email = (typeof service.billing_address=="object") ? service.billing_address.email : null;
+				return $http.post(config.API.basePath+"checkout/send",{payment:service.payment,storeId:service.activeStoreId, email:email},{withCredentials:true})
 					.then(function(status){
 						if (!status.data.success) return $q.reject(status.data.message);
 						else service.fetchState();
@@ -387,7 +389,11 @@
 				if (store){
 					service.activeStore = store;
 					service.activeStoreId = store.id;
-					localStorage.setItem("store",store.id);
+					try{
+						localStorage.setItem("store",store.id);
+					}catch(error){
+						console.log("Error trying to do localStorage.setItem: "+error);
+					}
 
 					if (reload) location.reload();
 
@@ -401,10 +407,11 @@
 
 			function setActiveStoreId(storeId){
 				if (storeId) {
-					var store = service.stores.filter(function(store){
-						return (store.id==storeId);
-					})[0];
-					service.setActiveStore(store,true);
+					var store = null;
+					service.stores.forEach(function(s){
+						if (s.id==storeId) store = s
+					});
+					if (store) service.setActiveStore(store,true);
 				}
 			}
 
@@ -419,12 +426,16 @@
 				// service.payment = {method:"ccsave"};
 
 				//fetch active store from previous session and fetch stores from backend
-				service.activeStoreId = localStorage.getItem('store');
+				try{
+					service.activeStoreId = localStorage.getItem('store');
+				}catch(error){
+					console.log("Error trying to do localStorage.setItem: "+error);
+				}
 				service.fetchStores();
 			}
 
 			function paypalRedirect(){
-				$http.get(config.API.basePath+"paypal/start", {withCredentials:true})
+				$http.get(config.API.basePath+"paypal/start?storeId="+service.activeStoreId, {withCredentials:true})
 				.then(function(data){
 					if ((!data) || (!data.data) || (typeof data.data!="string")) return $q.reject("Can't redirect to paypal");
 					else window.location.href = data.data;
@@ -432,7 +443,7 @@
 			}
 
 			function authorizePaypalPayment(token,payerId){
-				return $http.get(config.API.basePath+"paypal/authorize?token="+token+"&PayerID="+payerId, {withCredentials:true})
+				return $http.get(config.API.basePath+"paypal/authorize?storeId="+service.activeStoreId+"&token="+token+"&PayerID="+payerId, {withCredentials:true})
 				.then(function(data){
 					if ((data.data) && (data.data.success)) return;
 					else{

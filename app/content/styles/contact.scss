@@ -12,6 +12,10 @@
 	.title{
 		position: static;
 		transform: none;
+		-webkit-transform: none;
+		-moz-transform: none;
+		-o-transform: none;
+		-ms-transform: none;
 		margin: auto;
 	}
 	.contact-form{
@@ -64,11 +68,19 @@
 		.title{
 			position: absolute;
 			  transform: translate(-50%, 0);
+			  -webkit-transform: translate(-50%, 0);
+			  -moz-transform: translate(-50%, 0);
+			  -o-transform: translate(-50%, 0);
+			  -ms-transform: translate(-50%, 0);
 		}
 		.text{
 			position: absolute;
 			top: 50%;
 			transform: translate(-50%,-50%);
+			-webkit-transform: translate(-50%,-50%);
+			-moz-transform: translate(-50%,-50%);
+			-o-transform: translate(-50%,-50%);
+			-ms-transform: translate(-50%,-50%);
 			left: 50%;
 			width: 400px;
 		}
@@ -123,10 +135,18 @@
 			.title{
 				position: static;
 				transform: none;
+				-webkit-transform: none;
+				-moz-transform: none;
+				-o-transform: none;
+				-ms-transform: none;
 			}
 			.text,.footer{
 				position: static;
 				transform: none;
+				-webkit-transform: none;
+				-moz-transform: none;
+				-o-transform: none;
+				-ms-transform: none;
 				width: 100%;
 				margin-top: 40px;
 			}

@@ -7,8 +7,6 @@
 
 		function Account($scope,commonData,cartService,utils,security,$timeout,NewsletterService,$q){
 			
-
-			
 			initialize();
 			watchSecurity();
 
@@ -82,7 +80,7 @@
 			}
 
 			function watchSecurity() {
-				$scope.$watch("security.user", function(newV,oldV){
+				$scope.$watch("security.isAuthenticated()", function(newV,oldV){
 				if(newV != oldV){
 					initialize();
 				}
@@ -164,9 +162,11 @@
 			function getCurrencySymbol() {
 				cartService.fetchStores().then(function(stores){
 					var storesIndex = utils.indexBy(stores,"currency");
-					$scope.orderHistory.forEach(function(singleOrderH){
-						singleOrderH.symbol = storesIndex[singleOrderH.order_currency_code].symbol;
-					})
+					if($scope.orderHistory.length){
+						$scope.orderHistory.forEach(function(singleOrderH){
+							singleOrderH.symbol = storesIndex[singleOrderH.order_currency_code].symbol;
+						})
+					}
 				})
 				.catch(function(error){
 					console.warn(error);

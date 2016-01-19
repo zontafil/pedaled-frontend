@@ -66,7 +66,7 @@
 			.total-table-content
 				.total-price
 					span.label Total:
-					span.value {{totals.subtotal.value}}
+					span.value {{totals.grand_total.value}}
 					span.value(ng-bind-html="cartService.defaultCurrency.symbol")
 		.actions(ng-show="cartService.items.length")   
 			.button

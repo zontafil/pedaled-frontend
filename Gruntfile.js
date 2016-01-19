@@ -417,6 +417,7 @@ module.exports = function (grunt) {
             'content/images/{,*/}*.{webp}',
             'content/images_api/{,*/}*.{webp}',
             'content/images_api/**/*',
+            'content/cookie/*',
             'fonts/*'
           ]
         }, {

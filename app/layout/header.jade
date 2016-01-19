@@ -79,7 +79,7 @@ nav.navbar.navbar-default(role='navigation')
         img(src="/content/images/logo_small.png")
     .menu.pull-right(ng-click="commonData.mobileMenuActive=!commonData.mobileMenuActive")
       i.menu-icon.icon-menu
-      .menu-content-container(ng-class="{'active':commonData.mobileMenuActive, 'logged': security.isAuthenticated()}")
+    .menu-content-container(adapt-to-window, max-height="true", offset-mult="1", offset="90", ng-class="{'active':commonData.mobileMenuActive, 'logged': security.isAuthenticated()}")
         .menu-content
           .option-icons
 
@@ -107,21 +107,29 @@ nav.navbar.navbar-default(role='navigation')
             button.btn(ng-click="logout()") Logout
           div.social-icons.row
             div.col-xs-3
-              i.icon-icon_facebook
+              a(href="https://www.facebook.com/PEDALED", target="_blank")
+                i.icon-icon_facebook
             div.col-xs-3
-              i.icon-icon_twitter
+              a(href="https://twitter.com/PEdALEDjapan", target="_blank")
+                i.icon-icon_twitter
             div.col-xs-3
-              i.icon-icon_instagram
+              a(href="https://instagram.com/pedaledjapan/", target="_blank")
+                i.icon-icon_instagram
             div.col-xs-3
-              i.icon-icon_tumbler
+              a(href="http://pedaled-japan.tumblr.com/", target="_blank")
+                i.icon-icon_tumbler
             div.col-xs-3
-              i.icon-icon_pinterest
+              a(href="https://it.pinterest.com/pedaled/", target="_blank")
+                i.icon-icon_pinterest
             div.col-xs-3
-              i.icon-icon_linkedin
+              a(href="https://www.linkedin.com/company/pedaled", target="_blank")
+                i.icon-icon_linkedin
             div.col-xs-3
-              i.icon-icon_googleplus
+              a(href="https://plus.google.com/u/0/+Pedaledlife", target="_blank")
+                i.icon-icon_googleplus
             div.col-xs-3
-              i.icon-icon_youtube
+              a(href="https://www.youtube.com/user/PEdALEDvideos", target="_blank")
+                i.icon-icon_youtube
 
 
 //- SUBMENU

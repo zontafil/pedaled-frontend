@@ -26,6 +26,10 @@
 		top: 50%;
 		left: 50%;
 		transform: translate(-50%,-50%);
+		-webkit-transform: translate(-50%,-50%);
+		-moz-transform: translate(-50%,-50%);
+		-o-transform: translate(-50%,-50%);
+		-ms-transform: translate(-50%,-50%);
 	}
 	.box.work-text{
 		background: black;
@@ -43,6 +47,10 @@
 			position: absolute;
 			left: 50%;
 			transform: translate(-50%,0);
+			-webkit-transform: translate(-50%,0);
+			-moz-transform: translate(-50%,0);
+			-o-transform: translate(-50%,0);
+			-ms-transform: translate(-50%,0);
 		}
 		.title{
 			width: 70%;
@@ -52,7 +60,11 @@
 			text-transform: uppercase;
 			left: 50%;
 			transform: translate(-50%,0);
-			  font-size: 25px;
+			-webkit-transform: translate(-50%,0);
+			-moz-transform: translate(-50%,0);
+			-o-transform: translate(-50%,0);
+			-ms-transform: translate(-50%,0);
+			font-size: 25px;
 		}
 		img{
 			width: 100%;
@@ -75,15 +87,27 @@
 			.title{
 				position: static;
 				transform: none;
+				-webkit-transform: none;
+				-moz-transform: none;
+				-o-transform: none;
+				-ms-transform: none;
 				margin: auto;
 			}
 			.text{
 				position: static;
 				transform: none;
+				-webkit-transform: none;
+				-moz-transform: none;
+				-o-transform: none;
+				-ms-transform: none;
 			}
 			.footer{
 				position: static;
 				transform: none;
+				-webkit-transform: none;
+				-moz-transform: none;
+				-o-transform: none;
+				-ms-transform: none;
 				margin: auto;
 				margin-top: 30px;	
 			}

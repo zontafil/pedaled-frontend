@@ -92,7 +92,7 @@
 					return product;
 				})
 				.then(function(product){
-					return product.loadRelatedProducts();
+					return product.loadRelatedProducts(cartService.activeStoreId);
 				})
 				.then(function(){
 					//load parent category info
@@ -117,12 +117,15 @@
 				// return product;
 
 				product.models.forEach(function(model,i){
+					var firstSizeModelIndex = getFirstSizeModel(product.models,model);
+					var firstSizeModel = product.models[firstSizeModelIndex];
+					model.gallery = angular.copy(firstSizeModel.gallery);
 					if (!model.gallery) model.gallery = [];
 
 					for (var imageIndex=0;imageIndex<=4;imageIndex++){
 						//try to get second,third,fourth images from other models (skip the first, because they're all the same)
 						if (model.gallery.length<6) product.models.forEach(function(modelFill,j){
-							if ((model.gallery.length>=6) || (i==j)) return;
+							if ((model.gallery.length>=6) || (firstSizeModelIndex==j)) return;
 							else if (!modelFill.gallery[imageIndex]) return;
 							else if (model.gallery.indexOf(modelFill.gallery[imageIndex])==-1) {
 								model.gallery.push(modelFill.gallery[imageIndex]);
@@ -132,6 +135,17 @@
 				})
 
 				return product;
+			}
+
+			function getFirstSizeModel(models,model){
+				//input: a product model. Search the first size of the same color.
+
+				var firstModelIndex = null;
+				models.forEach(function(item,i){
+					if (typeof firstModelIndex=="number") return;
+					if (item.color.id==model.color.id) firstModelIndex = i;
+				})
+				return firstModelIndex;
 			}
 
 			function addToCart(){
@@ -248,7 +262,6 @@
 					//colorId is a name
 					if ((parseInt(colorId)!=0) && (!parseInt(colorId))){
 						$scope.product.models.forEach(function(model){
-							console.log(model.color.admin_label+" --- "+colorId)
 							if (currentModel) return;
 							if (model.color.admin_label.toLowerCase()==colorId.toLowerCase()) currentModel = model;
 						})
@@ -256,7 +269,6 @@
 
 					//colorId is an id
 					else $scope.product.models.forEach(function(model){
-						console.log(model.color.id+" --- "+colorId)
 						if (currentModel) return;
 						if (model.color.id==colorId) currentModel = model;
 					})

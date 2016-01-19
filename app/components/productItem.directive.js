@@ -84,8 +84,12 @@
 							}
 
 							if ((typeof color == "number") && (color==galleryColorId)) colorIndex = i; 
-							else if ((galleryColor) && (galleryColor.string==color.admin_label)) colorIndex = i;
-
+							else{
+								var galleryColors = config.colors[galleryColorId];
+								if (galleryColors) galleryColors.forEach(function(galleryColor){
+									if (galleryColor.string==color.admin_label) colorIndex = i;
+								})
+							}
 						})
 					}
 					return colorIndex || 0;
@@ -98,17 +102,18 @@
 
 				function convertColorSkuToMagento(color){
 					//color is a SKU color. Search colors from magento and get the magento ID
-					var colorName;
-					var colorObj = config.colors[parseInt(color)];
-					if (!colorObj) return $q.resolve();
-					else colorName = colorObj.string;
+					var colorsObj = config.colors[parseInt(color)];
+
+					if ((!colorsObj) || (!colorsObj.length)) return $q.resolve();
 
 					return colorModel.findAll()
 					.then(function(colors){
 						var ret;
 						colors.forEach(function(magentoColor){
 							if (ret) return;
-							if (magentoColor.admin_label==colorName) ret = magentoColor;
+							colorsObj.forEach(function(colorObj){
+								if (magentoColor.admin_label==colorObj.string) ret = magentoColor;
+							})
 						})
 
 						return ret;
@@ -116,7 +121,7 @@
 				}
 
 				function openProductColor(color){
-					var color = (typeof color=="object") ? color.admin_label.toLowerCase() : color; //color = color name OR color id
+					var color = ((color) && (typeof color=="object")) ? color.admin_label.toLowerCase() : color; //color = color name OR color id
 
 					var url;
 					if ($scope.product.urlKey) url = "/#!/products/"+$scope.product.urlKey;

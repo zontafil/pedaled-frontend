@@ -51,6 +51,10 @@
 			width: 100%;
 			position: static;
 			transform: none;
+			-webkit-transform: none;
+			-moz-transform: none;
+			-o-transform: none;
+			-ms-transform: none;
 			margin-top: 60px;
 			font-size: 14px;
 		}
@@ -75,6 +79,10 @@
 			top: 50%;
 			left: 50%;
 			transform: translate(-50%,-50%);
+			-webkit-transform: translate(-50%,-50%);
+			-moz-transform: translate(-50%,-50%);
+			-o-transform: translate(-50%,-50%);
+			-ms-transform: translate(-50%,-50%);
 			font-family: $font-captions;
 			font-size: 19px;
 			text-align: center;
@@ -128,6 +136,10 @@
 			.box-content{
 				position: static;
 			    transform: none;
+			    -webkit-transform: none;
+			    -moz-transform: none;
+			    -o-transform: none;
+			    -ms-transform: none;
 			    padding-top: 30px;
 			    padding-bottom: 30px;
 			}

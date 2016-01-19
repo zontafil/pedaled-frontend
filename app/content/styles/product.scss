@@ -187,7 +187,6 @@ $description-width: 350px;
 				transition: opacity 0.5s;
 			}
 
-
 			//PRODUCT ACTIONS BOX
 				.product-buttons{
 					max-width: 250px;
@@ -277,6 +276,10 @@ $description-width: 350px;
 								padding: 10px;
 								top: 50%;
 								transform: translate(0,-50%);
+								-webkit-transform: translate(0,-50%);
+								-moz-transform: translate(0,-50%);
+								-o-transform: translate(0,-50%);
+								-ms-transform: translate(0,-50%);
 								width: 100%;
 								left: 0px;
 								text-align: center;
@@ -369,6 +372,10 @@ $description-width: 350px;
 			left: 50%;
 			top: 50%;
 			transform: translate(-50%,-50%);
+			-webkit-transform: translate(-50%,-50%);
+			-moz-transform: translate(-50%,-50%);
+			-o-transform: translate(-50%,-50%);
+			-ms-transform: translate(-50%,-50%);
 		}
 		.product-icons{
 			font-size: 28px;
@@ -381,10 +388,18 @@ $description-width: 350px;
 			left: 0%;
 			top: 50%;
 			transform: translate(0,-50%);
+			-webkit-transform: translate(0,-50%);
+			-moz-transform: translate(0,-50%);
+			-o-transform: translate(0,-50%);
+			-ms-transform: translate(0,-50%);
 			top: 30px;
 
 			position: static;
 			transform: none;
+			-webkit-transform: none;
+			-moz-transform: none;
+			-o-transform: none;
+			-ms-transform: none;
 		}
 		.product-materials{
 			font-family: $font-captions;
@@ -487,6 +502,10 @@ $description-width: 350px;
 		left: 50% !important;
 		top: 50% !important;
 		transform: translate(-50%,-50%) !important;
+		-webkit-transform: translate(-50%,-50%) !important;
+		-moz-transform: translate(-50%,-50%) !important;
+		-o-transform: translate(-50%,-50%) !important;
+		-ms-transform: translate(-50%,-50%) !important;
 	}
 
 	.active-images i.icon-spin4{
@@ -610,11 +629,24 @@ $description-width: 350px;
 			.product-additional-content{
 				position: static;
 				transform: none;
+				-webkit-transform: none;
+				-moz-transform: none;
+				-o-transform: none;
+				-ms-transform: none;
 			}
 		}
 
 		.products-list{
 			margin-top: 0px;
+		}
+
+		.product-additional-content.product-materials-div{
+				top: 5px;
+				transform: none;
+				-webkit-transform: none;
+				-moz-transform: none;
+				-ms-transform: none;
+				-o-transform: none;
 		}
 	}
 }
