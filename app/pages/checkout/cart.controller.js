@@ -70,8 +70,11 @@
 				//it's not a good idea, but delete/readd products every time was too slow.
 				var total = 0;
 				cartService.items.forEach(function(item){
-					total += item.price*item.quantity;
-				})
+					total+= item.price*item.quantity;
+				});
+				cartService.grandTotal = total;
+				$scope.totals.grand_total = {value: cartService.grandTotal};
+				$scope.totals.subtotal = {value: cartService.grandTotal};
 			}
 
 			function removeItem(itemId){
@@ -91,11 +94,10 @@
 				$scope.loading = true;
 
 				//check if some items are changed, and save them (magento requires to delete and readd the products)
-				var itemsToSave = cartService.items.filter(function(item){
+				var itemsToSave = angular.copy(cartService.items).filter(function(item){
 						if (item.changed) return true;
 						else return false;
 					});
-
 
 				$q.all(itemsToSave.map(function(item){
 					return cartService.removeItem(item.itemId);
@@ -117,5 +119,6 @@
 			function changePage(page){
 				if (page) window.location.href = page;
 			}
+
 		}
 })();

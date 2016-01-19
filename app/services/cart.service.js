@@ -388,7 +388,11 @@
 				if (store){
 					service.activeStore = store;
 					service.activeStoreId = store.id;
-					localStorage.setItem("store",store.id);
+					try{
+						localStorage.setItem("store",store.id);
+					}catch(error){
+						console.log("Error trying to do localStorage.setItem: "+error);
+					}
 
 					if (reload) location.reload();
 
@@ -421,7 +425,11 @@
 				// service.payment = {method:"ccsave"};
 
 				//fetch active store from previous session and fetch stores from backend
-				service.activeStoreId = localStorage.getItem('store');
+				try{
+					service.activeStoreId = localStorage.getItem('store');
+				}catch(error){
+					console.log("Error trying to do localStorage.setItem: "+error);
+				}
 				service.fetchStores();
 			}
 
