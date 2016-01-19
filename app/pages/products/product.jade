@@ -5,7 +5,9 @@
 				img(ng-if="!loading", ng-src="{{activeImage.url}}")
 				img.loader(src="/content/images/spinner_pedaled.gif")
 
-		
+		//- Carousel mobile version
+		.product-carousel.col-md-12(ng-if="currentModel.gallery.length && (commonData.viewPort=='XS')",multi-slider,active-image="activeImage",ratio="1",slides="currentModel.gallery",items="3", items-to-slide="1")
+
 		.product-detail.col-md-4
 			.product-header
 				h1 {{product.name}} 
@@ -40,12 +42,9 @@
 				span(ng-bind-html="product.description")
 				i.icon-spin4.animate-spin
 
-		//- Carousel mobile version
-		.product-carousel.col-md-12(ng-if="currentModel.gallery.length && (commonData.viewPort=='XS')",multi-slider,active-image="activeImage",ratio="1",slides="currentModel.gallery",items="3", items-to-slide="1")
-		
-		//- Carousel tablet version
-		.product-carousel.col-md-12(ng-if="currentModel.gallery.length && commonData.viewPort=='MD'",multi-slider,active-image="activeImage",ratio="1",slides="currentModel.gallery",items="6", items-to-slide="1")
 
+				//- Carousel tablet version
+		.product-carousel.col-md-12(ng-if="currentModel.gallery.length && commonData.viewPort=='MD'",multi-slider,active-image="activeImage",ratio="1",slides="currentModel.gallery",items="6", items-to-slide="1")
 
 		.description-tablet-landscape.product-detail.row
 			.product-additional.col-md-4
@@ -71,7 +70,7 @@
 	.product-carousel.col-md-8(ng-if="currentModel.gallery.length && commonData.viewPort=='LG'",multi-slider,active-image="activeImage",ratio="1",slides="currentModel.gallery",items="6", items-to-slide="1")
 
 	.product-additional.col-md-4
-		.product-additional-content
+		.product-additional-content.product-materials-div
 			//- .row.product-icons
 				i(ng-repeat="type in commonData.types" class="type {{type.icon}}")
 			.row.product-materials
@@ -79,6 +78,7 @@
 			.row(ng-show="product.sizeChart && product.sizeChart != 'no_selection'")
 				//- button product care
 				button(ng-click="sizechartActive=true") size chart
+		
 	.row
 	.other-items
 		.other-items-bar.row

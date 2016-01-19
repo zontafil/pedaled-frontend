@@ -187,7 +187,6 @@ $description-width: 350px;
 				transition: opacity 0.5s;
 			}
 
-
 			//PRODUCT ACTIONS BOX
 				.product-buttons{
 					max-width: 250px;
@@ -397,6 +396,10 @@ $description-width: 350px;
 
 			position: static;
 			transform: none;
+			-webkit-transform: none;
+			-moz-transform: none;
+			-o-transform: none;
+			-ms-transform: none;
 		}
 		.product-materials{
 			font-family: $font-captions;
@@ -626,11 +629,24 @@ $description-width: 350px;
 			.product-additional-content{
 				position: static;
 				transform: none;
+				-webkit-transform: none;
+				-moz-transform: none;
+				-o-transform: none;
+				-ms-transform: none;
 			}
 		}
 
 		.products-list{
 			margin-top: 0px;
+		}
+
+		.product-additional-content.product-materials-div{
+				top: 5px;
+				transform: none;
+				-webkit-transform: none;
+				-moz-transform: none;
+				-ms-transform: none;
+				-o-transform: none;
 		}
 	}
 }

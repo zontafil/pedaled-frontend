@@ -53,7 +53,7 @@
 			height: 170px;
 			.product-text-content{
 				position: absolute;
-				top: 10px;
+				// top: 10px;
 				bottom: 10px;
 			}
 			// height: auto;
@@ -63,4 +63,8 @@
 			}
 		}
 	}
+	.product-materials{
+			top: 0px;
+			-webkit-transform: none;
+		}
 }
