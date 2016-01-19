@@ -1276,6 +1276,10 @@ body.checkout{
             .actions{
                 margin-top: 15px;
                 padding: 0px;
+                position: fixed;
+                bottom: 0px;
+                width: 100%;
+                z-index: 10;
                 .button{
                     padding: 3px;
                 }
