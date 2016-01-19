@@ -112,7 +112,8 @@
 								input.year.half(type="text", placeholder="yyyy", ng-model="cartService.payment.cc_exp_year")
 							fieldset.code
 								label Card Verification Number
-								input.single(type="text", ng-model="cartService.payment.cc_cid", maxlength="3")
+								input.single(type="text",ng-show="cartService.payment.cc_type!='AE'", ng-model="cartService.payment.cc_cid", maxlength="3")
+								input.single(type="text",ng-show="cartService.payment.cc_type=='AE'", ng-model="cartService.payment.cc_cid", maxlength="4")
 		.place-order.row
 			button.btn(ng-click="sendOrder()") place order
 			span.validation-error {{sendError}}
