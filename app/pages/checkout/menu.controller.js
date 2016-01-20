@@ -6,10 +6,13 @@
 		CheckoutMenu.$inject = [
 			"$scope",
 			"utils",
-			"security"
+			"security",
+			"$location",
+			"analytics"
 		];
 
-		function CheckoutMenu($scope,utils,security){
+		function CheckoutMenu($scope,utils,security,$location,analytics){
+			analytics.logPageLoad($scope, $location.absUrl(), $location.Path());
 
 			$scope.isPageActive = utils.isPageActive;
 			$scope.security = security;

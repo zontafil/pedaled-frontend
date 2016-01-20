@@ -20,11 +20,13 @@
 			"$anchorScroll",
 			"$q",
 			"cartService",
-			"alertService"
+			"alertService",
+			"analytics"
 		];
 
-		function Product($scope,$routeParams, commonData,productModel,colorModel,sizeModel,categoryModel, config, $http,$location,$anchorScroll,$q,cartService, alertService){
-
+		function Product($scope,$routeParams, commonData,productModel,colorModel,sizeModel,categoryModel, config, $http,$location,$anchorScroll,$q,cartService, alertService,analytics){
+			analytics.logPageLoad($scope, $location.absUrl(), $location.Path());
+			
 			$scope.product = {};
 			$scope.colors = commonData.colors;
 			$scope.currentModel = {};

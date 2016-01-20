@@ -3,9 +3,10 @@
 		.module('app')
 		.controller('Stories',Stories);
 
-		Stories.$inject = ['$scope','commonData'];
+		Stories.$inject = ['$scope','commonData','$location','analytics'];
 
-		function Stories($scope,commonData){
+		function Stories($scope,commonData,$location,analytics){
+			analytics.logPageLoad($scope, $location.absUrl(), $location.Path());
 			commonData.header.shrinked = true;
 			$scope.stories = commonData.stories;
 

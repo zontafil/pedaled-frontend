@@ -3,9 +3,10 @@
 		.module('app')
 		.controller('Faq',Faq);
 
-		Faq.$inject = ['$scope',"commonData","$anchorScroll"];
+		Faq.$inject = ['$scope',"commonData","$anchorScroll","$location","analytics"];
 
-		function Faq($scope,commonData,$anchorScroll){
+		function Faq($scope,commonData,$anchorScroll,$location,analytics){
+			analytics.logPageLoad($scope, $location.absUrl(), $location.Path());
 
 			initialize();
 

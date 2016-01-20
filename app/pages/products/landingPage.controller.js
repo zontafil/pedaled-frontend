@@ -15,11 +15,13 @@
 			"$location",
 			"cartService",
 			"$q",
-			"shopId"
+			"shopId",
+			"analytics"
 		];
 
-		function LandingPage($scope,$routeParams, commonData, productModel,categoryModel,$http,config,$timeout,$location,cartService, $q, shopId){
-
+		function LandingPage($scope,$routeParams, commonData, productModel,categoryModel,$http,config,$timeout,$location,cartService, $q, shopId,analytics){
+			analytics.logPageLoad($scope, $location.absUrl(), $location.Path());
+			
 			$scope.openProduct = openProduct;
 			$scope.filters = commonData.productsFilters = {};
 			$scope.commonData = commonData;

@@ -3,9 +3,11 @@
         .module('app')
         .controller('Home',Home);
 
-        Home.$inject = ["$scope","commonData", "NewsletterService"];
+        Home.$inject = ["$scope","commonData", "NewsletterService", "$location", "analytics"];
 
-        function Home($scope,commonData, NewsletterService){
+        function Home($scope,commonData, NewsletterService, $location, analytics){
+
+            analytics.logPageLoad($scope, $location.absUrl(), $location.Path());
 
             commonData.header.breadcrumb = [];
             commonData.header.filterBarVisible = false;

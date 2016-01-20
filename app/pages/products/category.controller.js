@@ -12,10 +12,12 @@
 			"config",
 			"$location",
 			"$routeParams",
-			"$q"
+			"$q",
+			"analytics"
 		];
 
-		function Category($scope,commonData, productModel,categoryModel,$http,config,$location,$routeParams,$q){
+		function Category($scope,commonData, productModel,categoryModel,$http,config,$location,$routeParams,$q,analytics){
+			analytics.logPageLoad($scope, $location.absUrl(), $location.Path());
 
 			$scope.colors = [
 				{value: '#656725'},

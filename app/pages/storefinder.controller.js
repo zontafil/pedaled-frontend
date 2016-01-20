@@ -3,9 +3,10 @@
 		.module('app')
 		.controller('Storefinder',Storefinder);
 
-		Storefinder.$inject = ['$scope',"commonData"];
+		Storefinder.$inject = ['$scope',"commonData","$location","analytics"];
 
-		function Storefinder($scope,commonData){
+		function Storefinder($scope,commonData,$location,analytics){
+			analytics.logPageLoad($scope, $location.absUrl(), $location.Path());
 
 			commonData.header.shrinked = true;
 			commonData.breadcrumb = [

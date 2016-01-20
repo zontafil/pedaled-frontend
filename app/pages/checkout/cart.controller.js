@@ -8,10 +8,13 @@
 			"commonData",
 			"cartService",
 			"security",
-			"$q"
+			"$q",
+			"$location",
+			"analytics"
 		];
 
-		function Cart($scope,commonData,cartService,security,$q){
+		function Cart($scope,commonData,cartService,security,$q,$location,analytics){
+			analytics.logPageLoad($scope, $location.absUrl(), $location.Path());
 
 			$scope.cartService = cartService;
 			$scope.total = {price:0};

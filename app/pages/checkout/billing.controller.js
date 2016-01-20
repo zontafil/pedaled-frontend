@@ -12,10 +12,13 @@
 			"security",
 			"$q",
 			"NewsletterService"
+			"$location",
+			"analytics"
 		];
 
-		function Billing($scope,commonData,config,cartService,$routeParams, security, $q, NewsletterService){
-
+		function Billing($scope,commonData,config,cartService,$routeParams, security, $q, NewsletterService,$location,analytics){
+			analytics.logPageLoad($scope, $location.absUrl(), $location.Path());
+			
 			$scope.cartService = cartService;
 			$scope.countryCodes = commonData.countryCodes;
 			$scope.register = false;

@@ -3,9 +3,11 @@
 		.module('app')
 		.controller('Account',Account);
 
-		Account.$inject = ['$scope',"commonData", "cartService", "utils", "security","$timeout","NewsletterService","$q"];
+		Account.$inject = ['$scope',"commonData", "cartService", "utils", "security","$timeout","NewsletterService","$q", "$location", "analytics"];
 
-		function Account($scope,commonData,cartService,utils,security,$timeout,NewsletterService,$q){
+		function Account($scope,commonData,cartService,utils,security,$timeout,NewsletterService,$q, $location, analytics){
+
+			analytics.logPageLoad($scope, $location.absUrl(), $location.Path());
 			
 			initialize();
 			watchSecurity();

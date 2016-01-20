@@ -7,11 +7,14 @@
 			"$scope",
 			"commonData",
 			"security",
-			"cartService"
+			"cartService",
+			"$location",
+			"analytics"
 		];
 
-		function Signin($scope,commonData,security,cartService){
-
+		function Signin($scope,commonData,security,cartService,$location,analytics){
+			analytics.logPageLoad($scope, $location.absUrl(), $location.Path());
+			
 			$scope.security = security;
 			$scope.loginParams = {username:"",password:""};
 			$scope.loginError = null;

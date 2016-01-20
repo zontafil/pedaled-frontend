@@ -7,10 +7,13 @@
 			"$scope",
 			"cartService",
 			"commonData",
-			"$q"
+			"$q",
+			"$location",
+			"analytics"
 		];
 
-		function Review($scope,cartService,commonData, $q){
+		function Review($scope,cartService,commonData,$q,$location,analytics){
+			analytics.logPageLoad($scope, $location.absUrl(), $location.Path());
 
 			$scope.cartService = cartService;
 			$scope.creditCardTypes = cartService.creditCardTypes;

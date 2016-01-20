@@ -14,11 +14,13 @@
 			"$location",
 			"cartService",
 			"$q",
-			"searchMode"
+			"searchMode",
+			"analytics"
 		];
 
-		function Products($scope,commonData, productModel,categoryModel,$http,config,$timeout,$location,cartService, $q, searchMode){
-
+		function Products($scope,commonData, productModel,categoryModel,$http,config,$timeout,$location,cartService, $q, searchMode,analytics){
+			analytics.logPageLoad($scope, $location.absUrl(), $location.Path());
+			
 			$scope.filters = commonData.productsFilters = {};
 			$scope.commonData = commonData;
 			$scope.categories = [];

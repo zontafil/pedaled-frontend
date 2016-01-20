@@ -3,9 +3,10 @@
 		.module('app')
 		.controller('Instagram',Instagram);
 
-		Instagram.$inject = ['$scope',"commonData", "instagramModel"];
+		Instagram.$inject = ['$scope',"commonData", "instagramModel","$location","analytics"];
 
-		function Instagram($scope,commonData, instagramModel){
+		function Instagram($scope,commonData, instagramModel,$location,analytics){
+			analytics.logPageLoad($scope, $location.absUrl(), $location.Path());
 
 			$scope.activePhoto = {};
 

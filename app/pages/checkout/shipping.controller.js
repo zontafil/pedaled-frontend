@@ -8,10 +8,13 @@
 			"commonData",
 			"config",
 			"cartService",
-			"security"
+			"security",
+			"$location",
+			"analytics"
 		];
 
-		function Shipping($scope,commonData,config,cartService,security){
+		function Shipping($scope,commonData,config,cartService,security,$location,analytics){
+			analytics.logPageLoad($scope, $location.absUrl(), $location.Path());
 
 			$scope.cartService = cartService;
 			$scope.formSubmit = formSubmit;

@@ -5,10 +5,14 @@
 
 		About.$inject = [
 			"$scope",
-			"commonData"
+			"commonData",
+			"$location",
+			"analytics"
 		];
 
-		function About($scope,commonData){
+		function About($scope,commonData, $location, analytics){
+
+			analytics.logPageLoad($scope, $location.absUrl(), $location.Path());
 
 			$scope.pages = getPages();
 
