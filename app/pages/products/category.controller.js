@@ -12,10 +12,11 @@
 			"config",
 			"$location",
 			"$routeParams",
-			"$q"
+			"$q",
+			"cartService"
 		];
 
-		function Category($scope,commonData, productModel,categoryModel,$http,config,$location,$routeParams,$q){
+		function Category($scope,commonData, productModel,categoryModel,$http,config,$location,$routeParams,$q,cartService){
 
 			$scope.colors = [
 				{value: '#656725'},
@@ -53,7 +54,7 @@
 					$scope.category = categoryModel.filter({name:$routeParams.catName});
 					if ($scope.category.length){
 						$scope.category = $scope.category[0];
-						return productModel.findAll({category:$scope.category.id});
+						return productModel.findAll({categories:$scope.category.id,storeId:cartService.activeStoreId});
 					}
 				})
 				.then(function(products){
