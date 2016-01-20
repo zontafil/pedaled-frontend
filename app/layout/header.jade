@@ -174,7 +174,7 @@ script(type="text/ng-template" id="/layout/templates/login.html")
     .vertical-align
       span.pointer.description Returning Customer
       form.registration-form(ng-submit="login()", ng-class="{'active': HeaderService.activeBlock=='login'}", class="toggle-content")
-        input(type="text",placeholder="Email Address",ng-model="login.email")
+        input(type="email",placeholder="Email Address",ng-model="login.email")
         input(type="password",placeholder="Password",ng-model="login.password")
         button.btn(disabled, ng-if="loggingIn", type="submit") Signing in...
         button.btn(ng-if="!loggingIn", type="submit") Sign in
