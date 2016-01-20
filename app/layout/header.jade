@@ -173,9 +173,9 @@ script(type="text/ng-template" id="/layout/templates/login.html")
   div.block-container.subscribe-block.toggle-menu(ng-show="!security.isAuthenticated()")
     .vertical-align
       span.pointer.description Returning Customer
-      form.registration-form(ng-submit="login()", ng-class="{'active': HeaderService.activeBlock=='login'}", class="toggle-content")
-        input(type="email",placeholder="Email Address",ng-model="login.email")
-        input(type="password",placeholder="Password",ng-model="login.password")
+      form.registration-form(ng-submit="login()", ng-class="{'active': HeaderService.activeBlock=='login'}", class="toggle-content",id='loginForm')
+        input(type="email",placeholder="Email Address",ng-model="login.email",name='email')
+        input(type="password",placeholder="Password",ng-model="login.password",name='password')
         button.btn(disabled, ng-if="loggingIn", type="submit") Signing in...
         button.btn(ng-if="!loggingIn", type="submit") Sign in
         label.validation-error {{login.error}}

@@ -188,6 +188,11 @@
                 commonData.breadcrumb = [];
                 $scope.registrationInfo = {};
 
+                if(!security.isAuthenticated()) {
+                    $scope.login.email = localStorage.getItem("email");
+                    $scope.login.password = localStorage.getItem("password");
+                }
+
                 cartService.fetchBasket()
                 .catch(console.error);
 
@@ -269,6 +274,8 @@
                     cartService.populateCart();
                 })
                 .then(function(){
+                    localStorage.setItem("email", $scope.login.email);
+                    localStorage.setItem("password", $scope.login.password);
                     $scope.loggingIn = false;
                     $scope.login = {};
                 })
@@ -320,6 +327,8 @@
             function logout(){
                 $scope.security.logout().then(function(){
                     cartService.fetchState({bypassCache : true});
+                    $scope.login.email = localStorage.getItem("email");
+                    $scope.login.password = localStorage.getItem("password");
                 })     
             }
 
