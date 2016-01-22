@@ -19,12 +19,163 @@ if (app.get('env')=='dist') appDir = "dist";
 else if (app.get('env')=='prod') appDir = "prod";
 else appDir = "prod";
 
+var conv = {
+    '/instagram': '/#!/instagram',
+    '/stories': '/#!/stories',
+    '/about-pedal-ed': '/#!/about',
+    '/category/Jackets': '/#!/category/Jackets',
+    '/category/all': '/#!/products',
+    '/category/sale': '/#!/products',
+    '/category/Red_Collection': '/#!/products',
+    '/category/jackets?uri=%2Fcategory%2Fjackets&page=2':'/#!/category/Jackets',
+    '/category/jackets?uri=%2Fcategory%2Fjackets&page=3':'/#!/category/Jackets',
+    '/category/tops': '/#!/category/Jerseys%20&%20Baselayers',
+    '/category/tops?uri=%2Fcategory%2Ftops&page=2': '/#!/category/Jerseys%20&%20Baselayers',
+    '/category/bottoms': '/#!/category/Bib%20Shorts',
+    '/category/bottoms?uri=%2Fcategory%2Fbottoms&page=2': '/#!/category/Bib%20Shorts',
+    '/category/shoes-accessories': '/#!/category/Accessories%20&%20Shoes',
+    '/category/shoes-accessories?uri=%2Fcategory%2Fshoes-accessories&page=2': '/#!/category/Accessories%20&%20Shoes',
+    '/category/shoes-accessories?uri=%2Fcategory%2Fshoes-accessories&page=3': '/#!/category/Accessories%20&%20Shoes',
+    '/category/shoes-accessories?uri=%2Fcategory%2Fshoes-accessories&page=4': '/#!/category/Accessories%20&%20Shoes',
+    '/category/hats-caps': '/#!/category/Accessories%20&%20Shoes',
+    '/product/view/1317': '/#!/products/attakai-wool-jacket/black',
+    '/product/view/1317#': '/#!/products/attakai-wool-jacket/black',
+    '/product/view/kaze-access-vest': '/#!/products/kaze-access-vest/black',
+    '/product/view/kaze-access-vest#': '/#!/products/kaze-access-vest/black',
+    '/product/view/Kanaya-Jacket': '/#!/products/kanaya-jacket/black',
+    '/product/view/Kanaya-Jacket#': '/#!/products/kanaya-jacket/black',
+    '/product/Gufo-Wind-Jacket': '/#!/products/gufo-jacket/white',
+    '/product/Gufo-Wind-Jacket#': '/#!/products/gufo-jacket/white',
+    '/product/view/Saddle-Packable-Jacket': '/#!/products/saddle-packable-jacket/bordeaux',
+    '/product/view/Saddle-Packable-Jacket#': '/#!/products/saddle-packable-jacket/bordeaux',
+    '/product/view/Discovery-Shell-Jacket': '/#!/products/discovery-shell/black',
+    '/product/view/Discovery-Shell-Jacket#': '/#!/products/discovery-shell/black',
+    '/product/view/Adventure-Jacket': '/#!/products/adventure-jacket/lightgreymelange',
+    '/product/view/Adventure-Jacket#': '/#!/products/adventure-jacket/lightgreymelange',
+    '/product/view/Denim-Adventure-Jacket': '/#!/products/denim-adventure-jacket/indigo',
+    '/product/view/Denim-Adventure-Jacket#': '/#!/products/denim-adventure-jacket/indigo',
+    '/product/view/Waterproof-Adventure-Jacket': '/#!/category/Jackets',
+    '/product/view/Waterproof-Adventure-Jacket#': '/#!/category/Jackets',
+    '/product/view/Urban_Jacket': '/#!/category/Jackets',
+    '/product/view/Urban_Jacket#': '/#!/category/Jackets',
+    '/product/view/PEdALED-LAB-Jacket': '/#!/category/Jackets',
+    '/product/view/PEdALED-LAB-Jacket#': '/#!/category/Jackets',
+    '/product/view/Hacking-Jacket': '/#!/category/Jackets',
+    '/product/view/Hacking-Jacket#': '/#!/category/Jackets',
+    '/product/view/Rakkasan-Jacket': '/#!/category/Jackets',
+    '/product/view/Rakkasan-Jacket#': '/#!/category/Jackets',
+    '/product/view/Rainfrog-Jacket': '/#!/category/Jackets',
+    '/product/view/Rainfrog-Jacket#': '/#!/category/Jackets',
+    '/product/view/Retro-Wool-Polo-Italy-Edition': '/#!/products/undefined/black',
+    '/product/view/Retro-Wool-Polo-Italy-Edition#': '/#!/products/undefined/black',
+    '/product/view/Retro_Wool_Polo_limited_edition': '/#!/products/undefined/black',
+    '/product/view/Retro_Wool_Polo_limited_edition#': '/#!/products/undefined/black',
+    '/product/view/kaze-access-vest': '/#!/products/kaze-access-vest/black',
+    '/product/view/kaze-access-vest#': '/#!/products/kaze-access-vest/black',
+    '/product/view/kaido-jersey-long-sleeve': '/#!/products/kaido-jersey-long-sleeve/black',
+    '/product/view/kaido-jersey-long-sleeve#': '/#!/products/kaido-jersey-long-sleeve/black',
+    '/product/view/Kaido-Jersey': '/#!/products/kaido-jersey/black',
+    '/product/view/Kaido-Jersey#': '/#!/products/kaido-jersey/black',
+    '/product/view/Cycling-Jersey-Okabe': '/#!/products/okabe-jersey/black',
+    '/product/view/Cycling-Jersey-Okabe#': '/#!/products/okabe-jersey/black',
+    '/product/transcontinental-race-2015-logo-tee': '/#!/products/logo-tee-transcontinental-race/white',
+    '/product/transcontinental-race-2015-logo-tee#': '/#!/products/logo-tee-transcontinental-race/white',
+    '/product/view/Wiki-Baselayer': '/#!/products/wiki-baselayer/white',
+    '/product/view/Wiki-Baselayer#': '/#!/products/wiki-baselayer/white',
+    '/product/view/Logo-Tee': '/#!/products/logo-tee/black',
+    '/product/view/Logo-Tee#': '/#!/products/logo-tee/black',
+    '/product/view/Garage-Shirt': '/#!/products/garage-shirt/black',
+    '/product/view/Garage-Shirt#': '/#!/products/garage-shirt/black',
+    '/product/view/Tagi-Merino-Pullover': '/#!/products/tagi-merino-pullover/black',
+    '/product/view/Tagi-Merino-Pullover#': '/#!/products/tagi-merino-pullover/black',
+    '/product/view/Red-Hook-Criterium-2014-Riding-Shirt': '/#!/category/Tops%20&%20T-Shirts',
+    '/product/view/Red-Hook-Criterium-2014-Riding-Shirt#': '/#!/category/Tops%20&%20T-Shirts',
+    '/product/view/1387': '/#!/products/leg-warmers/black',
+    '/product/view/1387#': '/#!/products/leg-warmers/black',
+    '/product/view/daikan-winter-bib-shorts': '/#!/products/daikann-winter-bibshort/black',
+    '/product/view/daikan-winter-bib-shorts#': '/#!/products/daikann-winter-bibshort/black',
+    '/product/view/Raku-Bib-Short-Black': '/#!/products/raku-bibshort/black',
+    '/product/view/Raku-Bib-Short-Black#': '/#!/products/raku-bibshort/black',
+    '/product/view/Raku-Bib-Short-Brown': '/#!/products/raku-bibshort/black',
+    '/product/view/Raku-Bib-Short-Brown#': '/#!/products/raku-bibshort/black',
+    '/product/view/Discovery-Shorts': '/#!/products/discovery-shorts/black',
+    '/product/view/Discovery-Shorts#': '/#!/products/discovery-shorts/black',
+    '/product/view/Padded-Cycling-Boxers': '/#!/products/padded-boxer/black',
+    '/product/view/Padded-Cycling-Boxers#': '/#!/products/padded-boxer/black',
+    '/product/view/Workman-Trousers': '/#!/products/cycling-chinos/beige',
+    '/product/view/Workman-Trousers#': '/#!/products/cycling-chinos/beige',
+    '/product/view/Reflective-Denim-Trousers':'/#!/products/reflective-denim/indigo',
+    '/product/view/Reflective-Denim-Trousers#':'/#!/products/reflective-denim/indigo',
+    '/product/view/1393': '/#!/products/kubi-neck-warmer/bordeaux',
+    '/product/view/1393#': '/#!/products/kubi-neck-warmer/bordeaux',
+    '/product/view/Kaido-Arm-Warmers': '/#!/products/arm-warmers/black',
+    '/product/view/Kaido-Arm-Warmers#': '/#!/products/arm-warmers/black',
+    '/product/view/Winter-Cycling-Hat': '/#!/products/winter-hat/black',
+    '/product/view/Winter-Cycling-Hat#': '/#!/products/winter-hat/black',
+    '/product/view/mizu-water-bottle':'/#!/products/mizu-water-bottle/black',
+    '/product/view/mizu-water-bottle#':'/#!/products/mizu-water-bottle/black',
+    '/product/view/dario-pegoretti-cycling-socks-dots-style': '/#!/products/dario-sock-dots/blue',
+    '/product/view/dario-pegoretti-cycling-socks-dots-style#': '/#!/products/dario-sock-dots/blue',
+    '/product/view/dario-pegoretti-cycling-socks-flag-style': '/#!/products/dario-socks-flag/black',
+    '/product/view/dario-pegoretti-cycling-socks-flag-style#': '/#!/products/dario-socks-flag/black',
+    '/product/view/dario-pegoretti-cycling-socks-solid-style': '/#!/products/dario-socks-solid/black',
+    '/product/view/dario-pegoretti-cycling-socks-solid-style#': '/#!/products/dario-socks-solid/black',
+    '/product/view/Mido-Riding-Boots': '/#!/products/mido-riding-boots/black',
+    '/product/view/Mido-Riding-Boots#': '/#!/products/mido-riding-boots/black',
+    '/product/view/Winter-Boots': '/#!/products/mido-riding-boots/black',
+    '/product/view/Winter-Boots#': '/#!/products/mido-riding-boots/black',
+    '/blog/PEdAL_ED-mido_riding_boots_treatment': '/#!/products/mido-riding-boots/black',
+    '/product/transcontinental-race-2015-cycling-cap': '/#!/products/id/6986/white',
+    '/product/transcontinental-race-2015-cycling-cap#': '/#!/products/id/6986/white',
+    '/product/transcontinental-race-2015-logo-tee': '/#!/products/logo-tee-transcontinental-race/white',
+    '/product/transcontinental-race-2015-logo-tee#': '/#!/products/logo-tee-transcontinental-race/white',
+    '/product/transcontinental-race-2015-musette': '/#!/products/transcontinental-musette-2015/black',
+    '/product/transcontinental-race-2015-musette#': '/#!/products/transcontinental-musette-2015/black',
+    '/product/view/Elastica-Belt': '/#!/products/elastica-belt/black',
+    '/product/view/Elastica-Belt#': '/#!/products/elastica-belt/black',
+    '/product/view/CMWC_2015_special_edition_elastica_belt': '/#!/category/Accessories%20&%20Shoes',
+    '/product/view/CMWC_2015_special_edition_elastica_belt#': '/#!/category/Accessories%20&%20Shoes',
+    '/product/view/Summer-Cycling-Cap': '/#!/products/summer-cap/blue',
+    '/product/view/Summer-Cycling-Cap#': '/#!/products/summer-cap/blue',
+    '/product/view/merino-wool-socks': '/#!/products/merino-long-socks/black',
+    '/product/view/merino-wool-socks#': '/#!/products/merino-long-socks/black',
+    '/product/view/Transcontinental-2014-Cycling-Cap': '/#!/products/id/6986/white',
+    '/product/view/Transcontinental-2014-Cycling-Cap#': '/#!/products/id/6986/white',
+    '/product/view/Transcontinental-2014-Cycling-Musette': '/#!/products/transcontinental-musette-2015/black',
+    '/product/view/Transcontinental-2014-Cycling-Musette#': '/#!/products/transcontinental-musette-2015/black',
+    '/blog/pedal-ed-supports-the-transcontinental-race-2015': '/#!/stories/Transcontinental-Race-2015',
+    '/blog/Transcontinentalrace-2014': '/#!/stories/Transcontinental-Race-2015',
+    '/category/new-arrivals': '/#!/newarrivals',
+    '/terms-and-conditions': '/#!/faq#payment',
+    '/shipping-and-returns': '/#!/faq#payment',
+    '/contact-us': '/#!/faq#payment'
+};
+
+app.use(function(req, res, next){
+    var rootIndex = _.keys(conv).indexOf(req.originalUrl);
+    if(rootIndex > -1) {
+        res.redirect(conv[req.originalUrl]);
+    } else {
+        next();
+    }
+});
+
+app.get('/blog/:all',function(req,res){
+    res.redirect('/#!/stories');
+});
+
+app.get('/search/:all',function(req,res){
+    res.redirect('/#!/products');
+});
+
 app.use(getStoriesTags);
 app.use(express.static(path.join(__dirname, appDir),{maxage: 86400000}));
 
 http.createServer(app).listen(app.get('port'), function () {
     console.log("Express server listening on port %d in %s mode", app.get('port'), appDir);
 });
+
+
 
 function getStoriesTags(req,res,next){
 	if (req.originalUrl.indexOf('_escaped_fragment_') > -1) {
