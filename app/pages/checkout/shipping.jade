@@ -25,7 +25,7 @@
 			fieldset
 				label Country
 				select(ng-options="country.country_id as country.name for country in countryCodes", ng-model="cartService.shipping_address.country_id", ng-change="getRegions()")
-			fieldset(ng-show="regions || (shipping_address.region_id && shipping_address.region")
+			fieldset(ng-show="regions || (cartService.shipping_address.region_id && cartService.shipping_address.region")
 				label Region
 				select(ng-options="region.id as region.name for region in regions", ng-model="cartService.shipping_address.region_id")
 			fieldset
