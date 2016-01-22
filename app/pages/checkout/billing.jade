@@ -24,7 +24,10 @@
 				input(type="text", ng-model="billing_address.city")
 			fieldset
 				label Country
-				select(ng-options="country.country_id as country.name for country in countryCodes", ng-model="billing_address.country_id")
+				select(ng-options="country.country_id as country.name for country in countryCodes", ng-model="billing_address.country_id", ng-change="getRegions()")
+			fieldset(ng-show="regions")
+				label Region
+				select(ng-options="region.id as region.name for region in regions", ng-model="cartService.billing_address.region_id")
 			fieldset.required
 				label Tax/VAT Number
 				//- h4 {{billing_address.country_id}

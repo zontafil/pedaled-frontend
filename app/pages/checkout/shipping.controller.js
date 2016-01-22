@@ -18,6 +18,8 @@
 			$scope.countryCodes = commonData.countryCodes;
 			$scope.defaultShipping = false;
 			$scope.loading = false;
+			$scope.regions = null;
+			$scope.getRegions = getRegions;
 
 			//methods
 			$scope.isAuthenticated = security.isAuthenticated;
@@ -31,6 +33,8 @@
 					if (!cartService.items.length) window.location.href = "/#!/checkout/cart";
 					if (cartService.shipping_address=="use_billing") cartService.shipping_address = angular.copy(cartService.billing_address);
 					else $scope.shipping_address = (cartService.shipping_address=="default") ? angular.copy(cartService.default_shipping_address): cartService.shipping_address;
+					debugger;
+					$scope.getRegions();
 				})
 			}
 
@@ -53,6 +57,23 @@
 					$scope.validationError = err;
 
 					$scope.loading = false;
+				})
+			}
+
+			function getRegions(){
+				$scope.regions = {};
+				var shipping_address = {};
+				if(cartService.shipping_address == "default"){
+					shipping_address = angular.copy(cartService.default_shipping_address);
+				}else if(cartService.shipping_address == "use_billing"){
+					shipping_address = angular.copy(cartService.billing_address);
+				}else {
+					shipping_address = angular.copy(cartService.shipping_address);
+				}
+				cartService.getRegionsByCountry(shipping_address.country_id)
+				.then(function(regions){
+					if(regions) $scope.regions = regions;
+					else $scope.regions = null;
 				})
 			}
 

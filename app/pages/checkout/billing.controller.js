@@ -24,10 +24,12 @@
 			$scope.billing_address = null;	
 			$scope.loading = false;
 			$scope.newsletterSubscribe = false;
+			$scope.regions = null;
 
 			//methods
 			$scope.isAuthenticated = security.isAuthenticated;
 			$scope.formSubmit = formSubmit;
+			$scope.getRegions = getRegions;
 
 			initialize();
 
@@ -38,6 +40,7 @@
 					if (!cartService.items.length) window.location.href = "/#!/checkout/cart";
 					if (state.shipping_address=="use_billing") $scope.useBillingForShipping = true;
 					$scope.billing_address = (state.billing_address=="default") ? angular.copy(state.default_billing_address): state.billing_address;
+					$scope.getRegions();
 				})
 
 				if ($routeParams.param=="register") $scope.register = true;
@@ -105,6 +108,17 @@
 					$scope.validationError = err;
 
 					$scope.loading = false;
+				})
+			}
+
+
+			function getRegions(){
+				$scope.regions = {};
+				cartService.getRegionsByCountry($scope.billing_address.country_id)
+				.then(function(regions){
+					debugger;
+					if(regions) $scope.regions = regions;
+					else $scope.regions = null;
 				})
 			}
 

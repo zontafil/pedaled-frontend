@@ -49,7 +49,8 @@
 				paypalRedirect: paypalRedirect,
 				authorizePaypalPayment: authorizePaypalPayment,
 				getOrderHistory: getOrderHistory,
-				editCustomerInfo: editCustomerInfo
+				editCustomerInfo: editCustomerInfo,
+				getRegionsByCountry: getRegionsByCountry
 			};
 
 			initialize();
@@ -473,6 +474,20 @@
 						return false;
 					}
 					return false;
+				})
+			}
+
+			function getRegionsByCountry(country){
+				debugger;
+				return $http.get(config.API.basePath+"checkout/regionsByCountry/"+country, {withCredentials:true})
+				.then(function(data){
+					debugger;
+					if(data.status==200){
+						return data.data;
+					}else if(data.error || data.status !=200){
+						return null;
+					}
+					return null;
 				})
 			}
 		}
