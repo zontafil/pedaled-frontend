@@ -30,6 +30,7 @@
 			$scope.isAuthenticated = security.isAuthenticated;
 			$scope.formSubmit = formSubmit;
 			$scope.getRegions = getRegions;
+			$scope.labelFiscalCode = "Tax/VAT Number";
 
 			initialize();
 
@@ -113,7 +114,10 @@
 
 
 			function getRegions(){
-				$scope.regions = {};
+				$scope.regions = null;
+				if($scope.billing_address.country_id == 'IT') $scope.labelFiscalCode = "Fiscal code";
+				else $scope.labelFiscalCode = "Tax/VAT Number";
+				
 				cartService.getRegionsByCountry($scope.billing_address.country_id)
 				.then(function(regions){
 					debugger;
@@ -121,7 +125,6 @@
 					else $scope.regions = null;
 				})
 			}
-
 
 		}
 })();

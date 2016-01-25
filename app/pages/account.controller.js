@@ -34,6 +34,9 @@
 				$scope.allOperationDone = false;
 				$scope.logout = logout;
 				$scope.security = security;
+				$scope.labelFiscalCodeBilling = "Tax/VAT Number";
+				$scope.labelFiscalCodeShipping = "Tax/VAT Number";
+				$scope.updateLabelFiscalCode = updateLabelFiscalCode;
 
 				cartService.getOrderHistory().then(function(orderHistory){
 					$scope.orderHistory = orderHistory;
@@ -71,6 +74,11 @@
 					}else{
 						$scope.defaultBillingAddress = state.default_billing_address;
 						$scope.defaultShippingAddress = state.default_shipping_address;
+						if($scope.defaultShippingAddress.country_id == 'IT') $scope.labelFiscalCodeShipping = "Fiscal code";
+						else $scope.labelFiscalCodeShipping = "Tax/VAT Number";
+						debugger;
+						if($scope.defaultBillingAddress.country_id == 'IT') $scope.labelFiscalCodeBilling = "Fiscal code";
+						else $scope.labelFiscalCodeBilling = "Tax/VAT Number";
 					}
 				})
 				.catch(function(error){
@@ -222,6 +230,12 @@
 				})
 			}
 
+			function updateLabelFiscalCode(country_id){
+				if($scope.defaultShippingAddress.country_id == 'IT') $scope.labelFiscalCodeShipping = "Fiscal code";
+				else $scope.labelFiscalCodeShipping = "Tax/VAT Number";
+				if($scope.defaultBillingAddress.country_id == 'IT') $scope.labelFiscalCodeBilling = "Fiscal code";
+				else $scope.labelFiscalCodeBilling = "Tax/VAT Number";
+			}
 			
 		}
 

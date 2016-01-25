@@ -125,9 +125,9 @@
 					input.col-xs-9.form-control(type="text", ng-model="defaultBillingAddress.city")
 				.form-group.row
 					label.col-xs-3 Country
-					select.col-xs-9.form-control(ng-options="country.country_id as country.name for country in countryCodes", ng-model="defaultBillingAddress.country_id")
+					select.col-xs-9.form-control(ng-options="country.country_id as country.name for country in countryCodes", ng-model="defaultBillingAddress.country_id",ng-change="updateLabelFiscalCode()")
 				.form-group.row
-					label.col-xs-3.row Tax/VAT Number
+					label.col-xs-3.row {{labelFiscalCodeBilling}}
 					//- h4 {{billing_address.country_id}
 					input.col-xs-9.form-control(type="text", ng-model="defaultBillingAddress.vat_id")
 					//- label.col-xs-3.required(ng-show="defaultBillingAddress.country_id=='IT'")
@@ -173,9 +173,9 @@
 					input.col-xs-9.form-control(type="text", ng-model="defaultShippingAddress.city")
 				.form-group.row
 					label.col-xs-3 Country
-					select.col-xs-9.form-control(ng-options="country.country_id as country.name for country in countryCodes", ng-model="defaultShippingAddress.country_id")
+					select.col-xs-9.form-control(ng-options="country.country_id as country.name for country in countryCodes", ng-model="defaultShippingAddress.country_id",ng-change="updateLabelFiscalCode()")
 				.form-group.row
-					label.col-xs-3.row Tax/VAT Number
+					label.col-xs-3.row {{labelFiscalCodeShipping}}
 					//- h4 {{billing_address.country_id}
 					input.col-xs-9.form-control(type="text", ng-model="defaultShippingAddress.vat_id")
 					//- label.col-xs-3.required(ng-show="defaultBillingAddress.country_id=='IT'")
