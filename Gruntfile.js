@@ -34,61 +34,61 @@ module.exports = function (grunt) {
 
     snapshots: {
       urls: [{
-            source: 'http://localhost:15002/#!/',
+            source: 'http://localhost:9000/#!/',
             dest: 'index.html'
         },{
-            source: 'http://localhost:15002/#!/products',
+            source: 'http://localhost:9000/#!/products',
             dest: 'products.html'
         },{
-            source: 'http://localhost:15002/#!/checkout/cart',
+            source: 'http://localhost:9000/#!/checkout/cart',
             dest: 'checkout/cart.html'
         },{
-            source: 'http://localhost:15002/#!/checkout/signin',
+            source: 'http://localhost:9000/#!/checkout/signin',
             dest: 'checkout/signin.html'
         },{
-            source: 'http://localhost:15002/#!/checkout/billing',
+            source: 'http://localhost:9000/#!/checkout/billing',
             dest: 'checkout/billing.html'
         },{
-            source: 'http://localhost:15002/#!/checkout/shipping',
+            source: 'http://localhost:9000/#!/checkout/shipping',
             dest: 'checkout/shipping.html'
         },{
-            source: 'http://localhost:15002/#!/checkout/payment',
+            source: 'http://localhost:9000/#!/checkout/payment',
             dest: 'checkout/payment.html'
         },{
-            source: 'http://localhost:15002/#!/checkout/review',
+            source: 'http://localhost:9000/#!/checkout/review',
             dest: 'checkout/review.html'
         },{
-            source: 'http://localhost:15002/#!/checkout/payment',
+            source: 'http://localhost:9000/#!/checkout/payment',
             dest: 'checkout/payment.html'
         },{
-            source: 'http://localhost:15002/#!/checkout/paypal',
+            source: 'http://localhost:9000/#!/checkout/paypal',
             dest: 'checkout/paypal.html'
         },{
-            source: 'http://localhost:15002/#!/checkout/complete',
+            source: 'http://localhost:9000/#!/checkout/complete',
             dest: 'checkout/complete.html'
         },{
-            source: 'http://localhost:15002/#!/newarrivals',
+            source: 'http://localhost:9000/#!/newarrivals',
             dest: 'newarrivals.html'
         },{
-            source: 'http://localhost:15002/#!/faq',
+            source: 'http://localhost:9000/#!/faq',
             dest: 'faq.html'
         },{
-            source: 'http://localhost:15002/#!/work',
+            source: 'http://localhost:9000/#!/work',
             dest: 'work.html'
         },{
-            source: 'http://localhost:15002/#!/about',
+            source: 'http://localhost:9000/#!/about',
             dest: 'about.html'
         },{
-            source: 'http://localhost:15002/#!/contact',
+            source: 'http://localhost:9000/#!/contact',
             dest: 'contact.html'
         },{
-            source: 'http://localhost:15002/#!/instagram',
+            source: 'http://localhost:9000/#!/instagram',
             dest: 'instagram.html'
         },{
-            source: 'http://localhost:15002/#!/dressliveride',
+            source: 'http://localhost:9000/#!/dressliveride',
             dest: 'dressliveride.html'
         },{
-            source: 'http://localhost:15002/#!/storefinder',
+            source: 'http://localhost:9000/#!/storefinder',
             dest: 'storefinder.html'
         }],
         dest: 'prod/snapshots'
