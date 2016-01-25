@@ -21,15 +21,78 @@ module.exports = function (grunt) {
     dist: 'dist'
   };
 
-
   appConfig.useminConfig = (process.env.UGLIFY=='false') ? ['concat'] : ['concat','uglifyjs'];
   appConfig.sailsLinkerFiles = (process.env.BACKENDLESS=="true") ? ['app/mock/mockbackend.js','app/mock/testData.js'] : ['app/mock/mockbackend.empty.js'];
+
+  require('./snapshots')(grunt);
 
   // Define the configuration for all the tasks
   grunt.initConfig({
 
     // Project settings
     yeoman: appConfig,
+
+    snapshots: {
+      urls: [{
+            source: 'http://localhost:15002/#!/',
+            dest: 'index.html'
+        },{
+            source: 'http://localhost:15002/#!/products',
+            dest: 'products.html'
+        },{
+            source: 'http://localhost:15002/#!/checkout/cart',
+            dest: 'checkout/cart.html'
+        },{
+            source: 'http://localhost:15002/#!/checkout/signin',
+            dest: 'checkout/signin.html'
+        },{
+            source: 'http://localhost:15002/#!/checkout/billing',
+            dest: 'checkout/billing.html'
+        },{
+            source: 'http://localhost:15002/#!/checkout/shipping',
+            dest: 'checkout/shipping.html'
+        },{
+            source: 'http://localhost:15002/#!/checkout/payment',
+            dest: 'checkout/payment.html'
+        },{
+            source: 'http://localhost:15002/#!/checkout/review',
+            dest: 'checkout/review.html'
+        },{
+            source: 'http://localhost:15002/#!/checkout/payment',
+            dest: 'checkout/payment.html'
+        },{
+            source: 'http://localhost:15002/#!/checkout/paypal',
+            dest: 'checkout/paypal.html'
+        },{
+            source: 'http://localhost:15002/#!/checkout/complete',
+            dest: 'checkout/complete.html'
+        },{
+            source: 'http://localhost:15002/#!/newarrivals',
+            dest: 'newarrivals.html'
+        },{
+            source: 'http://localhost:15002/#!/faq',
+            dest: 'faq.html'
+        },{
+            source: 'http://localhost:15002/#!/work',
+            dest: 'work.html'
+        },{
+            source: 'http://localhost:15002/#!/about',
+            dest: 'about.html'
+        },{
+            source: 'http://localhost:15002/#!/contact',
+            dest: 'contact.html'
+        },{
+            source: 'http://localhost:15002/#!/instagram',
+            dest: 'instagram.html'
+        },{
+            source: 'http://localhost:15002/#!/dressliveride',
+            dest: 'dressliveride.html'
+        },{
+            source: 'http://localhost:15002/#!/storefinder',
+            dest: 'storefinder.html'
+        }],
+        dest: 'prod/snapshots'
+    },
 
     // Watches files for changes and runs tasks based on the changed files
     watch: {
