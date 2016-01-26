@@ -3,9 +3,9 @@
 		.module('app')
 		.controller('Body',Body);
 
-		Body.$inject = ['$scope','$location',"config", "alertService", "security"];
+		Body.$inject = ['$scope','$location',"config", "alertService", "security","$timeout"];
 
-		function Body($scope,$location,config, alertService, security){
+		function Body($scope,$location,config, alertService, security,$timeout){
 			$scope.getBodyClass = getBodyClass;
 			$scope.popoverClosed = true;
 			$scope.alertService = alertService;
@@ -21,7 +21,11 @@
 						siteLoadCounter = (siteLoadCounter) ? siteLoadCounter+1: 1;
 						localStorage.setItem("siteLoadCounter",siteLoadCounter);
 
-						if (siteLoadCounter<=config.popover.popoverTimes) $scope.popoverClosed = false;
+						if (siteLoadCounter<=config.popover.popoverTimes) {
+							$timeout(function(){
+								$scope.popoverClosed = false;
+							},15000);
+						}
 					}
 				})
 
