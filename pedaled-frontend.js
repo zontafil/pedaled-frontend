@@ -4,7 +4,8 @@ var express = require('express')
     , app = express()
     , compression = require("compression")
     , jade = require("jade")
-    , _ = require("lodash");
+    , _ = require("lodash")
+    ,fs = require("fs");
 
 // var baseUrl = "http://localhost:15000/"; //used for escaped fragment 
 var baseUrl = "http://hideto.pedaled.com/"; //used for escaped fragment 
@@ -198,7 +199,8 @@ function getStoriesTags(req,res,next){
 
         }
         else {
-            res.redirect(decodeURIComponent(req.originalUrl).replace('?_escaped_fragment_=','snapshots'))
+            var rstream = fs.createReadStream(__dirname+(req.originalUrl).replace('?_escaped_fragment_=','snapshots')+".html");
+            rstream.pipe(res);
         }
 	}
 	else next();
