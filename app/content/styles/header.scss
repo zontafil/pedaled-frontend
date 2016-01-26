@@ -16,6 +16,14 @@
         text-align: center;
     }
 
+    
+    a.forgot-password{
+        font-size: 14px;
+        color: $main-red;
+        text-decoration: underline;
+    }
+    
+
     img.down-arrow {
         font-size: 14px;
         width: 14px;
@@ -219,8 +227,12 @@
                     color: white;
                 }
             }
+
             &.active {
                 height: 300px;
+                &.forgot-password{
+                    height: 370px;
+                }
             }
             &.extended{
                 height: 440px;
@@ -507,6 +519,7 @@
 
 // MENU BLOCK
 #header .block {
+
     h3 {
         font-size: 17px;
         line-height: 20px;

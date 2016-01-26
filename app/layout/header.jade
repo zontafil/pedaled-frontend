@@ -44,7 +44,7 @@ nav.navbar.navbar-default(role='navigation')
                 a.vertical-align(ng-if="!menuItem.link", ng-mouseover="toggleMenu(menuItem)", ng-click="openLink(menuItem.mainLink)") {{menuItem.name}}
 
             //- USER/INFO MENU (with login/registration/newsletter)
-            .info-menu(ng-class="{'inactive': !HeaderService.infoMenuVisible, 'active': HeaderService.infoMenuVisible, 'extended': HeaderService.activeBlock=='registration'}",ng-mouseleave="HeaderService.infoMenuVisible=false")
+            .info-menu(ng-class="{'inactive': !HeaderService.infoMenuVisible, 'active': HeaderService.infoMenuVisible, 'extended': HeaderService.activeBlock=='registration', 'forgot-password': forgotPassword}",ng-mouseleave="HeaderService.infoMenuVisible=false")
               .submenu-block(ng-repeat="block in infoMenu" class="{{block.class}}")
                 div.block(ng-include="'/layout/templates/title.html'" ng-if="block.type=='description'")
                 div.block(ng-include="'/layout/templates/social.html'" ng-if="block.type=='social'")
@@ -179,6 +179,10 @@ script(type="text/ng-template" id="/layout/templates/login.html")
         button.btn(disabled, ng-if="loggingIn", type="submit") Signing in...
         button.btn(ng-if="!loggingIn", type="submit") Sign in
         label.validation-error {{login.error}}
+        a.forgot-password(ng-click="setStateForgotPassword()") Forgot password
+        input(ng-if="forgotPassword", type="email",placeholder="Email Address",ng-model="emailForgotPassword",name='emailForgot')
+        button.btn(ng-if="forgotPassword", ng-click="sendEmailResetPassword()") Reset password
+        label.validation-error {{forgotPwdSent}}
   div.block-container.subscribe-block.toggle-menu(ng-submit="logout()", ng-show="security.isAuthenticated()")
     .vertical-align
       span.pointer.description Logged As
