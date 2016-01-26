@@ -3,6 +3,7 @@ var phantom = require('phantom');
 var fs = require('fs');
 var path = require('path');
 var request = require('request');
+var _ = require("lodash");
 
 module.exports = function(grunt) {
     grunt.registerTask('snapshots', 'Create snapshots with PhantomJS', function() {
@@ -11,9 +12,13 @@ module.exports = function(grunt) {
 
         request('http://hideto.pedaled.com:15000/products', function(error,response,body){
             if(!error && response.statusCode == 200){
+                body = JSON.parse(body);
                 var productsKeys = _.pluck(body, "urlKey");
                 var productsUrls =productsKeys.map(function(urlKey){
-                    return "http://localhost:9000/#!/products/"+urlKey;
+                    return {
+                        source: "http://localhost:9000/#!/products/"+urlKey,
+                        dest: "products/"+urlKey
+                    }
                 })
                 var urls = config.urls.concat(productsUrls);
 

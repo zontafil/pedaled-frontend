@@ -15,8 +15,6 @@ module.exports = function (grunt) {
   // Time how long tasks take. Can help when optimizing build times
   require('time-grunt')(grunt);
 
-  require('request')(grunt);
-
   // Configurable paths for the application
   var appConfig = {
     app: require('./bower.json').appPath || 'app',
@@ -93,7 +91,7 @@ module.exports = function (grunt) {
             source: 'http://localhost:9000/#!/storefinder',
             dest: 'storefinder.html'
         }],
-        dest: 'prod/snapshots'
+        dest: 'snapshots'
     },
 
     // Watches files for changes and runs tasks based on the changed files
