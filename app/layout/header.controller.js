@@ -337,15 +337,15 @@
                 })     
             }
 
-            function sendEmailResetPassword(){
+            function sendEmailResetPassword(email){
                 debugger;
-                cartService.sendEmailForgotPassword($scope.emailForgotPassword)
+                cartService.sendEmailForgotPassword(email)
                 .then(function(result){
                     debugger;
                     if(result){
-                        $scope.forgotPwdSent = "Success! Check your email.";
+                        setValidationError("Success! Check your email.","forgotPwdSent");
                     }else{
-                        $scope.forgotPwdSent = "Error!";
+                        setValidationError("Error!","forgotPwdSent");
                     }
                 });
                 

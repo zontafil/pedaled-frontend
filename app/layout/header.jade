@@ -180,8 +180,8 @@ script(type="text/ng-template" id="/layout/templates/login.html")
         button.btn(ng-if="!loggingIn", type="submit") Sign in
         label.validation-error {{login.error}}
         a.forgot-password(ng-click="setStateForgotPassword()") Forgot password
-        input(ng-if="forgotPassword", type="email",placeholder="Email Address",ng-model="emailForgotPassword",name='emailForgot')
-        button.btn(ng-if="forgotPassword", ng-click="sendEmailResetPassword()") Reset password
+        input(ng-show="forgotPassword", type="email",placeholder="Email Address",ng-model="emailForgotPassword",name='emailForgot') 
+        button.btn(ng-if="forgotPassword", ng-click="sendEmailResetPassword(emailForgotPassword)",type="button") Reset password
         label.validation-error {{forgotPwdSent}}
   div.block-container.subscribe-block.toggle-menu(ng-submit="logout()", ng-show="security.isAuthenticated()")
     .vertical-align
