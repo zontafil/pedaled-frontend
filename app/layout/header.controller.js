@@ -338,6 +338,16 @@
             }
 
             function sendEmailResetPassword(){
+                debugger;
+                cartService.sendEmailForgotPassword($scope.emailForgotPassword)
+                .then(function(result){
+                    debugger;
+                    if(result){
+                        $scope.forgotPwdSent = "Success! Check your email.";
+                    }else{
+                        $scope.forgotPwdSent = "Error!";
+                    }
+                });
                 
             }
 

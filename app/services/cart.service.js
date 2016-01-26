@@ -50,7 +50,8 @@
 				authorizePaypalPayment: authorizePaypalPayment,
 				getOrderHistory: getOrderHistory,
 				editCustomerInfo: editCustomerInfo,
-				getRegionsByCountry: getRegionsByCountry
+				getRegionsByCountry: getRegionsByCountry,
+				sendEmailForgotPassword: sendEmailForgotPassword
 			};
 
 			initialize();
@@ -478,7 +479,6 @@
 			}
 
 			function getRegionsByCountry(country){
-				debugger;
 				return $http.get(config.API.basePath+"checkout/regionsByCountry/"+country, {withCredentials:true})
 				.then(function(data){
 					debugger;
@@ -488,6 +488,20 @@
 						return null;
 					}
 					return null;
+				})
+			}
+
+			function sendEmailForgotPassword(email){
+				debugger;
+				return $http.post(config.API.basePath+"account/forgotPasswordPostAction", {"email":email},{withCredentials:true})
+				.then(function(data){
+					debugger;
+					if(data.status==200){
+						return true;
+					}else if(data.error || data.status !=200){
+						return false;
+					}
+					return false;
 				})
 			}
 		}
