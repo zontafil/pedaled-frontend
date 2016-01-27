@@ -21,6 +21,7 @@ module.exports = function (grunt) {
     dist: 'dist'
   };
 
+  appConfig.snapshotPort = process.env.PORT || 15002;
   appConfig.useminConfig = (process.env.UGLIFY=='false') ? ['concat'] : ['concat','uglifyjs'];
   appConfig.sailsLinkerFiles = (process.env.BACKENDLESS=="true") ? ['app/mock/mockbackend.js','app/mock/testData.js'] : ['app/mock/mockbackend.empty.js'];
 
@@ -33,62 +34,63 @@ module.exports = function (grunt) {
     yeoman: appConfig,
 
     snapshots: {
+      port: appConfig.snapshotPort,
       urls: [{
-            source: 'http://localhost:9000/#!/',
+            source: '/#!/',
             dest: 'index.html'
         },{
-            source: 'http://localhost:9000/#!/products',
+            source: '/#!/products',
             dest: 'products.html'
         },{
-            source: 'http://localhost:9000/#!/checkout/cart',
+            source: '/#!/checkout/cart',
             dest: 'checkout/cart.html'
         },{
-            source: 'http://localhost:9000/#!/checkout/signin',
+            source: '/#!/checkout/signin',
             dest: 'checkout/signin.html'
         },{
-            source: 'http://localhost:9000/#!/checkout/billing',
+            source: '/#!/checkout/billing',
             dest: 'checkout/billing.html'
         },{
-            source: 'http://localhost:9000/#!/checkout/shipping',
+            source: '/#!/checkout/shipping',
             dest: 'checkout/shipping.html'
         },{
-            source: 'http://localhost:9000/#!/checkout/payment',
+            source: '/#!/checkout/payment',
             dest: 'checkout/payment.html'
         },{
-            source: 'http://localhost:9000/#!/checkout/review',
+            source: '/#!/checkout/review',
             dest: 'checkout/review.html'
         },{
-            source: 'http://localhost:9000/#!/checkout/payment',
+            source: '/#!/checkout/payment',
             dest: 'checkout/payment.html'
         },{
-            source: 'http://localhost:9000/#!/checkout/paypal',
+            source: '/#!/checkout/paypal',
             dest: 'checkout/paypal.html'
         },{
-            source: 'http://localhost:9000/#!/checkout/complete',
+            source: '/#!/checkout/complete',
             dest: 'checkout/complete.html'
         },{
-            source: 'http://localhost:9000/#!/newarrivals',
+            source: '/#!/newarrivals',
             dest: 'newarrivals.html'
         },{
-            source: 'http://localhost:9000/#!/faq',
+            source: '/#!/faq',
             dest: 'faq.html'
         },{
-            source: 'http://localhost:9000/#!/work',
+            source: '/#!/work',
             dest: 'work.html'
         },{
-            source: 'http://localhost:9000/#!/about',
+            source: '/#!/about',
             dest: 'about.html'
         },{
-            source: 'http://localhost:9000/#!/contact',
+            source: '/#!/contact',
             dest: 'contact.html'
         },{
-            source: 'http://localhost:9000/#!/instagram',
+            source: '/#!/instagram',
             dest: 'instagram.html'
         },{
-            source: 'http://localhost:9000/#!/dressliveride',
+            source: '/#!/dressliveride',
             dest: 'dressliveride.html'
         },{
-            source: 'http://localhost:9000/#!/storefinder',
+            source: '/#!/storefinder',
             dest: 'storefinder.html'
         }],
         dest: 'snapshots'

@@ -13,16 +13,28 @@ module.exports = function(grunt) {
         request('http://hideto.pedaled.com:15000/products', function(error,response,body){
             if(!error && response.statusCode == 200){
                 body = JSON.parse(body);
+
+                //get product details ids from backend
                 var productsKeys = _.pluck(body, "urlKey");
                 var productsUrls =productsKeys.map(function(urlKey){
                     return {
-                        source: "http://localhost:9000/#!/products/"+urlKey,
-                        dest: "products/"+urlKey
+                        source: "/#!/products/"+urlKey,
+                        dest: "products/"+urlKey+".html"
                     }
                 })
                 var urls = config.urls.concat(productsUrls);
+            }
+            else urls = config.urls;
 
-                async.eachSeries(urls, function(e, cb) {
+            //add base url prefix
+            urls = urls.map(function(url){
+                url.source = "http://localhost:"+config.port+url.source;
+                return url;
+            });
+
+            console.log(urls);
+
+            async.eachSeries(urls, function(e, cb) {
                 phantom.create({
                     parameters: {
                         'web-security': 'no'
@@ -50,11 +62,12 @@ module.exports = function(grunt) {
                         });
                     });
                 });
-        }, function() {
-            console.log('Snapshots generation ended!');
-            done();
-        });
-            }
+            }, function() {
+                console.log('Snapshots generation ended!');
+                done();
+            });
+
+
         });
     });
 };

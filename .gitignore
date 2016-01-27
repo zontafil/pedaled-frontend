@@ -10,3 +10,4 @@ dist*.tgz
 /app/index.html
 prod/
 /ubuntu@pedaled
+snapshots
