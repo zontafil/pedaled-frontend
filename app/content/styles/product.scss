@@ -651,6 +651,22 @@ $description-width: 350px;
 	}
 }
 
+@media (max-width: 1024px) and (orientation : portrait){
+	.product-carousel{
+		&.landscape{
+			display: none;
+		}
+	}
+}
+
+@media (max-width: 1024px) and (orientation : landscape){
+	.product-carousel{
+		&.portrait{
+			display: none;
+		}
+	}
+}
+
 @media (max-width: 767px){
 	#product-page .product-content .product-detail .product-description i.icon-spin4{
 		display: none;
