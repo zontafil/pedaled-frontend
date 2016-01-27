@@ -23,14 +23,18 @@ module.exports = function(grunt) {
                     }
                 })
                 var urls = config.urls.concat(productsUrls);
+            }
+            else urls = config.urls;
 
-                //add base url prefix
-                urls = urls.map(function(url){
-                    url.source = "http://localhost:"+config.port+url.source;
-                    return url;
-                });
+            //add base url prefix
+            urls = urls.map(function(url){
+                url.source = "http://localhost:"+config.port+url.source;
+                return url;
+            });
 
-                async.eachSeries(urls, function(e, cb) {
+            console.log(urls);
+
+            async.eachSeries(urls, function(e, cb) {
                 phantom.create({
                     parameters: {
                         'web-security': 'no'
@@ -58,11 +62,12 @@ module.exports = function(grunt) {
                         });
                     });
                 });
-        }, function() {
-            console.log('Snapshots generation ended!');
-            done();
-        });
-            }
+            }, function() {
+                console.log('Snapshots generation ended!');
+                done();
+            });
+
+
         });
     });
 };

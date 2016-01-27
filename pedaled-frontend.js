@@ -199,8 +199,20 @@ function getStoriesTags(req,res,next){
 
         }
         else {
-            var rstream = fs.createReadStream(__dirname+(req.originalUrl).replace('?_escaped_fragment_=','snapshots')+".html");
-            rstream.pipe(res);
+            var split = req.originalUrl.split("?_escaped_fragment_=");
+            var page = split[split.length-1];
+            var prefix = split[0];
+            if ((!page) || (page=="/")) page = "/index";
+
+            var filename = __dirname + prefix + "snapshots" + page + ".html";
+            console.log(new Date()+ " Serving snapshot: "+filename);
+            var rstream = fs.createReadStream(filename);
+            rstream.on("open",function(){
+                rstream.pipe(res);
+            })
+            rstream.on("error",function(err){
+                res.status(500).send(err);
+            })
         }
 	}
 	else next();
