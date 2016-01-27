@@ -171,3 +171,19 @@ $animation-time: 0.4s;
 		}
 	}
 }
+
+@media (max-width: 1024px) and (orientation : portrait){
+	.product-carousel{
+		&.landscape{
+			display: none;
+		}
+	}
+}
+
+@media (max-width: 1024px) and (orientation : landscape){
+	.product-carousel{
+		&.portrait{
+			display: none;
+		}
+	}
+}

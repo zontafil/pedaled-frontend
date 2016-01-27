@@ -576,6 +576,7 @@ $description-width: 350px;
 			margin-bottom: 0px;
 			.product-detail{
 				position: static;
+				padding-bottom: 0px;
 				.product-header{
 					padding-top: 10px;
 					h1{
@@ -647,22 +648,6 @@ $description-width: 350px;
 				-moz-transform: none;
 				-ms-transform: none;
 				-o-transform: none;
-		}
-	}
-}
-
-@media (max-width: 1024px) and (orientation : portrait){
-	.product-carousel{
-		&.landscape{
-			display: none;
-		}
-	}
-}
-
-@media (max-width: 1024px) and (orientation : landscape){
-	.product-carousel{
-		&.portrait{
-			display: none;
 		}
 	}
 }
