@@ -4,7 +4,8 @@ var express = require('express')
     , app = express()
     , compression = require("compression")
     , jade = require("jade")
-    , _ = require("lodash");
+    , _ = require("lodash")
+    ,fs = require("fs");
 
 // var baseUrl = "http://localhost:15000/"; //used for escaped fragment 
 var baseUrl = "http://hideto.pedaled.com/"; //used for escaped fragment 
@@ -169,7 +170,7 @@ app.get('/search/:all',function(req,res){
 });
 
 app.use(getStoriesTags);
-app.use(express.static(path.join(__dirname, appDir),{maxage: 86400000}));
+app.use(express.static(path.join(__dirname, appDir),{maxage: 86400000, extensions: ['html']}));
 
 http.createServer(app).listen(app.get('port'), function () {
     console.log("Express server listening on port %d in %s mode", app.get('port'), appDir);
@@ -197,7 +198,10 @@ function getStoriesTags(req,res,next){
             }
 
         }
-        else res.sendStatus(404);
+        else {
+            var rstream = fs.createReadStream(__dirname+(req.originalUrl).replace('?_escaped_fragment_=','snapshots')+".html");
+            rstream.pipe(res);
+        }
 	}
 	else next();
 }
