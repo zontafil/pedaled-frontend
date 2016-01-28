@@ -14,6 +14,7 @@ function run(){
 	gruntInstance.stdout.on('close', function () {
 	  gruntTerminated = true;
 	  console.log("Snapshots completed ");
+	  process.exit();
 	});
 
 }
