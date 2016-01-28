@@ -1,5 +1,5 @@
 doctype html
-html.no-js
+html.no-js(ng-app='app')
   head
     title We make the garments, You decide how to Live and Ride with them | PEdAL ED
     meta(charset='utf-8')
@@ -7,6 +7,13 @@ html.no-js
     meta(name='viewport', content='width=device-width')
     meta(name='fragment', content='!')
     meta(name='viewport', content='width=device-width, user-scalable=no, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0')
+    <!-- og tags -->
+    meta(property="og:url" content="{{ogMeta.url}}")
+    meta(property="og:title" content="{{ogMeta.title}}")
+    meta(property="og:description" content="{{ogMeta.description}}")
+    meta(property="og:type" content="{{ogMeta.type}}")
+    meta(property="og:image" content="{{ogMeta.image}}")
+
     link(href='http://fonts.googleapis.com/css?family=Roboto+Condensed:300italic,400italic,700italic,400,300,700', rel='stylesheet', type='text/css')
 
     // build:css(.) styles/vendor.css 
@@ -47,7 +54,7 @@ html.no-js
     // endbuild 
 
 
-  body(ng-app='app', class='{{getBodyClass()}}', ng-controller='Body', ng-strict-di)
+  body(class='{{getBodyClass()}}', ng-controller='Body', ng-strict-di)
     //-if lt IE 7
       p.browsehappy
         | You are using an 

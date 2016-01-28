@@ -27,8 +27,15 @@
 				story.shareDescription = window.encodeURIComponent(story.description);
 				story.shareTitle = window.encodeURIComponent(story.title);
 
+				$scope.$root.ogMeta = {};
+				$scope.$root.ogMeta.title = story.title;
+				$scope.$root.ogMeta.description = story.description;
+				$scope.$root.ogMeta.image = config.baseUrl+story.image;
+				$scope.$root.ogMeta.url = config.baseUrl+"#!/stories/"+story.id;
+
 				$scope.story = story;
 				$scope.story.textSafe = $sce.trustAsHtml($scope.story.text);
+
 
 				commonData.header.breadcrumbVisible = true;	
 				commonData.header.breadcrumb = [
