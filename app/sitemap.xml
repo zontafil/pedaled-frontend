@@ -9,4 +9,50 @@
         <changefreq>daily</changefreq>
         <priority>1.0</priority>
     </url>
+    <url>
+        <loc>http://pedaled.com/#!/newarrivals</loc>
+        <changefreq>daily</changefreq>
+        <priority>1.0</priority>
+    </url>
+    <url>
+        <loc>http://pedaled.com/#!/stories</loc>
+        <changefreq>daily</changefreq>
+        <priority>1.0</priority>
+    </url>
+    <url>
+        <loc>http://pedaled.com/#!/about</loc>
+        <changefreq>daily</changefreq>
+        <priority>1.0</priority>
+    </url>
+    <url>
+        <loc>http://pedaled.com/#!/category/Jerseys%20%26%20Baselayers</loc>
+        <changefreq>daily</changefreq>
+        <priority>1.0</priority>
+    </url>
+    <url>
+        <loc>http://pedaled.com/#!/category/Bib%20Shorts</loc>
+        <changefreq>daily</changefreq>
+        <priority>1.0</priority>
+    </url>
+    <url>
+        <loc>http://pedaled.com/#!/category/Jackets</loc>
+        <changefreq>daily</changefreq>
+        <priority>1.0</priority>
+    </url>
+    <url>
+        <loc>http://pedaled.com/#!/category/Tops%20%26%20T-Shirts</loc>
+        <changefreq>daily</changefreq>
+        <priority>1.0</priority>
+    </url>
+    <url>
+        <loc>http://pedaled.com/#!/category/Trousers%20%26%20Shorts</loc>
+        <changefreq>daily</changefreq>
+        <priority>1.0</priority>
+    </url>
+    <url>
+        <loc>http://pedaled.com/#!/category/Accessories%20%26%20Shoes </loc>
+        <changefreq>daily</changefreq>
+        <priority>1.0</priority>
+    </url>
+   
 </urlset>

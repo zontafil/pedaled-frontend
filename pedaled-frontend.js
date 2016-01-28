@@ -169,7 +169,7 @@ app.get('/search/:all',function(req,res){
     res.redirect('/#!/products');
 });
 
-app.use(getStoriesTags);
+app.use(serveSnapshots);
 app.use(express.static(path.join(__dirname, appDir),{maxage: 86400000, extensions: ['html']}));
 
 http.createServer(app).listen(app.get('port'), function () {
@@ -178,42 +178,34 @@ http.createServer(app).listen(app.get('port'), function () {
 
 
 
-function getStoriesTags(req,res,next){
+function serveSnapshots(req,res,next){
+    //manage escaped_fragment for google and facebook bots
+    //serve snapshots generated with "grunt snapshots"
 	if (req.originalUrl.indexOf('_escaped_fragment_') > -1) {
         var escapedUrl = decodeURIComponent(req.originalUrl);
 
-        if ((/\?_escaped_fragment_=\/stories\/([0-9]+)/).test(escapedUrl)) {
-            var fragments = /\?_escaped_fragment_=\/stories\/([0-9]+)/.exec(escapedUrl);
+        var split = req.originalUrl.split("?_escaped_fragment_=");
+        var page = split[split.length-1];
+        var prefix = split[0];
 
-            var id = fragments[1];
-            var storiesIndex = _.indexBy(getStories(),"id");
-            var story = storiesIndex[id];
+        //redirect to index if page is /
+        if ((!page) || (page=="/")) page = "/index";
 
-            if (!story) res.sendStatus(404);
-            else{
-            	story.image = encodeURI(baseUrl + story.image);
-            	story.topImage = encodeURI(baseUrl + story.topImage);
-            	story.url = encodeURI(baseUrl + "#!/stories/"+id);
-	            res.send(jade.renderFile('story.jade', story));
-            }
+        //redirect: /products/.../color --> /products/...
+        if ((m=/\/products\/name\/([^\/]*)/.exec(page)) !== null) page = m[0];
+        else if ((m=/\/products\/id\/([^\/]*)/.exec(page)) !== null) page = m[0];
+        else if ((m=/\/products\/([^\/]*)/.exec(page)) !== null) page = m[0];
 
-        }
-        else {
-            var split = req.originalUrl.split("?_escaped_fragment_=");
-            var page = split[split.length-1];
-            var prefix = split[0];
-            if ((!page) || (page=="/")) page = "/index";
+        var filename = __dirname + prefix + "snapshots" + page + ".html";
+        console.log(new Date()+ " Serving snapshot: "+filename);
+        var rstream = fs.createReadStream(filename);
+        rstream.on("open",function(){
+            rstream.pipe(res);
+        })
+        rstream.on("error",function(err){
+            res.status(500).send(err);
+        })
 
-            var filename = __dirname + prefix + "snapshots" + page + ".html";
-            console.log(new Date()+ " Serving snapshot: "+filename);
-            var rstream = fs.createReadStream(filename);
-            rstream.on("open",function(){
-                rstream.pipe(res);
-            })
-            rstream.on("error",function(err){
-                res.status(500).send(err);
-            })
-        }
 	}
 	else next();
 }
