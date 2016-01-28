@@ -3,9 +3,9 @@
 		.module("app")
 		.controller("PaypalCallback",PaypalCallback);
 
-		PaypalCallback.$inject = ["$scope","cartService", "$location", "commonData"];
+		PaypalCallback.$inject = ["$scope","cartService", "$location", "commonData","utils"];
 
-		function PaypalCallback($scope,cartService, $location, commonData){
+		function PaypalCallback($scope,cartService, $location, commonData,utils){
 
 			$scope.error = false;
 			$scope.errorMessage = null;
@@ -16,6 +16,11 @@
 			initialize();
 
 			function initialize(){
+
+				utils.setSEOMetaTitle("");
+				utils.setSEOMetaDescription("");
+				utils.setSEOMetaKeywords("");
+				utils.setSEOMetaContentLanguage("");
 
 				commonData.header.shrinked = true;
 				commonData.header.filterBarVisible = false;

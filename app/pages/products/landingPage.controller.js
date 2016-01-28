@@ -15,10 +15,11 @@
 			"$location",
 			"cartService",
 			"$q",
-			"shopId"
+			"shopId",
+			"utils"
 		];
 
-		function LandingPage($scope,$routeParams, commonData, productModel,categoryModel,$http,config,$timeout,$location,cartService, $q, shopId){
+		function LandingPage($scope,$routeParams, commonData, productModel,categoryModel,$http,config,$timeout,$location,cartService, $q, shopId,utils){
 
 			$scope.openProduct = openProduct;
 			$scope.filters = commonData.productsFilters = {};
@@ -30,6 +31,11 @@
 			initialize();
 
 			function initialize(){
+				utils.setSEOMetaTitle("");
+				utils.setSEOMetaDescription("");
+				utils.setSEOMetaKeywords("");
+				utils.setSEOMetaContentLanguage("");
+				
 				commonData.header.menuVisible = false;
 				commonData.header.shrinked = true;
 				commonData.header.filterBarVisible = false;

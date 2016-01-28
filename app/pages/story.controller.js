@@ -12,6 +12,11 @@
 			initialize();
 
 			function initialize(){
+				utils.setSEOMetaTitle("");
+				utils.setSEOMetaDescription("");
+				utils.setSEOMetaKeywords("");
+				utils.setSEOMetaContentLanguage("");
+				
 				$anchorScroll();
 				var id = $routeParams.id;
 				commonData.header.shrinked = true;

@@ -7,7 +7,21 @@ html.no-js(ng-app='app')
     meta(name='viewport', content='width=device-width')
     meta(name='fragment', content='!')
     meta(name='viewport', content='width=device-width, user-scalable=no, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0')
-    <!-- og tags -->
+    
+    <!-- SEO dynamic tags -->
+    <meta name="title" content="{{seoMeta.title}}">
+    <meta name="description" content="{{seoMeta.description}}">
+    <meta name="keywords" content="{{seoMeta.keywords}}">
+    <meta http-equiv="content-language" content="{{seoMeta.contentLanguage}}">
+
+    <!-- SEO static tags -->
+    <meta name="author" content="Crispy Bacon s.r.l. (Filippo Zonta, Manuel Visentin)">
+    //- <meta name="copyright" content="PEdAL ED">
+    //- <meta http-equiv="Reply-to" content="info@pedaled.com">
+    <meta http-equiv="Content-Type" content="UTF-8">
+    <meta name="ROBOTS" content="INDEX,FOLLOW">
+
+    <!-- OG tags -->
     meta(property="og:url" content="{{ogMeta.url}}")
     meta(property="og:title" content="{{ogMeta.title}}")
     meta(property="og:description" content="{{ogMeta.description}}")

@@ -11,10 +11,11 @@
 			"$routeParams",
 			"security",
 			"$q",
-			"NewsletterService"
+			"NewsletterService",
+			"utils"
 		];
 
-		function Billing($scope,commonData,config,cartService,$routeParams, security, $q, NewsletterService){
+		function Billing($scope,commonData,config,cartService,$routeParams, security, $q, NewsletterService,utils){
 
 			$scope.cartService = cartService;
 			$scope.countryCodes = commonData.countryCodes;
@@ -35,6 +36,11 @@
 			initialize();
 
 			function initialize(){
+				utils.setSEOMetaTitle("");
+				utils.setSEOMetaDescription("");
+				utils.setSEOMetaKeywords("");
+				utils.setSEOMetaContentLanguage("");
+				
 				commonData.header.shrinked = true;
 				cartService.fetchState()
 				.then(function(state){

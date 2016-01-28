@@ -11,6 +11,8 @@
 				commonData.mobileMenuActive = false;
 				HeaderService.toggleMenu();
 				$anchorScroll();
+				$rootScope.ogMeta = {}; // reset og meta
+				$rootScope.seoMeta = {}; // reset seo meta
 
 				document.onkeydown = undefined;
 			}

@@ -11,6 +11,10 @@
 			watchSecurity();
 
 			function initialize() {
+				utils.setSEOMetaTitle("");
+				utils.setSEOMetaDescription("");
+				utils.setSEOMetaKeywords("");
+				utils.setSEOMetaContentLanguage("");
 
 				commonData.header.shrinked = true;
 				commonData.header.filterBarVisible = false;

@@ -8,10 +8,11 @@
 			"commonData",
 			"cartService",
 			"security",
-			"$q"
+			"$q",
+			"utils"
 		];
 
-		function Cart($scope,commonData,cartService,security,$q){
+		function Cart($scope,commonData,cartService,security,$q,utils){
 
 			$scope.cartService = cartService;
 			$scope.total = {price:0};
@@ -29,6 +30,11 @@
 			initialize();
 
 			function initialize(){
+				utils.setSEOMetaTitle("");
+				utils.setSEOMetaDescription("");
+				utils.setSEOMetaKeywords("");
+				utils.setSEOMetaContentLanguage("");
+				
 				commonData.header.shrinked = true;
 				commonData.header.filterBarVisible = false;
 				commonData.header.breadcrumbVisible = false;

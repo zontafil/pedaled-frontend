@@ -8,10 +8,11 @@
 			"commonData",
 			"config",
 			"cartService",
-			"security"
+			"security",
+			"utils"
 		];
 
-		function Shipping($scope,commonData,config,cartService,security){
+		function Shipping($scope,commonData,config,cartService,security,utils){
 
 			$scope.cartService = cartService;
 			$scope.formSubmit = formSubmit;
@@ -27,6 +28,11 @@
 			initialize();
 
 			function initialize(){
+				utils.setSEOMetaTitle("");
+				utils.setSEOMetaDescription("");
+				utils.setSEOMetaKeywords("");
+				utils.setSEOMetaContentLanguage("");
+				
 				commonData.header.shrinked = true;
 				cartService.fetchState({bypassCache:true})
 				.then(function(){
