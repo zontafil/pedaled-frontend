@@ -14,10 +14,11 @@
 			"$location",
 			"cartService",
 			"$q",
-			"searchMode"
+			"searchMode",
+			"utils"
 		];
 
-		function Products($scope,commonData, productModel,categoryModel,$http,config,$timeout,$location,cartService, $q, searchMode){
+		function Products($scope,commonData, productModel,categoryModel,$http,config,$timeout,$location,cartService, $q, searchMode,utils){
 
 			$scope.filters = commonData.productsFilters = {};
 			$scope.commonData = commonData;
@@ -30,6 +31,11 @@
 			initialize();
 
 			function initialize(){
+				utils.setSEOMetaTitle("");
+				utils.setSEOMetaDescription("");
+				utils.setSEOMetaKeywords("");
+				utils.setSEOMetaContentLanguage("");
+				
 				commonData.header.menuVisible = false;
 				commonData.header.shrinked = true;
 				commonData.header.filterBarVisible = true;

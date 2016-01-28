@@ -3,9 +3,9 @@
 		.module('app')
 		.controller('Body',Body);
 
-		Body.$inject = ['$scope','$location',"config", "alertService", "security","$timeout"];
+		Body.$inject = ['$scope','$location',"config", "alertService", "security","$timeout","utils"];
 
-		function Body($scope,$location,config, alertService, security,$timeout){
+		function Body($scope,$location,config, alertService, security,$timeout,utils){
 			$scope.getBodyClass = getBodyClass;
 			$scope.popoverClosed = true;
 			$scope.alertService = alertService;

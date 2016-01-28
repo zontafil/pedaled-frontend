@@ -3,15 +3,20 @@
 		.module('app')
 		.controller('Instagram',Instagram);
 
-		Instagram.$inject = ['$scope',"commonData", "instagramModel"];
+		Instagram.$inject = ['$scope',"commonData", "instagramModel","utils"];
 
-		function Instagram($scope,commonData, instagramModel){
+		function Instagram($scope,commonData, instagramModel,utils){
 
 			$scope.activePhoto = {};
 
 			initialize();
 
 			function initialize(){
+				utils.setSEOMetaTitle("");
+				utils.setSEOMetaDescription("");
+				utils.setSEOMetaKeywords("");
+				utils.setSEOMetaContentLanguage("");
+				
 				commonData.header.shrinked = true;
 				commonData.header.filterBarVisible = false;
 				commonData.header.breadcrumbVisible = false;

@@ -20,10 +20,11 @@
 			"$anchorScroll",
 			"$q",
 			"cartService",
-			"alertService"
+			"alertService",
+			"utils"
 		];
 
-		function Product($scope,$routeParams, commonData,productModel,colorModel,sizeModel,categoryModel, config, $http,$location,$anchorScroll,$q,cartService, alertService){
+		function Product($scope,$routeParams, commonData,productModel,colorModel,sizeModel,categoryModel, config, $http,$location,$anchorScroll,$q,cartService, alertService,utils){
 
 			$scope.product = {};
 			$scope.colors = commonData.colors;
@@ -50,6 +51,11 @@
 			initialize();
 
 			function initialize(){
+				utils.setSEOMetaTitle("");
+				utils.setSEOMetaDescription("");
+				utils.setSEOMetaKeywords("");
+				utils.setSEOMetaContentLanguage("");
+				
 				$scope.loading = true;
 
 				$anchorScroll();

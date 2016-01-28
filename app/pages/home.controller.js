@@ -3,9 +3,9 @@
         .module('app')
         .controller('Home',Home);
 
-        Home.$inject = ["$scope","commonData", "NewsletterService"];
+        Home.$inject = ["$scope","commonData", "NewsletterService","utils"];
 
-        function Home($scope,commonData, NewsletterService){
+        function Home($scope,commonData, NewsletterService,utils){
 
             commonData.header.breadcrumb = [];
             commonData.header.filterBarVisible = false;
@@ -157,6 +157,11 @@
             }
 
             function initialize(){
+                utils.setSEOMetaTitle("");
+                utils.setSEOMetaDescription("");
+                utils.setSEOMetaKeywords("");
+                utils.setSEOMetaContentLanguage("");
+
                 $scope.newsletter.label = "";
                 // $scope.newsletter.label = "Keep in touch with PEdAL ED";
             }

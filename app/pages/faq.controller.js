@@ -3,13 +3,18 @@
 		.module('app')
 		.controller('Faq',Faq);
 
-		Faq.$inject = ['$scope',"commonData","$anchorScroll"];
+		Faq.$inject = ['$scope',"commonData","$anchorScroll","utils"];
 
-		function Faq($scope,commonData,$anchorScroll){
+		function Faq($scope,commonData,$anchorScroll,utils){
 
 			initialize();
 
 			function initialize(){
+				utils.setSEOMetaTitle("");
+				utils.setSEOMetaDescription("");
+				utils.setSEOMetaKeywords("");
+				utils.setSEOMetaContentLanguage("");
+				
 				commonData.header.breadcrumb = [];
 				commonData.header.shrinked = true;
 				commonData.header.filterBarVisible = false;

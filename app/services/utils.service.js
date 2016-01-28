@@ -4,16 +4,21 @@
 		.factory("utils",utils);
 
 		utils.$inject = [
-			"$location"
+			"$location",
+			"$rootScope"
 		];
 
-		function utils($location){
+		function utils($location,$rootScope){
 			var service = {
 				indexBy: indexBy,
 				normalizeUrl: normalizeUrl,
 				isPageActive: isPageActive,
 				has: has,
-				validateEmail: validateEmail
+				validateEmail: validateEmail,
+				setSEOMetaTitle: setSEOMetaTitle,
+				setSEOMetaDescription: setSEOMetaDescription,
+				setSEOMetaKeywords: setSEOMetaKeywords,
+				setSEOMetaContentLanguage: setSEOMetaContentLanguage
 			}
 
 			return service;
@@ -50,6 +55,21 @@
 			    var re = /^([\w-]+(?:\.[\w-]+)*)@((?:[\w-]+\.)*\w[\w-]{0,66})\.([a-z]{2,6}(?:\.[a-z]{2})?)$/i;
 			    return re.test(email);
 			};
+
+
+			function setSEOMetaTitle(seoMetaTitle){
+				$rootScope.seoMeta.title = seoMetaTitle;
+			}
+
+			function setSEOMetaDescription(seoMetaDescription){
+				$rootScope.seoMeta.description = seoMetaDescription;
+			}
+			function setSEOMetaKeywords(seoMetaKeywords){
+				$rootScope.seoMeta.keywords = seoMetaKeywords;
+			}
+			function setSEOMetaContentLanguage(seoMetaContentLanguage){
+				$rootScope.seoMeta.contentLanguage = seoMetaContentLanguage;
+			}
 
 		}
 })();

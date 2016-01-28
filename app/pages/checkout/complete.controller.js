@@ -5,10 +5,16 @@
 
 		Complete.$inject = [
 			"commonData",
-			"cartService"
+			"cartService",
+			"utils"
 		];
 
-		function Complete(commonData,cartService){
+		function Complete(commonData,cartService,utils){
+			utils.setSEOMetaTitle("");
+			utils.setSEOMetaDescription("");
+			utils.setSEOMetaKeywords("");
+			utils.setSEOMetaContentLanguage("");
+			
 			commonData.header.shrinked = true;
 
 			cartService.fetchState({bypassCache:true});

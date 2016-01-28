@@ -7,10 +7,11 @@
 			"$scope",
 			"commonData",
 			"security",
-			"cartService"
+			"cartService",
+			"utils"
 		];
 
-		function Signin($scope,commonData,security,cartService){
+		function Signin($scope,commonData,security,cartService,utils){
 
 			$scope.security = security;
 			$scope.loginParams = {username:"",password:""};
@@ -26,6 +27,11 @@
 			initialize();
 
 			function initialize(){
+				utils.setSEOMetaTitle("");
+				utils.setSEOMetaDescription("");
+				utils.setSEOMetaKeywords("");
+				utils.setSEOMetaContentLanguage("");
+				
 				commonData.header.shrinked = true;
 
 				security.fetchAccount()

@@ -11,6 +11,11 @@
 
 		function CheckoutMenu($scope,utils,security){
 
+			utils.setSEOMetaTitle("");
+			utils.setSEOMetaDescription("");
+			utils.setSEOMetaKeywords("");
+			utils.setSEOMetaContentLanguage("");
+
 			$scope.isPageActive = utils.isPageActive;
 			$scope.security = security;
 			$scope.changePage = changePage;

@@ -5,20 +5,27 @@
 
 		About.$inject = [
 			"$scope",
-			"commonData"
+			"commonData",
+			"utils"
 		];
 
-		function About($scope,commonData){
+		function About($scope,commonData,utils){
 
 			$scope.pages = getPages();
 
 			initialize();
 
 			function initialize(){
+				utils.setSEOMetaTitle("");
+				utils.setSEOMetaDescription("");
+				utils.setSEOMetaKeywords("");
+				utils.setSEOMetaContentLanguage("");
+				
 				commonData.header.breadcrumb = [];
 				commonData.header.shrinked = true;
 				commonData.header.filterBarVisible = false;
 			}
+
 
 			function getPages(){
 				return [

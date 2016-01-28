@@ -13,10 +13,11 @@
 			"$location",
 			"$routeParams",
 			"$q",
-			"cartService"
+			"cartService",
+			"utils"
 		];
 
-		function Category($scope,commonData, productModel,categoryModel,$http,config,$location,$routeParams,$q,cartService){
+		function Category($scope,commonData, productModel,categoryModel,$http,config,$location,$routeParams,$q,cartService,utils){
 
 			$scope.colors = [
 				{value: '#656725'},
@@ -31,6 +32,11 @@
 			initialize();
 
 			function initialize(){
+				utils.setSEOMetaTitle("");
+				utils.setSEOMetaDescription("");
+				utils.setSEOMetaKeywords("");
+				utils.setSEOMetaContentLanguage("");
+				
 				commonData.header.shrinked = true;
 				commonData.header.filterBarVisible = true;
 				commonData.header.breadcrumbVisible = true;

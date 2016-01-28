@@ -3,9 +3,14 @@
 		.module('app')
 		.controller('Storefinder',Storefinder);
 
-		Storefinder.$inject = ['$scope',"commonData"];
+		Storefinder.$inject = ['$scope',"commonData","utils"];
 
-		function Storefinder($scope,commonData){
+		function Storefinder($scope,commonData,utils){
+
+			utils.setSEOMetaTitle("");
+			utils.setSEOMetaDescription("");
+			utils.setSEOMetaKeywords("");
+			utils.setSEOMetaContentLanguage("");
 
 			commonData.header.shrinked = true;
 			commonData.breadcrumb = [

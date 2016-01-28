@@ -7,10 +7,11 @@
 			"$scope",
 			"cartService",
 			"commonData",
-			"$q"
+			"$q",
+			"utils"
 		];
 
-		function Review($scope,cartService,commonData, $q){
+		function Review($scope,cartService,commonData,$q,utils){
 
 			$scope.cartService = cartService;
 			$scope.creditCardTypes = cartService.creditCardTypes;
@@ -25,6 +26,11 @@
 			initialize();
 
 			function initialize(){
+				utils.setSEOMetaTitle("");
+				utils.setSEOMetaDescription("");
+				utils.setSEOMetaKeywords("");
+				utils.setSEOMetaContentLanguage("");
+				
 				commonData.header.shrinked = true;
 				cartService.fetchState({bypassCache:true})
 				.then(function(){
