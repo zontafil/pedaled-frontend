@@ -48,6 +48,10 @@ module.exports = function(grunt) {
 
                                 setTimeout(function() {
                                     var html = page.evaluate(function(){
+                                        var scripts = document.getElementsByTagName('script');
+                                        for (var i=scripts.length-1; i>=0; i--) {
+                                            scripts[i].remove();
+                                        }
                                         return document.getElementsByTagName('html')[0].outerHTML;
                                     }, function(result){
                                         if(result) {
