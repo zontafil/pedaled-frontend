@@ -5,7 +5,7 @@
 
 		Stories.$inject = ['$scope','commonData','utils'];
 
-		function Stories($scope,commonDatam,utils){
+		function Stories($scope,commonData,utils){
 			commonData.header.shrinked = true;
 			$scope.stories = commonData.stories;
 
