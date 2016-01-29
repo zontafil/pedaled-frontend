@@ -1,5 +1,5 @@
 angular.module('app')
-  .factory('analyticsAngular', [
+  .factory('myGoogleAnalytics', [
     '$rootScope', '$window', '$location', 
     function ($rootScope, $window, $location) {
 
@@ -10,6 +10,7 @@ angular.module('app')
        * and then send a pageview to log path change.
        */
       myGoogleAnalytics.sendPageview = function() {
+        debugger;
         if ($window.ga) {
           $window.ga('set', 'page', $location.path());
           $window.ga('send', 'pageview');
