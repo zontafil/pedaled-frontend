@@ -11,7 +11,7 @@ var express = require('express')
 var baseUrl = "http://hideto.pedaled.com/"; //used for escaped fragment 
 
 // all environments
-app.set('port', process.env.PORT || 15002);
+app.set('port', process.env.PORT || 9000);
 app.use(compression({
 	level: 9
 }));
@@ -149,13 +149,23 @@ var conv = {
     '/category/new-arrivals': '/#!/newarrivals',
     '/terms-and-conditions': '/#!/faq#payment',
     '/shipping-and-returns': '/#!/faq#payment',
-    '/contact-us': '/#!/faq#payment'
+    '/contact-us': '/#!/faq#payment',
+    'category/jackets': '/#!/category/Jackets',
+    'category/all': '/#!/products',
+    'category/shoes-accessories': '/#!/category/Accessories%20&%20Shoes',
+    'category/tops': '/#!/category/Tops%20&%20T-Shirts',
+    '/category/jackets': '/#!/category/Jackets',
+    '/category/all': '/#!/products',
+    '/category/shoes-accessories': '/#!/category/Accessories%20&%20Shoes',
+    '/category/tops': '/#!/category/Tops%20&%20T-Shirts'
 };
 
 app.use(function(req, res, next){
+    if(req.originalUrl[0] != "/") req.originalUrl = "/"+req.originalUrl
     var rootIndex = _.keys(conv).indexOf(req.originalUrl);
     if(rootIndex > -1) {
-        res.redirect(conv[req.originalUrl]);
+        console.log("ooooooooooo "+conv[req.originalUrl]);
+        res.redirect(301,conv[req.originalUrl]);
     } else {
         next();
     }

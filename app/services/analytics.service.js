@@ -10,7 +10,6 @@ angular.module('app')
        * and then send a pageview to log path change.
        */
       myGoogleAnalytics.sendPageview = function() {
-        debugger;
         if ($window.ga) {
           $window.ga('set', 'page', $location.path());
           $window.ga('send', 'pageview');
