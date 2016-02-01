@@ -25,7 +25,7 @@
 			fieldset
 				label Country
 				select(ng-options="country.country_id as country.name for country in countryCodes", ng-model="cartService.shipping_address.country_id", ng-change="getRegions()")
-			fieldset(ng-show="regions || (cartService.shipping_address.region_id && cartService.shipping_address.region")
+			fieldset(ng-show="regions || (cartService.shipping_address.region_id && cartService.shipping_address.region)")
 				label Region
 				select(ng-options="region.id as region.name for region in regions", ng-model="cartService.shipping_address.region_id")
 			fieldset
@@ -34,7 +34,7 @@
 			fieldset
 				label Telephone
 				input(type="text", ng-model="cartService.shipping_address.telephone")
-			button.btn.proceed(type="submit") Save
+			button.btn.proceed(type="submit",ng-disabled="wrongStore") Save
 			span.validation-error {{validationError}}
 	.default-billing.col-md-6(ng-show="isAuthenticated() && cartService.default_shipping_address")
 		h3 if you already shop here
@@ -45,8 +45,15 @@
 			li {{cartService.default_shipping_address.city}} {{cartService.default_shipping_address.postcode}}
 			li {{cartService.default_shipping_address.country_id}}
 			li T: {{cartService.default_shipping_address.telephone}}
-		button.btn(type="submit", ng-click="formSubmit(true)") Use default shipping address
+		button.btn(type="submit", ng-click="formSubmit(true)",ng-disabled="wrongStore") Use default shipping address
 	.row
+
+	div.modal-dialog.modal-lg.wrongstore-dialog(ng-style="{opacity : wrongStore}",ng-if="!!wrongStore")
+		h4.validation-error Wrong store
+		p.validation-error You are trying to buy in the wrong store. Please, select the correct country or change the store.
+		button.btn.btn-default(ng-click="changeToCorrectStore()") Change store
+
+
 	.full-page-loader(ng-class="{'active': loading}")
 		i.icon-spin4.animate-spin
 	

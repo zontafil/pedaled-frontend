@@ -21,6 +21,10 @@
 			$scope.loading = false;
 			$scope.regions = null;
 			$scope.getRegions = getRegions;
+			$scope.isCorrectStore = isCorrectStore;
+			$scope.changeToCorrectStore = changeToCorrectStore;
+			$scope.wrongStore = 0;
+			$scope.correctStore = {};
 
 			//methods
 			$scope.isAuthenticated = security.isAuthenticated;
@@ -39,7 +43,6 @@
 					if (!cartService.items.length) window.location.href = "/#!/checkout/cart";
 					if (cartService.shipping_address=="use_billing") cartService.shipping_address = angular.copy(cartService.billing_address);
 					else $scope.shipping_address = (cartService.shipping_address=="default") ? angular.copy(cartService.default_shipping_address): cartService.shipping_address;
-					debugger;
 					$scope.getRegions();
 				})
 			}
@@ -80,7 +83,47 @@
 				.then(function(regions){
 					if(regions) $scope.regions = regions;
 					else $scope.regions = null;
+
+					isCorrectStore();
 				})
+			}
+
+			function isCorrectStore(){
+				if(cartService.shipping_address){
+					if( cartService.shipping_address.country_id == "GB" ||		// UK
+						cartService.shipping_address.country_id == "IE"){	// Irland
+
+						if(cartService.activeStore.code != "gb"){
+							$scope.wrongStore = 1;
+							$scope.correctStore = utils.indexBy(cartService.stores,"code")["gb"];
+						}else{
+							$scope.wrongStore = 0;
+							$scope.correctStore = {};
+						}
+
+					}else if(cartService.shipping_address.country_id == "US"){
+						if(cartService.activeStore.code != "us"){
+							$scope.wrongStore = 1;
+							$scope.correctStore = utils.indexBy(cartService.stores,"code")["us"];
+						}else{
+							$scope.wrongStore = 0;
+							$scope.correctStore = {};
+						}
+					}else{
+						$scope.wrongStore = 0;
+						$scope.correctStore = {};
+					}
+				}
+			}
+
+			function changeToCorrectStore(){
+				if($scope.correctStore){
+					window.location.href = "#!/checkout/cart";
+					cartService.setActiveStore($scope.correctStore,false)
+					.then(function(){
+					});
+
+				}
 			}
 
 		}

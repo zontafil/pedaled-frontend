@@ -33,6 +33,7 @@ body.checkout{
         padding: 15px;
 
     }
+
     #checkout-menu {
         $checkout-menu-height: 40px;
         // background: rgba($bg-yellow, 0.8);
@@ -635,6 +636,47 @@ body.checkout{
             }
         }
     }
+
+    .wrongstore-dialog {
+        position: fixed;
+        top: 0;
+        right: 0;
+        left: 0;
+        padding: 1%;
+        background: rgba(0,0,0,0.8);
+        z-index: 99999;
+        opacity:0;
+        -webkit-transition: opacity 400ms ease-in;
+        -moz-transition: opacity 400ms ease-in;
+        transition: opacity 400ms ease-in;  
+        margin-top: 0px;
+        margin-right: auto;
+        margin-left: auto;
+
+        h4 {
+            padding-top: 3%;
+            padding-left: 2%;
+            padding-right: 2%;
+            color: $main-red;
+        }
+        p {
+            padding-left: 2%;
+            padding-right: 2%;
+            color: white;
+        }
+    }
+    
+    // .wrongstore-dialog  > div {
+    //     width: 400px;
+    //     position: relative;
+    //     margin: 10% auto;
+    //     padding: 5px 20px 13px 20px;
+    //     border-radius: 10px;
+    //     background: #fff;
+    //     background: -moz-linear-gradient(#fff, #999);
+    //     background: -webkit-linear-gradient(#fff, #999);
+    //     background: -o-linear-gradient(#fff, #999);
+    // }
 }
 
 #payment-page {
