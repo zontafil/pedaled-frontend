@@ -504,5 +504,22 @@
 					return false;
 				})
 			}
+
+			function isResetPasswordLinkTokenExpired(){
+				debugger;
+				return $http.get(config.API.basePath+"account/isResetPasswordLinkTokenExpired", {withCredentials:true})
+				.then(function(data){
+					debugger;
+					if(data.status==200){
+						return data.data;
+					}else if(data.error || data.status !=200){
+						return null;
+					}
+					return null;
+				})
+				.catch(function(error){
+
+				});
+			}
 		}
 })();
