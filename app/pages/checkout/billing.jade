@@ -52,7 +52,7 @@
 				label(for="newsletter-subscribe") Subscribe to the newsletter
 				input#newsletter-subscribe(type="checkbox", ng-model="newsletterSubscribe")
 			span.validation-error {{validationError}}
-			button.btn.proceed(type="submit") Proceed
+			button.btn.proceed(type="submit",ng-disabled="wrongStore") Proceed
 	.default-billing.col-md-6(ng-show="isAuthenticated() && cartService.default_billing_address")
 		h3 if you already shop here
 		.default-billing-content(ng-show="cartService.default_billing_address")
@@ -62,8 +62,13 @@
 			li {{cartService.default_billing_address.city}} {{cartService.default_billing_address.postcode}}
 			li {{cartService.default_billing_address.country_id}}
 			li T: {{cartService.default_billing_address.telephone}}
-		button.btn(type="submit", ng-click="formSubmit(true)") Use default billing address
-	.row		
+		button.btn(type="submit", ng-click="formSubmit(true)",ng-disabled="wrongStore") Use default billing address
+	.row
+	div.modal-dialog.modal-lg.wrongstore-dialog(ng-style="{opacity : wrongStore}",ng-if="!!wrongStore")
+		h4.validation-error Wrong store
+		p.validation-error You are trying to buy in the wrong store. Please, select the correct country or change the store.
+		button.btn.btn-default(ng-click="changeToCorrectStore()") Change store
+
 	.full-page-loader(ng-class="{'active': loading}")
 		i.icon-spin4.animate-spin
 

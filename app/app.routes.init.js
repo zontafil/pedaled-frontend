@@ -17,10 +17,12 @@
 
 				// set cookie banner visible only in home page
 				var bannerElement = angular.element(document.querySelector('#cookie-banner'));
-				if($location.path().length>1) {
-					bannerElement[0].style.visibility = "hidden";
-				}else{
-					bannerElement[0].style.visibility = "visible";
+				if(bannerElement[0]){
+					if($location.path().length>1) {
+						bannerElement[0].style.visibility = "hidden";
+					}else{
+						bannerElement[0].style.visibility = "visible";
+					}
 				}
 
 				document.onkeydown = undefined;

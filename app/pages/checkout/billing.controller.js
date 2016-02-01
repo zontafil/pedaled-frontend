@@ -26,6 +26,10 @@
 			$scope.loading = false;
 			$scope.newsletterSubscribe = false;
 			$scope.regions = null;
+			$scope.isCorrectStore = isCorrectStore;
+			$scope.changeToCorrectStore = changeToCorrectStore;
+			$scope.wrongStore = 0;
+			$scope.correctStore = {};
 
 			//methods
 			$scope.isAuthenticated = security.isAuthenticated;
@@ -126,10 +130,50 @@
 				
 				cartService.getRegionsByCountry($scope.billing_address.country_id)
 				.then(function(regions){
-					debugger;
 					if(regions) $scope.regions = regions;
 					else $scope.regions = null;
+
+					isCorrectStore();
 				})
+			}
+
+			function isCorrectStore(){
+				if($scope.billing_address){
+					if( $scope.billing_address.country_id == "GB" ||		// UK
+						$scope.billing_address.country_id == "IE"){	// Irland
+
+						if(cartService.activeStore.code != "gb"){
+							$scope.wrongStore = 1;
+							$scope.correctStore = utils.indexBy(cartService.stores,"code")["gb"];
+						}else{
+							$scope.wrongStore = 0;
+							$scope.correctStore = {};
+						}
+
+					}else if($scope.billing_address.country_id == "US"){
+						if(cartService.activeStore.code != "us"){
+							$scope.wrongStore = 1;
+							$scope.correctStore = utils.indexBy(cartService.stores,"code")["us"];
+						}else{
+							$scope.wrongStore = 0;
+							$scope.correctStore = {};
+						}
+					}else{
+						$scope.wrongStore = 0;
+						$scope.correctStore = {};
+					}
+				}
+			}
+
+			function changeToCorrectStore(){
+				debugger;
+				if($scope.correctStore){
+					window.location.href = "#!/checkout/cart";
+					cartService.setActiveStore($scope.correctStore,false)
+					.then(function(){
+					});
+
+				}
 			}
 
 		}
