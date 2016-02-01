@@ -109,7 +109,7 @@
             function getSlides(){
                 var slides = [
                     {
-                        video: '/content/images_api/homeSlides/PEdAL ED Great Ocean Road-HD_Audio.mp4',
+                        video: '/content/images_api/homeSlides/carousel-00.jpg',
                         link: '/#!/stories/Australia-Great-Ocean-Road/',
                         caption:{
                             backgrund: "transparent",
@@ -122,8 +122,8 @@
                         }
                     },
                     {
-                        image: '/content/images_api/homeSlides/tcr.jpg',
-                        link: '/#!/stories/Transcontinental-Race-2015',
+                        image: '/content/images_api/homeSlides/carousel-01.jpg',
+                        link: '/#!/category/Bib%20Shorts',
                         caption:{
                             backgrund: "transparent",
                             color: "white",
@@ -136,8 +136,8 @@
                         }
                     },
                     {
-                        image: '/content/images_api/homeSlides/newcollection.jpg',
-                        link: '/#!/newarrivals',
+                        image: '/content/images_api/homeSlides/carousel-02.jpg',
+                        link: '/#!/category/Jerseys%20&%20Baselayers',
                         caption:{
                             backgrund: "transparent",
                             color: "white",
