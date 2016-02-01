@@ -101,6 +101,7 @@ $main-red: #97191f;
 			height: 100%;
 			width: 100%;
 			background-size: cover;
+			background-position-x: 50%;
 		}
 		&.current.ng-leave{
 			transition: left 0.5s;
@@ -203,6 +204,9 @@ $main-red: #97191f;
 			position: static;
 			&.current.ng-leave{
 				transition: none;
+			}
+			.slide{
+				background-position-x: 50%;
 			}
 		}
 		.slide-container{
