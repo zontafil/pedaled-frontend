@@ -108,41 +108,42 @@
 
             function getSlides(){
                 var slides = [
-                    {
-                        video: '/content/images_api/homeSlides/carousel-00.jpg',
-                        link: '/#!/stories/Australia-Great-Ocean-Road/',
+                    {   
+                        // or video
+                        image: '/content/images_api/homeSlides/category-jerseys.jpg',
+                        link: '/#!/category/Jerseys%20&%20Baselayers',
                         caption:{
                             backgrund: "transparent",
                             color: "white",
-                            title: 'THE GREAT OCEAN ROAD',
-                            text: 'Discover how we rode through Australia natural wonders, exploring mountains and coast lines...',
+                            title: '',
+                            text: '',
                             top: '190px',
                             horizontalAlign: true,
                             width: '990px'
                         }
                     },
                     {
-                        image: '/content/images_api/homeSlides/carousel-01.jpg',
+                        image: '/content/images_api/homeSlides/category-bibshort.jpg',
                         link: '/#!/category/Bib%20Shorts',
                         caption:{
                             backgrund: "transparent",
                             color: "white",
-                            title: '15 DAYS - 13 HOURS - 14 MINUTES',
-                            text: 'The Transcontinental race 2015 is now finished. A special thanks to our brave guys for testing our gear to the extreme and giving us the joy to follow them along...',
+                            title: '',
+                            text: '',
                             top: '340px',
                             horizontalAlign: true,
                             width: '990px',
-                            readMore: true
+                            readMore: false
                         }
                     },
                     {
-                        image: '/content/images_api/homeSlides/carousel-02.jpg',
-                        link: '/#!/category/Jerseys%20&%20Baselayers',
+                        image: '/content/images_api/homeSlides/spring-is-near.jpg',
+                        link: '/#!/products',
                         caption:{
                             backgrund: "transparent",
                             color: "white",
-                            title: 'NEW ARRIVALS',
-                            text: 'Our latest designs, colors and fabrics are now ready to get you on the road',
+                            title: '',
+                            text: '',
                             top: '190px',
                             horizontalAlign: true,
                             width: '990px'
