@@ -52,7 +52,8 @@
 				editCustomerInfo: editCustomerInfo,
 				getRegionsByCountry: getRegionsByCountry,
 				sendEmailForgotPassword: sendEmailForgotPassword,
-				isResetPasswordLinkTokenExpired: isResetPasswordLinkTokenExpired
+				isResetPasswordLinkTokenExpired: isResetPasswordLinkTokenExpired,
+				setNewPassword: setNewPassword
 			};
 
 			initialize();
@@ -482,7 +483,6 @@
 			function getRegionsByCountry(country){
 				return $http.get(config.API.basePath+"checkout/regionsByCountry/"+country, {withCredentials:true})
 				.then(function(data){
-					debugger;
 					if(data.status==200){
 						return data.data;
 					}else if(data.error || data.status !=200){
@@ -493,7 +493,6 @@
 			}
 
 			function sendEmailForgotPassword(email){
-				debugger;
 				return $http.post(config.API.basePath+"account/forgotPasswordPostAction", {"email":email},{withCredentials:true})
 				.then(function(data){
 					debugger;
@@ -507,10 +506,8 @@
 			}
 
 			function isResetPasswordLinkTokenExpired(customerId,token){
-				debugger;
 				return $http.post(config.API.basePath+"account/isResetPasswordLinkTokenExpired",{"custid": customerId,"token": token}, {withCredentials:true})
 				.then(function(data){
-					debugger;
 					if(data.status==200){
 						return data.data;
 					}else if(data.error || data.status !=200){
@@ -535,6 +532,9 @@
 					}
 					return false;
 				})
+				.catch(function(error){
+					console.error(error);
+				});
 			}
 		}
 })();

@@ -13,38 +13,55 @@
 			$scope.token = null;
 			$scope.customerId = null;
 			$scope.messageRequestDone = "";
+			$scope.initDone = false;
+			$scope.saving = false;
 
 			initialize();
 
 			function initialize() {
 				$scope.token = $location.search()["token"];
 				$scope.customerId = $location.search()["custid"];
-				debugger;
 				if($scope.token && $scope.customerId){
 					cartService.isResetPasswordLinkTokenExpired($scope.customerId,$scope.token)
 					.then(function(result){
 						if(result) $scope.isValidRequest = true;
 						else $scope.isValidRequest = false;
-					});
+						$scope.initDone = true;
+					})
+					.catch(function(error){
+						console.error(error);
+						$scope.initDone = true;
+					})
+
 				}else{
 					$scope.isValidRequest = false;
+					$scope.initDone = true;
 				}
+
 			}
 
 			function setNewPassword(){
-				cartService.setNewPassword(newPassword,$scope.customerId)
-				.then(function(result){
-					if(result){
-						$scope.messageRequestDone = "Done!";
-					}else{
-						$scope.messageRequestDone = "Error!";
-					}
-				});
+				debugger;
+				$scope.saving = true;
+				if(passwordEquals()){
+					cartService.setNewPassword($scope.newPassword,$scope.customerId)
+					.then(function(result){
+						$scope.saving = false;
+						$scope.newPassword = "";
+						$scope.newPassword2 = "";
+						window.location.href ="/#!/login.html";
+					})
+					.catch(function(error){
+						console.error(error);
+						$scope.saving = false;
+					});
+				}
 			}
 
 			function passwordEquals(){
-				if(newPassword && newPassword2){
-					if(newPassword == newPassword2) return true;
+				debugger;
+				if($scope.newPassword && $scope.newPassword2){
+					if($scope.newPassword == $scope.newPassword2) return true;
 					else false;
 				}
 			}
