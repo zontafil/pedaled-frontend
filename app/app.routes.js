@@ -161,6 +161,10 @@
           templateUrl: 'pages/instagram.html',
           controller: 'Instagram',
         })
+        .when('/newpassword', {
+          templateUrl: 'pages/newpassword.html',
+          controller: 'Newpassword',
+        })
         .when('/storefinder', {
           templateUrl: 'pages/storefinder.html',
           controller: 'Storefinder',
@@ -171,5 +175,5 @@
         .otherwise({
           redirectTo: '/'
         });
-    };  
+    } 
 })();
