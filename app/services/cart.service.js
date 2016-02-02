@@ -51,7 +51,8 @@
 				getOrderHistory: getOrderHistory,
 				editCustomerInfo: editCustomerInfo,
 				getRegionsByCountry: getRegionsByCountry,
-				sendEmailForgotPassword: sendEmailForgotPassword
+				sendEmailForgotPassword: sendEmailForgotPassword,
+				isResetPasswordLinkTokenExpired: isResetPasswordLinkTokenExpired
 			};
 
 			initialize();
@@ -505,9 +506,9 @@
 				})
 			}
 
-			function isResetPasswordLinkTokenExpired(){
+			function isResetPasswordLinkTokenExpired(customerId,token){
 				debugger;
-				return $http.get(config.API.basePath+"account/isResetPasswordLinkTokenExpired", {withCredentials:true})
+				return $http.post(config.API.basePath+"account/isResetPasswordLinkTokenExpired",{"custid": customerId,"token": token}, {withCredentials:true})
 				.then(function(data){
 					debugger;
 					if(data.status==200){
@@ -518,8 +519,22 @@
 					return null;
 				})
 				.catch(function(error){
-
+					console.error(error);
 				});
+			}
+
+			function setNewPassword(newPassword,customerId){
+				debugger;
+				return $http.post(config.API.basePath+"account/setNewPassword", {"password":newPassword, "custid":customerId},{withCredentials:true})
+				.then(function(data){
+					debugger;
+					if(data.status==200){
+						return true;
+					}else if(data.error || data.status !=200){
+						return false;
+					}
+					return false;
+				})
 			}
 		}
 })();
