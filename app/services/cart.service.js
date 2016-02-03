@@ -483,7 +483,6 @@
 			function getRegionsByCountry(country){
 				return $http.get(config.API.basePath+"checkout/regionsByCountry/"+country, {withCredentials:true})
 				.then(function(data){
-=======
 					if(data.status==200){
 						return data.data;
 					}else if(data.error || data.status !=200){
@@ -496,8 +495,6 @@
 			function sendEmailForgotPassword(email){
 				return $http.post(config.API.basePath+"account/forgotPasswordPostAction", {"email":email},{withCredentials:true})
 				.then(function(data){
-					debugger;
->>>>>>> remotes/origin/feat/forgot_password
 					if(data.status==200){
 						return true;
 					}else if(data.error || data.status !=200){
