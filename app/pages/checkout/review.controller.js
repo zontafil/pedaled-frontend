@@ -97,6 +97,7 @@
 					  'shipping': cartService.totals.shipping.value,
 					  'currency': cartService.activeStore.currency  // local currency code.
 				});
+				$window.ga('ecommerce:send');
 			}
 
 			function addItemForAnalytics(){
@@ -113,7 +114,6 @@
 			  			});
 					}
 				});
-				$window.ga('ecommerce:send');
 			}
 
 
