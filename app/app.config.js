@@ -6,8 +6,8 @@
         API:{
           // basePath: 'http://192.168.0.21:91',
           // basePath: 'http://pedaled.local:91/',
-          basePath: 'http://localhost:8888/moatest/api/public/',
-          // basePath: 'http://hideto.pedaled.com:15000/',
+          // basePath: 'http://localhost:8888/moatest/api/public/',
+          basePath: 'http://hideto.pedaled.com:15000/',
           idAttribute: 'entity_id',
         },
         baseUrl: "http://pedaled.com/",
