@@ -8,10 +8,11 @@
 			"cartService",
 			"commonData",
 			"$q",
-			"utils"
+			"utils",
+			"$window"
 		];
 
-		function Review($scope,cartService,commonData,$q,utils){
+		function Review($scope,cartService,commonData,$q,utils,$window){
 
 			$scope.cartService = cartService;
 			$scope.creditCardTypes = cartService.creditCardTypes;
@@ -26,6 +27,9 @@
 			initialize();
 
 			function initialize(){
+
+				debugger;
+
 				utils.setSEOMetaTitle("");
 				utils.setSEOMetaDescription("");
 				utils.setSEOMetaKeywords("");
@@ -58,6 +62,7 @@
 				.then(cartService.savePaymentMethod)
 				.then(cartService.sendOrder)
 				.then(function(){
+					sendTrackingTransactionAnalytics();
 					window.location.href = "#!/checkout/complete";
 				})
 				.catch(function(err){
@@ -82,6 +87,16 @@
 					$scope.sendError = err;
 					$scope.loading = false;
 				})
+			}
+
+			function sendTrackingTransactionAnalytics(){
+				$window.ga('ecommerce:addTransaction', {
+					  'id': new Date().getTime(),
+					  'revenue': cartService.totals.grand_total.value,
+					  'shipping': cartService.totals.shipping.value,
+					  'currency': cartService.activeStore.currency  // local currency code.
+				});
+				$window.ga('ecommerce:send');
 			}
 		}
 })();

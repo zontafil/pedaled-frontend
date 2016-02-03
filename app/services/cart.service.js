@@ -9,10 +9,11 @@
 			"config",
 			"$q",
 			"productModel",
-			"security"
+			"security",
+			"$window"
 		];
 
-		function cartService(commonData,$http,config,$q,productModel,security){
+		function cartService(commonData,$http,config,$q,productModel,security,$window){
 			var service = {
 				items: [], //basket items
 				itemsPopulated: false, //true if items have been populated with colors,size,parent models
@@ -70,9 +71,28 @@
 						else{
 							service.items = data.data.items || [];
 							service.subTotal = data.data.subTotal || 0;
+
+							addItemForAnalytics();
 						}
 					});
 				
+			}
+
+			function addItemForAnalytics(){
+				$window.ga('ecommerce:clear');
+				service.items.forEach(function(item) {
+					if(item){
+						$window.ga('ecommerce:addItem', {
+					    'id': item.id,
+					    'name': item.name,
+					    'sku': item.sku,
+					    'price': item.price,
+					    'quantity': item.quantity,
+					    'currency': service.activeStore.currency // local currency code.
+			  			});
+					}
+				});
+				$window.ga('ecommerce:send');
 			}
 
 			function addToCart(productId,quantity){
@@ -520,7 +540,6 @@
 			}
 
 			function setNewPassword(newPassword,customerId){
-				debugger;
 				return $http.post(config.API.basePath+"account/setNewPassword", {"password":newPassword, "custid":customerId},{withCredentials:true})
 				.then(function(data){
 					debugger;
