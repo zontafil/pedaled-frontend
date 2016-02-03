@@ -50,7 +50,10 @@
 				authorizePaypalPayment: authorizePaypalPayment,
 				getOrderHistory: getOrderHistory,
 				editCustomerInfo: editCustomerInfo,
-				getRegionsByCountry: getRegionsByCountry
+				getRegionsByCountry: getRegionsByCountry,
+				sendEmailForgotPassword: sendEmailForgotPassword,
+				isResetPasswordLinkTokenExpired: isResetPasswordLinkTokenExpired,
+				setNewPassword: setNewPassword
 			};
 
 			initialize();
@@ -480,6 +483,7 @@
 			function getRegionsByCountry(country){
 				return $http.get(config.API.basePath+"checkout/regionsByCountry/"+country, {withCredentials:true})
 				.then(function(data){
+=======
 					if(data.status==200){
 						return data.data;
 					}else if(data.error || data.status !=200){
@@ -487,6 +491,52 @@
 					}
 					return null;
 				})
+			}
+
+			function sendEmailForgotPassword(email){
+				return $http.post(config.API.basePath+"account/forgotPasswordPostAction", {"email":email},{withCredentials:true})
+				.then(function(data){
+					debugger;
+>>>>>>> remotes/origin/feat/forgot_password
+					if(data.status==200){
+						return true;
+					}else if(data.error || data.status !=200){
+						return false;
+					}
+					return false;
+				})
+			}
+
+			function isResetPasswordLinkTokenExpired(customerId,token){
+				return $http.post(config.API.basePath+"account/isResetPasswordLinkTokenExpired",{"custid": customerId,"token": token}, {withCredentials:true})
+				.then(function(data){
+					if(data.status==200){
+						return data.data;
+					}else if(data.error || data.status !=200){
+						return null;
+					}
+					return null;
+				})
+				.catch(function(error){
+					console.error(error);
+				});
+			}
+
+			function setNewPassword(newPassword,customerId){
+				debugger;
+				return $http.post(config.API.basePath+"account/setNewPassword", {"password":newPassword, "custid":customerId},{withCredentials:true})
+				.then(function(data){
+					debugger;
+					if(data.status==200){
+						return true;
+					}else if(data.error || data.status !=200){
+						return false;
+					}
+					return false;
+				})
+				.catch(function(error){
+					console.error(error);
+				});
 			}
 
 

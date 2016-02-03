@@ -53,6 +53,11 @@
             $scope.search = search;
             $scope.newsletterSubscribe = newsletterSubscribe;
             $scope.logout = logout;
+            $scope.sendEmailResetPassword = sendEmailResetPassword;
+            $scope.forgotPwdSent = "";
+            $scope.forgotPassword = false;
+            $scope.emailForgotPassword = "";
+            $scope.setStateForgotPassword = setStateForgotPassword;
             
 
             $scope.infoMenu = [ // move to the CMS in the future
@@ -330,6 +335,24 @@
                     $scope.login.email = localStorage.getItem("email");
                     $scope.login.password = localStorage.getItem("password");
                 })     
+            }
+
+            function sendEmailResetPassword(email){
+                debugger;
+                cartService.sendEmailForgotPassword(email)
+                .then(function(result){
+                    debugger;
+                    if(result){
+                        setValidationError("Success! Check your email.","forgotPwdSent");
+                    }else{
+                        setValidationError("Error!","forgotPwdSent");
+                    }
+                });
+                
+            }
+
+            function setStateForgotPassword(){
+                $scope.forgotPassword = !$scope.forgotPassword;
             }
 
         }
