@@ -3,9 +3,9 @@
 		.module('app')
 		.controller('Newpassword',Newpassword);
 
-		Newpassword.$inject = ['$scope',"commonData", "cartService", "utils", "security","NewsletterService","$q","$location"];
+		Newpassword.$inject = ['$scope',"commonData", "cartService", "utils", "security","NewsletterService","$q","$location","$timeout"];
 
-		function Newpassword($scope,commonData,cartService,utils,security,NewsletterService,$q,$location){
+		function Newpassword($scope,commonData,cartService,utils,security,NewsletterService,$q,$location,$timeout){
 			$scope.newPassword = "";
 			$scope.newPassword2 = "";
 			$scope.setNewPassword = setNewPassword;
@@ -15,6 +15,7 @@
 			$scope.messageRequestDone = "";
 			$scope.initDone = false;
 			$scope.saving = false;
+			$scope.passwordSaved = false;
 
 			initialize();
 
@@ -49,7 +50,11 @@
 						$scope.saving = false;
 						$scope.newPassword = "";
 						$scope.newPassword2 = "";
-						window.location.href ="/#!/login.html";
+						$scope.passwordSaved = true;
+						$timeout(function(){
+    						window.location.href ="/#!/login.html";
+ 						},2500);
+						
 					})
 					.catch(function(error){
 						console.error(error);
