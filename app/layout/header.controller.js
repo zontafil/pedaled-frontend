@@ -58,6 +58,7 @@
             $scope.forgotPassword = false;
             $scope.emailForgotPassword = "";
             $scope.setStateForgotPassword = setStateForgotPassword;
+            $scope.sendingEmail = false;
             
 
             $scope.infoMenu = [ // move to the CMS in the future
@@ -338,10 +339,11 @@
             }
 
             function sendEmailResetPassword(email){
-                debugger;
+                $scope.sendingEmail = true;
                 cartService.sendEmailForgotPassword(email)
                 .then(function(result){
-                    debugger;
+                    $scope.sendingEmail = false;
+                    $scope.forgotPassword = false;
                     if(result){
                         setValidationError("Success! Check your email.","forgotPwdSent");
                     }else{
