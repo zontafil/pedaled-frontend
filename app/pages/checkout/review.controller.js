@@ -62,6 +62,7 @@
 				.then(cartService.savePaymentMethod)
 				.then(cartService.sendOrder)
 				.then(function(){
+					addItemForAnalytics();
 					sendTrackingTransactionAnalytics();
 					window.location.href = "#!/checkout/complete";
 				})
@@ -96,7 +97,25 @@
 					  'shipping': cartService.totals.shipping.value,
 					  'currency': cartService.activeStore.currency  // local currency code.
 				});
+			}
+
+			function addItemForAnalytics(){
+				$window.ga('ecommerce:clear');
+				cartService.items.forEach(function(item) {
+					if(item){
+						$window.ga('ecommerce:addItem', {
+					    'id': item.id,
+					    'name': item.name,
+					    'sku': item.sku,
+					    'price': item.price,
+					    'quantity': item.quantity,
+					    'currency': cartService.activeStore.currency // local currency code.
+			  			});
+					}
+				});
 				$window.ga('ecommerce:send');
 			}
+
+
 		}
 })();

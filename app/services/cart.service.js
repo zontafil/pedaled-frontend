@@ -71,28 +71,9 @@
 						else{
 							service.items = data.data.items || [];
 							service.subTotal = data.data.subTotal || 0;
-
-							addItemForAnalytics();
 						}
 					});
 				
-			}
-
-			function addItemForAnalytics(){
-				$window.ga('ecommerce:clear');
-				service.items.forEach(function(item) {
-					if(item){
-						$window.ga('ecommerce:addItem', {
-					    'id': item.id,
-					    'name': item.name,
-					    'sku': item.sku,
-					    'price': item.price,
-					    'quantity': item.quantity,
-					    'currency': service.activeStore.currency // local currency code.
-			  			});
-					}
-				});
-				$window.ga('ecommerce:send');
 			}
 
 			function addToCart(productId,quantity){
