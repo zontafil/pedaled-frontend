@@ -9,10 +9,11 @@
 			"cartService",
 			"security",
 			"$q",
-			"utils"
+			"utils",
+			"config"
 		];
 
-		function Cart($scope,commonData,cartService,security,$q,utils){
+		function Cart($scope,commonData,cartService,security,$q,utils,config){
 
 			$scope.cartService = cartService;
 			$scope.total = {price:0};
@@ -26,6 +27,7 @@
 			$scope.openNextPage = openNextPage;
 			$scope.changePage = changePage;
 			$scope.removeItem = removeItem;
+			$scope.indexColor = 0;
 
 			initialize();
 
@@ -45,6 +47,9 @@
 					return cartService.populateCart();
 				})
 				.then(function(){
+					cartService.items.forEach(function(item,i){
+						cartService.items[i].indexColorImageSelected = searchGalleryForColor(item);
+					});
 					$scope.totals = cartService.totals;
 				})
 
@@ -122,8 +127,46 @@
 
 
 			}
-			function changePage(page){
+			function changePage(page,item){
 				if (page) window.location.href = page;
+			}
+
+			function searchGalleryForColor(item){
+				var color = item.productObj.color;
+				//color: color object || color string/number
+				if (typeof color == "string") color = parseInt(color);
+				var colorIndex = null;
+				if (color){
+					item.parentObj.gallery.forEach(function(galleryItem,i){
+						if (typeof colorIndex=="number") return;
+						var filename = galleryItem.replace(/^.*\/|\.[^.]*$/g, '');
+						var galleryColorId;
+						if(isNumber(filename.slice(9,13))){ 
+							galleryColorId = parseInt(filename.slice(9,13));
+						} else {
+							galleryColorId = parseInt(filename.slice(9,11));
+						}
+						var galleryColor;
+						if(!isNumber(galleryColorId)){
+							galleryColor = galleryColorId;
+						}else {
+							galleryColor = config.colors[galleryColorId];
+						}
+
+						if ((typeof color == "number") && (color==galleryColorId)) colorIndex = i; 
+						else{
+							var galleryColors = config.colors[galleryColorId];
+							if (galleryColors) galleryColors.forEach(function(galleryColor){
+								if (galleryColor.string==color.admin_label) colorIndex = i;
+							})
+						}
+					})
+				}
+				return colorIndex || 0;
+			}
+
+			function isNumber (o) {
+					return ! isNaN (o-0) && o !== null && o !== "" && o !== false;
 			}
 
 		}

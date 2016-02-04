@@ -158,10 +158,12 @@
 				$scope.addingToCart = true;
 				cartService.addToCart($scope.currentModel.id,$scope.productOptions.quantity)
 				.then(function(){
+					var activeImageIndex = searchGalleryForColor($scope.currentModel.color);
 					$scope.addingToCart = false;
 					alertService.lastMessage = {
 						name: $scope.product.name,
-						image: ($scope.product.gallery) ? $scope.product.gallery[0] : null,
+						// image: ($scope.currentModel.gallery) ? $scope.currentModel.gallery[0] : null,
+						image: ($scope.product.gallery[activeImageIndex]) ? $scope.product.gallery[activeImageIndex] : null,
 						price: $scope.product.price*$scope.productOptions.quantity,
 						subTotal: cartService.subTotal
 					};
@@ -171,6 +173,39 @@
 					$scope.addingToCart = false;
 				})
 			}
+
+			function searchGalleryForColor(color){
+					//color: color object || color string/number
+					if (typeof color == "string") color = parseInt(color);
+					var colorIndex = null;
+					if (color){
+						$scope.product.gallery.forEach(function(galleryItem,i){
+							if (typeof colorIndex=="number") return;
+							var filename = galleryItem.replace(/^.*\/|\.[^.]*$/g, '');
+							var galleryColorId;
+							if(isNumber(filename.slice(9,13))){ 
+								galleryColorId = parseInt(filename.slice(9,13));
+							} else {
+								galleryColorId = parseInt(filename.slice(9,11));
+							}
+							var galleryColor;
+							if(!isNumber(galleryColorId)){
+								galleryColor = galleryColorId;
+							}else {
+								galleryColor = config.colors[galleryColorId];
+							}
+
+							if ((typeof color == "number") && (color==galleryColorId)) colorIndex = i; 
+							else{
+								var galleryColors = config.colors[galleryColorId];
+								if (galleryColors) galleryColors.forEach(function(galleryColor){
+									if (galleryColor.string==color.admin_label) colorIndex = i;
+								})
+							}
+						})
+					}
+					return colorIndex || 0;
+				}
 
 			function buildBreadcrumb(){
 				commonData.header.breadcrumbVisible = true;
@@ -282,6 +317,10 @@
 					if (!currentModel) console.warn("Can't find a suitable color");
 					else setCurrentModel(currentModel);
 				}
+			}
+
+			function isNumber (o) {
+  					return ! isNaN (o-0) && o !== null && o !== "" && o !== false;
 			}
 
 		}

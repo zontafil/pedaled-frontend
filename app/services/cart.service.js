@@ -78,7 +78,6 @@
 
 			function addToCart(productId,quantity){
 				if ((!productId) || (!quantity)) return $q.reject("missing productId or quantity");
-
 				return $http.get(config.API.basePath+"/basket/add/"+productId+"/"+quantity+"?storeId="+service.activeStoreId,{withCredentials:true})
 					.then(fetchBasket)
 			}
@@ -523,7 +522,6 @@
 			function setNewPassword(newPassword,customerId){
 				return $http.post(config.API.basePath+"account/setNewPassword", {"password":newPassword, "custid":customerId},{withCredentials:true})
 				.then(function(data){
-					debugger;
 					if(data.status==200){
 						return true;
 					}else if(data.error || data.status !=200){
