@@ -54,7 +54,9 @@
 				getRegionsByCountry: getRegionsByCountry,
 				sendEmailForgotPassword: sendEmailForgotPassword,
 				isResetPasswordLinkTokenExpired: isResetPasswordLinkTokenExpired,
-				setNewPassword: setNewPassword
+				setNewPassword: setNewPassword,
+				sendCouponCode: sendCouponCode,
+				coupon_code: null
 			};
 
 			initialize();
@@ -314,6 +316,7 @@
 					payment_methods: service.payment_methods,
 					payment_method: service.payment_method,
 					totals: service.totals,
+					coupon_code: service.coupon_code,
 					cart:{
 						items: service.items,
 						subTotal: service.subTotal
@@ -534,6 +537,21 @@
 				});
 			}
 
+			function sendCouponCode(code){
+				return $http.post(config.API.basePath+"checkout/sendCoupon",{"code":code,"storeId":service.activeStoreId,"bypassCache":true},{withCredentials:true})
+				.then(function(state){
+					debugger;
+					initialize();
+					if ((state) && (state.data)) return saveStateFromData(state.data);
+				})
+				.then(function(){
+					return buildState();
+				})
+				.catch(function(err){
+					console.warn("Error fetching state: "+err);
+					return $q.reject(err);
+				})
+			}
 
 		}
 })();
