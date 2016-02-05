@@ -56,6 +56,12 @@
 					.value
 						span {{cartService.totals.shipping.value}}
 						span(ng-bind-html="cartService.defaultCurrency.symbol")
+				.total-subtotal
+					span.label Discount:
+					.value
+						span(ng-show="cartService.totals.discount.value") {{cartService.totals.discount.value}}
+						span(ng-hide="cartService.totals.discount.value") 0.00
+						span(ng-bind-html="cartService.defaultCurrency.symbol")
 				.total-grandtotal
 					span.label Grand Total:
 					.value

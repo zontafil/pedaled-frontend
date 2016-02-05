@@ -28,6 +28,8 @@
 			$scope.changePage = changePage;
 			$scope.removeItem = removeItem;
 			$scope.indexColor = 0;
+			$scope.sendCouponCode = sendCouponCode;
+			$scope.applyingCoupon = false;
 
 			initialize();
 
@@ -50,6 +52,7 @@
 					cartService.items.forEach(function(item,i){
 						cartService.items[i].indexColorImageSelected = searchGalleryForColor(item);
 					});
+					debugger;
 					$scope.totals = cartService.totals;
 				})
 
@@ -167,6 +170,27 @@
 
 			function isNumber (o) {
 					return ! isNaN (o-0) && o !== null && o !== "" && o !== false;
+			}
+
+			function sendCouponCode(code){
+				$scope.applyingCoupon = true;
+				cartService.sendCouponCode(code)
+				.then(function(){
+					return cartService.populateCart();
+				})
+				.then(function(){
+					cartService.items.forEach(function(item,i){
+						cartService.items[i].indexColorImageSelected = searchGalleryForColor(item);
+					});
+					$scope.totals = cartService.totals;
+					$scope.applyingCoupon = false;
+					$scope.code = "";
+				})
+				.catch(function(error){
+					console.warn(error);
+					$scope.code = "";
+					$scope.applyingCoupon = false;
+				});
 			}
 
 		}

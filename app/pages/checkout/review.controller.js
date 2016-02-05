@@ -101,7 +101,6 @@
 			}
 
 			function addItemForAnalytics(){
-				$window.ga('ecommerce:clear');
 				cartService.items.forEach(function(item) {
 					if(item){
 						$window.ga('ecommerce:addItem', {
