@@ -51,7 +51,7 @@
 			.text Redeem a gift voucher or enter a discount code
 			input.number(type="text",ng-model="code", placeholder="YOUR CODE HERE...")
 			button(ng-click="sendCouponCode(code)",ng-hide="applyingCoupon",, type="") APPLY
-			button(disabled,ng-if="applyingCoupon", type="") APPLYING...
+			button(ng-style="{opacity :0.7}",disabled,ng-if="applyingCoupon", type="") APPLYING...
 		.total-recap.row
 			.text For all questions about orders or general enquiries please contact:+39 0444 461225
 			.subtotals
