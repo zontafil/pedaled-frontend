@@ -12,10 +12,10 @@
 			initialize();
 
 			function initialize(){
-				utils.setSEOMetaTitle("");
-				utils.setSEOMetaDescription("");
-				utils.setSEOMetaKeywords("");
-				utils.setSEOMetaContentLanguage("");
+				utils.setSEOMetaTitle("#dressliveride | PEdALED");
+				utils.setSEOMetaDescription("PEdAL ED Instagram pictures that show the way we live our passion for cycling and we #dressliveride around the world.");
+				utils.setSEOMetaKeywords("Instagram dressliveride roadcyclig cyclingapparel radfahren fromwhereiride outsideisfree adventurecycling gravel ridebikes mtb");
+				utils.setSEOMetaContentLanguage("en");
 				
 				commonData.header.shrinked = true;
 				commonData.header.filterBarVisible = false;

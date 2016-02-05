@@ -10,10 +10,10 @@
 			initialize();
 
 			function initialize(){
-				utils.setSEOMetaTitle("");
-				utils.setSEOMetaDescription("");
-				utils.setSEOMetaKeywords("");
-				utils.setSEOMetaContentLanguage("");
+				utils.setSEOMetaTitle("FAQ | PEdALED");
+				utils.setSEOMetaDescription("PEdAL ED guarantees free shipping, a returns and exchange policy and secure payment in respect of your personal information and privacy.");
+				utils.setSEOMetaKeywords("Shipping Payment Security Returns Exchange Policy Personal Information Privacy");
+				utils.setSEOMetaContentLanguage("en");
 				
 				commonData.header.breadcrumb = [];
 				commonData.header.shrinked = true;

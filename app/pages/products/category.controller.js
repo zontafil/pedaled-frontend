@@ -32,10 +32,8 @@
 			initialize();
 
 			function initialize(){
-				utils.setSEOMetaTitle("");
-				utils.setSEOMetaDescription("");
-				utils.setSEOMetaKeywords("");
-				utils.setSEOMetaContentLanguage("");
+
+				setSeoMetaTags();
 				
 				commonData.header.shrinked = true;
 				commonData.header.filterBarVisible = true;
@@ -77,6 +75,47 @@
 			function openProduct(product){
 				if (product){
 					$location.path("/products/"+product[productModel.idAttribute]);
+				}
+			}
+
+			function setSeoMetaTags(){
+				switch($routeParams.catName){
+					case "Jackets":
+						utils.setSEOMetaTitle("Men's Cycling Jackets| PEdALED");
+						utils.setSEOMetaDescription("High quality material jackets. Breathable, waterproof and windproof to protect from weather changes and feel comfortable and warmth while riding.");
+						utils.setSEOMetaKeywords("Jackets Made Italy Breathable Waterproof Thermo Regulating Lightweight Packable Designed Everyday Use Regular Snug Fit Helmet-compatible Adjustable Hood");
+						utils.setSEOMetaContentLanguage("en");
+						break;
+					case "Jerseys & Baselayers":
+						utils.setSEOMetaTitle("Men's Cycling Jerseys | PEdALED");
+						utils.setSEOMetaDescription("PEdAL ED’s jerseys are technical garments confortable for everyday cycling. Made of high quality material which mantains its shape over time.");
+						utils.setSEOMetaKeywords("Jerseys Breathable Merino Wool Comfort Fit Thermo Regulating Fast Drying Made in Italy Odor Control UV Protection");
+						utils.setSEOMetaContentLanguage("en");
+						break;
+					case "Accessories & Shoes":
+						utils.setSEOMetaTitle("Men's Cycling Accessories | PEdALED");
+						utils.setSEOMetaDescription("PEdAL ED offers a wide range of stylish cycling accessories to complement a cyclist's kit like the Arm and Leg Warmers, the Dario Socks and the Elastica Belt.");
+						utils.setSEOMetaKeywords("Accessories Shoes Made in Italy Stretch Fabric Reflective Details Lightweight Natural Thermo Regulating Comfort Fit Stretch Fabric Windproof");
+						utils.setSEOMetaContentLanguage("en");
+						break;
+					case "Bib Shorts":
+						utils.setSEOMetaTitle("Men's Cycling Bib Shorts | PEdALED");
+						utils.setSEOMetaDescription("PEdAL ED's bib shorts are designed to support muscle compression while riding. Outfitted with the Cytech® Pad, they can be combined with the Leg Warmers.");
+						utils.setSEOMetaKeywords("Bib Shorts Cytech Pad Made in Italy Breathable Fast Drying Fleece Reflective Graphic Cuffs Sensitive Skin High Cut Waist Comfort Fit");
+						utils.setSEOMetaContentLanguage("en");
+						break;
+					case "Tops & T-Shirts":
+						utils.setSEOMetaTitle("Men's Tops & T-Shirts | PEdALED");
+						utils.setSEOMetaDescription("PEdAL ED created a range of tailored tops and t-shirts made both for cycling and for everyday use, like the Logo Tee, the Retro Wool Polo and the Garage Shirt.");
+						utils.setSEOMetaKeywords("Tops T-Shirt Made in Italy Comfort Fit Thermoregulation Odor Control Dry Fast Cycling Cut Breathable Front Pocket");
+						utils.setSEOMetaContentLanguage("en");
+						break;
+					case "Trousers & Shorts":
+						utils.setSEOMetaTitle("Men's Trousers & Shorts | PEdALED");
+						utils.setSEOMetaDescription("PEdAL ED's trousers and shorts are high quality garments for on or off the bike, perfect for light touring or performance riding during all Seasons.");
+						utils.setSEOMetaKeywords("Trousers Shorts Made in Italy Chain Protection Reflective Details Breathable Made in Japan Comfort Fit Stretch Fabric Specially-Designed Sit");
+						utils.setSEOMetaContentLanguage("en");
+						break;
 				}
 			}
 		}
