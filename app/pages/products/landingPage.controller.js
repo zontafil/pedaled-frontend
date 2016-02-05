@@ -33,7 +33,7 @@
 			function initialize(){
 
 				setMetaTags();
-				
+
 				commonData.header.menuVisible = false;
 				commonData.header.shrinked = true;
 				commonData.header.filterBarVisible = false;
@@ -100,7 +100,7 @@
 			}
 
 			function setMetaTags(){
-				switch($routeParams.shopId){
+				switch(shopId){
 					case 1: 
 						utils.setSEOMetaTitle("New Arrivals | PEdALED");
 						utils.setSEOMetaDescription("PEdAL ED presents a great variety of new arrivals, including high quality material jerseys, wool jackets, high performance bibshorts and vests.");
