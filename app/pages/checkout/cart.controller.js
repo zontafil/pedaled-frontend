@@ -182,12 +182,13 @@
 					cartService.items.forEach(function(item,i){
 						cartService.items[i].indexColorImageSelected = searchGalleryForColor(item);
 					});
-					debugger;
 					$scope.totals = cartService.totals;
 					$scope.applyingCoupon = false;
+					$scope.code = "";
 				})
 				.catch(function(error){
 					console.warn(error);
+					$scope.code = "";
 					$scope.applyingCoupon = false;
 				});
 			}
