@@ -11,7 +11,7 @@ var express = require('express')
 var baseUrl = "http://hideto.pedaled.com/"; //used for escaped fragment 
 
 // all environments
-app.set('port', process.env.PORT || 9000);
+app.set('port', process.env.PORT || 15002);
 app.use(compression({
 	level: 9
 }));
@@ -157,26 +157,38 @@ var conv = {
     '/category/jackets': '/#!/category/Jackets',
     '/category/all': '/#!/products',
     '/category/shoes-accessories': '/#!/category/Accessories%20&%20Shoes',
-    '/category/tops': '/#!/category/Tops%20&%20T-Shirts'
+    '/category/tops': '/#!/category/Tops%20&%20T-Shirts',
+    '/category/autumn-urban-collection': '/#!/products'
 };
 
 app.use(function(req, res, next){
     if(req.originalUrl[0] != "/") req.originalUrl = "/"+req.originalUrl
     var rootIndex = _.keys(conv).indexOf(req.originalUrl);
     if(rootIndex > -1) {
-        console.log("ooooooooooo "+conv[req.originalUrl]);
         res.redirect(301,conv[req.originalUrl]);
     } else {
         next();
     }
 });
 
-app.get('/blog/:all',function(req,res){
+app.get('/blog:all',function(req,res){
     res.redirect('/#!/stories');
 });
 
 app.get('/search/:all',function(req,res){
     res.redirect('/#!/products');
+});
+
+app.get('/stories/tags/:all',function(req,res){
+    res.redirect('/#!/products');
+});
+
+app.get('/product/view/:all',function(req,res){
+    res.redirect('/#!/products');
+});
+
+app.get('/customer/:all',function(req,res){
+    res.redirect('/#!/');
 });
 
 app.use(serveSnapshots);
