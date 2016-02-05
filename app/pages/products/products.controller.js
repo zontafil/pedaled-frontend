@@ -31,10 +31,10 @@
 			initialize();
 
 			function initialize(){
-				utils.setSEOMetaTitle("");
-				utils.setSEOMetaDescription("");
-				utils.setSEOMetaKeywords("");
-				utils.setSEOMetaContentLanguage("");
+				utils.setSEOMetaTitle("All Men's Cycling Clothing | PEdALED");
+				utils.setSEOMetaDescription("At PEdALED we offer a big range of cycling products made in Italy including waterproof and windproof jackets, merino jerseys and high performance bib shorts.");
+				utils.setSEOMetaKeywords("Accessories Shoes Bib Shorts Jackets Jerseys Baselayers Trousers Tops T-shirts");
+				utils.setSEOMetaContentLanguage("en");
 				
 				commonData.header.menuVisible = false;
 				commonData.header.shrinked = true;

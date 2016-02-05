@@ -16,10 +16,10 @@
 			initialize();
 
 			function initialize(){
-				utils.setSEOMetaTitle("");
-				utils.setSEOMetaDescription("");
-				utils.setSEOMetaKeywords("");
-				utils.setSEOMetaContentLanguage("");
+				utils.setSEOMetaTitle("About PEdALED");
+				utils.setSEOMetaDescription("Since 2007 we design clothing for people who love cycling. Founded in Japan PEdALED offers a big range of made in Italy products.");
+				utils.setSEOMetaKeywords("About Functional Apparel Hideto Suzuki Made in Japan Made in Italy High Quality Products High Functional Durable Garments Passion Design");
+				utils.setSEOMetaContentLanguage("en");
 				
 				commonData.header.breadcrumb = [];
 				commonData.header.shrinked = true;

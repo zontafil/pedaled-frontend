@@ -158,10 +158,10 @@
             }
 
             function initialize(){
-                utils.setSEOMetaTitle("");
-                utils.setSEOMetaDescription("");
-                utils.setSEOMetaKeywords("");
-                utils.setSEOMetaContentLanguage("");
+                utils.setSEOMetaTitle("Design for Cycling Clothing  and Accessories | PEdALED");
+                utils.setSEOMetaDescription("At PEdALED we create unique cycling clothing through innovative design, pioneering materials and sartorial experience. ");
+                utils.setSEOMetaKeywords("jersey collection bib short range new arrivals bestseller design for cycling transcontinental race dressliveride stories designed in Japan");
+                utils.setSEOMetaContentLanguage("en");
 
                 $scope.newsletter.label = "";
                 // $scope.newsletter.label = "Keep in touch with PEdAL ED";
