@@ -15,10 +15,11 @@
             "sizeModel",
             "$timeout",
             "categoryModel",
-            "NewsletterService"
+            "NewsletterService",
+            "$window"
         ];
 
-        function Header($scope,commonData,$location,utils,cartService,security, HeaderService,colorModel,sizeModel, $timeout,categoryModel, NewsletterService){
+        function Header($scope,commonData,$location,utils,cartService,security, HeaderService,colorModel,sizeModel, $timeout,categoryModel, NewsletterService,$window){
 
             $scope.commonData = commonData;
             $scope.cartService = cartService;
@@ -251,6 +252,7 @@
                         .then(function(){
                             $scope.registering = false;
                             $scope.registrationInfo = {};
+                            $window.fbq('track', 'CompleteRegistration', {});
                         })
                         .then(function(){
                             return cartService.saveBillingAddress();
@@ -304,6 +306,10 @@
                 // redirect to products page with text filter
                 if (searchText){
                     commonData.productsSearchText = searchText;
+                    $window.fbq('track', 'Search', {
+                        search_string: searchText,
+                        currency: cartService.activeStore.currency //REQUIRED
+                    });
                     window.location.href = "/#!/products/s";
                 }
             }

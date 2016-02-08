@@ -27,9 +27,6 @@
 			initialize();
 
 			function initialize(){
-
-				debugger;
-
 				utils.setSEOMetaTitle("");
 				utils.setSEOMetaDescription("");
 				utils.setSEOMetaKeywords("");
@@ -64,6 +61,7 @@
 				.then(function(){
 					addItemForAnalytics();
 					sendTrackingTransactionAnalytics();
+					sendPurchaseToFacebookPixel();
 					window.location.href = "#!/checkout/complete";
 				})
 				.catch(function(err){
@@ -112,6 +110,17 @@
 					    'currency': cartService.activeStore.currency // local currency code.
 			  			});
 					}
+				});
+			}
+
+			function sendPurchaseToFacebookPixel(){
+
+				var ids = cartService.items.map(function(item) {return item.id;});
+				$window.fbq('track', 'Purchase', {
+				    content_type: 'product', //either 'product' or 'product_group'
+				    content_ids: ids, //array of one or more product ids in the page
+				    value: cartService.totals.grand_total.value, //REQUIRED
+				    currency: cartService.activeStore.currency //REQUIRED
 				});
 			}
 

@@ -12,10 +12,11 @@
 			"security",
 			"$q",
 			"NewsletterService",
-			"utils"
+			"utils",
+			"$window"
 		];
 
-		function Billing($scope,commonData,config,cartService,$routeParams, security, $q, NewsletterService,utils){
+		function Billing($scope,commonData,config,cartService,$routeParams, security, $q, NewsletterService,utils,$window){
 
 			$scope.cartService = cartService;
 			$scope.countryCodes = commonData.countryCodes;
@@ -110,6 +111,15 @@
 					else return true;
 				})
 				.then(function(){
+					var ids = cartService.items.map(function(item) {return item.id;});
+					$window.fbq('track', 'AddPaymentInfo', {
+					    content_type: 'product', //either 'product' or 'product_group'
+					    content_ids: ids, //array of one or more product ids in the page
+					    value: cartService.totals.grand_total.value, //REQUIRED
+					    currency: cartService.activeStore.currency //REQUIRED
+					});
+					
+
 					if ($scope.useBillingForShipping) window.location.href = "#!/checkout/payment";
 					else window.location.href = "#!/checkout/shipping";
 				})
@@ -166,7 +176,6 @@
 			}
 
 			function changeToCorrectStore(){
-				debugger;
 				if($scope.correctStore){
 					window.location.href = "#!/checkout/cart";
 					cartService.setActiveStore($scope.correctStore,false)
