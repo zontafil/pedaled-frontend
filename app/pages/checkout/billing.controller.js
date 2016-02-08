@@ -80,7 +80,6 @@
 					if ($scope.register) {
 						cartService.billing_address.is_default_billing = true;
 						cartService.billing_address.is_default_shipping = true;
-						$window.fbq('track', 'AddPaymentInfo', {});
 						return cartService.saveBillingAddress(true);
 					}
 					else return true;
