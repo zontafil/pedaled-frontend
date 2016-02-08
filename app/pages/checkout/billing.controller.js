@@ -176,7 +176,6 @@
 			}
 
 			function changeToCorrectStore(){
-				debugger;
 				if($scope.correctStore){
 					window.location.href = "#!/checkout/cart";
 					cartService.setActiveStore($scope.correctStore,false)

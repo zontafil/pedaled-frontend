@@ -27,9 +27,6 @@
 			initialize();
 
 			function initialize(){
-
-				debugger;
-
 				utils.setSEOMetaTitle("");
 				utils.setSEOMetaDescription("");
 				utils.setSEOMetaKeywords("");
@@ -119,7 +116,6 @@
 			function sendPurchaseToFacebookPixel(){
 
 				var ids = cartService.items.map(function(item) {return item.id;});
-				debugger;
 				$window.fbq('track', 'Purchase', {
 				    content_type: 'product', //either 'product' or 'product_group'
 				    content_ids: ids, //array of one or more product ids in the page

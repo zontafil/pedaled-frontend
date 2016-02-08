@@ -53,7 +53,6 @@
 					cartService.items.forEach(function(item,i){
 						cartService.items[i].indexColorImageSelected = searchGalleryForColor(item);
 					});
-					debugger;
 					$scope.totals = cartService.totals;
 				})
 
@@ -131,7 +130,6 @@
 				        value: cartService.totals.grand_total.value, //OPTIONAL, but highly recommended
 				        currency: cartService.activeStore.currency //REQUIRED if you pass a value
 				    });
-				    debugger;
 					window.location.href = (security.isAuthenticated()) ? "#!/checkout/billing" : "#!/checkout/signin";
 				})
 				.catch(function(err){
