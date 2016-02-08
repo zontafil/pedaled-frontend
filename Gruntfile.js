@@ -92,6 +92,24 @@ module.exports = function (grunt) {
         },{
             source: '/#!/storefinder',
             dest: 'storefinder.html'
+        },{
+            source: '/#!/category/Jackets',
+            dest: 'category/Jackets.html'
+        },{
+            source: '/#!/category/Bib%20Shorts',
+            dest: 'category/Bib%20Shorts.html'
+        },{
+            source: '/#!/category/Jerseys%20&%20Baselayers',
+            dest: 'category/Jerseys%20&%20Baselayers.html'
+        },{
+            source: '/#!/category/Tops%20&%20T-Shirts',
+            dest: 'category/Tops%20&%20T-Shirts.html'
+        },{
+            source: '/#!/category/Trousers%20&%20Shorts',
+            dest: 'category/Trousers%20&%20Shorts.html'
+        },{
+            source: '/#!/category/Accessories%20&%20Shoes',
+            dest: 'category/Accessories%20&%20Shoes.html'
         }],
         dest: 'snapshots'
     },
