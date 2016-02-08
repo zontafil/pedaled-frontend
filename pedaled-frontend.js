@@ -168,7 +168,10 @@ var conv = {
     '/category/all': '/#!/products',
     '/category/shoes-accessories': '/#!/category/Accessories%20&%20Shoes',
     '/category/tops': '/#!/category/Tops%20&%20T-Shirts',
-    '/category/autumn-urban-collection': '/#!/products'
+    '/category/autumn-urban-collection': '/#!/products',
+    '/stockists': '/#!',
+    '/retailers': '/#!',
+    '/choosing-the-right-size': '/#!'
 };
 
 app.use(function(req, res, next){
@@ -182,27 +185,83 @@ app.use(function(req, res, next){
 });
 
 app.get('/blog:all',function(req,res){
-    res.redirect('/#!/stories');
+    res.redirect(301,'/#!/stories');
+});
+
+app.get('/blog/:all',function(req,res){
+    res.redirect(301,'/#!/stories');
+});
+
+app.get('/search:all',function(req,res){
+    res.redirect(301,'/#!/products');
 });
 
 app.get('/search/:all',function(req,res){
-    res.redirect('/#!/products');
+    res.redirect(301,'/#!/products');
+});
+
+app.get('/stories/tags:all',function(req,res){
+    res.redirect(301,'/#!/products');
 });
 
 app.get('/stories/tags/:all',function(req,res){
-    res.redirect('/#!/products');
+    res.redirect(301,'/#!/products');
+});
+
+app.get('/press:all',function(req,res){
+    res.redirect(301,'/#!/');
+});
+
+app.get('/wishlist:all',function(req,res){
+    res.redirect(301,'/#!/products');
+});
+
+app.get('/parking:all',function(req,res){
+    res.redirect(301,'/#!/');
+});
+
+app.get('/parking/:all',function(req,res){
+    res.redirect(301,'/#!/');
+});
+
+app.get('/stories/category/:all',function(req,res){
+    res.redirect(301,'/#!/stories');
+});
+
+app.get('/product/view:all',function(req,res){
+    res.redirect(301,'/#!/products');
 });
 
 app.get('/product/view/:all',function(req,res){
-    res.redirect('/#!/products');
+    res.redirect(301,'/#!/products');
+});
+
+app.get('/category:all',function(req,res){
+    res.redirect(301,'/#!/products');
+});
+
+app.get('/category/:all',function(req,res){
+    res.redirect(301,'/#!/products');
+});
+
+app.get('/customer:all',function(req,res){
+    res.redirect(301,'/#!/');
 });
 
 app.get('/customer/:all',function(req,res){
-    res.redirect('/#!/');
+    res.redirect(301,'/#!/');
+});
+
+app.get('/shop/:all',function(req,res){
+    res.redirect(301,'/#!/products');
 });
 
 app.use(serveSnapshots);
 app.use(express.static(path.join(__dirname, appDir),{maxage: 86400000, extensions: ['html']}));
+
+app.get('/:all',function(req,res){
+    res.redirect(301,'/#!/');
+});
 
 http.createServer(app).listen(app.get('port'), function () {
     console.log("Express server listening on port %d in %s mode", app.get('port'), appDir);
