@@ -21,10 +21,11 @@
 			"$q",
 			"cartService",
 			"alertService",
-			"utils"
+			"utils",
+			"$window"
 		];
 
-		function Product($scope,$routeParams, commonData,productModel,colorModel,sizeModel,categoryModel, config, $http,$location,$anchorScroll,$q,cartService, alertService,utils){
+		function Product($scope,$routeParams, commonData,productModel,colorModel,sizeModel,categoryModel, config, $http,$location,$anchorScroll,$q,cartService, alertService,utils,$window){
 
 			$scope.product = {};
 			$scope.colors = commonData.colors;
@@ -94,6 +95,16 @@
 					setCurrentModelByColor($routeParams.colorId); //try to set a color if colorId is set, else set the first model
 					product.indexAttributes();
 					$scope.loading = false;
+
+					debugger;
+
+					$window.fbq('track', 'ViewContent', {
+					    content_type: 'product', //either 'product' or 'product_group'
+					    content_name: $scope.product.name,
+					    content_ids: [$scope.product.id], //array of one or more product ids in the page
+					    value: $scope.currentModel.price,    //OPTIONAL, but highly recommended
+					    currency: cartService.activeStore.currency //REQUIRED if you a pass value
+					});
 
 					return product;
 				})
@@ -167,6 +178,13 @@
 						price: $scope.product.price*$scope.productOptions.quantity,
 						subTotal: cartService.subTotal
 					};
+					$window.fbq('track', 'AddToCart', {
+				        content_ids: [$scope.product.id],
+				        content_name: $scope.product.name,
+				        content_type: 'product',
+				        value: $scope.currentModel.price, //OPTIONAL, but highly recommended
+				        currency: cartService.activeStore.currency //REQUIRED if you pass a value
+				    });
 				})
 				.catch(function(err){
 					//TODO: manage error in a message box?

@@ -10,10 +10,11 @@
 			"security",
 			"$q",
 			"utils",
-			"config"
+			"config",
+			"$window"
 		];
 
-		function Cart($scope,commonData,cartService,security,$q,utils,config){
+		function Cart($scope,commonData,cartService,security,$q,utils,config,$window){
 
 			$scope.cartService = cartService;
 			$scope.total = {price:0};
@@ -122,6 +123,15 @@
 					}))
 				})
 				.then(function(){
+					var ids = cartService.items.map(function(item) {return item.id;});
+					$window.fbq('track', 'InitiateCheckout', {
+				        content_ids: ids,
+				        num_items: cartService.items.length,
+				        content_type: 'product',
+				        value: cartService.totals.grand_total.value, //OPTIONAL, but highly recommended
+				        currency: cartService.activeStore.currency //REQUIRED if you pass a value
+				    });
+				    debugger;
 					window.location.href = (security.isAuthenticated()) ? "#!/checkout/billing" : "#!/checkout/signin";
 				})
 				.catch(function(err){
