@@ -12,23 +12,21 @@ module.exports = function(grunt) {
         var done = this.async();
 
         var urls = config.urls;
-
+        console.log(urls);
         getProductsUrls()
         .then(function(productsUrls){
-            urls.concat(productsUrls);
+            urls = urls.concat(productsUrls);
             return getStoriesUrls();
         })
         .then(function(storiesUrls){
-            urls.concat(storiesUrls);
-            urls = storiesUrls;
+
+            urls = urls.concat(storiesUrls);
 
             //add base url prefix
             urls = urls.map(function(url){
                 url.source = "http://localhost:"+config.port+url.source;
                 return url;
             });
-
-            console.log(urls);
 
             async.eachSeries(urls, function(e, cb) {
                 phantom.create({
@@ -38,7 +36,6 @@ module.exports = function(grunt) {
                 }, function(ph) {
                     ph.createPage(function(page) {
                         grunt.log.write('Snapshotting file ' + e.dest + '...');
-
                         page.open(e.source, function(status) {
                             if (status === 'success') {
 
