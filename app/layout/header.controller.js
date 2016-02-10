@@ -60,6 +60,7 @@
             $scope.emailForgotPassword = "";
             $scope.setStateForgotPassword = setStateForgotPassword;
             $scope.sendingEmail = false;
+            $scope.loginError = "";
             
 
             $scope.infoMenu = [ // move to the CMS in the future
@@ -289,14 +290,17 @@
                 })
                 .catch(function(err){
                     $scope.loggingIn = false;
-                    $scope.login.error = err;
+                    $scope.loginError = err;
+                    $scope.password = "";
+                    setValidationError(err,"loginError");
+                    
                 })
             }
 
             function setValidationError(err,scopeObj){
                 if ((err) && (scopeObj)){
                     $scope[scopeObj] = err;
-                    $timeout(function(){
+                    setTimeout(function(){
                         $scope[scopeObj] = null;
                     },5000);
                 }

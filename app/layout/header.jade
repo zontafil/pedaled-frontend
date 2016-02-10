@@ -177,7 +177,7 @@ script(type="text/ng-template" id="/layout/templates/login.html")
         input(type="password",placeholder="Password",ng-model="login.password",name='password')
         button.btn(disabled, ng-if="loggingIn", type="submit") Signing in...
         button.btn(ng-if="!loggingIn", type="submit") Sign in
-        label.validation-error {{login.error}}
+        label.validation-error(ng-show="loginError") {{loginError}}
         a.forgot-password(ng-click="setStateForgotPassword()") Forgot password
         input(ng-show="forgotPassword", type="email",placeholder="Email Address",ng-model="emailForgotPassword",name='emailForgot') 
         button.btn(ng-if="forgotPassword && !sendingEmail", ng-click="sendEmailResetPassword(emailForgotPassword)",type="button") Reset password
