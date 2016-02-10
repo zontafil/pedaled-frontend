@@ -287,6 +287,10 @@ function serveSnapshots(req,res,next){
         else if ((m=/\/products\/id\/([^\/]*)/.exec(page)) !== null) page = m[0];
         else if ((m=/\/products\/([^\/]*)/.exec(page)) !== null) page = m[0];
 
+
+        if(page.substr(page.length - 1) == "/"){
+            page = page.slice(0, -1);
+        }
         var filename = __dirname + prefix + "snapshots" + page + ".html";
         console.log(new Date()+ " Serving snapshot: "+filename);
         var rstream = fs.createReadStream(filename);
