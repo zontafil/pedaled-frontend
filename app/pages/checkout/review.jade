@@ -114,7 +114,6 @@
 								input.single(type="text", ng-model="cartService.payment.cc_number")
 							fieldset.expiration
 								label Expiration Date
-								//- input.month.half(type="text", placeholder="mm", ng-model="cartService.payment.cc_exp_month")
 								select.month(name="selectMonth" id="repeatSelectMonth" ng-model="cartService.payment.cc_exp_month")
 									option(disabled,selected,value="") Month
 									option(ng-repeat="monthCC in monthsCC",value="monthCC") {{monthCC}}

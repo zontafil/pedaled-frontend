@@ -961,7 +961,13 @@ body.checkout{
                 width: 70px;
             }
 
-            year{
+            select{
+                height: 25px;
+                border: 1px solid #D4D4D4;
+                background-color: white;
+            }
+
+            .year{
                 width: 18%;
                 display: inline-block;
                 margin: 0px;
