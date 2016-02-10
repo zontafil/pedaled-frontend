@@ -114,8 +114,13 @@
 								input.single(type="text", ng-model="cartService.payment.cc_number")
 							fieldset.expiration
 								label Expiration Date
-								input.month.half(type="text", placeholder="mm", ng-model="cartService.payment.cc_exp_month")
-								input.year.half(type="text", placeholder="yyyy", ng-model="cartService.payment.cc_exp_year")
+								//- input.month.half(type="text", placeholder="mm", ng-model="cartService.payment.cc_exp_month")
+								select.month(name="selectMonth" id="repeatSelectMonth" ng-model="cartService.payment.cc_exp_month")
+									option(disabled,selected,value="") Month
+									option(ng-repeat="monthCC in monthsCC",value="monthCC") {{monthCC}}
+								select.year(name="selectYear" id="repeatSelectYear" ng-model="cartService.payment.cc_exp_year")
+									option(disabled,selected,value="") Year
+									option(ng-repeat="yearCC in yearsCC",value="yearCC") {{yearCC}}
 							fieldset.code
 								label Card Verification Number
 								input.single(type="text",ng-show="cartService.payment.cc_type!='AE'", ng-model="cartService.payment.cc_cid", maxlength="3")

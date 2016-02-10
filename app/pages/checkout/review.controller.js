@@ -23,6 +23,8 @@
 
 			$scope.sendOrder = sendOrder;
 			$scope.paypalOrder = paypalOrder;
+			$scope.yearsCC = [];
+			$scope.monthsCC = ["01","02","03","04","05","06","07","08","09","10","11","12"];
 
 			initialize();
 
@@ -47,6 +49,8 @@
 				.then(function(){
 						$scope.items = cartService.items;
 				})
+
+				generateYearsCC();
 			}
 
 			function sendOrder(){
@@ -124,6 +128,14 @@
 				});
 			}
 
+			function generateYearsCC(){
+				var date = new Date();
+    			var year = date.getFullYear();
+
+				for (var i = year; i < year + 10; i++) {
+				   $scope.yearsCC.push(i);   
+				}
+			}
 
 		}
 })();

@@ -960,6 +960,18 @@ body.checkout{
             input{
                 width: 70px;
             }
+
+            year{
+                width: 18%;
+                display: inline-block;
+                margin: 0px;
+                margin-bottom: 5px;
+            }
+            .month{
+                width: 18%;
+                display: inline-block;
+                margin: 0px;
+            }
         }
         .code{
             input{
@@ -1449,13 +1461,13 @@ body.checkout{
                 }
                 .expiration{
                     .year{
-                        width: 68%;
+                        width: 48%;
                         display: inline-block;
                         margin: 0px;
                         margin-bottom: 5px;
                     }
                     .month{
-                        width: 30%;
+                        width: 48%;
                         display: inline-block;
                         margin: 0px;
                     }
