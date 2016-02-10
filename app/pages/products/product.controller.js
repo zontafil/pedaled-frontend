@@ -48,6 +48,7 @@
 			$scope.addToCart = addToCart;
 			$scope.changeSize = changeSize;
 			$scope.changeColor = changeColor;
+			$scope.labelsAlt = "";
 
 			initialize();
 
@@ -91,6 +92,8 @@
 
 					//set model on scope
 					$scope.product = product;
+					$scope.labelsAlt = product.label;
+					debugger;
 					product.computeAttributesCombinations();
 					setCurrentModelByColor($routeParams.colorId); //try to set a color if colorId is set, else set the first model
 					product.indexAttributes();
@@ -298,10 +301,16 @@
 			}
 
 			function setCurrentModel(model){
+				debugger;
 				if (model){
 					$scope.currentModel = model;
 					$scope.productOptions.quantity = (model.quantity) ? 1 : 0;
 					$scope.activeImage.url = (model.gallery.length) ? model.gallery[0] : "";
+				 	if(model.labelSimple.length){
+				 		getLabelByFilename($scope.activeImage.url);
+				 	}else{
+				 		$scope.labelsAlt = "";
+				 	} 
 				}
 				else{
 					//set a placeholder model if model is not present
@@ -339,6 +348,17 @@
 
 			function isNumber (o) {
   					return ! isNaN (o-0) && o !== null && o !== "" && o !== false;
+			}
+
+			function getLabelByFilename(url){
+				$scope.currentModel.labelSimple.forEach(function(l){
+					if(url.indexOf(l.file) > -1){
+						// found 
+						$scope.labelsAlt = l.label;
+						return;
+					}
+				});
+				return;
 			}
 
 		}

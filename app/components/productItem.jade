@@ -1,5 +1,5 @@
 .product-item(ng-click="openProductColor(activeColor)")
-  .product-image(ng-attr-style='background-image: url("{{product.gallery[activeImageIndex]}}")')
+  .product-image(ng-attr-style='background-image: url("{{product.gallery[activeImageIndex]}}");',alt="{{product.name}}")
   .product-text
     .product-text-content
       h4.product-name {{product.name}} 

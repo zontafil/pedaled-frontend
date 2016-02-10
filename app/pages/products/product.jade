@@ -2,7 +2,7 @@
 	.product-content.row
 		.active-images.col-md-fraction-2-3
 			.first-image.col-md-12
-				img(ng-if="!loading", ng-src="{{activeImage.url}}")
+				img(ng-if="!loading", ng-src="{{activeImage.url}}",alt="{{labelsAlt}}")
 				img.loader(src="/content/images/spinner_pedaled.gif")
 
 		//- Carousel mobile version
