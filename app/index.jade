@@ -1,7 +1,8 @@
 doctype html
 html.no-js(ng-app='app')
   head
-    title {{indexPage.title}}
+    title(ng-show="indexPage.title") {{indexPage.title}}
+    title(ng-hide="indexPage.title") We make the garments, You decide how to Live and Ride with them | PEdAL ED
     meta(charset='utf-8')
     meta(name='description', content='')
     meta(name='viewport', content='width=device-width')
