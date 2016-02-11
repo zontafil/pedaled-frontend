@@ -16,10 +16,11 @@
 			"cartService",
 			"$q",
 			"shopId",
-			"utils"
+			"utils",
+			"$rootScope"
 		];
 
-		function LandingPage($scope,$routeParams, commonData, productModel,categoryModel,$http,config,$timeout,$location,cartService, $q, shopId,utils){
+		function LandingPage($scope,$routeParams, commonData, productModel,categoryModel,$http,config,$timeout,$location,cartService, $q, shopId,utils,$rootScope){
 
 			$scope.openProduct = openProduct;
 			$scope.filters = commonData.productsFilters = {};
@@ -106,18 +107,21 @@
 						utils.setSEOMetaDescription("PEdAL ED presents a great variety of new arrivals, including high quality material jerseys, wool jackets, high performance bibshorts and vests.");
 						utils.setSEOMetaKeywords("New Arrivals Made Italy Breathable Merino Wool Packable Fleece Comfort Fit Stretch Fabric Thermo Regulating Odor Control Cytech Pad Biodegradable Cuffs Sensitive Skin");
 						utils.setSEOMetaContentLanguage("en");
+						$rootScope.indexPage.title = "New Arrivals | PEdALED";
 						break;
 					case 2: 
 						utils.setSEOMetaTitle("Limited Edition | PEdALED");
 						utils.setSEOMetaDescription("Limited edition garments created by PEdAL ED to celebrate important events like the 3rd edition of the Transcontinental Race and L'Eroica.");
 						utils.setSEOMetaKeywords("Limited Edition 100% Cotton Limited Edition Breathable Comfort Feet Thermoregulation Made in Italy Climate Neutral Dry Fast Cycling Cut");
 						utils.setSEOMetaContentLanguage("en");
+						$rootScope.indexPage.title = "Limited Edition | PEdALED";
 						break;
 					case 3: 
 						utils.setSEOMetaTitle("Bestseller | PEdALED");
 						utils.setSEOMetaDescription("PEdAL ED's bestsellers include technical garments designed for training, everyday cycling or long periods on ther bike, offering high quality materials.");
 						utils.setSEOMetaKeywords("Bestseller Made in Italy Breathable Merino Wool Thermo Regulating Waterproof Stretch Material UV Protection Comfort Fit Reflective Details Designed Everyday Use");
 						utils.setSEOMetaContentLanguage("en");
+						$rootScope.indexPage.title = "Bestseller | PEdALED";
 						break;
 				}
 			}

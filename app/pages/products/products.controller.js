@@ -15,10 +15,11 @@
 			"cartService",
 			"$q",
 			"searchMode",
-			"utils"
+			"utils",
+			"$rootScope"
 		];
 
-		function Products($scope,commonData, productModel,categoryModel,$http,config,$timeout,$location,cartService, $q, searchMode,utils){
+		function Products($scope,commonData, productModel,categoryModel,$http,config,$timeout,$location,cartService, $q, searchMode,utils,$rootScope){
 
 			$scope.filters = commonData.productsFilters = {};
 			$scope.commonData = commonData;
@@ -35,6 +36,7 @@
 				utils.setSEOMetaDescription("At PEdALED we offer a big range of cycling products made in Italy including waterproof and windproof jackets, merino jerseys and high performance bib shorts.");
 				utils.setSEOMetaKeywords("Accessories Shoes Bib Shorts Jackets Jerseys Baselayers Trousers Tops T-shirts");
 				utils.setSEOMetaContentLanguage("en");
+				$rootScope.indexPage.title = "All Men's Cycling Clothing | PEdALED";
 				
 				commonData.header.menuVisible = false;
 				commonData.header.shrinked = true;

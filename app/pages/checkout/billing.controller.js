@@ -13,10 +13,11 @@
 			"$q",
 			"NewsletterService",
 			"utils",
-			"$window"
+			"$window",
+			"$rootScope"
 		];
 
-		function Billing($scope,commonData,config,cartService,$routeParams, security, $q, NewsletterService,utils,$window){
+		function Billing($scope,commonData,config,cartService,$routeParams, security, $q, NewsletterService,utils,$window,$rootScope){
 
 			$scope.cartService = cartService;
 			$scope.countryCodes = commonData.countryCodes;
@@ -41,10 +42,11 @@
 			initialize();
 
 			function initialize(){
-				utils.setSEOMetaTitle("");
+				utils.setSEOMetaTitle("Billing page | PEdALED");
 				utils.setSEOMetaDescription("");
-				utils.setSEOMetaKeywords("");
-				utils.setSEOMetaContentLanguage("");
+				utils.setSEOMetaKeywords("billing checkout");
+				utils.setSEOMetaContentLanguage("en");
+				$rootScope.indexPage.title = "Billing page | PEdALED";
 				
 				commonData.header.shrinked = true;
 				cartService.fetchState()

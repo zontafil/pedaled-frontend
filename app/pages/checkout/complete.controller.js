@@ -6,14 +6,17 @@
 		Complete.$inject = [
 			"commonData",
 			"cartService",
-			"utils"
+			"utils",
+			"$rootScope"
 		];
 
-		function Complete(commonData,cartService,utils){
-			utils.setSEOMetaTitle("");
+		function Complete(commonData,cartService,utils,$rootScope){
+			utils.setSEOMetaTitle("Order completed | PEdALED");
 			utils.setSEOMetaDescription("");
-			utils.setSEOMetaKeywords("");
-			utils.setSEOMetaContentLanguage("");
+			utils.setSEOMetaKeywords("order completed checkout");
+			utils.setSEOMetaContentLanguage("en");
+
+			$rootScope.indexPage.title = "Order completed | PEdALED";
 			
 			commonData.header.shrinked = true;
 

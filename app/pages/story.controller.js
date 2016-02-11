@@ -3,9 +3,9 @@
 		.module('app')
 		.controller('Story',Story);
 
-		Story.$inject = ['$scope','commonData','$routeParams','utils',"$anchorScroll","$sce", "config"];
+		Story.$inject = ['$scope','commonData','$routeParams','utils',"$anchorScroll","$sce", "config","$rootScope"];
 
-		function Story($scope,commonData,$routeParams,utils,$anchorScroll, $sce, config){
+		function Story($scope,commonData,$routeParams,utils,$anchorScroll, $sce, config,$rootScope){
 
 			$scope.openShareLink = openShareLink;
 
@@ -37,6 +37,8 @@
 				$scope.$root.ogMeta.description = story.description;
 				$scope.$root.ogMeta.image = config.baseUrl+story.image;
 				$scope.$root.ogMeta.url = config.baseUrl+"#!/stories/"+story.id;
+
+				$rootScope.indexPage.title = story.title;
 
 				$scope.story = story;
 				$scope.story.textSafe = $sce.trustAsHtml($scope.story.text);

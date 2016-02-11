@@ -3,9 +3,9 @@
 		.module('app')
 		.controller('Faq',Faq);
 
-		Faq.$inject = ['$scope',"commonData","$anchorScroll","utils"];
+		Faq.$inject = ['$scope',"commonData","$anchorScroll","utils","$rootScope"];
 
-		function Faq($scope,commonData,$anchorScroll,utils){
+		function Faq($scope,commonData,$anchorScroll,utils,$rootScope){
 
 			initialize();
 
@@ -14,6 +14,8 @@
 				utils.setSEOMetaDescription("PEdAL ED guarantees free shipping, a returns and exchange policy and secure payment in respect of your personal information and privacy.");
 				utils.setSEOMetaKeywords("Shipping Payment Security Returns Exchange Policy Personal Information Privacy");
 				utils.setSEOMetaContentLanguage("en");
+
+				$rootScope.indexPage.title = "FAQ | PEdALED";
 				
 				commonData.header.breadcrumb = [];
 				commonData.header.shrinked = true;

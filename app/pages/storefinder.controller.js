@@ -3,14 +3,16 @@
 		.module('app')
 		.controller('Storefinder',Storefinder);
 
-		Storefinder.$inject = ['$scope',"commonData","utils"];
+		Storefinder.$inject = ['$scope',"commonData","utils","$rootScope"];
 
-		function Storefinder($scope,commonData,utils){
+		function Storefinder($scope,commonData,utils,$rootScope){
 
 			utils.setSEOMetaTitle("");
 			utils.setSEOMetaDescription("");
 			utils.setSEOMetaKeywords("");
 			utils.setSEOMetaContentLanguage("");
+
+			$rootScope.indexPage.title = "Store finder | PEdALED";
 
 			commonData.header.shrinked = true;
 			commonData.breadcrumb = [

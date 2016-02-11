@@ -120,10 +120,11 @@
 								select.year(name="selectYear" id="repeatSelectYear" ng-model="cartService.payment.cc_exp_year")
 									option(disabled,selected,value="") Year
 									option(ng-repeat="yearCC in yearsCC",value="{{yearCC}}") {{yearCC}}
-							fieldset.code
+							fieldset.cvv
 								label Card Verification Number
-								input.single(type="text",ng-show="cartService.payment.cc_type!='AE'", ng-model="cartService.payment.cc_cid", maxlength="3")
-								input.single(type="text",ng-show="cartService.payment.cc_type=='AE'", ng-model="cartService.payment.cc_cid", maxlength="4")
+								input.cvv(type="text",ng-show="cartService.payment.cc_type!='AE'", ng-model="cartService.payment.cc_cid", maxlength="3")
+								input.cvv(type="text",ng-show="cartService.payment.cc_type=='AE'", ng-model="cartService.payment.cc_cid", maxlength="4")
+								a.half(ng-click="cvvActive=true") What is this?
 		.place-order.row
 			button.btn(ng-click="sendOrder()") place order
 			span.validation-error {{sendError}}
@@ -132,3 +133,4 @@
 	.row
 	.full-page-loader(ng-class="{'active': loading}")
 		i.icon-spin4.animate-spin
+	.sizechart-gallery(cvvgallery, items="cvvImage", active="cvvActive", active-index="0")
