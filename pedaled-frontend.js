@@ -292,7 +292,17 @@ function serveSnapshots(req,res,next){
             page = page.slice(0, -1);
         }
 
-        if(page.indexOf('%') > -1) page = decodeURI(page);
+        console.log("before " + page);
+
+        if(page.indexOf('%') > -1) {
+            var num = 0;
+            do{ 
+                page = decodeURIComponent(page);
+                console.log("during " + page);
+                num++;
+            } while(page.indexOf('%') > -1 && num<5)
+        }
+        console.log("after " + page);
 
         var filename = __dirname + prefix + "snapshots" + page + ".html";
         console.log(new Date()+ " Serving snapshot: "+filename);
