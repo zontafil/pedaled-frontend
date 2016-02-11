@@ -291,6 +291,9 @@ function serveSnapshots(req,res,next){
         if(page.substr(page.length - 1) == "/"){
             page = page.slice(0, -1);
         }
+
+        if(page.indexOf('%') > -1) page = decodeURI(page);
+
         var filename = __dirname + prefix + "snapshots" + page + ".html";
         console.log(new Date()+ " Serving snapshot: "+filename);
         var rstream = fs.createReadStream(filename);
@@ -298,7 +301,7 @@ function serveSnapshots(req,res,next){
             rstream.pipe(res);
         })
         rstream.on("error",function(err){
-            res.status(500).send(err);
+            res.status(404).send(err);
         })
 
 	}

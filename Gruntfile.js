@@ -110,6 +110,21 @@ module.exports = function (grunt) {
         },{
             source: '/#!/category/Accessories%20&%20Shoes',
             dest: 'category/Accessories%20&%20Shoes.html'
+        },{
+            source: '/#!/category/Bib Shorts',
+            dest: 'category/Bib Shorts.html'
+        },{
+            source: '/#!/category/Jerseys & Baselayers',
+            dest: 'category/Jerseys & Baselayers.html'
+        },{
+            source: '/#!/category/Tops & T-Shirts',
+            dest: 'category/Tops & T-Shirts.html'
+        },{
+            source: '/#!/category/Trousers & Shorts',
+            dest: 'category/Trousers & Shorts.html'
+        },{
+            source: '/#!/category/Accessories & Shoes',
+            dest: 'category/Accessories & Shoes.html'
         }],
         dest: 'snapshots'
     },
