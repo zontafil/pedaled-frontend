@@ -184,63 +184,39 @@ app.use(function(req, res, next){
     }
 });
 
-app.get('/blog:all',function(req,res){
+app.get('/blog*',function(req,res){
     res.redirect(301,'/#!/stories');
 });
 
-app.get('/blog/:all',function(req,res){
+app.get('/search*',function(req,res){
+    res.redirect(301,'/#!/products');
+});
+
+app.get('/stories/tags*',function(req,res){
+    res.redirect(301,'/#!/products');
+});
+
+app.get('/press*',function(req,res){
+    res.redirect(301,'/#!/');
+});
+
+app.get('/wishlist*',function(req,res){
+    res.redirect(301,'/#!/products');
+});
+
+app.get('/parking*',function(req,res){
+    res.redirect(301,'/#!/');
+});
+
+app.get('/stories*',function(req,res){
     res.redirect(301,'/#!/stories');
 });
 
-app.get('/search:all',function(req,res){
+app.get('/product*',function(req,res){
     res.redirect(301,'/#!/products');
 });
 
-app.get('/search/:all',function(req,res){
-    res.redirect(301,'/#!/products');
-});
-
-app.get('/stories/tags:all',function(req,res){
-    res.redirect(301,'/#!/products');
-});
-
-app.get('/stories/tags/:all',function(req,res){
-    res.redirect(301,'/#!/products');
-});
-
-app.get('/press:all',function(req,res){
-    res.redirect(301,'/#!/');
-});
-
-app.get('/wishlist:all',function(req,res){
-    res.redirect(301,'/#!/products');
-});
-
-app.get('/parking:all',function(req,res){
-    res.redirect(301,'/#!/');
-});
-
-app.get('/parking/:all',function(req,res){
-    res.redirect(301,'/#!/');
-});
-
-app.get('/stories/category/:all',function(req,res){
-    res.redirect(301,'/#!/stories');
-});
-
-app.get('/product/view:all',function(req,res){
-    res.redirect(301,'/#!/products');
-});
-
-app.get('/product/view/:all',function(req,res){
-    res.redirect(301,'/#!/products');
-});
-
-app.get('/category:all',function(req,res){
-    res.redirect(301,'/#!/products');
-});
-
-app.get('/category/:all',function(req,res){
+app.get('/category*',function(req,res){
     res.redirect(301,'/#!/products');
 });
 
@@ -248,11 +224,11 @@ app.get('/customer:all',function(req,res){
     res.redirect(301,'/#!/');
 });
 
-app.get('/customer/:all',function(req,res){
+app.get('/customer*',function(req,res){
     res.redirect(301,'/#!/');
 });
 
-app.get('/shop/:all',function(req,res){
+app.get('/shop*',function(req,res){
     res.redirect(301,'/#!/products');
 });
 
@@ -292,17 +268,13 @@ function serveSnapshots(req,res,next){
             page = page.slice(0, -1);
         }
 
-        console.log("before " + page);
-
         if(page.indexOf('%') > -1) {
             var num = 0;
             do{ 
                 page = decodeURIComponent(page);
-                console.log("during " + page);
                 num++;
             } while(page.indexOf('%') > -1 && num<5)
         }
-        console.log("after " + page);
 
         var filename = __dirname + prefix + "snapshots" + page + ".html";
         console.log(new Date()+ " Serving snapshot: "+filename);
