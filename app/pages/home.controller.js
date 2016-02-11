@@ -3,9 +3,9 @@
         .module('app')
         .controller('Home',Home);
 
-        Home.$inject = ["$scope","commonData", "NewsletterService","utils"];
+        Home.$inject = ["$scope","commonData", "NewsletterService","utils","$rootScope"];
 
-        function Home($scope,commonData, NewsletterService,utils){
+        function Home($scope,commonData, NewsletterService,utils,$rootScope){
 
             commonData.header.breadcrumb = [];
             commonData.header.filterBarVisible = false;
@@ -162,6 +162,8 @@
                 utils.setSEOMetaDescription("At PEdALED we create unique cycling clothing through innovative design, pioneering materials and sartorial experience. ");
                 utils.setSEOMetaKeywords("jersey collection bib short range new arrivals bestseller design for cycling transcontinental race dressliveride stories designed in Japan");
                 utils.setSEOMetaContentLanguage("en");
+
+                $rootScope.indexPage.title = "Design for Cycling Clothing  and Accessories | PEdALED";
 
                 $scope.newsletter.label = "";
                 // $scope.newsletter.label = "Keep in touch with PEdAL ED";

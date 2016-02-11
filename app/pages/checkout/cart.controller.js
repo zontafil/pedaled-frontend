@@ -11,10 +11,11 @@
 			"$q",
 			"utils",
 			"config",
-			"$window"
+			"$window",
+			"$rootScope"
 		];
 
-		function Cart($scope,commonData,cartService,security,$q,utils,config,$window){
+		function Cart($scope,commonData,cartService,security,$q,utils,config,$window,$rootScope){
 
 			$scope.cartService = cartService;
 			$scope.total = {price:0};
@@ -35,10 +36,11 @@
 			initialize();
 
 			function initialize(){
-				utils.setSEOMetaTitle("");
+				utils.setSEOMetaTitle("Cart | PEdALED");
 				utils.setSEOMetaDescription("");
-				utils.setSEOMetaKeywords("");
-				utils.setSEOMetaContentLanguage("");
+				utils.setSEOMetaKeywords("cart checkout");
+				utils.setSEOMetaContentLanguage("en");
+				$rootScope.indexPage.title = "Cart | PEdALED";
 				
 				commonData.header.shrinked = true;
 				commonData.header.filterBarVisible = false;

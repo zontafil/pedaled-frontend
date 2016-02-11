@@ -3,9 +3,9 @@
 		.module('app')
 		.controller('Instagram',Instagram);
 
-		Instagram.$inject = ['$scope',"commonData", "instagramModel","utils"];
+		Instagram.$inject = ['$scope',"commonData", "instagramModel","utils","$rootScope"];
 
-		function Instagram($scope,commonData, instagramModel,utils){
+		function Instagram($scope,commonData, instagramModel,utils,$rootScope){
 
 			$scope.activePhoto = {};
 
@@ -16,6 +16,8 @@
 				utils.setSEOMetaDescription("PEdAL ED Instagram pictures that show the way we live our passion for cycling and we #dressliveride around the world.");
 				utils.setSEOMetaKeywords("Instagram dressliveride roadcyclig cyclingapparel radfahren fromwhereiride outsideisfree adventurecycling gravel ridebikes mtb");
 				utils.setSEOMetaContentLanguage("en");
+
+				$rootScope.indexPage.title = "#dressliveride | PEdALED";
 				
 				commonData.header.shrinked = true;
 				commonData.header.filterBarVisible = false;

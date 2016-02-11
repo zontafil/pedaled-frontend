@@ -3,9 +3,9 @@
 		.module('app')
 		.controller('Account',Account);
 
-		Account.$inject = ['$scope',"commonData", "cartService", "utils", "security","$timeout","NewsletterService","$q"];
+		Account.$inject = ['$scope',"commonData", "cartService", "utils", "security","$timeout","NewsletterService","$q","$rootScope"];
 
-		function Account($scope,commonData,cartService,utils,security,$timeout,NewsletterService,$q){
+		function Account($scope,commonData,cartService,utils,security,$timeout,NewsletterService,$q,$rootScope){
 			
 			initialize();
 			watchSecurity();
@@ -15,6 +15,7 @@
 				utils.setSEOMetaDescription("");
 				utils.setSEOMetaKeywords("");
 				utils.setSEOMetaContentLanguage("");
+				$rootScope.indexPage.title = "Account page PEdALED";
 
 				commonData.header.shrinked = true;
 				commonData.header.filterBarVisible = false;
@@ -80,7 +81,7 @@
 						$scope.defaultShippingAddress = state.default_shipping_address;
 						if($scope.defaultShippingAddress.country_id == 'IT') $scope.labelFiscalCodeShipping = "Fiscal code";
 						else $scope.labelFiscalCodeShipping = "Tax/VAT Number";
-						debugger;
+
 						if($scope.defaultBillingAddress.country_id == 'IT') $scope.labelFiscalCodeBilling = "Fiscal code";
 						else $scope.labelFiscalCodeBilling = "Tax/VAT Number";
 					}

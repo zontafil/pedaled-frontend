@@ -9,10 +9,11 @@
 			"config",
 			"cartService",
 			"security",
-			"utils"
+			"utils",
+			"$rootScope"
 		];
 
-		function Shipping($scope,commonData,config,cartService,security,utils){
+		function Shipping($scope,commonData,config,cartService,security,utils,$rootScope){
 
 			$scope.cartService = cartService;
 			$scope.formSubmit = formSubmit;
@@ -32,10 +33,12 @@
 			initialize();
 
 			function initialize(){
-				utils.setSEOMetaTitle("");
+				utils.setSEOMetaTitle("Shipping | PEdALED");
 				utils.setSEOMetaDescription("");
-				utils.setSEOMetaKeywords("");
-				utils.setSEOMetaContentLanguage("");
+				utils.setSEOMetaKeywords("shiping checkuot");
+				utils.setSEOMetaContentLanguage("en");
+
+				$rootScope.indexPage.title = "Shipping | PEdALED";
 				
 				commonData.header.shrinked = true;
 				cartService.fetchState({bypassCache:true})

@@ -22,10 +22,11 @@
 			"cartService",
 			"alertService",
 			"utils",
-			"$window"
+			"$window",
+			"$rootScope"
 		];
 
-		function Product($scope,$routeParams, commonData,productModel,colorModel,sizeModel,categoryModel, config, $http,$location,$anchorScroll,$q,cartService, alertService,utils,$window){
+		function Product($scope,$routeParams, commonData,productModel,colorModel,sizeModel,categoryModel, config, $http,$location,$anchorScroll,$q,cartService, alertService,utils,$window,$rootScope){
 
 			$scope.product = {};
 			$scope.colors = commonData.colors;
@@ -57,6 +58,7 @@
 				utils.setSEOMetaDescription("");
 				utils.setSEOMetaKeywords("");
 				utils.setSEOMetaContentLanguage("");
+
 				
 				$scope.loading = true;
 
@@ -93,13 +95,13 @@
 					//set model on scope
 					$scope.product = product;
 					$scope.labelsAlt = product.label;
-					debugger;
+					$rootScope.indexPage.title = $scope.product.name;
+					utils.setSEOMetaTitle($scope.product.name);
+					utils.setSEOMetaContentLanguage("en");
 					product.computeAttributesCombinations();
 					setCurrentModelByColor($routeParams.colorId); //try to set a color if colorId is set, else set the first model
 					product.indexAttributes();
 					$scope.loading = false;
-
-					debugger;
 
 					$window.fbq('track', 'ViewContent', {
 					    content_type: 'product', //either 'product' or 'product_group'
@@ -301,7 +303,6 @@
 			}
 
 			function setCurrentModel(model){
-				debugger;
 				if (model){
 					$scope.currentModel = model;
 					$scope.productOptions.quantity = (model.quantity) ? 1 : 0;

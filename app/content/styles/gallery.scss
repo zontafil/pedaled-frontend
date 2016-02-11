@@ -3,6 +3,7 @@
 
 @import 'vars';
 
+
 .gallery-container{
 	opacity: 0;
 	transition: opacity $animation-time;
@@ -25,6 +26,18 @@
 			height: 100%;
 			text-align: center;
 			img{
+				height: 100%;
+				max-width: 100%;
+				width: auto !important;
+			}
+		}
+		.cvv-image{
+			height: 50%;
+			text-align: center;
+			img{
+				margin-right: 1%;
+				margin-left: 1%;
+    			margin-top: 15%;
 				height: 100%;
 				max-width: 100%;
 				width: auto !important;
@@ -116,6 +129,46 @@
 			i::before{
 				font-family: "fontello";
 				content: '\e80f';
+			}
+		}
+	}
+}
+
+
+@media (max-width: 1025px){
+
+	.gallery-container{
+		&.active{
+			.cvv-image{
+				height: 50%;
+				text-align: center;
+				img{
+					padding: 10%;
+					margin-right: 0%;
+					margin-left: 0%;
+					margin-top: 0%;
+					height: auto !important;
+					max-width: 90%;
+					width: auto !important;
+				}
+			}
+		}
+	}
+}
+
+@media (max-width: 767px){
+	.gallery-container{
+		&.active{
+			.cvv-image{
+				height: 50%;
+				text-align: center;
+				img{
+					padding: 10%;
+					margin-top: 0%;
+					height: auto !important;
+					max-width: 90%;
+					width: auto !important;
+				}
 			}
 		}
 	}

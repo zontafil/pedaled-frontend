@@ -9,6 +9,7 @@ body.checkout{
 #checkout-page {
     font-family: $font-headers;
 
+
     .cell {
         display: inline-block;
         // border-right: 1px solid #eee;
@@ -938,6 +939,12 @@ body.checkout{
 
         }
 
+        input.cvv{
+            margin-right: 5px;
+            width: 10%;
+      
+        }
+
         .cc-info{
             padding-top: 10px;
             width: 400px;
@@ -985,7 +992,9 @@ body.checkout{
                 width: 40px;
                 margin-right: 113px;
             }
+
         }
+
         .type{
             select{
                 width: 143px;

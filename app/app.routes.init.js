@@ -13,6 +13,10 @@
 				$anchorScroll();
 				$rootScope.ogMeta = {}; // reset og meta
 				$rootScope.seoMeta = {}; // reset seo meta
+				$rootScope.indexPage = {
+					title : "We make the garments, You decide how to Live and Ride with them | PEdAL ED"
+				};
+
 				$rootScope.showBanner = false;
 
 				// set cookie banner visible only in home page

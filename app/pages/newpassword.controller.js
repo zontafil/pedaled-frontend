@@ -3,9 +3,9 @@
 		.module('app')
 		.controller('Newpassword',Newpassword);
 
-		Newpassword.$inject = ['$scope',"commonData", "cartService", "utils", "security","NewsletterService","$q","$location","$timeout"];
+		Newpassword.$inject = ['$scope',"commonData", "cartService", "utils", "security","NewsletterService","$q","$location","$timeout","$rootScope"];
 
-		function Newpassword($scope,commonData,cartService,utils,security,NewsletterService,$q,$location,$timeout){
+		function Newpassword($scope,commonData,cartService,utils,security,NewsletterService,$q,$location,$timeout,$rootScope){
 			$scope.newPassword = "";
 			$scope.newPassword2 = "";
 			$scope.setNewPassword = setNewPassword;
@@ -20,6 +20,7 @@
 			initialize();
 
 			function initialize() {
+				$rootScope.indexPage.title = "New password | PEdALED";
 				$scope.token = $location.search()["token"];
 				$scope.customerId = $location.search()["custid"];
 				if($scope.token && $scope.customerId){
@@ -42,7 +43,6 @@
 			}
 
 			function setNewPassword(){
-				debugger;
 				$scope.saving = true;
 				if(passwordEquals()){
 					cartService.setNewPassword($scope.newPassword,$scope.customerId)

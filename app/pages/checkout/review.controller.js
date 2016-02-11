@@ -9,10 +9,11 @@
 			"commonData",
 			"$q",
 			"utils",
-			"$window"
+			"$window",
+			"$rootScope"
 		];
 
-		function Review($scope,cartService,commonData,$q,utils,$window){
+		function Review($scope,cartService,commonData,$q,utils,$window,$rootScope){
 
 			$scope.cartService = cartService;
 			$scope.creditCardTypes = cartService.creditCardTypes;
@@ -25,14 +26,18 @@
 			$scope.paypalOrder = paypalOrder;
 			$scope.yearsCC = [];
 			$scope.monthsCC = ["01","02","03","04","05","06","07","08","09","10","11","12"];
+			$scope.cvvActive = false;
+			$scope.cvvImage = ["/content/images/cvv.png"];
 
 			initialize();
 
 			function initialize(){
-				utils.setSEOMetaTitle("");
+				utils.setSEOMetaTitle("Payment | PEdALED");
 				utils.setSEOMetaDescription("");
-				utils.setSEOMetaKeywords("");
-				utils.setSEOMetaContentLanguage("");
+				utils.setSEOMetaKeywords("payment checkout");
+				utils.setSEOMetaContentLanguage("en");
+
+				$rootScope.indexPage.title = "Payment | PEdALED";
 				
 				commonData.header.shrinked = true;
 				cartService.fetchState({bypassCache:true})
