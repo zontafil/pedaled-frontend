@@ -6,16 +6,17 @@
 	routesInit.$inject = ["$rootScope","commonData","$anchorScroll","HeaderService","$location"];
 
 	function routesInit($rootScope,commonData,$anchorScroll,HeaderService,$location){
+
 		$rootScope.$on('$routeChangeStart', function (event, next) {
 			if (next) {
+				$rootScope.indexPage = {
+					title : "We make the garments, You decide how to Live and Ride with them | PEdAL ED"
+				};
 				commonData.mobileMenuActive = false;
 				HeaderService.toggleMenu();
 				$anchorScroll();
 				$rootScope.ogMeta = {}; // reset og meta
 				$rootScope.seoMeta = {}; // reset seo meta
-				$rootScope.indexPage = {
-					title : "We make the garments, You decide how to Live and Ride with them | PEdAL ED"
-				};
 
 				$rootScope.showBanner = false;
 
