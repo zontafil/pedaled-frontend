@@ -232,6 +232,10 @@ app.get('/shop*',function(req,res){
     res.redirect(301,'/#!/products');
 });
 
+app.get('/philosophy*',function(req,res){
+    res.redirect(301,'/#!/about');
+});    
+
 app.use(serveSnapshots);
 app.use(express.static(path.join(__dirname, appDir),{maxage: 86400000, extensions: ['html']}));
 
