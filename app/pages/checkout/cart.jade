@@ -1,13 +1,13 @@
 #checkout-menu(ng-include="'pages/checkout/menu.html'", ng-controller="CheckoutMenu")
 #cart-page
 	.table-title.col-md-12 YOUR BASKET
-	.empty-cart(ng-show="!cartService.items.length")
+	.empty-cart(ng-show="!cartService.items.length && cartService.itemsPopulated")
 		.empty-cart-container
 			span Your cart is empty
-		.actions.empty-cart(ng-show="!cartService.items.length")
+		.actions.empty-cart(ng-show="!cartService.items.length && cartService.itemsPopulated")
 			.button
 				button(ng-click="changePage('/#!/products')", type="") Continue shopping
-	.cart-table.col-md-12(ng-show="cartService.items.length")
+	.cart-table.col-md-12(ng-hide="!cartService.items.length && cartService.itemsPopulated")
 		.cells-description
 			.title-list
 				.cell
@@ -63,14 +63,14 @@
 				.discount
 					span.name Discount applied
 					span.value(ng-show="totals.discount.value") {{totals.discount.value}} {{cartService.defaultCurrency.symbol}}
-					span.value(ng-hide="totals.discount.value") 0.00 {{cartService.defaultCurrency.symbol}}
+					span.value(ng-hide="totals.discount.value") 0 {{cartService.defaultCurrency.symbol}}
 		.total-table
 			.total-table-content
 				.total-price
 					span.label Total:
 					span.value {{totals.grand_total.value}}
 					span.value(ng-bind-html="cartService.defaultCurrency.symbol")
-		.actions(ng-show="cartService.items.length")   
+		.actions(ng-show="cartService.items.length && cartService.itemsPopulated")   
 			.button
 				button(ng-click="changePage('/#!/products')", type="") Continue shopping
 			.button

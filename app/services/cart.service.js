@@ -56,7 +56,9 @@
 				isResetPasswordLinkTokenExpired: isResetPasswordLinkTokenExpired,
 				setNewPassword: setNewPassword,
 				sendCouponCode: sendCouponCode,
-				coupon_code: null
+				coupon_code: null,
+				activeCoupon: null,
+				couponApplyed: false
 			};
 
 			initialize();
@@ -298,6 +300,7 @@
 							service.items = data.cart.items;
 						}
 						service.totals = data.totals;
+						if(data.coupon_code) service.activeCoupon = data.coupon_code;
 						service.shipping_address_validation = data.shipping_address_validation;
 						service.itemsPopulated = false;
 
@@ -350,6 +353,7 @@
 							updateItemsQuantities(data.data.models.items);
 							service.subTotal = data.data.models.subTotal;
 							service.totals.subtotal.value = data.data.models.subTotal;
+							service.couponApplyed = false;
 						}
 					})
 					.catch(function(err){
@@ -540,12 +544,12 @@
 			function sendCouponCode(code){
 				return $http.post(config.API.basePath+"checkout/sendCoupon",{"code":code,"storeId":service.activeStoreId,"bypassCache":true},{withCredentials:true})
 				.then(function(state){
-					debugger;
 					initialize();
 					if ((state) && (state.data)) return saveStateFromData(state.data);
 				})
 				.then(function(){
-					return buildState();
+					service.couponApplyed = true;
+					return populateCart();
 				})
 				.catch(function(err){
 					console.warn("Error fetching state: "+err);
