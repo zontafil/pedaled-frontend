@@ -65,12 +65,10 @@
 					if (item.quantity<=0) item.quantity=0;
 					else item.quantity--;
 				}
-				computeManualTotals();
 				quantityChanged(item);
 			}
 			function incQuantity(item){
 				if (item) item.quantity++;
-				computeManualTotals();
 				quantityChanged(item);
 			}
 
@@ -82,15 +80,36 @@
 			}
 
 			function computeManualTotals(){
-				//bypass magento and compute manual totals...
-				//it's not a good idea, but delete/readd products every time was too slow.
-				var total = 0;
-				cartService.items.forEach(function(item){
-					total+= item.price*item.quantity;
-				});
-				cartService.grandTotal = total;
-				$scope.totals.grand_total = {value: cartService.grandTotal};
-				$scope.totals.subtotal = {value: cartService.grandTotal};
+				// if a discount is active
+				if(cartService.activeCoupon){
+
+					cartService.itemsPopulated = false;
+
+					$scope.totals.discount = "";
+
+					sendCouponCode(cartService.activeCoupon,true)	
+					.then(function(){
+						cartService.items.forEach(function(item,i){
+							cartService.items[i].indexColorImageSelected = searchGalleryForColor(item);
+						});
+						$scope.totals = cartService.totals;
+						cartService.itemsPopulated = true;
+					})
+					.catch(function(err){
+						$scope.error = err;
+					})
+
+				}
+				else{
+					var total = 0;
+					cartService.items.forEach(function(item){
+						total+= item.price*item.quantity;
+					});
+					cartService.grandTotal = total;
+					$scope.totals.grand_total = {value: cartService.grandTotal};
+					$scope.totals.subtotal = {value: cartService.grandTotal};
+					$scope.totals.discount = null;
+				}
 			}
 
 			function removeItem(itemId){
@@ -182,24 +201,43 @@
 					return ! isNaN (o-0) && o !== null && o !== "" && o !== false;
 			}
 
-			function sendCouponCode(code){
-				$scope.applyingCoupon = true;
-				cartService.sendCouponCode(code)
+			function sendCouponCode(code,updatingCart){
+				if(!updatingCart) $scope.applyingCoupon = true;
+				cartService.activeCoupon = code;
+				cartService.itemsPopulated = false;
+
+				var itemsToSave = angular.copy(cartService.items).filter(function(item){
+						if (item.changed) return true;
+						else return false;
+					});
+
+				$q.all(itemsToSave.map(function(item){
+					return cartService.removeItem(item.itemId);
+				}))
 				.then(function(){
-					return cartService.populateCart();
+					return $q.all(itemsToSave.map(function(item){
+						return cartService.addToCart(item.id,item.quantity);
+					}))
 				})
 				.then(function(){
+					return cartService.sendCouponCode(code);
+				})
+				.then(function(){
+					cartService.itemsPopulated = true;
 					cartService.items.forEach(function(item,i){
 						cartService.items[i].indexColorImageSelected = searchGalleryForColor(item);
 					});
 					$scope.totals = cartService.totals;
 					$scope.applyingCoupon = false;
 					$scope.code = "";
+					cartService.itemsPopulated = true;
 				})
 				.catch(function(error){
 					console.warn(error);
+					$scope.error = error;
 					$scope.code = "";
 					$scope.applyingCoupon = false;
+					cartService.itemsPopulated = true;
 				});
 			}
 
