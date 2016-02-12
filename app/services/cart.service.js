@@ -274,6 +274,7 @@
 				var email = (typeof service.billing_address=="object") ? service.billing_address.email : null;
 				return $http.post(config.API.basePath+"checkout/send",{payment:service.payment,storeId:service.activeStoreId, email:email},{withCredentials:true})
 					.then(function(status){
+						service.activeCoupon = null;
 						if (!status.data.success) return $q.reject(status.data.message);
 						else service.fetchState();
 					})
