@@ -87,6 +87,8 @@
 						utils.setSEOMetaKeywords("Jackets Made Italy Breathable Waterproof Thermo Regulating Lightweight Packable Designed Everyday Use Regular Snug Fit Helmet-compatible Adjustable Hood");
 						utils.setSEOMetaContentLanguage("en");
 						$rootScope.indexPage.title = "Men's Cycling Jackets| PEdALED";
+						$rootScope.ogMeta.title = "Men's Cycling Jackets| PEdALED";
+            			$rootScope.ogMeta.description = "High quality material jackets. Breathable, waterproof and windproof to protect from weather changes and feel comfortable and warmth while riding.";
 						break;
 					case "Jerseys & Baselayers":
 						utils.setSEOMetaTitle("Men's Cycling Jerseys | PEdALED");
@@ -94,6 +96,8 @@
 						utils.setSEOMetaKeywords("Jerseys Breathable Merino Wool Comfort Fit Thermo Regulating Fast Drying Made in Italy Odor Control UV Protection");
 						utils.setSEOMetaContentLanguage("en");
 						$rootScope.indexPage.title = "Men's Cycling Jerseys | PEdALED";
+						$rootScope.ogMeta.title = "Men's Cycling Jerseys | PEdALED";
+            			$rootScope.ogMeta.description = "PEdAL ED’s jerseys are technical garments confortable for everyday cycling. Made of high quality material which mantains its shape over time.";
 						break;
 					case "Accessories & Shoes":
 						utils.setSEOMetaTitle("Men's Cycling Accessories | PEdALED");
@@ -101,6 +105,8 @@
 						utils.setSEOMetaKeywords("Accessories Shoes Made in Italy Stretch Fabric Reflective Details Lightweight Natural Thermo Regulating Comfort Fit Stretch Fabric Windproof");
 						utils.setSEOMetaContentLanguage("en");
 						$rootScope.indexPage.title = "Men's Cycling Accessories | PEdALED";
+						$rootScope.ogMeta.title = "Men's Cycling Accessories | PEdALED";
+            			$rootScope.ogMeta.description = "PEdAL ED’s jerseys are technical garments confortable for everyday cycling. Made of high quality material which mantains its shape over time.";
 						break;
 					case "Bib Shorts":
 						utils.setSEOMetaTitle("Men's Cycling Bib Shorts | PEdALED");
@@ -108,6 +114,8 @@
 						utils.setSEOMetaKeywords("Bib Shorts Cytech Pad Made in Italy Breathable Fast Drying Fleece Reflective Graphic Cuffs Sensitive Skin High Cut Waist Comfort Fit");
 						utils.setSEOMetaContentLanguage("en");
 						$rootScope.indexPage.title = "Men's Cycling Bib Shorts | PEdALED";
+						$rootScope.ogMeta.title = "Men's Cycling Bib Shorts | PEdALED";
+            			$rootScope.ogMeta.description = "PEdAL ED's bib shorts are designed to support muscle compression while riding. Outfitted with the Cytech® Pad, they can be combined with the Leg Warmers.";
 						break;
 					case "Tops & T-Shirts":
 						utils.setSEOMetaTitle("Men's Tops & T-Shirts | PEdALED");
@@ -115,6 +123,8 @@
 						utils.setSEOMetaKeywords("Tops T-Shirt Made in Italy Comfort Fit Thermoregulation Odor Control Dry Fast Cycling Cut Breathable Front Pocket");
 						utils.setSEOMetaContentLanguage("en");
 						$rootScope.indexPage.title = "Men's Tops & T-Shirts | PEdALED";
+						$rootScope.ogMeta.title = "Men's Tops & T-Shirts | PEdALED";
+            			$rootScope.ogMeta.description = "PEdAL ED created a range of tailored tops and t-shirts made both for cycling and for everyday use, like the Logo Tee, the Retro Wool Polo and the Garage Shirt.";
 						break;
 					case "Trousers & Shorts":
 						utils.setSEOMetaTitle("Men's Trousers & Shorts | PEdALED");
@@ -122,6 +132,8 @@
 						utils.setSEOMetaKeywords("Trousers Shorts Made in Italy Chain Protection Reflective Details Breathable Made in Japan Comfort Fit Stretch Fabric Specially-Designed Sit");
 						utils.setSEOMetaContentLanguage("en");
 						$rootScope.indexPage.title = "Men's Trousers & Shorts | PEdALED";
+						$rootScope.ogMeta.title = "Men's Trousers & Shorts | PEdALED";
+            			$rootScope.ogMeta.description = "PEdAL ED's trousers and shorts are high quality garments for on or off the bike, perfect for light touring or performance riding during all Seasons.";
 						break;
 				}
 			}

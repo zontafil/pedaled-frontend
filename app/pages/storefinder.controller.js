@@ -14,6 +14,8 @@
 
 			$rootScope.indexPage.title = "Store finder | PEdALED";
 
+			$rootScope.ogMeta.title = "Store finder | PEdALED";
+            
 			commonData.header.shrinked = true;
 			commonData.breadcrumb = [
 				{

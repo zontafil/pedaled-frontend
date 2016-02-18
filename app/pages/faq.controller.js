@@ -16,6 +16,10 @@
 				utils.setSEOMetaContentLanguage("en");
 
 				$rootScope.indexPage.title = "FAQ | PEdALED";
+
+				$rootScope.ogMeta.title = "FAQ | PEdALED";
+            	$rootScope.ogMeta.description = "PEdAL ED guarantees free shipping, a returns and exchange policy and secure payment in respect of your personal information and privacy.";
+
 				
 				commonData.header.breadcrumb = [];
 				commonData.header.shrinked = true;

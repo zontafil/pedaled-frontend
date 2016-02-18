@@ -17,6 +17,9 @@
 			utils.setSEOMetaContentLanguage("en");
 
 			$rootScope.indexPage.title = "Order completed | PEdALED";
+
+			$rootScope.ogMeta.title = "Order completed | PEdALED";
+            $rootScope.ogMeta.description = "";
 			
 			commonData.header.shrinked = true;
 

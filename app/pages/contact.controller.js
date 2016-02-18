@@ -12,7 +12,8 @@
 			utils.setSEOMetaContentLanguage("");
 
 			$rootScope.indexPage.title = "Contact PEdALED";
-			
+			$rootScope.ogMeta.title = "Contact PEdALED";
+  
 			commonData.header.shrinked = true;
 			commonData.header.filterBarVisible = false;
 			commonData.header.breadcrumb = [

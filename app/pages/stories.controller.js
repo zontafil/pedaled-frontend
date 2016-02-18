@@ -18,6 +18,9 @@
 				utils.setSEOMetaContentLanguage("en");
 
 				$rootScope.indexPage.title = "Stories to Live and Ride | PEdALED";
+
+				$rootScope.ogMeta.title = "Stories to Live and Ride | PEdALED";
+                $rootScope.ogMeta.description = "From Transcontinental Race to Australia Great Ocean Road, from Red Hook Criterium to Superenduro B-Road, our stories to dress, live and ride.";
 				
 				commonData.header.menuVisible = false;
 				commonData.header.filterBarVisible = false;

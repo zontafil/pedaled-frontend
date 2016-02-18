@@ -21,6 +21,7 @@
 
 			function initialize() {
 				$rootScope.indexPage.title = "New password | PEdALED";
+				$rootScope.ogMeta.title = "New password | PEdALED";
 				$scope.token = $location.search()["token"];
 				$scope.customerId = $location.search()["custid"];
 				if($scope.token && $scope.customerId){

@@ -16,6 +16,8 @@
 				utils.setSEOMetaKeywords("");
 				utils.setSEOMetaContentLanguage("");
 				$rootScope.indexPage.title = "Account page PEdALED";
+				$rootScope.ogMeta.title = "Account page PEdALED";
+
 
 				commonData.header.shrinked = true;
 				commonData.header.filterBarVisible = false;

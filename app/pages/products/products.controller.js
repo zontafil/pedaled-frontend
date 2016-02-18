@@ -37,6 +37,9 @@
 				utils.setSEOMetaKeywords("Accessories Shoes Bib Shorts Jackets Jerseys Baselayers Trousers Tops T-shirts");
 				utils.setSEOMetaContentLanguage("en");
 				$rootScope.indexPage.title = "All Men's Cycling Clothing | PEdALED";
+				$rootScope.ogMeta.title = "All Men's Cycling Clothing | PEdALED";
+            	$rootScope.ogMeta.description = "At PEdALED we offer a big range of cycling products made in Italy including waterproof and windproof jackets, merino jerseys and high performance bib shorts.";
+
 				
 				commonData.header.menuVisible = false;
 				commonData.header.shrinked = true;

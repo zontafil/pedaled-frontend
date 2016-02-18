@@ -39,6 +39,9 @@
 				utils.setSEOMetaContentLanguage("en");
 
 				$rootScope.indexPage.title = "Shipping | PEdALED";
+
+				$rootScope.ogMeta.title = "Shipping | PEdALED";
+            	$rootScope.ogMeta.description = "";
 				
 				commonData.header.shrinked = true;
 				cartService.fetchState({bypassCache:true})

@@ -11,6 +11,7 @@
 			utils.setSEOMetaKeywords("");
 			utils.setSEOMetaContentLanguage("");
 			$rootScope.indexPage.title = "Work | PEdALED";
+			$rootScope.ogMeta.title = "Work | PEdALED";
 
 			commonData.header.breadcrumb = [];	
 			commonData.header.filterBarVisible = false;

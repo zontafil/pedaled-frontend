@@ -98,6 +98,8 @@
 					$rootScope.indexPage.title = $scope.product.name;
 					utils.setSEOMetaTitle($scope.product.name);
 					utils.setSEOMetaContentLanguage("en");
+					$rootScope.ogMeta.title = $scope.product.name;
+            		
 					product.computeAttributesCombinations();
 					setCurrentModelByColor($routeParams.colorId); //try to set a color if colorId is set, else set the first model
 					product.indexAttributes();

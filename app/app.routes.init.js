@@ -3,19 +3,25 @@
 	.module("app")
 	.run(routesInit);
 
-	routesInit.$inject = ["$rootScope","commonData","$anchorScroll","HeaderService","$location"];
+	routesInit.$inject = ["$rootScope","commonData","$anchorScroll","HeaderService","$location","config"];
 
-	function routesInit($rootScope,commonData,$anchorScroll,HeaderService,$location){
+	function routesInit($rootScope,commonData,$anchorScroll,HeaderService,$location,config){
 
 		$rootScope.$on('$routeChangeStart', function (event, next) {
 			if (next) {
 				$rootScope.indexPage = {
 					title : "We make the garments, You decide how to Live and Ride with them | PEdAL ED"
 				};
+
+				$rootScope.ogMeta = {};
+              	$rootScope.ogMeta.title = "We make the garments, You decide how to Live and Ride with them | PEdAL ED";
+                $rootScope.ogMeta.description = "At PEdALED we create unique cycling clothing through innovative design, pioneering materials and sartorial experience.";
+                $rootScope.ogMeta.image = config.baseUrl+"content/images/logo_01_2x.png";
+                $rootScope.ogMeta.url = $location.absUrl();
+
 				commonData.mobileMenuActive = false;
 				HeaderService.toggleMenu();
 				$anchorScroll();
-				$rootScope.ogMeta = {}; // reset og meta
 				$rootScope.seoMeta = {}; // reset seo meta
 
 				$rootScope.showBanner = false;

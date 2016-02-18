@@ -12,10 +12,6 @@
 			initialize();
 
 			function initialize(){
-				utils.setSEOMetaTitle("");
-				utils.setSEOMetaDescription("");
-				utils.setSEOMetaKeywords("");
-				utils.setSEOMetaContentLanguage("");
 				
 				$anchorScroll();
 				var id = $routeParams.id;
@@ -31,6 +27,11 @@
 				story.shareImage = window.encodeURIComponent(config.baseUrl+story.image);
 				story.shareDescription = window.encodeURIComponent(story.description);
 				story.shareTitle = window.encodeURIComponent(story.title);
+
+				utils.setSEOMetaTitle(story.title);
+				utils.setSEOMetaDescription(story.description);
+				utils.setSEOMetaKeywords("");
+				utils.setSEOMetaContentLanguage("en");
 
 				$scope.$root.ogMeta = {};
 				$scope.$root.ogMeta.title = story.title;

@@ -38,6 +38,9 @@
 				utils.setSEOMetaContentLanguage("en");
 
 				$rootScope.indexPage.title = "Payment | PEdALED";
+
+				$rootScope.ogMeta.title = "Payment | PEdALED";
+            	$rootScope.ogMeta.description = "";
 				
 				commonData.header.shrinked = true;
 				cartService.fetchState({bypassCache:true})

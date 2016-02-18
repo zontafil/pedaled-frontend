@@ -47,6 +47,8 @@
 				utils.setSEOMetaKeywords("billing checkout");
 				utils.setSEOMetaContentLanguage("en");
 				$rootScope.indexPage.title = "Billing page | PEdALED";
+
+				$rootScope.ogMeta.title = "Billing page | PEdALED";
 				
 				commonData.header.shrinked = true;
 				cartService.fetchState()

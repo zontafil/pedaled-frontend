@@ -23,6 +23,10 @@
 				utils.setSEOMetaContentLanguage("en");
 
 				$rootScope.indexPage.title = "About PEdALED";
+
+				$rootScope.ogMeta.title = "About PEdALED";
+            	$rootScope.ogMeta.description = "Since 2007 we design clothing for people who love cycling. Founded in Japan PEdALED offers a big range of made in Italy products.";
+
 				
 				commonData.header.breadcrumb = [];
 				commonData.header.shrinked = true;

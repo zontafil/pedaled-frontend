@@ -18,6 +18,10 @@
 				utils.setSEOMetaContentLanguage("en");
 
 				$rootScope.indexPage.title = "#dressliveride | PEdALED";
+
+				$rootScope.ogMeta.title = "#dressliveride | PEdALED";
+                $rootScope.ogMeta.description = "PEdAL ED Instagram pictures that show the way we live our passion for cycling and we #dressliveride around the world.";
+
 				
 				commonData.header.shrinked = true;
 				commonData.header.filterBarVisible = false;

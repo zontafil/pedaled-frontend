@@ -41,6 +41,9 @@
 				utils.setSEOMetaKeywords("cart checkout");
 				utils.setSEOMetaContentLanguage("en");
 				$rootScope.indexPage.title = "Cart | PEdALED";
+
+				$rootScope.ogMeta.title = "Cart | PEdALED";
+                $rootScope.ogMeta.description = "";
 				
 				commonData.header.shrinked = true;
 				commonData.header.filterBarVisible = false;
