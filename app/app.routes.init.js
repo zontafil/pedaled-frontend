@@ -17,7 +17,7 @@
               	$rootScope.ogMeta.title = "We make the garments, You decide how to Live and Ride with them | PEdAL ED";
                 $rootScope.ogMeta.description = "At PEdALED we create unique cycling clothing through innovative design, pioneering materials and sartorial experience.";
                 $rootScope.ogMeta.image = config.baseUrl+"content/images/logo_01_2x.png";
-                $rootScope.ogMeta.url = $location.absUrl();
+                $rootScope.ogMeta.url = config.baseUrl+"#!"+$location.path();
 
 				commonData.mobileMenuActive = false;
 				HeaderService.toggleMenu();
