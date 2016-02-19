@@ -30,6 +30,10 @@
 				var PayerID = $location.search().PayerID;
 				console.log("PayerID="+PayerID);
 
+				if(!PayerID){
+					PayerID = $location.absUrl().substr($location.absUrl().indexOf("PayerID=") + 8,9);
+				}
+
 				if ((!token) || (!PayerID)){
 					$scope.loading = false;
 					$scope.error = true;
@@ -43,7 +47,12 @@
 					})
 					.catch(function(err){
 						$scope.loading = false;
-						$scope.errorMessage = "Paypal authorization error: "+err;
+						// temporary fix
+						if(typeof err === undefined){
+							window.location.href = "#!/checkout/complete";
+						}else{
+							$scope.errorMessage = "Paypal authorization error: "+err;
+						}
 					})
 
 				}
