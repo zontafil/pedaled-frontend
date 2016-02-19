@@ -449,6 +449,7 @@
 			function paypalRedirect(){
 				$http.get(config.API.basePath+"paypal/start?storeId="+service.activeStoreId, {withCredentials:true})
 				.then(function(data){
+					console.log(data.data);
 					if ((!data) || (!data.data) || (typeof data.data!="string")) return $q.reject("Can't redirect to paypal");
 					else window.location.href = data.data;
 				})
@@ -457,6 +458,7 @@
 			function authorizePaypalPayment(token,payerId){
 				return $http.get(config.API.basePath+"paypal/authorize?storeId="+service.activeStoreId+"&token="+token+"&PayerID="+payerId, {withCredentials:true})
 				.then(function(data){
+					console.log(data.data);
 					if ((data.data) && (data.data.success)) return;
 					else{
 						if (data.data) return $q.reject(data.data.message);

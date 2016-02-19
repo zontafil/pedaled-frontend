@@ -26,12 +26,14 @@
 				commonData.header.filterBarVisible = false;
 
 				var token = $location.search().token;
+				console.log("token="+token);
 				var PayerID = $location.search().PayerID;
+				console.log("PayerID="+PayerID);
 
 				if ((!token) || (!PayerID)){
 					$scope.loading = false;
 					$scope.error = true;
-					$scope.errorMessage = "Paypal authorization error";
+					$scope.errorMessage = "Paypal authorization error: (token and PayerID not valid)";
 				}
 				else{
 					cartService.authorizePaypalPayment(token,PayerID)
