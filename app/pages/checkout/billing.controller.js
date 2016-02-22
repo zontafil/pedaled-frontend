@@ -172,6 +172,22 @@
 							$scope.wrongStore = 0;
 							$scope.correctStore = {};
 						}
+					}else if($scope.billing_address.country_id == "DE"){
+						if(cartService.activeStore.code != "eu"){
+							$scope.wrongStore = 1;
+							$scope.correctStore = utils.indexBy(cartService.stores,"code")["eu"];
+						}else{
+							$scope.wrongStore = 0;
+							$scope.correctStore = {};
+						}
+					}else if($scope.billing_address.country_id == "JP"){
+						if(cartService.activeStore.code != "jp"){
+							$scope.wrongStore = 1;
+							$scope.correctStore = utils.indexBy(cartService.stores,"code")["jp"];
+						}else{
+							$scope.wrongStore = 0;
+							$scope.correctStore = {};
+						}
 					}else{
 						$scope.wrongStore = 0;
 						$scope.correctStore = {};
