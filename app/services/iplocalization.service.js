@@ -31,26 +31,28 @@
 
 				return getCountry()
 				.then(function(data){
-					var geoInfo = data.data;
-					if(geoInfo.country){
-					if(geoInfo.country == 'UK'){
-						return 3;
-					}else if(geoInfo.country == 'US'){
-						return 2;
-					}else {
-						return 1;
-					}
-				}else{
-					// check from browser language
-					var lang = $window.navigator.language || $window.navigator.userLanguage; 
-					if (lang === 'en-US' || lang === 'en-us') {
-					  return 2;
-					}else if(lang === 'en-GB' || lang === 'en-gb'){
-						return 3;
+					if(data && data.data){
+						var geoInfo = data.data;
+						if(geoInfo.country){
+							if(geoInfo.country == 'UK'){
+								return 3;
+							}else if(geoInfo.country == 'US'){
+								return 2;
+							}else {
+								return 1;
+							}
+						}
 					}else{
-						return 1;	
-					} 
-				}
+						// check from browser language
+						var lang = $window.navigator.language || $window.navigator.userLanguage; 
+						if (lang === 'en-US' || lang === 'en-us') {
+						  return 2;
+						}else if(lang === 'en-GB' || lang === 'en-gb'){
+							return 3;
+						}else{
+							return 1;	
+						} 
+					}
 				});
 
 				
@@ -59,7 +61,6 @@
 			function getCountry() {
 			   return $http.get('http://ipinfo.io/json').
 			     success(function(data) {
-			     	debugger;
 			       return data;
 			   });
  			}
