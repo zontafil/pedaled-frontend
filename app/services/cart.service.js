@@ -10,10 +10,11 @@
 			"$q",
 			"productModel",
 			"security",
-			"$window"
+			"$window",
+			"iplocalization"
 		];
 
-		function cartService(commonData,$http,config,$q,productModel,security,$window){
+		function cartService(commonData,$http,config,$q,productModel,security,$window,iplocalization){
 			var service = {
 				items: [], //basket items
 				itemsPopulated: false, //true if items have been populated with colors,size,parent models
@@ -383,11 +384,21 @@
 					.then(function(data){
 						if ((data.data) && (data.data.length)) {
 							service.stores = data.data;
-							if ((!service.activeStore) || (!service.activeStore.id)) data.data.forEach(function(store){
-								if ((!service.activeStoreId) && (store.default)) service.setActiveStore(store); //we don't have a preferred store, set the magento default as our default
-								else if (service.activeStoreId==store.id) service.setActiveStore(store);	
+							return iplocalization.getStoreIdFromIP()
+							.then(function(storeId){
+								if ((!service.activeStore) || (!service.activeStore.id)) data.data.forEach(function(store){
+									if ((!service.activeStoreId) && (store.id==storeId)) service.setActiveStore(store); //we don't have a preferred store, set the magento default as our default
+									else if (service.activeStoreId==store.id) service.setActiveStore(store);	
+								})
+								return service.stores;
 							})
-							return service.stores;
+							.catch(function(){
+								if ((!service.activeStore) || (!service.activeStore.id)) data.data.forEach(function(store){
+									if ((!service.activeStoreId) && (store.default)) service.setActiveStore(store); //we don't have a preferred store, set the magento default as our default
+									else if (service.activeStoreId==store.id) service.setActiveStore(store);
+								})
+								return service.stores;
+							});							
 						}
 						else return $q.reject("Can't fetch stores");
 					})

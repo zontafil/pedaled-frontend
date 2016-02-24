@@ -3,9 +3,9 @@
 		.module('app')
 		.controller('Body',Body);
 
-		Body.$inject = ['$scope','$location',"config", "alertService", "security","$timeout","utils"];
+		Body.$inject = ['$scope','$location',"config", "alertService", "security","$timeout","utils","iplocalization"];
 
-		function Body($scope,$location,config, alertService, security,$timeout,utils){
+		function Body($scope,$location,config, alertService, security,$timeout,utils,iplocalization){
 			$scope.getBodyClass = getBodyClass;
 			$scope.popoverClosed = true;
 			$scope.alertService = alertService;
@@ -13,6 +13,7 @@
 			initialize();
 
 			function initialize(){
+
 				//check login status
 				security.fetchAccount()
 				.then(function(user){

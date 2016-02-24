@@ -87,7 +87,7 @@ nav.navbar.navbar-default(role='navigation')
                 .currency-icon-inner-container
                   i.flag-icon(class="flag-icon-{{cartService.activeStore.code}}")
 
-                select(onchange="cartService.setActiveStoreId(store.id)", ng-model="store.id",ng-init="store.id=1")
+                select(onchange="cartService.setActiveStoreId(store.id)", ng-model="store.id")
                   option(value="{{store.id}}", ng-repeat="store in stores" ng-selected="cartService.activeStoreId==store.id") {{store.name}}
 
             a(href="/#!/checkout/cart")

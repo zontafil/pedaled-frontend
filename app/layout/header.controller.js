@@ -16,10 +16,11 @@
             "$timeout",
             "categoryModel",
             "NewsletterService",
-            "$window"
+            "$window",
+            "iplocalization"
         ];
 
-        function Header($scope,commonData,$location,utils,cartService,security, HeaderService,colorModel,sizeModel, $timeout,categoryModel, NewsletterService,$window){
+        function Header($scope,commonData,$location,utils,cartService,security, HeaderService,colorModel,sizeModel, $timeout,categoryModel, NewsletterService,$window,iplocalization){
 
             $scope.commonData = commonData;
             $scope.cartService = cartService;
@@ -216,6 +217,7 @@
 
                 cartService.fetchStores()
                 .then(function(stores){
+                    debugger;
                     $scope.stores = stores;
                 })
         	}
