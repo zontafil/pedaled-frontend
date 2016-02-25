@@ -89,9 +89,8 @@
 				.then(function(regions){
 					if(regions) $scope.regions = regions;
 					else $scope.regions = null;
-
 					isCorrectStore();
-				})
+				});
 			}
 
 			function isCorrectStore(){
@@ -115,7 +114,7 @@
 							$scope.wrongStore = 0;
 							$scope.correctStore = {};
 						}
-					}else if($scope.billing_address.country_id == "DE"){
+					}else if($scope.shipping_address.country_id == "DE"){
 						if(cartService.activeStore.code != "eu"){
 							$scope.wrongStore = 1;
 							$scope.correctStore = utils.indexBy(cartService.stores,"code")["eu"];
@@ -123,7 +122,7 @@
 							$scope.wrongStore = 0;
 							$scope.correctStore = {};
 						}
-					}else if($scope.billing_address.country_id == "JP"){
+					}else if($scope.shipping_address.country_id == "JP"){
 						if(cartService.activeStore.code != "jp"){
 							$scope.wrongStore = 1;
 							$scope.correctStore = utils.indexBy(cartService.stores,"code")["jp"];
