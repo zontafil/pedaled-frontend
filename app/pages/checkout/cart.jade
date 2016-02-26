@@ -1,22 +1,22 @@
 #checkout-menu(ng-include="'pages/checkout/menu.html'", ng-controller="CheckoutMenu")
 #cart-page
-	.table-title.col-md-12 YOUR BASKET
+	.table-title.col-md-12 {{i18n.checkout.your_basket}}
 	.empty-cart(ng-show="!cartService.items.length && cartService.itemsPopulated")
 		.empty-cart-container
-			span Your cart is empty
+			span {{i18n.checkout.your_cart_is_empty}}
 		.actions.empty-cart(ng-show="!cartService.items.length && cartService.itemsPopulated")
 			.button
-				button(ng-click="changePage('/#!/products')", type="") Continue shopping
+				button(ng-click="changePage('/#!/products')", type="") {{i18n.checkout.continue_shopping}}
 	.cart-table.col-md-12(ng-hide="!cartService.items.length && cartService.itemsPopulated")
 		.cells-description
 			.title-list
 				.cell
-				.cell Item
-				.cell Size
-				.cell Color
-				.cell Item Price
-				.cell Quantity
-				.cell Item Total
+				.cell {{i18n.checkout.item}}
+				.cell {{i18n.checkout.size}}
+				.cell {{i18n.checkout.color}}
+				.cell {{i18n.checkout.item_price}}
+				.cell {{i18n.checkout.quantity}}
+				.cell {{i18n.checkout.item_total}}
 		.loader-container.row.col-md-12(ng-class="{'active':!cartService.itemsPopulated, 'inactive':cartService.itemsPopulated}")
 			.loader
 				i.icon-spin4.animate-spin
@@ -48,33 +48,33 @@
 						span.price(ng-bind-html="cartService.defaultCurrency.symbol")
 				.cell.separator
 		.coupon.row
-			.text Redeem a gift voucher or enter a discount code
+			.text {{i18n.checkout.label_gift_voucher}}
 			input.number(type="text",ng-model="code", placeholder="YOUR CODE HERE...")
-			button(ng-click="sendCouponCode(code)",ng-hide="applyingCoupon",ng-disabled="!code", type="") APPLY
-			button(ng-style="{opacity :0.7}",disabled,ng-if="applyingCoupon", type="") APPLYING...
+			button(ng-click="sendCouponCode(code)",ng-hide="applyingCoupon",ng-disabled="!code", type="") {{i18n.checkout.apply}}
+			button(ng-style="{opacity :0.7}",disabled,ng-if="applyingCoupon", type="") {{i18n.checkout.applying}}
 		.total-recap.row
-			.text For all questions about orders or general enquiries please contact:+39 0444 461225
+			.text {{i18n.checkout.label_for_all_question}}
 			.subtotals
 				.subtotal
-					span.name Sub-total 
+					span.name {{i18n.checkout.sub_total}}
 					.value
 						value {{totals.subtotal.value}}
 						value(ng-bind-html="cartService.defaultCurrency.symbol")
 				.discount
-					span.name Discount applied
+					span.name {{i18n.checkout.discount_applied}}
 					span.value(ng-show="totals.discount.value") {{totals.discount.value}} {{cartService.defaultCurrency.symbol}}
 					span.value(ng-hide="totals.discount.value") 0 {{cartService.defaultCurrency.symbol}}
 		.total-table
 			.total-table-content
 				.total-price
-					span.label Total:
+					span.label {{i18n.checkout.total}}:
 					span.value {{totals.grand_total.value}}
 					span.value(ng-bind-html="cartService.defaultCurrency.symbol")
 		.actions(ng-show="cartService.items.length && cartService.itemsPopulated")   
 			.button
-				button(ng-click="changePage('/#!/products')", type="") Continue shopping
+				button(ng-click="changePage('/#!/products')", type="") {{i18n.checkout.continue_shopping}}
 			.button
-				button(ng-click="openNextPage()", type="submit") Proceed to Checkout		
+				button(ng-click="openNextPage()", type="submit") {{i18n.checkout.proceed_to_checkout}}		
 	.row
 	.full-page-loader(ng-class="{'active': loading}")
 		i.icon-spin4.animate-spin

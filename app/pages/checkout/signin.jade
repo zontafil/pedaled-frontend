@@ -2,23 +2,23 @@
 #signin-page-container
 	#signin-page
 		#guest-register.col-md-6
-			h3 Checkout as a guest or register
-			button.btn(ng-click="proceed('guest')") Checkout as Guest
-			button.btn(ng-click="proceed('register')") Register and Checkout
+			h3 {{i18n.checkout.checkout_as_guest_or_register}}
+			button.btn(ng-click="proceed('guest')") {{i18n.checkout.checkout_as_guest}}
+			button.btn(ng-click="proceed('register')") {{i18n.checkout.register_and_checkout}}
 			//- fieldset.col-md-12
 			//- fieldset.col-md-12
 			label.guest-error {{guestError}}
 		
 		#login-box.col-md-6
-			h3 Returning customer
+			h3 {{i18n.checkout.returning_customer}}
 			form(ng-show="!security.isAuthenticated()" ng-submit="proceed('login')")
 				input.email(ng-model="loginParams.email", type="text",placeholder="email")
 				input.password(ng-model="loginParams.password", type="password",placeholder="password")
-				button.btn(type="submit") Login
+				button.btn(type="submit") {{i18n.checkout.login}}
 				label.login-error {{loginError}}
 			.logged-in(ng-show="security.isAuthenticated()")
-				span Logged in is as {{security.user.email}}
-				button.btn(ng-click="proceed('logged')") Proceed
+				span {{i18n.checkout.logged_in_as}} {{security.user.email}}
+				button.btn(ng-click="proceed('logged')") {{i18n.checkout.proceed}}
 		.row
 	.full-page-loader(ng-class="{'active': loading}")
 		i.icon-spin4.animate-spin

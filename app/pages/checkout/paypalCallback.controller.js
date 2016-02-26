@@ -3,9 +3,9 @@
 		.module("app")
 		.controller("PaypalCallback",PaypalCallback);
 
-		PaypalCallback.$inject = ["$scope","cartService", "$location", "commonData","utils"];
+		PaypalCallback.$inject = ["$scope","cartService", "$location", "commonData","utils","$rootScope"];
 
-		function PaypalCallback($scope,cartService, $location, commonData,utils){
+		function PaypalCallback($scope,cartService, $location,commonData,utils,$rootScope){
 
 			$scope.error = false;
 			$scope.errorMessage = null;

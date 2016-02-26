@@ -3,12 +3,44 @@
 		.module("app")
 		.run(Run);
 
-		Run.$inject = ["config","commonData"];
+		Run.$inject = ["$rootScope","config","commonData","cartService","$http"];
 
-		function Run(config,commonData){
+		function Run($rootScope,config,commonData,cartService,$http){
 			if (config.screenSize.xs>=window.screen.width) commonData.viewPort = "XS";
 			else if (config.screenSize.md>=window.screen.width) commonData.viewPort = "MD";
 			else if (config.screenSize.mdlg>=window.screen.width) commonData.viewPort = "MDLG";
 			else commonData.viewPort = "LG";
+
+			debugger;
+
+			// $rootScope.test123 = "Test 123"
+
+			// $rootScope.lang = {
+			// 	en: {
+			// 		address: 'Address'
+			// 	}
+			// }
+
+
+			var languages;
+
+			languages = [];
+
+			$rootScope.$watch('language', function(newVal) {
+			  if (newVal !== void 0) {
+			    if (languages[newVal] === void 0) {
+			      return $http.get('/languages/' + newVal +".json").success(function(data) {
+			        $rootScope.i18n = data;
+			        debugger;
+			        return languages[newVal] = data;
+			      });
+			    } else {
+			    	debugger;
+			      return $rootScope.i18n = languages[newVal];
+			    }
+			  }
+			});
+
+			$rootScope.language = "en";
 		}
 })();

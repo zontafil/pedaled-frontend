@@ -6,10 +6,11 @@
 		CheckoutMenu.$inject = [
 			"$scope",
 			"utils",
-			"security"
+			"security",
+			"$rootScope"
 		];
 
-		function CheckoutMenu($scope,utils,security){
+		function CheckoutMenu($scope,utils,security,$rootScope){
 
 			utils.setSEOMetaTitle("");
 			utils.setSEOMetaDescription("");
@@ -32,28 +33,28 @@
 				return [
 					{
 						id: 1,
-						name: "Shopping Cart",
+						name: $rootScope.i18n.checkout.shopping_cart,
 						url: "/#!/checkout/cart"
 					},
 					{
 						id: 2,
-						name: "Sign in",
+						name: $rootScope.i18n.checkout.sign_in,
 						url: "/#!/checkout/signin",
 						skipIfLogged: true
 					},
 					{
 						id: 3,
-						name: "Billing",
+						name: $rootScope.i18n.checkout.billing,
 						url: "/#!/checkout/billing"
 					},
 					{
 						id: 4,
-						name: "Shipping",
+						name: $rootScope.i18n.checkout.shipping,
 						url: "/#!/checkout/shipping"
 					},
 					{
 						id: 5,
-						name: "Payment",
+						name: $rootScope.i18n.checkout.payment,
 						url: "/#!/checkout/payment"
 					}
 				];

@@ -11,10 +11,11 @@
 			"productModel",
 			"security",
 			"$window",
-			"iplocalization"
+			"iplocalization",
+			"$rootScope"
 		];
 
-		function cartService(commonData,$http,config,$q,productModel,security,$window,iplocalization){
+		function cartService(commonData,$http,config,$q,productModel,security,$window,iplocalization,$rootScope){
 			var service = {
 				items: [], //basket items
 				itemsPopulated: false, //true if items have been populated with colors,size,parent models
@@ -570,6 +571,28 @@
 					return $q.reject(err);
 				})
 			}
+
+
+
+			$scope.$watch('service.activeStore', function() {
+				debugger;
+				var lang = "en";
+				switch(cartService.activeStore.code){
+					case "eu":
+						lang = "en";
+						break;
+					case "de":
+						lang = "de";
+						break;
+					case "us":
+						lang = "en";
+						break;
+					case "gb":
+						lang = "en";
+						break;
+				}
+        		$rootScope.language = lang;
+    		});
 
 		}
 })();

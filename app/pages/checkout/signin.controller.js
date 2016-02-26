@@ -8,10 +8,11 @@
 			"commonData",
 			"security",
 			"cartService",
-			"utils"
+			"utils",
+			"$rootScope"
 		];
 
-		function Signin($scope,commonData,security,cartService,utils){
+		function Signin($scope,commonData,security,cartService,utils,$rootScope){
 
 			$scope.security = security;
 			$scope.loginParams = {username:"",password:""};

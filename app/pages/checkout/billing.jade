@@ -5,56 +5,56 @@
 		h3 Insert your billing information
 		form(ng-submit="formSubmit()", no-validate)
 			fieldset
-				label First Name
+				label {{i18n.checkout.first_name}}
 				input(type="text", ng-model="billing_address.firstname")
 			fieldset
-				label Last Name
+				label {{i18n.checkout.last_name}}
 				input(type="text", ng-model="billing_address.lastname")
 			fieldset
-				label Company
+				label {{i18n.checkout.company}}
 				input(type="text", ng-model="billing_address.company")
 			fieldset
-				label Email Address
+				label {{i18n.checkout.email_address}}
 				input(type="text", ng-model="billing_address.email")
 			fieldset
-				label Address
+				label {{i18n.checkout.address}}
 				input(type="text", ng-model="billing_address.street")
 			fieldset
-				label City
+				label {{i18n.checkout.city}}
 				input(type="text", ng-model="billing_address.city")
 			fieldset
-				label Country
+				label {{i18n.checkout.country}}
 				select(ng-options="country.country_id as country.name for country in countryCodes", ng-model="billing_address.country_id", ng-change="getRegions()")
 			fieldset(ng-show="regions")
-				label Region
+				label {{i18n.checkout.region}}
 				select(ng-options="region.id as region.name for region in regions", ng-model="cartService.billing_address.region_id")
 			fieldset.required
 				label {{labelFiscalCode}} 
 				//- h4 {{billing_address.country_id}
 				input(type="text", ng-model="billing_address.vat_id")
-				label.required(ng-show="billing_address.country_id=='IT'") * required
+				label.required(ng-show="billing_address.country_id=='IT'") * {{i18n.checkout.required}}
 			fieldset
-				label ZIP/Postal Code
+				label {{i18n.checkout.zip_postal_code}}
 				input(type="text", ng-model="billing_address.postcode")
 			fieldset
-				label Telephone
+				label {{i18n.checkout.telephone}}
 				input(type="text", ng-model="billing_address.telephone")
 			fieldset(ng-show="register")
-				label Password
+				label {{i18n.checkout.password}}
 				input(type="password", ng-model="billing_address.password")
 			fieldset(ng-show="register")
-				label Confirm Password
+				label {{i18n.checkout.confirm_password}}
 				input(type="password", ng-model="billing_address.confirmPassword")
 			fieldset
-				label(for="use-billing") Ship to this address
+				label(for="use-billing") {{i18n.checkout.ship_to_this_address}}
 				input#use-billing(type="checkbox", ng-model="useBillingForShipping")
 			fieldset(ng-show="register")
-				label(for="newsletter-subscribe") Subscribe to the newsletter
+				label(for="newsletter-subscribe") {{i18n.checkout.subscribe_to_newsletter}}
 				input#newsletter-subscribe(type="checkbox", ng-model="newsletterSubscribe")
 			span.validation-error {{validationError}}
-			button.btn.proceed(type="submit",ng-disabled="wrongStore") Proceed
+			button.btn.proceed(type="submit",ng-disabled="wrongStore") {{i18n.checkout.proceed}}
 	.default-billing.col-md-6(ng-show="isAuthenticated() && cartService.default_billing_address")
-		h3 if you already shop here
+		h3 {{i18n.checkout.if_you_already_shop_here}}
 		.default-billing-content(ng-show="cartService.default_billing_address")
 			li.name {{cartService.default_billing_address.firstname}} {{cartService.default_billing_address.lastname}}
 			li {{cartService.default_billing_address.company}}
@@ -62,12 +62,12 @@
 			li {{cartService.default_billing_address.city}} {{cartService.default_billing_address.postcode}}
 			li {{cartService.default_billing_address.country_id}}
 			li T: {{cartService.default_billing_address.telephone}}
-		button.btn(type="submit", ng-click="formSubmit(true)",ng-disabled="wrongStore") Use default billing address
+		button.btn(type="submit", ng-click="formSubmit(true)",ng-disabled="wrongStore") {{i18n.checkout.use_default_billing_address}}
 	.row
 	div.modal-dialog.modal-lg.wrongstore-dialog(ng-style="{opacity : wrongStore}",ng-if="!!wrongStore")
-		h4.validation-error Wrong store
-		p.validation-error You are trying to buy in the wrong store. Please, select the correct country or change the store.
-		button.btn.btn-default(ng-click="changeToCorrectStore()") Change store
+		h4.validation-error {{i18n.checkout.wrong_store}}
+		p.validation-error {{i18n.checkout.label_trying_wrong_store}}
+		button.btn.btn-default(ng-click="changeToCorrectStore()") {{i18n.checkout.change_store}}
 
 	.full-page-loader(ng-class="{'active': loading}")
 		i.icon-spin4.animate-spin

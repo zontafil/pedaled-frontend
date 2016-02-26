@@ -5,39 +5,39 @@
 		h3 Insert your shipping information
 		form(ng-submit="formSubmit()", no-validate)
 			fieldset
-				label First Name
+				label {{i18n.checkout.first_name}}
 				input(type="text", ng-model="cartService.shipping_address.firstname")
 			fieldset
-				label Last Name
+				label {{i18n.checkout.last_name}}
 				input(type="text", ng-model="cartService.shipping_address.lastname")
 			fieldset
-				label Company
+				label {{i18n.checkout.company}}
 				input(type="text", ng-model="cartService.shipping_address.company")
 			fieldset
-				label Email Address
+				label {{i18n.checkout.email_address}}
 				input(type="text", ng-model="cartService.shipping_address.email")
 			fieldset
-				label Address
+				label {{i18n.checkout.address}}
 				input(type="text", ng-model="cartService.shipping_address.street")
 			fieldset
-				label City
+				label {{i18n.checkout.city}}
 				input(type="text", ng-model="cartService.shipping_address.city")
 			fieldset
-				label Country
+				label {{i18n.checkout.country}}
 				select(ng-options="country.country_id as country.name for country in countryCodes", ng-model="cartService.shipping_address.country_id", ng-change="getRegions()")
 			fieldset(ng-show="regions || (cartService.shipping_address.region_id && cartService.shipping_address.region)")
-				label Region
+				label {{i18n.checkout.region}}
 				select(ng-options="region.id as region.name for region in regions", ng-model="cartService.shipping_address.region_id")
 			fieldset
-				label ZIP/Postal Code
+				label {{i18n.checkout.zip_postal_code}}
 				input(type="text", ng-model="cartService.shipping_address.postcode")
 			fieldset
-				label Telephone
+				label {{i18n.checkout.telephone}}
 				input(type="text", ng-model="cartService.shipping_address.telephone")
-			button.btn.proceed(type="submit",ng-disabled="wrongStore") Save
+			button.btn.proceed(type="submit",ng-disabled="wrongStore") {{i18n.checkout.save}}
 			span.validation-error {{validationError}}
 	.default-billing.col-md-6(ng-show="isAuthenticated() && cartService.default_shipping_address")
-		h3 if you already shop here
+		h3 {{i18n.checkout.if_you_already_shop_here}}
 		.default-billing-content(ng-show="cartService.shipping_address")
 			li.name {{cartService.default_shipping_address.firstname}} {{cartService.default_shipping_address.lastname}}
 			li {{cartService.default_shipping_address.company}}
@@ -45,13 +45,13 @@
 			li {{cartService.default_shipping_address.city}} {{cartService.default_shipping_address.postcode}}
 			li {{cartService.default_shipping_address.country_id}}
 			li T: {{cartService.default_shipping_address.telephone}}
-		button.btn(type="submit", ng-click="formSubmit(true)",ng-disabled="wrongStore") Use default shipping address
+		button.btn(type="submit", ng-click="formSubmit(true)",ng-disabled="wrongStore") {{i18n.checkout.use_default_shipping_address}}
 	.row
 
 	div.modal-dialog.modal-lg.wrongstore-dialog(ng-style="{opacity : wrongStore}",ng-if="!!wrongStore")
-		h4.validation-error Wrong store
-		p.validation-error You are trying to buy in the wrong store. Please, select the correct country or change the store.
-		button.btn.btn-default(ng-click="changeToCorrectStore()") Change store
+		h4.validation-error {{i18n.checkout.wrong_store}}
+		p.validation-error {{i18n.checkout.label_trying_wrong_store}}
+		button.btn.btn-default(ng-click="changeToCorrectStore()") {{i18n.checkout.change_store}}
 
 
 	.full-page-loader(ng-class="{'active': loading}")

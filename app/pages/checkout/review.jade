@@ -1,16 +1,16 @@
 #checkout-menu(ng-include="'pages/checkout/menu.html'", ng-controller="CheckoutMenu")
 
 #cart-page.review
-	.table-title.col-md-12 PAYMENT
+	.table-title.col-md-12 {{i18n.checkout.payment}}
 	.cart-table.col-md-12
 		.cells-description
 			.title-list
-				.cell Item
-				.cell Size
-				.cell Color
-				.cell Item Price
-				.cell Quantity
-				.cell Item Total
+				.cell {{i18n.checkout.item}}
+				.cell {{i18n.checkout.size}}
+				.cell {{i18n.checkout.color}}
+				.cell {{i18n.checkout.item_price}}
+				.cell {{i18n.checkout.quantity}}
+				.cell {{i18n.checkout.item_total}}
 
 		.loader-container.row.col-md-12(ng-if="!items.length", class="active")
 			.loader
@@ -26,7 +26,7 @@
 					.cell-content {{item.productObj.color.admin_label}}
 					//- .cell-content.color(ng-attr-style="background-color: {{item.productObj.color.label}}")
 				.quantity-mobile.cell
-					span.number-static Quantity: {{item.quantity}}
+					span.number-static {{i18n.checkout.quantity}}: {{item.quantity}}
 				.price.cell
 					.cell-content
 						span {{item.productObj.price}} 
@@ -47,23 +47,23 @@
 		.total-table
 			.total-table-content
 				.total-subtotal
-					span.label Subtotal:
+					span.label {{i18n.checkout.sub_total}}:
 					.value
 						span {{cartService.totals.subtotal.value}}
 						span(ng-bind-html="cartService.defaultCurrency.symbol")
 				.total-shipping
-					span.label Shipping:
+					span.label {{i18n.checkout.shipping}}:
 					.value
 						span {{cartService.totals.shipping.value}}
 						span(ng-bind-html="cartService.defaultCurrency.symbol")
 				.total-subtotal
-					span.label Discount:
+					span.label {{i18n.checkout.discount}}:
 					.value
 						span(ng-show="cartService.totals.discount.value") {{cartService.totals.discount.value}}
 						span(ng-hide="cartService.totals.discount.value") 0
 						span(ng-bind-html="cartService.defaultCurrency.symbol")
 				.total-grandtotal
-					span.label Grand Total:
+					span.label {{i18n.checkout.grand_total}}:
 					.value
 						span {{cartService.totals.grand_total.value}}
 						span(ng-bind-html="cartService.defaultCurrency.symbol")
@@ -73,8 +73,8 @@
 					.info-container.col-sm-6
 						.billing-info
 							.title
-								h4 Billing Address
-								a(href="/#!/checkout/billing") Change
+								h4 {{i18n.checkout.billing_address}}
+								a(href="/#!/checkout/billing") {{i18n.checkout.change}}
 							li {{billing_address.firstname}} {{billing_address.lastname}}
 							li {{billing_address.company}}
 							li {{billing_address.street}}
@@ -85,7 +85,7 @@
 						.billing-info
 							.title
 								h4 Shipping Address
-								a(href="/#!/checkout/shipping") Change
+								a(href="/#!/checkout/shipping") {{i18n.checkout.change}}
 							li {{shipping_address.firstname}} {{shipping_address.lastname}}
 							li {{shipping_address.company}}
 							li {{shipping_address.street}}
@@ -94,39 +94,39 @@
 							li T: {{shipping_address.telephone}}
 			.billingForm-container.col-md-6
 				.billingForm
-					h3 Payment Information
+					h3 {{i18n.checkout.payment_information}}
 
 					.payments-icons
 						a.paypal-button(ng-click="paypalOrder()")
 							img(src="/content/images/paypal_button.png")
-						.or-separator or
+						.or-separator {{i18n.checkout.or}}
 						img.credit-card(src="/content/images/credit_cards_button.png")
 					form.cc-info(ng-submit="proceed()")
 						.credit-card
 							fieldset.name
-								label Name on card
+								label {{i18n.checkout.name_on_card}}
 								input.single(type="text", ng-model="cartService.payment.cc_owner")
 							fieldset.type
-								label Credit card type
+								label {{i18n.checkout.credit_card_type}}
 								select.single(ng-options="type.id as type.name for type in cartService.creditCardTypes", ng-model="cartService.payment.cc_type")
 							fieldset.number
-								label Credit card number
+								label {{i18n.checkout.credit_card_number}}
 								input.single(type="text", ng-model="cartService.payment.cc_number")
 							fieldset.expiration
-								label Expiration Date
+								label {{i18n.checkout.expiration_date}}
 								select.month(name="selectMonth" id="repeatSelectMonth" ng-model="cartService.payment.cc_exp_month")
-									option(disabled,selected,value="") Month
+									option(disabled,selected,value="") {{i18n.checkout.month}}
 									option(ng-repeat="monthCC in monthsCC",value="{{monthCC}}") {{monthCC}}
 								select.year(name="selectYear" id="repeatSelectYear" ng-model="cartService.payment.cc_exp_year")
-									option(disabled,selected,value="") Year
+									option(disabled,selected,value="") {{i18n.checkout.year}}
 									option(ng-repeat="yearCC in yearsCC",value="{{yearCC}}") {{yearCC}}
 							fieldset.cvv
-								label Card Verification Number
+								label {{i18n.checkout.card_verification_number}}
 								input.cvv(type="text",ng-show="cartService.payment.cc_type!='AE'", ng-model="cartService.payment.cc_cid", maxlength="3")
 								input.cvv(type="text",ng-show="cartService.payment.cc_type=='AE'", ng-model="cartService.payment.cc_cid", maxlength="4")
-								a.half(ng-click="cvvActive=true") What is this?
+								a.half(ng-click="cvvActive=true") {{i18n.checkout.what_is_this}}
 		.place-order.row
-			button.btn(ng-click="sendOrder()") place order
+			button.btn(ng-click="sendOrder()") {{i18n.checkout.place_order}}
 			span.validation-error {{sendError}}
 
 		.row
