@@ -39,14 +39,14 @@
                             sizeMD: 6,
                             sizeXS: 12,
                             background: '/content/images_api/homeContent/new/new_arrivals.jpg',
-                            content:'<p>NEW ARRIVALS</p><h3><strong>check out what\'s new</strong></h3>',
+                            content:'<p>'+$rootScope.i18n.header.new_arrivals+'</p><h3><strong>'+$rootScope.i18n.header.checkout_whats_new+'</strong></h3>',
                             link: '#!/newarrivals'
                         },
                         {
                             sizeMD: 6,
                             sizeXS: 12,
                             background: '/content/images_api/homeContent/new/bestseller.jpg',
-                            content:'<p>BEST SELLER</p><h3><strong>unique cycling collection</strong></h3>',
+                            content:'<p>'+$rootScope.i18n.header.best_seller+'</p><h3><strong>'+$rootScope.i18n.header.unique_cycling_collection+'</strong></h3>',
                             link: '#!/bestseller',
                         },
                     ]
@@ -59,7 +59,7 @@
                             sizeMD: 12,
                             sizeXS: 12,
                             type: "text",
-                            content:'<p><strong>design for cycling</strong></p><p>through innovative design, pioneering materials and sartorial experience we create unique cycling products for your everyday life.',
+                            content:'<p><strong>'+$rootScope.i18n.header.design_for_cycling+'</strong></p><p>'+$rootScope.i18n.header.through_innovative_design,
                         },
                     ]
 
@@ -77,28 +77,28 @@
         					sizeMD: 3,
         					sizeXS: 6,
         					background: '/content/images_api/homeContent/new/ambassador.jpg',
-        					content:'<p>TRANSCONTINENTAL RACE</p><h3><strong>an unsupported competition</strong></h3>',
+        					content:'<p>TRANSCONTINENTAL RACE</p><h3><strong>'+$rootScope.i18n.header.an_unsupported_competition+'</strong></h3>',
         					link: '#!/stories/Transcontinental-Race-2015',
         				},
         				{
         					sizeMD: 3,
         					sizeXS: 6,
         					background: '/content/images_api/homeContent/new/dresstoliveride.jpg',
-        					content:'<p>#DRESSLIVERIDE</p><h3><strong>dress to live and ride</strong></h3>',
+        					content:'<p>#DRESSLIVERIDE</p><h3><strong>'+$rootScope.i18n.header.dress_to_live_and_ride+'</strong></h3>',
         					link: '#!/instagram'
         				},
         				{
         					sizeMD: 3,
         					sizeXS: 6,
         					background: '/content/images_api/homeContent/new/stories.jpg',
-        					content:'<p>STORIES</p><h3><strong>and adventures</strong></h3>',
+        					content:'<p>'+$rootScope.i18n.header.stories+'</p><h3><strong>'+$rootScope.i18n.header.and_adventures+'</strong></h3>',
         					link: '/#!/stories',
         				},
         				{
         					sizeMD: 3,
         					sizeXS: 6,
         					background: '/content/images_api/homeContent/new/madeinitaly.jpg',
-        					content:'<p>DESIGNED IN JAPAN</p><h3><strong>made in italy</strong></h3>',
+        					content:'<p>'+$rootScope.i18n.header.designed_in_japan+'</p><h3><strong>'+$rootScope.i18n.header.made_in_italy+'</strong></h3>',
         					link: '#!/stories/From-Japan-To-The-World'
         				},
         			]
@@ -181,8 +181,8 @@
                     NewsletterService.subscribe($scope.newsletter.email)
                     .then(function(response){
                         $scope.newsletter.loading = false;
-                        $scope.newsletter.label = "You have been subscribed to the newsletter";
-                        $scope.newsletter.mobileLabel = "You have been subscribed to the newsletter";
+                        $scope.newsletter.label = $rootScope.i18n.header.you_have_been_subscribed;
+                        $scope.newsletter.mobileLabel = $rootScope.i18n.header.you_have_been_subscribed;
                     })
                     .catch(function(err){
                         $scope.newsletter.loading = false;

@@ -12,7 +12,6 @@
                 endpoint: "products",
                 idAttribute: "id",
                 beforeInject: function(resource,instances){
-                    debugger;
                     //make materials an array (splitted by '-'), split features
                     if ((instances) && (instances.length)) instances.forEach(function(product){
                         product = sanitizeProduct(product);

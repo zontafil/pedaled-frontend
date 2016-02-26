@@ -7,7 +7,7 @@
 	.no-results.container(ng-show="(categories.length)")
 		.no-results(adapt-to-window, ng-show="!(products | filter:commonData.productsFilters | productText: commonData.productsSearchText).length")
 			.no-results-content
-				span no results
-				button.btn.btn.default(ng-click="resetFilters()") Clear Filters
+				span {{i18n.header.no_results}}
+				button.btn.btn.default(ng-click="resetFilters()") {{i18n.header.clear_filters}}
 	.loader-container(adapt-to-window, ng-class="{'active':!categories.length, 'inactive':categories.length}")
 		img.loader(src="/content/images/spinner_pedaled.gif")

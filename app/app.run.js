@@ -42,5 +42,27 @@
 			});
 
 			$rootScope.language = "en";
+
+
+			$rootScope.$watch('activeStore', function() {
+				debugger;
+				var lang = "en";
+				switch(cartService.activeStore.code){
+					case "eu":
+						lang = "en";
+						break;
+					case "de":
+						lang = "de";
+						break;
+					case "us":
+						lang = "en";
+						break;
+					case "gb":
+						lang = "en";
+						break;
+				}
+        		$rootScope.language = lang;
+    		});
+
 		}
 })();

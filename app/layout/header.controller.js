@@ -17,10 +17,11 @@
             "categoryModel",
             "NewsletterService",
             "$window",
-            "iplocalization"
+            "iplocalization",
+            "$rootScope"
         ];
 
-        function Header($scope,commonData,$location,utils,cartService,security, HeaderService,colorModel,sizeModel, $timeout,categoryModel, NewsletterService,$window,iplocalization){
+        function Header($scope,commonData,$location,utils,cartService,security, HeaderService,colorModel,sizeModel, $timeout,categoryModel, NewsletterService,$window,iplocalization,$rootScope){
 
             $scope.commonData = commonData;
             $scope.cartService = cartService;
@@ -188,7 +189,6 @@
                         },
                     ]
                 },
-
             ];
             
         	initialize();

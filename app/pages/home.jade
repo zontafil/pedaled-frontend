@@ -11,15 +11,15 @@
 				form(ng-submit="newsletterSubscribe()")
 					span {{newsletter.label}}
 					input(type="text",placeholder="Sign up to get the latest news and product releases...",ng-model="newsletter.email")
-					button.btn(ng-if="!newsletter.loading", type="submit") OK
-					button.btn(ng-if="newsletter.loading", disabled, type="submit") Subscribing
+					button.btn(ng-if="!newsletter.loading", type="submit") {{i18n.header.ok}}
+					button.btn(ng-if="newsletter.loading", disabled, type="submit") {{i18n.header.subscribing}}
 					span.validation-error {{newsletter.alertMessage}}
 		.newsletter-bottom-bar.mobile
 			.newsletter-bottom-bar-content
 				form(ng-show="!newsletter.mobileLabel", ng-submit="newsletterSubscribe(newsletterSubscribe())")
 					input(type="text",placeholder="Sign up to get the latest news and product releases...",ng-model="newsletter.email")
 					//- input(type="text",placeholder="Join the newsletter",ng-model="newsletter.email")
-					button.btn(ng-if="!newsletter.loading", type="submit") OK
-					button.btn(ng-if="newsletter.loading", disabled, type="submit") OK
+					button.btn(ng-if="!newsletter.loading", type="submit") {{i18n.header.ok}}
+					button.btn(ng-if="newsletter.loading", disabled, type="submit") {{i18n.header.ok}}
 				span(ng-show="newsletter.label") {{newsletter.mobileLabel}}
 

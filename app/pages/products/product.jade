@@ -33,10 +33,10 @@
 						input.quantity-action(ng-disabled="productOptions.quantity>=currentModel.quantity", type="submit",value="+", ng-click="productOptions.quantity=productOptions.quantity+1")
 					.add-to-cart.row
 						.in-stock(ng-show="currentModel.quantity>0 && currentModel.inStock")
-							button.btn(ng-show="addingToCart", disabled, ng-click="addToCart()") Adding to Cart...
-							button.btn(ng-show="!addingToCart", ng-click="addToCart()") Add to Cart
+							button.btn(ng-show="addingToCart", disabled, ng-click="addToCart()") {{i18n.product.adding_to_cart}}
+							button.btn(ng-show="!addingToCart", ng-click="addToCart()") {{i18n.product.add_to_cart}}
 						.out-of-stock(ng-show="!currentModel.quantity || !currentModel.inStock")
-							button.btn(disabled, ng-show="!addingToCart") Out of Stock
+							button.btn(disabled, ng-show="!addingToCart") {{i18n.product.out_of_stock}}
 					.comment(ng-bind-html="product.custom_message")
 				ul.product-features
 					li(ng-repeat="feature in product.features") - {{feature}}
@@ -58,11 +58,11 @@
 						li(ng-repeat="material in product.materials") {{material}}
 					.row(ng-show="product.sizeChart")
 						//- button product care
-						button(ng-click="sizechartActive=true") size chart
+						button(ng-click="sizechartActive=true") {{i18n.product.size_chart}}
 			ul.product-features.col-md-4
 				li(ng-repeat="feature in product.features") - {{feature}}
 			.product-description.col-md-4
-				.description-title why we designed it
+				.description-title {{i18n.product.why_we_design_it}}
 				span(ng-bind-html="product.description")
 				i.icon-spin4.animate-spin
 
@@ -80,13 +80,13 @@
 				li(ng-repeat="material in product.materials") {{material}}
 			.row(ng-show="product.sizeChart && product.sizeChart != 'no_selection'")
 				//- button product care
-				button(ng-click="sizechartActive=true") size chart
+				button(ng-click="sizechartActive=true") {{i18n.product.size_chart}}
 		
 	.row
 	.other-items
 		.other-items-bar.row
-			.col-xs-6(ng-class="{'active':currentRelatedField=='similar'}", ng-click="currentRelatedField=\'similar\'") COMPLETE THE LOOK WITH...
-			.col-xs-6(ng-class="{'active':currentRelatedField=='upsell'}", ng-click="currentRelatedField=\'upsell\'") SIMILAR ITEMS...
+			.col-xs-6(ng-class="{'active':currentRelatedField=='similar'}", ng-click="currentRelatedField=\'similar\'") {{i18n.product.complete_the_look_with}}
+			.col-xs-6(ng-class="{'active':currentRelatedField=='upsell'}", ng-click="currentRelatedField=\'upsell\'") {{i18n.product.similar_items}}
 		.products-list.row.active(ang-class="{'active':product[currentRelatedField].length}", ng-show="product.similar.length") 
 			product-item.col-xs-6.col-md-3(ng-repeat="product in product[currentRelatedField]",product="product",colors="colors")
 		.row

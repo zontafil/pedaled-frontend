@@ -7,7 +7,7 @@
 		.text(compile-html="story.textSafe")
 		.row
 			.social-share
-				span Share
+				span {{i18n.story.share}}
 				.social-icons.row
 					div.col-xs-fraction-5
 						a(ng-if="story.shareUrl", ng-click="openShareLink('https://www.facebook.com/sharer/sharer.php?u='+story.shareUrl)")
