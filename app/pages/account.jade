@@ -47,20 +47,20 @@
 				hr
 				.form-group.row
 					.title.row {{i18n.account.change_your_password}}
-					label.col-xs-3 Current
+					label.col-xs-3 {{i18n.account.current}}
 					input.col-xs-9.form-control(type="password",placeholder="Must enter your current password", ng-model="customerInfo.oldPassword")
-					label.col-xs-3 New
+					label.col-xs-3 {{i18n.account.new}}
 					input.col-xs-9.form-control(type="password",placeholder="Must be min 8 characters long",ng-model="customerInfo.newPassword")
-					label.col-xs-3 Confirm
+					label.col-xs-3 {{i18n.account.confirm}}
 					input.col-xs-9.form-control(type="password",placeholder="Re-type your password",ng-model="customerInfo.newPassword2")
 				hr
 				.form-group.subscribe.col-xs-9.col-xs-offset-3
-					.title Subscribe to Newsletter
+					.title {{i18n.account.subscribe_to_newsletter}}
 					.form-group.row.row-subscribe
 						input(type="checkbox",ng-model='wantToSubscribe')
-						span Subscribe to PEdAL ED Newsletter. I accept the Subscription Terms.
+						span {{i18n.account.subscribe_to_newsletter_accept}}
 				.form-group.subscribe.col-xs-9.col-xs-offset-3.form-save-account
-					button.btn.save-account.account(type='submit') Update account
+					button.btn.save-account.account(type='submit') {{i18n.account.update_account}}
 					label.validation-error-account {{messageValidation}} {{loading}}
 					i.icon-spin4.animate-spin(ng-show="loadingUpdateAccount")
 		.helpdesk.col-xs-12.col-md-6.box
@@ -95,8 +95,8 @@
 			//- 		button.btn Submit new Tickets
 			//- 		hr
 		.address-book.box.col-xs-12.col-md-6
-			.title Address Book
-			.subtitle Default billing address
+			.title {{i18n.account.address_book}}
+			.subtitle {{i18n.account.default_billing_address}}
 			.default-address(ng-hide='changingBillingAddress || !defaultBillingAddress')
 				li {{defaultBillingAddress.firstname}} {{defaultBillingAddress.lastname}}
 				li {{defaultBillingAddress.street}}
@@ -104,27 +104,27 @@
 				li {{defaultBillingAddress.country}} ({{defaultBillingAddress.country_id}})
 				li T: {{defaultBillingAddress.telephone}}
 
-			button.btn(ng-click="changingBillingAddress = !changingBillingAddress") Change billing address
+			button.btn(ng-click="changingBillingAddress = !changingBillingAddress") {{i18n.account.change_billing_address}}
 
 			//-  Form mostrato se si clicca
 			form(ng-submit="billingSubmit()", ng-show='changingBillingAddress', no-validate)
 				.form-group.row
-					label.col-xs-3 First Name
+					label.col-xs-3 {{i18n.account.first_name}}
 					input.col-xs-9.form-control(type="text", ng-model="defaultBillingAddress.firstname")
 				.form-group.row
-					label.col-xs-3 Last Name
+					label.col-xs-3 {{i18n.account.last_name}}
 					input.col-xs-9.form-control(type="text", ng-model="defaultBillingAddress.lastname")
 				.form-group.row
-					label.col-xs-3 Company
+					label.col-xs-3 {{i18n.account.company}}
 					input.col-xs-9.form-control(type="text", ng-model="defaultBillingAddress.company")
 				.form-group.row
-					label.col-xs-3 Address
+					label.col-xs-3 {{i18n.account.address}}
 					input.col-xs-9.form-control(type="text", ng-model="defaultBillingAddress.street")
 				.form-group.row
-					label.col-xs-3 City
+					label.col-xs-3 {{i18n.account.city}}
 					input.col-xs-9.form-control(type="text", ng-model="defaultBillingAddress.city")
 				.form-group.row
-					label.col-xs-3 Country
+					label.col-xs-3 {{i18n.account.country}}
 					select.col-xs-9.form-control(ng-options="country.country_id as country.name for country in countryCodes", ng-model="defaultBillingAddress.country_id",ng-change="updateLabelFiscalCode()")
 				.form-group.row
 					label.col-xs-3.row {{labelFiscalCodeBilling}}
@@ -132,19 +132,19 @@
 					input.col-xs-9.form-control(type="text", ng-model="defaultBillingAddress.vat_id")
 					//- label.col-xs-3.required(ng-show="defaultBillingAddress.country_id=='IT'")
 				.form-group.row
-					label.col-xs-3 Postal Code
+					label.col-xs-3 {{i18n.account.postal_code}}
 					input.col-xs-9.form-control(type="text", ng-model="defaultBillingAddress.postcode")
 				.form-group.row
-					label.col-xs-3 Telephone
+					label.col-xs-3 {{i18n.account.telephone}}
 					input.col-xs-9.form-control(type="text", ng-model="defaultBillingAddress.telephone")
 				.form-group.subscribe.col-xs-12.form-save-account
-					button.btn.save-account(type="submit") Save
+					button.btn.save-account(type="submit") {{i18n.account.save}}
 					i.icon-spin4.animate-spin.loading-shipping(ng-show="loadingUpdateBilling")
 					span.validation-error-shipping {{messageBillingValidation}}
 				
 				hr.hr-address
 				
-			.subtitle Default Shipping address
+			.subtitle {{i18n.account.default_shipping_address}}
 			.default-address(ng-hide='changingShippingAddress || !defaultShippingAddress')
 				li {{defaultShippingAddress.firstname}} {{defaultShippingAddress.lastname}}
 				li {{defaultShippingAddress.street}}
@@ -152,27 +152,27 @@
 				li {{defaultShippingAddress.country}} ({{defaultShippingAddress.country_id}})
 				li T: {{defaultShippingAddress.telephone}}
 				
-			button.btn(ng-click="changingShippingAddress = !changingShippingAddress") Change Shipping address
+			button.btn(ng-click="changingShippingAddress = !changingShippingAddress") {{i18n.account.change_shipping_address}}
 
 				//-  Form mostrato se si clicca
 			form(ng-submit="shippingSubmit()", ng-show='changingShippingAddress', no-validate)
 				.form-group.row
-					label.col-xs-3 First Name
+					label.col-xs-3 {{i18n.account.first_name}}
 					input.col-xs-9.form-control(type="text", ng-model="defaultShippingAddress.firstname")
 				.form-group.row
-					label.col-xs-3 Last Name
+					label.col-xs-3 {{i18n.account.last_name}}
 					input.col-xs-9.form-control(type="text", ng-model="defaultShippingAddress.lastname")
 				.form-group.row
-					label.col-xs-3 Company
+					label.col-xs-3 {{i18n.account.company}}
 					input.col-xs-9.form-control(type="text", ng-model="defaultShippingAddress.company")
 				.form-group.row
-					label.col-xs-3 Address
+					label.col-xs-3 {{i18n.account.address}}
 					input.col-xs-9.form-control(type="text", ng-model="defaultShippingAddress.street")
 				.form-group.row
-					label.col-xs-3 City
+					label.col-xs-3 {{i18n.account.city}}
 					input.col-xs-9.form-control(type="text", ng-model="defaultShippingAddress.city")
 				.form-group.row
-					label.col-xs-3 Country
+					label.col-xs-3 {{i18n.account.country}}
 					select.col-xs-9.form-control(ng-options="country.country_id as country.name for country in countryCodes", ng-model="defaultShippingAddress.country_id",ng-change="updateLabelFiscalCode()")
 				.form-group.row
 					label.col-xs-3.row {{labelFiscalCodeShipping}}
@@ -180,14 +180,14 @@
 					input.col-xs-9.form-control(type="text", ng-model="defaultShippingAddress.vat_id")
 					//- label.col-xs-3.required(ng-show="defaultBillingAddress.country_id=='IT'")
 				.form-group.row
-					label.col-xs-3 Postal Code
+					label.col-xs-3 {{i18n.account.postal_code}}
 					input.col-xs-9.form-control(type="text", ng-model="defaultShippingAddress.postcode")
 				.form-group.row
-					label.col-xs-3 Telephone
+					label.col-xs-3 {{i18n.account.telephone}}
 					input.col-xs-9.form-control(type="text", ng-model="defaultShippingAddress.telephone")
 				
 				.form-group.subscribe.col-xs-12.form-save-account
-					button.btn.save-account(type="submit") Save
+					button.btn.save-account(type="submit") {{i18n.account.save}}
 					i.icon-spin4.animate-spin.loading-shipping(ng-show="loadingUpdateShipping")
 					span.validation-error-shipping {{messageShippingValidation}}
 
