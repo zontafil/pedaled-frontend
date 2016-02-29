@@ -1,18 +1,18 @@
 #account-page
 	.black-bar.center
-		span.title My account
-		button.btn(ng-click="logout()") Log Out
+		span.title {{i18n.account.my_account}}
+		button.btn(ng-click="logout()") {{i18n.account.log_out}}
 	.row.content.account-row(ng-class="{'active':allOperationDone}" ng-show="allOperationDone")
 		.orders.col-xs-12.col-md-6.box
-			.title My orders
-			.subtitle Order Archive
+			.title {{i18n.account.my_orders}}
+			.subtitle {{i18n.account.order_archive}}
 			table.table
 				thead
-					th Date
-					th Order No.
-					th Amount
-					th Status
-					th Promocode
+					th {{i18n.account.date}}
+					th {{i18n.account.order_no}}
+					th {{i18n.account.amount}}
+					th {{i18n.account.status}}
+					th {{i18n.account.promocode}}
 				tbody(ng-repeat="order in orderHistory")
 					tr
 						td {{order.created_at | date:'dd/MM/yy'}}
@@ -22,31 +22,31 @@
 						td {{order.coupon_code}}
 		.work-form.col-xs-12.col-md-6(style="padding-bottom: 26px")
 			form(ng-submit="updateCustomer()")
-				.title Account Information
-				span.required *required Fields
+				.title {{i18n.account.account_information}}
+				span.required *{{i18n.account.required_fields}}
 				.form-group
-					label.col-xs-3 Email*
+					label.col-xs-3 {{i18n.account.email}}*
 					input.col-xs-9.form-control(type="email",ng-model="customerInfo.email") 
 				.form-group
-					label.col-xs-3 Name*
+					label.col-xs-3 {{i18n.account.name}}*
 					input.col-xs-9.form-control(type="text",ng-model="customerInfo.firstname") 
 				.form-group
-					label.col-xs-3 Last Name*
+					label.col-xs-3 {{i18n.account.last_name}}*
 					input.col-xs-9.form-control(type="text",ng-model="customerInfo.lastname") 
 				.form-group.row
-					label.col-xs-3 Date of Birth
+					label.col-xs-3 {{i18n.account.date_of_birth}}
 					input.col-xs-3.form-control(type="text", ng-model="customerInfo.day",placeholder="dd",maxlength="2") 
 					input.col-xs-3.form-control(type="text", ng-model="customerInfo.month",placeholder="mm",maxlength="2") 
 					input.col-xs-3.form-control(type="text", ng-model="customerInfo.year",placeholder="yyyy",maxlength="4") 
 				.form-group.row.gender
-					label.col-xs-3 Gender
+					label.col-xs-3 {{i18n.account.gender}}
 					input(type="checkbox", ng-model="customerInfo.gender",ng-true-value="1", ng-false-value="0",ng-checked="customerInfo.gender == 1")
-					| Male
+					| {{i18n.account.male}}
 					input(type="checkbox", ng-model="customerInfo.gender",ng-true-value="0", ng-false-value="1",ng-checked="customerInfo.gender == 0")
-					| Female
+					| {{i18n.account.female}}
 				hr
 				.form-group.row
-					.title.row Change your Password
+					.title.row {{i18n.account.change_your_password}}
 					label.col-xs-3 Current
 					input.col-xs-9.form-control(type="password",placeholder="Must enter your current password", ng-model="customerInfo.oldPassword")
 					label.col-xs-3 New

@@ -3,21 +3,21 @@
 		span.title FAQ | Shipping | Returns & Exchange | Terms & Conditions
 	.row.content
 		#shipping.shipping.col-xs-12.col-md-6.box
-			.title Shipping
+			.title {{i18n.faq.shipping_title}}
 			.text
 				p(ng-bind-html="i18n.faq.shipping_description")
 				//- p All our orders (except for promotions) are *shipped to all Europe Countries (Switzerland included) for free.
 				//- p All product orders placed before 0:00 p.m. GMT+1 on business days, Monday thru Friday (excluding federal holidays) will ship in 7 working days.<br>Most of the time we are able to ship in less days but we take a safe amount of time.
 				//- p Should you wish to check the status of your shipment, feel free to write us here and we will send you the tracking number once shipping has been arranged.
 		#payment.payment.col-xs-12.col-md-6.box
-			.title Payment & Security
+			.title {{i18n.faq.payment_security_title}}
 			.text
 				p(ng-bind-html="i18n.faq.payment_security_description")
 				//- p Your credit card will be charged in Euro, as the shipping occours from Brooks England srl in Italy.
 				//- p Payments of online orders will be processed through Paypal and Authorize.Net, a secure online payment gateway. We suggest that you print out a copy of your online order, as it contains useful information you may need in case of communication with BROOKS ENGLAND srl.
 				//- p Your credit card will be charged only once your purchase has been shipped.
 		#returns.returns.col-xs-12.col-md-6.box
-			.title Returns & Exchange Policy
+			.title {{i18n.faq.returns_exchange_policy_title}}
 			.text
 				p(ng-bind-html="i18n.faq.returns_exchange_policy_description")
 				//- p At PEdAL ED, we create products that help you live and ride better.<br>As we want you to be as passionate about your product purchased at our e-store, if one of our garment fails to satisfy you -- for any reason -- please return your order within 15 days of the shipping date for a full refund.<br>The only restrictions are the following:
@@ -32,8 +32,8 @@
 		//- 		p Payments of online orders will be processed through Paypal and Authorize.Net, a secure online payment gateway. We suggest that you print out a copy of your online order, as it contains useful information you may need in case of communication with BROOKS ENGLAND srl.
 		//- 		p Your credit card will be charged only once your purchase has been shipped.
 		#personal.personal.col-xs-12.col-md-6.box
-			.title Personal Information & Privacy
-			.text 
+			.title {{i18n.faq.personal_information_privacy_title}}
+			.text
 				p(ng-bind-html="i18n.faq.personal_information_privacy_description")
 				//- p By submitting the above information, you agree to let BROOKS ENGLAND srl store your data and to use the information for statistical analysis and occasional promotional mailings in respect of privacy laws applicable in Italy and in the UK, where the website is hosted.
 				//- p Your details will not be shared with any party, other than BROOKS ENGLAND srl, and its parent companies Brooks England LTS and Selle Royal S.p.A. Your credit card information will only be used to process the order and will not be stored.
