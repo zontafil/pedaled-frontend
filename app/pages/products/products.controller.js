@@ -45,7 +45,7 @@
 				commonData.header.shrinked = true;
 				commonData.header.filterBarVisible = true;
 				commonData.header.breadcrumbVisible = true;
-				commonData.header.breadcrumb = [
+				$scope.breadcrumbList = {"en":[
 					{
 						text: "Home",
 						link:"/#!/"
@@ -54,7 +54,35 @@
 						text: "Shop",
 						link: "/"
 					}
-				];	
+				],
+				"de":[
+					{
+						text: "Home",
+						link:"/#!/"
+					},
+					{
+						text: "Shop",
+						link: "/"
+					}
+				],
+				"jp":[
+					{
+						text: "Home",
+						link:"/#!/"
+					},
+					{
+						text: "ショップ",
+						link: "/"
+					}
+				]};	
+
+				$scope.$watch(function() {
+                  return $rootScope.language;
+                }, function() {
+                	if($rootScope.language){
+                    	commonData.header.breadcrumb = $scope.breadcrumbList[$rootScope.language];
+                	}
+                }, true);
 
 				//clear filters if not in search mode
 				commonData.productsFilters = {};

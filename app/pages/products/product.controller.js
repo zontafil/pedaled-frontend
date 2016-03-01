@@ -234,7 +234,7 @@
 
 			function buildBreadcrumb(){
 				commonData.header.breadcrumbVisible = true;
-				commonData.header.breadcrumb = [
+				$scope.breadcrumbList = {"en":[
 					{
 						text: "Home",
 						link:"/#!/"
@@ -243,19 +243,50 @@
 						text: "Shop",
 						link: "/#!/products/"
 					}
-				];
-				if ($scope.product.categories.length) commonData.header.breadcrumb.push(
+				],
+				"de":[
 					{
-						text: $scope.product.categories[0].name,
-						link: "/#!/category/"+$scope.product.categories[0].name
-					}
-				);
-				commonData.header.breadcrumb.push(
+						text: "Home",
+						link:"/#!/"
+					},
 					{
-						text: $scope.product.name,
-						link: ""
+						text: "Shop",
+						link: "/#!/products/"
 					}
-				);
+				],
+				"jp":[
+					{
+						text: "Home",
+						link:"/#!/"
+					},
+					{
+						text: "ショップ",
+						link: "/#!/products/"
+					}
+				]};
+				$scope.$watch(function() {
+                  return $rootScope.language;
+                }, function() {
+                	if($rootScope.language){
+	                    commonData.header.breadcrumb = $scope.breadcrumbList[$rootScope.language];
+
+	                    if ($scope.product.categories.length) commonData.header.breadcrumb.push(
+						{
+							text: $scope.product.categories[0].name,
+							link: "/#!/category/"+$scope.product.categories[0].name
+						}
+						);
+						commonData.header.breadcrumb.push(
+							{
+								text: $scope.product.name,
+								link: ""
+							}
+						);
+					}
+
+                }, true);
+
+				
 
 			}
 

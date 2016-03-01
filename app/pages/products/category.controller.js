@@ -39,7 +39,7 @@
 				commonData.header.shrinked = true;
 				commonData.header.filterBarVisible = true;
 				commonData.header.breadcrumbVisible = true;
-				commonData.header.breadcrumb = [
+				$scope.breadcrumbList = {"en":[
 					{
 						text: "Home",
 						link:"/#!/"
@@ -52,7 +52,41 @@
 						text: $routeParams.catName,
 						link: ""
 					}
-				];	
+				],
+				"de":[
+					{
+						text: "Home",
+						link:"/#!/"
+					},
+					{
+						text: "Shop",
+						link: "/#!/products/"
+					},
+					{
+						text: $routeParams.catName,
+						link: ""
+					}
+				],
+				"jp":[
+					{
+						text: "Home",
+						link:"/#!/"
+					},
+					{
+						text: "ショップ",
+						link: "/#!/products/"
+					},
+					{
+						text: $routeParams.catName,
+						link: ""
+					}
+				]};	
+
+				$scope.$watch(function() {
+                  return $rootScope.language;
+                }, function() {
+                    commonData.header.breadcrumb = $scope.breadcrumbList[$rootScope.language];
+                }, true);
 
 				categoryModel.findAll()
 				.then(function(category){

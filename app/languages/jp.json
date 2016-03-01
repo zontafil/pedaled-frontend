@@ -106,13 +106,23 @@
 		"color": "カラー",
 		"size": "サイズ",
 		"clear_filters": "クリアーフィルター",
+		"clear_filter": "クリアーフィルター",
 		"no_results": "No results",
 		"shop_all": "店のすべて",
 		"subscribing": "Subscribing",
 		"ok": "OK",
 		"design_for_cycling": "design for cycling",
 		"through_innovative_design": "革新的なデザイン、先駆的な素材と豊富な経験を生かして、我々は、あなたの日常生活のために唯一無二のサイクリング製品を創造します。",
-		"you_have_been_subscribed": "You have been subscribed to the newsletter"
+		"you_have_been_subscribed": "You have been subscribed to the newsletter",
+		"select_an_option": "Select an option",
+		"registering": "Registering",
+		"register": "Register",
+		"signing_in": "Signing in...",
+		"reset_password": "Reset password",
+		"sending_email": "Sending email...",
+		"logged_as": "Logged as",
+		"account": "Account",
+		"home": "Home"
 
 	},
 	"product":{
@@ -122,7 +132,9 @@
 		"why_we_design_it": "why we designed it",
 		"size_chart": "サイズ表",
 		"complete_the_look_with": "最適な組み合わせ",
-		"similar_items": "似たアイテム"		
+		"similar_items": "似たアイテム",
+		"was_added": "was added to your cart",
+		"goto_cart": "Go to Cart"		
 	},
 	"about":{
 		"label_pedaled_began_out": "PEdAL EDは、サイクリングのための愛から始まりました。<br>2007年にスズキ ヒデトは、彼のサイクリング ライフスタイルを充実させるために、美しくて機能的な製品を東京で創り始めました。それ以来、製品は単に美しいだけではなく、製品の各々の特徴が機能とパフォーマンスを向上させることが出来るという信念に基づいて、彼はいくつかの賞を受賞したコレクションを創り続けました。<br><br>PEdAL ED、我々はサイクリングを愛する人々のためにデザインします。<br>我々は、みなさんが最も快適で長く着用出来る製品を創り届けたい。<br>あなたが愛して推薦できるだろう製品。日本で設立し，日本で手作りされたPEdAL EDは、国際的に成長し、サイクリング アパレル生産の最高峰であるイタリアで、新しい共同製作を始めました。<br>ここでヒデトの創造する才能は、新しい考えへと発展させることが出来ました。そして、イタリアの伝統的製法と素材と彼の独創性は融合しました。 <br>",
@@ -200,6 +212,7 @@
 		},
 	"footer":{
 		"signup_to_get_the_lastest":"最新ニュースと製品発売情報を得るために登録してください",
+		"p_iva": "P.IVA.",
 		"shipping_address":"発送先住所",
 		"by_category":"カテゴリー別",
 		"jerseys_baselayers":"ジャージ & ベースレイヤー",
@@ -219,8 +232,12 @@
 		"about_us": "我々について",
 		"social_channels": "ソーシャル チャンネル",
 		"contact_us": "お問合わせ",
-		"for_all_questions": "ご注文または様々なご質問のお問い合わせ先:",
+		"for_all_questions": "ご注文または様々なご質問のお問い合わせ先",
 		"office_hours": "営業時間　GMT+1: 月曜日 - 金曜日 9:30am - 6:00pm",
 		"through_innovative_design": "革新的なデザイン、先駆的な素材と豊富な経験を生かして、我々は、あなたの日常生活のために唯一無二のサイクリング製品を創造します。"
+	},
+	"popover":{
+		"stay_up_to_date": "Stay up to date on the latest product release , special offers & PEDAL ED news by signing up for our newsletter.",
+		"we_promise": "we promise not to bother you too often and if you find it too overwhelming you can unsubscribe any time"
 	}
 }

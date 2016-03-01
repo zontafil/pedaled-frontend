@@ -2,14 +2,14 @@
 	.product-description
 		.image(ng-attr-style="background-image: url('{{message.image}}')")		
 		span {{message.name}}
-		span.desc was added to your cart
+		span.desc {{i18n.product.was_added}}
 		.price
 			span(ng-bind-html="cartService.defaultCurrency.symbol")
 			span {{message.price}}
 	.cart-action
 		.subtotal
-			span.label Subtotal:
+			span.label {{i18n.checkout.sub_total}}:
 			.value
 				span {{message.subTotal}}
 				span(ng-bind-html="cartService.defaultCurrency.symbol")
-		a(href="/#!/checkout/cart/") Go to Cart
+		a(href="/#!/checkout/cart/") {{i18n.product.goto_cart}}

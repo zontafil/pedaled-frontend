@@ -63,9 +63,18 @@
             $scope.setStateForgotPassword = setStateForgotPassword;
             $scope.sendingEmail = false;
             $scope.loginError = "";
+
+            $scope.$watch(function() {
+                  return $rootScope.language;
+                }, function() {
+                    if($rootScope.language){
+                        $scope.infoMenu = $scope.infoMenuList[$rootScope.language];
+                        $scope.menu = $scope.menuList[$rootScope.language];
+                    }
+                }, true);
             
 
-            $scope.infoMenu = [ // move to the CMS in the future
+            $scope.infoMenuList = {"en":[ // move to the CMS in the future
                 {
                     type: 'void',
                     class: "col-md-3"
@@ -82,8 +91,44 @@
                     type: "login",
                     class: "col-md-3"
                 },
-            ]
-            $scope.menu = [ // move to the CMS in the future
+            ],
+            "de":[ // move to the CMS in the future
+                {
+                    type: 'void',
+                    class: "col-md-3"
+                },
+                {
+                    type: "emailsubscribe",
+                    class: "col-md-3"
+                },
+                {
+                    type: "registration",
+                    class: "col-md-3"
+                },
+                {
+                    type: "login",
+                    class: "col-md-3"
+                },
+            ],
+            "jp":[ // move to the CMS in the future
+                {
+                    type: 'void',
+                    class: "col-md-3"
+                },
+                {
+                    type: "emailsubscribe",
+                    class: "col-md-3"
+                },
+                {
+                    type: "registration",
+                    class: "col-md-3"
+                },
+                {
+                    type: "login",
+                    class: "col-md-3"
+                },
+            ]}
+            $scope.menuList = {"en":[ // move to the CMS in the future
                 {
                     backgroundColor: 'rgba(0,0,0,0.95)',
                     color: 'white',
@@ -189,7 +234,221 @@
                         },
                     ]
                 },
-            ];
+            ],
+            "de":[ // move to the CMS in the future
+                {
+                    backgroundColor: 'rgba(0,0,0,0.95)',
+                    color: 'white',
+                    name: 'Shop',
+                    mainLink: "/#!/products",
+                    submenu:[
+                        {
+                            type: 'categoryList',
+                            name: '',
+                            links:[
+                            ]
+                        },
+                        {
+                            type: 'categoryList',
+                            name: 'Neue Produkte',
+                            href: "/#!/newarrivals",
+                            links:[
+                                { name:'Kaido jersey long sleeve', href: '/#!/products/name/kaido jersey long'},
+                                { name:'Kaze access vest', href: '/#!/products/name/kaze access vest'},
+                                { name:'Daikann winter bibshort', href: '/#!/products/name/daikann winter bibshort'},
+                                { name:'Ultralight baselayer', href: '/#!/products/name/ultralight baselayer'},
+                                { name:'Alles ansehen', href: '/#!/newarrivals'},
+                            ]
+                        },
+                        {
+                            type: 'categoryList',
+                            name: 'Nach Kategorien einkaufen',
+                            href: "/#!/products",
+                            links:[
+                                { name:'Jerseys & 1.Schichten', href: '/#!/category/Jerseys & Baselayers'},
+                                { name:'Trägershorts', href: '/#!/category/Bib%20Shorts'},
+                                { name:'Jacken', href: '/#!/category/Jackets'},
+                                { name:'Tops & T-shirts', href: '/#!/category/Tops%20&%20T-Shirts'},
+                                { name:'Hosen & Shorts', href: '/#!/category/Trousers%20&%20Shorts'},
+                                { name:'Accessoires & Schuhe', href: '/#!/category/Accessories%20&%20Shoes'},
+                            ]
+                        },
+                        {
+                            type: 'categoryList',
+                            name: 'Limited & Special Edition',
+                            href: "/#!/limited",
+                            links:[
+                                { name:'Transcontinental', href: '/#!/products/name/transcontinetal cap 2015'},
+                                { name:'Retro Wool Polo', href: '/#!/products/name/retro wool polo'},
+                                // { name:'Retro Wool Polo', href: '/#!/products'},
+                                // { name:'CMWC belt', href: '/#!/products'},
+                                { name:'Alles ansehen', href: '/#!/limited', class: "bold"},
+                            ]
+                        },
+                        {
+                            type: 'shopAll'
+                        }
+                    ]
+                },
+                {
+                    backgroundColor: '#656725',
+                    color: 'white',
+                    name: 'Was gibt es Neues',
+                    link: "/#!/newarrivals",
+                    mobileLink: "/#!/newarrivals"
+                },
+                {
+                    backgroundColor: '#656725',
+                    color: 'white',
+                    name: 'Über',
+                    link: "/#!/about",
+                    mobileLink: "/#!/about"
+                },
+                {
+                    // backgroundColor: '#656725',
+                    backgroundColor: 'rgba(0,0,0,0.95)',
+                    color: 'white',
+                    name: 'Storys',
+                    mainLink: "/#!/stories",
+                    mobileLink: "/#!/stories",
+                    submenu:[
+                        {
+                            type: 'description',
+                            link: "",
+                            text: '',
+                        },
+                        {
+                            type: 'description',
+                            link: "/#!/instagram",
+                            text: '<h3>#dressliveride</h3><p>Werden Sie Teil eines inspirierenden Abenteuers und entdecken Sie die optimale Kleidung, um die Welt auf Ihrem Rad zu entdecken und das Leben zu genießen.</p>',
+                        },
+                        {
+                            type: 'social'
+                        },
+                        {
+                            type: 'categoryList',
+                            name: 'Storys',
+                            links:[
+                                { name:'Alles ansehen', href: '/#!/stories'},
+                                { name:'Australia Great Ocean Road', href: '/#!/stories/Australia-Great-Ocean-Road'},
+                                { name:'The Transcontinental Race 2015 Is Over', href: '/#!/stories/The-Transcontinental-Race-2015-is-over'},
+                                { name:'The Transcontinental Race', href: '/#!/stories/Transcontinental-Race-2015'},
+                                { name:'From Japan To The World', href: '/#!/stories/From-Japan-To-The-World'},
+                                { name:'Artcrank', href: '/#!/stories/Artcrank'},
+                                // { name:'Castaway On A Bicycle', href: '/#!/stories/3'},
+                                // { name:'CMWC 2015', href: '/#!/stories/4'}
+                            ]
+                        },
+                    ]
+                },
+            ],
+            "jp":[ // move to the CMS in the future
+                {
+                    backgroundColor: 'rgba(0,0,0,0.95)',
+                    color: 'white',
+                    name: 'ショップ',
+                    mainLink: "/#!/products",
+                    submenu:[
+                        {
+                            type: 'categoryList',
+                            name: '',
+                            links:[
+                            ]
+                        },
+                        {
+                            type: 'categoryList',
+                            name: '新着',
+                            href: "/#!/newarrivals",
+                            links:[
+                                { name:'Kaido jersey long sleeve', href: '/#!/products/name/kaido jersey long'},
+                                { name:'カゼ アクセス ベスト', href: '/#!/products/name/kaze access vest'},
+                                { name:'ダイカン ウインター ビブショーツ', href: '/#!/products/name/daikann winter bibshort'},
+                                { name:'ウルトラ ライト ベースレイヤー', href: '/#!/products/name/ultralight baselayer'},
+                                { name:'全商品見る', href: '/#!/newarrivals'},
+                            ]
+                        },
+                        {
+                            type: 'categoryList',
+                            name: 'カテゴリー別ショップ',
+                            href: "/#!/products",
+                            links:[
+                                { name:'ジャージ & ベースレイヤー', href: '/#!/category/Jerseys & Baselayers'},
+                                { name:'ビブショーツ', href: '/#!/category/Bib%20Shorts'},
+                                { name:'ジャケット', href: '/#!/category/Jackets'},
+                                { name:'トップス & Tシャツ', href: '/#!/category/Tops%20&%20T-Shirts'},
+                                { name:'トラウザー & ショーツ', href: '/#!/category/Trousers%20&%20Shorts'},
+                                { name:'アクセサリー & シューズ', href: '/#!/category/Accessories%20&%20Shoes'},
+                            ]
+                        },
+                        {
+                            type: 'categoryList',
+                            name: 'リミテッド & スペシャル エディッション',
+                            href: "/#!/limited",
+                            links:[
+                                { name:'Transcontinental', href: '/#!/products/name/transcontinetal cap 2015'},
+                                { name:'レトロ ウール ジャージ', href: '/#!/products/name/retro wool polo'},
+                                // { name:'Retro Wool Polo', href: '/#!/products'},
+                                // { name:'CMWC belt', href: '/#!/products'},
+                                { name:'全商品見る', href: '/#!/limited', class: "bold"},
+                            ]
+                        },
+                        {
+                            type: 'shopAll'
+                        }
+                    ]
+                },
+                {
+                    backgroundColor: '#656725',
+                    color: 'white',
+                    name: '新製品',
+                    link: "/#!/newarrivals",
+                    mobileLink: "/#!/newarrivals"
+                },
+                {
+                    backgroundColor: '#656725',
+                    color: 'white',
+                    name: '…について',
+                    link: "/#!/about",
+                    mobileLink: "/#!/about"
+                },
+                {
+                    // backgroundColor: '#656725',
+                    backgroundColor: 'rgba(0,0,0,0.95)',
+                    color: 'white',
+                    name: '物語',
+                    mainLink: "/#!/stories",
+                    mobileLink: "/#!/stories",
+                    submenu:[
+                        {
+                            type: 'description',
+                            link: "",
+                            text: '',
+                        },
+                        {
+                            type: 'description',
+                            link: "/#!/instagram",
+                            text: '<h3>#dressliveride</h3><p>装いで最も感動する方法を発見、生きて、世界中を走る、それが旅の一部である。</p>',
+                        },
+                        {
+                            type: 'social'
+                        },
+                        {
+                            type: 'categoryList',
+                            name: '物語',
+                            links:[
+                                { name:'全商品見る', href: '/#!/stories'},
+                                { name:'Australia Great Ocean Road', href: '/#!/stories/Australia-Great-Ocean-Road'},
+                                { name:'The Transcontinental Race 2015 Is Over', href: '/#!/stories/The-Transcontinental-Race-2015-is-over'},
+                                { name:'The Transcontinental Race', href: '/#!/stories/Transcontinental-Race-2015'},
+                                { name:'From Japan To The World', href: '/#!/stories/From-Japan-To-The-World'},
+                                { name:'Artcrank', href: '/#!/stories/Artcrank'},
+                                // { name:'Castaway On A Bicycle', href: '/#!/stories/3'},
+                                // { name:'CMWC 2015', href: '/#!/stories/4'}
+                            ]
+                        },
+                    ]
+                },
+            ]};
             
         	initialize();
 

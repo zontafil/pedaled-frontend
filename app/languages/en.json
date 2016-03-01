@@ -106,13 +106,23 @@
 		"color": "COLOR",
 		"size": "SIZE",
 		"clear_filters": "CLEAR FILTERS",
+		"clear_filter": "Clear Filter",
 		"no_results": "No results",
-		"shop_all": "SHOP ALL",
+		"shop_all": "Shop All",
 		"subscribing": "Subscribing",
 		"ok": "OK",
 		"design_for_cycling": "design for cycling",
 		"through_innovative_design": "through innovative design, pioneering materials and sartorial experience we create unique cycling products for your everyday life.",
-		"you_have_been_subscribed": "You have been subscribed to the newsletter"
+		"you_have_been_subscribed": "You have been subscribed to the newsletter",
+		"select_an_option": "Select an option",
+		"registering": "Registering",
+		"register": "Register",
+		"signing_in": "Signing in...",
+		"reset_password": "Reset password",
+		"sending_email": "Sending email...",
+		"logged_as": "Logged as",
+		"account": "Account",
+		"home": "Home"
 
 	},
 	"product":{
@@ -122,7 +132,9 @@
 		"why_we_design_it": "why we designed it",
 		"size_chart": "SIZE CHART",
 		"complete_the_look_with": "COMPLETE THE LOOK WITH…",
-		"similar_items": "SIMILAR ITEMS…"		
+		"similar_items": "SIMILAR ITEMS…",
+		"was_added": "was added to your cart",
+		"goto_cart": "Go to Cart"
 	},
 	"about":{
 		"label_pedaled_began_out": "PEdAL ED began out of a love for cycling.  <br>In 2007, Hideto Suzuki started creating beautiful and functional apparel to complement his cycling lifestyle in Tokyo. Since then, he has gone on to create a number of award-winning collections based on his belief that each feature of a garment can improve function and performance, not simply aesthetics.  <br> <br> At PEdAL ED, we design clothing for people who love cycling. <br>We want to make the most comfortable and long-lasting garments on the market. Garments you will love and recommend.Founded and handcrafted in Japan, PEdALED has grown internationally and recently also started a new collaboration in Italy, the heart of cycling apparel production. <br>Here Hideto’s creative talent has been able to develop new ideas, bringing to gether his unique understanding of materials and designs with the best of Italian manufacturing tradition. <br>",
@@ -200,6 +212,7 @@
 		},
 	"footer":{
 		"signup_to_get_the_lastest":"Sign up to get the latest news and product releases",
+		"p_iva": "P.IVA.",
 		"shipping_address":"Shipping Address",
 		"by_category":"BY CATEGORY",
 		"jerseys_baselayers":"Jerseys & baselayers",
@@ -222,5 +235,9 @@
 		"for_all_questions": "For all questions about orders or general enquiries please contact:",
 		"office_hours": "Office Hours GMT +1 : Mon-Fri 9.30am-6.00pm",
 		"through_innovative_design": "through innovative design, pioneering materials and sartorial experience we create unique cycling products for your everyday life."
+	},
+	"popover":{
+		"stay_up_to_date": "Stay up to date on the latest product release , special offers & PEDAL ED news by signing up for our newsletter.",
+		"we_promise": "we promise not to bother you too often and if you find it too overwhelming you can unsubscribe any time"
 	}
 }

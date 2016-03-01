@@ -20,7 +20,14 @@
 			$scope.isPageActive = utils.isPageActive;
 			$scope.security = security;
 			$scope.changePage = changePage;
-			$scope.pages = getPages();
+			
+			$scope.$watch(function() {
+                  return $rootScope.language;
+                }, function() {
+                    if($rootScope.language){
+                 		$scope.pages = getPagesList()[$rootScope.language];
+                 	}
+                }, true);
 
 			function changePage(page){
 				if (page){
@@ -29,35 +36,91 @@
 				}
 			}
 
-			function getPages(){
-				return [
+			function getPagesList(){
+				return {"en":[
 					{
 						id: 1,
-						name: $rootScope.i18n.checkout.shopping_cart,
+						name: "Shopping Cart",
 						url: "/#!/checkout/cart"
 					},
 					{
 						id: 2,
-						name: $rootScope.i18n.checkout.sign_in,
+						name: "Sign in",
 						url: "/#!/checkout/signin",
 						skipIfLogged: true
 					},
 					{
 						id: 3,
-						name: $rootScope.i18n.checkout.billing,
+						name: "Billing",
 						url: "/#!/checkout/billing"
 					},
 					{
 						id: 4,
-						name: $rootScope.i18n.checkout.shipping,
+						name: "Shipping",
 						url: "/#!/checkout/shipping"
 					},
 					{
 						id: 5,
-						name: $rootScope.i18n.checkout.payment,
+						name: "Payment",
 						url: "/#!/checkout/payment"
 					}
-				];
+				],
+				"de":[
+					{
+						id: 1,
+						name: "Warenkorb",
+						url: "/#!/checkout/cart"
+					},
+					{
+						id: 2,
+						name: "Anmelden",
+						url: "/#!/checkout/signin",
+						skipIfLogged: true
+					},
+					{
+						id: 3,
+						name: "Rechnung",
+						url: "/#!/checkout/billing"
+					},
+					{
+						id: 4,
+						name: "Versand",
+						url: "/#!/checkout/shipping"
+					},
+					{
+						id: 5,
+						name: "Zahlung",
+						url: "/#!/checkout/payment"
+					}
+				],
+				"jp":[
+					{
+						id: 1,
+						name: "ショッピング カート",
+						url: "/#!/checkout/cart"
+					},
+					{
+						id: 2,
+						name: "サイン イン",
+						url: "/#!/checkout/signin",
+						skipIfLogged: true
+					},
+					{
+						id: 3,
+						name: "請求書・送り状の作成",
+						url: "/#!/checkout/billing"
+					},
+					{
+						id: 4,
+						name: "発送",
+						url: "/#!/checkout/shipping"
+					},
+					{
+						id: 5,
+						name: "お支払い",
+						url: "/#!/checkout/payment"
+					}
+				]};
 			}
 
 			function getCurrentPage(){

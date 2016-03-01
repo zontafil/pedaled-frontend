@@ -106,13 +106,23 @@
 		"color": "Farbe",
 		"size": "Größe",
 		"clear_filters": "Filter zurücksetzen/ Filter löschen",
+		"clear_filter": "Filter zurücksetzen/ Filter löschen",
 		"no_results": "Keine Ergebnisse",
 		"shop_all": "Alle kaufen",
 		"subscribing": "Anmeldung",
 		"ok": "OK",
 		"design_for_cycling": "design for cycling",
 		"through_innovative_design": "Durch innovatives Design, originär entwickelten Materialien und xxx.",
-		"you_have_been_subscribed": "Sie haben den Newsletter abonniert"
+		"you_have_been_subscribed": "Sie haben den Newsletter abonniert",
+		"select_an_option": "Select an option",
+		"registering": "Registering",
+		"register": "Register",
+		"signing_in": "Signing in...",
+		"reset_password": "Reset password",
+		"sending_email": "Sending email...",
+		"logged_as": "Logged as",
+		"account": "Account",
+		"home": "Home"
 
 	},
 	"product":{
@@ -122,7 +132,9 @@
 		"why_we_design_it": "warum wir entworfen es",
 		"size_chart": "Größentabelle",
 		"complete_the_look_with": "Den Look ergänzen mit…",
-		"similar_items": "Ähnliche Artikel…"		
+		"similar_items": "Ähnliche Artikel…",
+		"was_added": "was added to your cart",
+		"goto_cart": "Go to Cart"		
 	},
 	"about":{
 		"label_pedaled_began_out": "PedAL ED begann mit der Liebe zum Radfahren.  <br>2007 entwarf Hideto Suzuki schöne und funktionale Kleidung, um seinen Radfahr-Livestyle in Tokio zu unterstützen. Seither hat er eine Reihe von ausgezeichneten Kollektionen auf Basis seines Glaubens entworfen, dass jedes Merkmal der Kleidung ihre Funktion und Leistung unterstützen kann, nicht nur die Ästhetik. <br> <br> Bei PedAL ED entwerfen wir Kleidung für Menschen, die das Radfahren lieben. Wir wollen die komfortabelste und beständigste Kleidung am Markt entwickeln. Kleidung, die Sie lieben und empfehlen werden. Gegründet und handgefertigt in Japan, ist PedAL ED international gewachsen und kürzlich erst startete eine Kooperation in Italien, dem Herzen der Radfahr-Kleidungsproduktion. <br>Hier konnte Kideto mit seinem kreatives Talent neue Designs entwickeln, die sein einzigartiges Verständnis von Materialien und Designs mit der besten Italienischen Herstellungstradition verbindet. <br>",
@@ -200,7 +212,8 @@
 		},
 	"footer":{
 		"signup_to_get_the_lastest":"Melden Sie sich und, um die aktuellsten News und Produkteinführungen zu erhalten",
-		"shipping_address":"Versandadresse",
+		"shipping_address":"Versandadresse",		
+		"p_iva": "P.IVA.",
 		"by_category":"Per Kategorien",
 		"jerseys_baselayers":"Jerseys & 1.Schichten",
 		"bib_shorts":"Trägershorts",
@@ -222,5 +235,9 @@
 		"for_all_questions": "Für alle Fragen rund um Ihren Einkauf oder andere Anfragen wenden Sie sich bitte an:",
 		"office_hours": "Bürozeiten GMT+1: Mo - Fr 9:30 Uhr - 18:00 Uhr",
 		"through_innovative_design": "Durch innovatives Design, originär entwickelten Materialien und xxx "
+	},
+	"popover":{
+		"stay_up_to_date": "Stay up to date on the latest product release , special offers & PEDAL ED news by signing up for our newsletter.",
+		"we_promise": "we promise not to bother you too often and if you find it too overwhelming you can unsubscribe any time"
 	}
 }

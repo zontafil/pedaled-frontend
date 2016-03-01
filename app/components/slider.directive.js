@@ -3,11 +3,11 @@
 		.module('app')
 		.directive('slider',slider);
 
-		slider.$inject = ['$window',"$interval","config","utilsUI","commonData"];
+		slider.$inject = ['$window',"$interval","config","utilsUI","commonData","$rootScope"];
 
-		function slider($window,$interval,config,utilsUI, commonData){
+		function slider($window,$interval,config,utilsUI, commonData,$rootScope){
 
-			Controller.$inject = ["$scope"];
+			Controller.$inject = ["$scope","$rootScope"];
 
 			return {
 				scope:{
@@ -21,7 +21,15 @@
 				controller: Controller
 			};
 
-			function Controller($scope){
+			function Controller($scope,$rootScope){
+
+				$scope.$watch(function() {
+	              return $rootScope.language;
+	            }, function() {
+	            	if($rootScope.language){
+		                $scope.readMoreLabel = $rootScope.i18n.stories.read_more;
+	            	}
+	            }, true);
 
 				$scope.openLink = openLink;
 

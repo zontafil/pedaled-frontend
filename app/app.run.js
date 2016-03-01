@@ -26,42 +26,47 @@
 
 			languages = [];
 
-			$rootScope.$watch('language', function(newVal) {
+			$rootScope.$watch('languageLocal', function(newVal) {
 			  if (newVal !== void 0) {
+			  	debugger;
 			    if (languages[newVal] === void 0) {
 			      return $http.get('/languages/' + newVal +".json").success(function(data) {
 			        $rootScope.i18n = data;
-			        debugger;
+			        $rootScope.language = $rootScope.languageLocal;
 			        return languages[newVal] = data;
 			      });
 			    } else {
-			    	debugger;
-			      return $rootScope.i18n = languages[newVal];
+			    	$rootScope.language = $rootScope.languageLocal;
+			      	return $rootScope.i18n = languages[newVal];
 			    }
 			  }
 			});
 
-			$rootScope.language = "en";
+			// $rootScope.language = "en";
 
 
 			$rootScope.$watch('activeStore', function() {
-				debugger;
-				var lang = "en";
-				switch(cartService.activeStore.code){
-					case "eu":
-						lang = "en";
-						break;
-					case "de":
-						lang = "de";
-						break;
-					case "us":
-						lang = "en";
-						break;
-					case "gb":
-						lang = "en";
-						break;
-				}
-        		$rootScope.language = lang;
+				if(cartService.activeStore.code){
+					var lang = "en";
+					switch(cartService.activeStore.code){
+						case "eu":
+							lang = "en";
+							break;
+						case "de":
+							lang = "de";
+							break;
+						case "us":
+							lang = "en";
+							break;
+						case "gb":
+							lang = "en";
+							break;
+						case "jp":
+							lang = "jp";
+							break;
+					}
+	        		$rootScope.languageLocal = lang;
+        		}
     		});
 
 		}

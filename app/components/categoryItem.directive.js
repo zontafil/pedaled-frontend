@@ -3,9 +3,9 @@
 		.module("app")
 		.directive("categoryItem",categoryItem);
 
-		categoryItem.$inject = [];
+		categoryItem.$inject = ["$rootScope"];
 
-		function categoryItem(){
+		function categoryItem($rootScope){
 
 			var directive = {
 				restrict: "EA",
