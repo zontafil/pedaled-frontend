@@ -26,7 +26,6 @@
 	              return $rootScope.language;
 	            }, function() {
 	            	if($rootScope.language){
-	            		debugger;
 		                $scope.colorLabel = $rootScope.i18n.header.color;
 		                $scope.clearFilter = $rootScope.i18n.header.clear_filter;
 		                $scope.clearFilters = $rootScope.i18n.header.clear_filters;

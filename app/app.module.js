@@ -26,6 +26,8 @@
       // 'ngLodash',
       // 'akoenig.deckgrid',
       // 'uiGmapgoogle-maps',
-      "js-data"
-    ])
+      'js-data'
+      // 'request-ip',
+      // 'geoip-lite'
+    ]);
 })();

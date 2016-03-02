@@ -22,9 +22,15 @@
 
 			function Controller($scope, NewsletterService, $timeout,$rootScope){
 
+				$scope.email = null;
+				$scope.subscribe = subscribe;
+				$scope.subscribing = false;
+				$scope.subscribed = false;
+
 				$scope.$watch(function() {
 	              return $rootScope.language;
 	            }, function() {
+	            	debugger;
 	            	if($rootScope.language){
 		                $scope.stayUpLabel = $rootScope.i18n.popover.stay_up_to_date;
 		                $scope.subscribeLabel = $rootScope.i18n.header.subscribe;
@@ -33,14 +39,10 @@
 	            	}
 	            }, true);
 
-				$scope.email = null;
-				$scope.subscribe = subscribe;
-				$scope.subscribing = false;
-				$scope.subscribed = false;
-
 				function subscribe(){
 				    if ($scope.email) {
 				        $scope.subscribing = true;
+				         
 				        $scope.alertMessage = null;
 				        NewsletterService.subscribe($scope.email)
 				        .then(function(response){

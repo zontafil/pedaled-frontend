@@ -5,7 +5,7 @@ var express = require('express')
     , compression = require("compression")
     , jade = require("jade")
     , _ = require("lodash")
-    ,fs = require("fs");
+    , fs = require("fs");
 
 // var baseUrl = "http://localhost:15000/"; //used for escaped fragment 
 var baseUrl = "http://hideto.pedaled.com/"; //used for escaped fragment 
@@ -234,7 +234,7 @@ app.get('/shop*',function(req,res){
 
 app.get('/philosophy*',function(req,res){
     res.redirect(301,'/#!/about');
-});    
+});
 
 app.use(serveSnapshots);
 app.use(express.static(path.join(__dirname, appDir),{maxage: 86400000, extensions: ['html']}));
